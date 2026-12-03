@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -7,7 +8,8 @@ using UnityEngine.UI;
 namespace MtgPaiGow.Client
 {
     // Tearing a pack open, after Pokémon TCG Pocket: the pack zooms to the middle, the player swipes along its
-    // top edge, a line of light follows the finger, and past the half the top strip rips off in a flash.
+    // top edge, a line of light with a bright tip follows the finger and leaves a ragged foil edge behind, and past
+    // the half the top strip rips off in a flash and a spray of sparks.
     // A plain tap tears it open on its own (the quick way).
     // The trick: the pack exists TWICE, each copy shown through a RectMask2D that cuts it at the tear line.
     // One copy shows only the top strip, the other the rest, so the strip can move on its own.
@@ -15,11 +17,24 @@ namespace MtgPaiGow.Client
     {
         private const float TearY = 0.925f;                          // tear line, as a fraction of the pack height (below the crimp)
         private const float CompleteAt = 0.5f;                       // swiped this far = it tears the rest by itself
+        private const float EdgeHeight = 26f;                        // height of the ragged foil edge in pixels
         private static readonly Vector2 PackSize = new Vector2(700, 1250);
+        private static readonly Color Silver = new Color(0.86f, 0.88f, 0.97f);
 
-        private RectTransform _root, _top, _body;
+        [SerializeField] private UiTheme theme;
+
+        private class Spark
+        {
+            public RectTransform rect;
+            public Image image;
+            public Vector2 velocity;
+            public float spin, life, age, size;
+        }
+
+        private RectTransform _root, _top, _body, _edgeTop, _edgeBody;
         private CanvasGroup _topGroup, _bodyGroup;
-        private Image _line, _flash;
+        private Image _line, _flash, _tip, _spot;
+        private readonly List<Spark> _sparks = new List<Spark>();
         private Canvas _canvas;
         private float _progress;           // 0 = closed, 1 = torn along the whole top edge
         private bool _dragging, _finish;
@@ -30,16 +45,19 @@ namespace MtgPaiGow.Client
             _canvas = GetComponentInParent<Canvas>();
             _progress = 0f;
             _dragging = _finish = false;
+            _sparks.Clear();
             Build(spawn);
 
-            // zoom in from the size it had in the carousel
+            // zoom in from the size it had in the carousel, while the light fades in behind it
             for (float t = 0f; t < 0.3f; t += Time.deltaTime)
             {
-                float s = Mathf.Lerp(0.8f, 1f, Mathf.SmoothStep(0f, 1f, t / 0.3f));
-                _root.localScale = new Vector3(s, s, 1f);
+                float k = Mathf.SmoothStep(0f, 1f, t / 0.3f);
+                _root.localScale = Vector3.one * Mathf.Lerp(0.8f, 1f, k);
+                _spot.color = WithAlpha(UiStyle.Glow, 0.55f * k);
                 yield return null;
             }
             _root.localScale = Vector3.one;
+            _spot.color = WithAlpha(UiStyle.Glow, 0.55f);
 
             // wait for the swipe: the progress falls back when the finger lets go too early
             while (!_finish)
@@ -71,26 +89,28 @@ namespace MtgPaiGow.Client
             _root.anchorMin = _root.anchorMax = new Vector2(0.5f, 0.5f);
             _root.sizeDelta = PackSize;
 
+            // light behind the pack, bigger than the pack itself
+            _spot = Sprite("Spotlight", _root, theme.softGlow, new Vector2(1400, 1700), new Vector2(0.5f, 0.5f), Vector2.zero);
+
             _body = Cut("Body", 0f, TearY, spawn, 0f, 1f / TearY, out _bodyGroup);
             _top = Cut("Top", TearY, 1f, spawn, -TearY / (1f - TearY), 1f, out _topGroup);
 
-            // the line of light along the tear
+            // ragged silver foil edge on both halves; it grows from the left with the tear
+            _edgeBody = Edge("Edge", _body, false);
+            _edgeTop = Edge("Edge", _top, true);
+
+            // the line of light along the tear, and its bright tip under the finger
             var line = new GameObject("TearLine", typeof(RectTransform), typeof(Image));
             line.transform.SetParent(_root, false);
             _line = line.GetComponent<Image>();
             _line.color = new Color(1f, 0.95f, 0.7f);
             _line.raycastTarget = false;
+            _tip = Sprite("Tip", _root, theme.sparkles[3], new Vector2(200, 200), new Vector2(0f, TearY), Vector2.zero);
+            _tip.color = new Color(1f, 0.95f, 0.75f, 0f);
 
             // the flash when it rips open: a soft glow at the tear line
-            var flash = new GameObject("Flash", typeof(RectTransform), typeof(Image));
-            flash.transform.SetParent(_root, false);
-            _flash = flash.GetComponent<Image>();
-            _flash.sprite = CardView.GlowSprite();
+            _flash = Sprite("Flash", _root, theme.softGlow, new Vector2(900, 500), new Vector2(0.5f, TearY), Vector2.zero);
             _flash.color = Color.clear;
-            _flash.raycastTarget = false;
-            var flashRect = _flash.rectTransform;
-            flashRect.anchorMin = flashRect.anchorMax = new Vector2(0.5f, TearY);
-            flashRect.sizeDelta = new Vector2(900, 500);
 
             ApplyProgress();
         }
@@ -115,7 +135,36 @@ namespace MtgPaiGow.Client
             return rect;
         }
 
-        // The strip lifts and tilts a little the further the tear goes; the light line grows from left to right.
+        // The ragged edge sits on the cut: at the top of the body (teeth hang down) or at the bottom of the strip (teeth point up).
+        private RectTransform Edge(string name, RectTransform window, bool onStrip)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(JaggedEdgeGraphic));
+            go.layer = gameObject.layer;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(window, false);
+            var graphic = go.GetComponent<JaggedEdgeGraphic>();
+            graphic.color = Silver;
+            graphic.raycastTarget = false;
+            graphic.pointsDown = !onStrip;
+            return rect;
+        }
+
+        private Image Sprite(string name, Transform parent, Sprite sprite, Vector2 size, Vector2 anchor, Vector2 position)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.layer = gameObject.layer;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.sizeDelta = size;
+            rect.anchoredPosition = position;
+            var image = go.GetComponent<Image>();
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        // The strip lifts and tilts a little the further the tear goes; the light line and the ragged edge grow from left to right.
         private void ApplyProgress()
         {
             var rect = _line.rectTransform;
@@ -125,17 +174,36 @@ namespace MtgPaiGow.Client
             rect.offsetMax = new Vector2(0f, 3f);
             _line.enabled = _progress > 0.01f;
 
+            // edge of the body: anchored to the top of its window, hanging down; edge of the strip: at its bottom, pointing up
+            _edgeBody.anchorMin = new Vector2(0f, 1f);
+            _edgeBody.anchorMax = new Vector2(_progress, 1f);
+            _edgeBody.offsetMin = new Vector2(0f, -EdgeHeight);
+            _edgeBody.offsetMax = Vector2.zero;
+            _edgeTop.anchorMin = new Vector2(0f, 0f);
+            _edgeTop.anchorMax = new Vector2(_progress, 0f);
+            _edgeTop.offsetMin = Vector2.zero;
+            _edgeTop.offsetMax = new Vector2(0f, EdgeHeight);
+
+            // bright tip at the end of the line, pulsing
+            _tip.rectTransform.anchorMin = _tip.rectTransform.anchorMax = new Vector2(_progress, TearY);
+            _tip.rectTransform.anchoredPosition = Vector2.zero;
+            _tip.color = new Color(1f, 0.95f, 0.75f, _progress > 0.01f ? 0.7f + 0.3f * Mathf.Sin(Time.time * 18f) : 0f);
+
             _top.anchoredPosition = new Vector2(0f, _progress * 16f);
             _top.localRotation = Quaternion.Euler(0f, 0f, -_progress * 4f);
         }
 
-        // Strip flies off, flash, the rest of the pack swells and fades while the cards come out.
+        // Strip flies off, flash and a spray of sparks, the rest of the pack swells and fades while the cards come out.
         private IEnumerator Burst()
         {
-            const float seconds = 0.7f;
-            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            const float flyAway = 0.7f, total = 0.95f;
+            _line.enabled = false;
+            _tip.color = Color.clear;
+            SpawnSparks(36);
+
+            for (float t = 0f; t < total; t += Time.deltaTime)
             {
-                float k = t / seconds;
+                float k = Mathf.Clamp01(t / flyAway);
                 float ease = k * k; // starts slowly, then speeds up
 
                 _top.anchoredPosition = new Vector2(0f, 16f + ease * 1100f);
@@ -145,14 +213,55 @@ namespace MtgPaiGow.Client
                 float flash = Mathf.Sin(Mathf.Clamp01(k / 0.6f) * Mathf.PI); // up and down once
                 _flash.color = new Color(1f, 0.93f, 0.7f, flash);
                 _flash.rectTransform.localScale = Vector3.one * (1f + k);
-                _line.enabled = false;
 
                 float body = 1f + 0.08f * Mathf.Clamp01(k / 0.4f);
                 _body.localScale = new Vector3(body, body, 1f);
                 _bodyGroup.alpha = 1f - Mathf.Clamp01((k - 0.35f) / 0.65f);
+                _spot.color = WithAlpha(UiStyle.Glow, 0.55f * _bodyGroup.alpha);
+
+                UpdateSparks(Time.deltaTime);
                 yield return null;
             }
         }
+
+        // Sparks fly up and outwards from the tear line, fall under gravity, spin and fade.
+        private void SpawnSparks(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var image = Sprite("Spark", _root, theme.sparkles[UnityEngine.Random.Range(0, theme.sparkles.Length)],
+                    Vector2.one, new Vector2(0f, TearY), Vector2.zero);
+                float size = UnityEngine.Random.Range(30f, 110f);
+                image.rectTransform.sizeDelta = new Vector2(size, size);
+                image.rectTransform.anchoredPosition = new Vector2(UnityEngine.Random.value * PackSize.x, 0f);
+                image.color = Color.Lerp(new Color(1f, 0.85f, 0.4f), Color.white, UnityEngine.Random.value);
+                _sparks.Add(new Spark
+                {
+                    rect = image.rectTransform,
+                    image = image,
+                    velocity = new Vector2(UnityEngine.Random.Range(-350f, 350f), UnityEngine.Random.Range(250f, 1000f)),
+                    spin = UnityEngine.Random.Range(-200f, 200f),
+                    life = UnityEngine.Random.Range(0.5f, 0.95f),
+                    size = size
+                });
+            }
+        }
+
+        private void UpdateSparks(float dt)
+        {
+            foreach (var s in _sparks)
+            {
+                s.age += dt;
+                s.velocity.y -= 1100f * dt; // gravity
+                s.rect.anchoredPosition += s.velocity * dt;
+                s.rect.localRotation = Quaternion.Euler(0f, 0f, s.age * s.spin);
+                var c = s.image.color;
+                c.a = Mathf.Clamp01(1f - s.age / s.life);
+                s.image.color = c;
+            }
+        }
+
+        private static Color WithAlpha(Color c, float a) { c.a = a; return c; }
 
         public void OnBeginDrag(PointerEventData e) => _dragging = true;
 

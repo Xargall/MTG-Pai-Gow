@@ -857,6 +857,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d337fc80f356008faf21f32ccb6b15a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MtgPaiGow.Client::MtgPaiGow.Client.PackTearView
+  theme: {fileID: 11400000, guid: 49e9f7385d8a7630999e0e3f8bfe4557, type: 2}
 --- !u!114 &841660066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -959,6 +960,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99bc13295d6d957be8dd9fd850e8ad8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MtgPaiGow.Client::MtgPaiGow.Client.PackCarousel
+  theme: {fileID: 11400000, guid: 49e9f7385d8a7630999e0e3f8bfe4557, type: 2}
 --- !u!114 &1173443887
 MonoBehaviour:
   m_ObjectHideFlags: 0

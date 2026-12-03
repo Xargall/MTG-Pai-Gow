@@ -22,6 +22,9 @@ namespace MtgPaiGow.Client
         private const float PixelsPerPack = 320f;    // dragging this far moves the ring by one pack
         private static readonly Vector2 PackSize = new Vector2(560, 1000);
 
+        [SerializeField] private UiTheme theme;
+
+        private Image _spotlight, _shadow; // light behind the front pack (in its foil colour) and a soft shadow under it
         private string _setCode, _setName;
         private IReadOnlyList<Card> _featured;
         private readonly List<PackView> _packs = new List<PackView>();
@@ -55,9 +58,33 @@ namespace MtgPaiGow.Client
 
                 _packs.Add(CreatePack(go, i, null));
             }
+            if (_spotlight == null)
+            {
+                _spotlight = Decor("Spotlight", new Vector2(1900, 2100), new Vector2(0, 90));
+                _shadow = Decor("Shadow", new Vector2(700, 150), new Vector2(0, -510));
+                _shadow.color = new Color(0f, 0f, 0f, 0.5f);
+                _spotlight.transform.SetAsFirstSibling();
+                _shadow.transform.SetSiblingIndex(1);
+            }
             _position = _target = 0f;
             Layout();
         }
+
+        private Image Decor(string name, Vector2 size, Vector2 position)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.layer = gameObject.layer;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(transform, false);
+            rect.sizeDelta = size;
+            rect.anchoredPosition = position;
+            var image = go.GetComponent<Image>();
+            image.sprite = theme.softGlow;
+            image.raycastTarget = false; // the carousel's own Image must receive the swipes
+            return image;
+        }
+
+        private Color FoilHue(int i) => Color.HSVToRGB(Mathf.Repeat(i, _packs.Count) / _packs.Count, 0.6f, 1f);
 
         // Fills a GameObject with the pack number i. Every pack gets its own foil colour: hues spread round the colour wheel.
         private PackView CreatePack(GameObject go, int i, PackView artSource)
@@ -117,9 +144,15 @@ namespace MtgPaiGow.Client
                 order.Add((depth, i));
             }
 
-            // Draw order: smaller depth first, so the front pack is drawn on top of the others.
+            // The light takes the colour of the pack in front, and blends smoothly while the ring turns.
+            int lower = Mathf.FloorToInt(_position);
+            var hue = Color.Lerp(FoilHue(Mod(lower, n)), FoilHue(Mod(lower + 1, n)), _position - lower);
+            hue.a = 0.8f;
+            _spotlight.color = hue;
+
+            // Draw order: smaller depth first, so the front pack is drawn on top of the others (the two decor images stay below).
             order.Sort((a, b) => a.depth.CompareTo(b.depth));
-            for (int k = 0; k < order.Count; k++) _packs[order[k].index].transform.SetSiblingIndex(k);
+            for (int k = 0; k < order.Count; k++) _packs[order[k].index].transform.SetSiblingIndex(k + 2);
         }
 
         public void OnBeginDrag(PointerEventData e) => _dragging = true;
