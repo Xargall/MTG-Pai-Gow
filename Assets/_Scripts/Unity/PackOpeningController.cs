@@ -19,6 +19,7 @@ namespace MtgPaiGow.Client
         [SerializeField] private Transform cardGrid;
         [SerializeField] private Button cardStack; // the tappable area the cards are stacked in
         [SerializeField] private PackCarousel carousel; // the rotating pack selection
+        [SerializeField] private PackTearView tear;     // the chosen pack, torn open by a swipe
         [SerializeField] private string setCode = "fra";
 
         private static readonly Vector2 StackCardSize = new Vector2(600, 836); // card ratio 63:88
@@ -52,6 +53,7 @@ namespace MtgPaiGow.Client
             cardStack.gameObject.SetActive(false);
             cardGrid.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
+            tear.gameObject.SetActive(false);
             SetStatus($"Lade Set {setCode} ...");
             try
             {
@@ -110,12 +112,26 @@ namespace MtgPaiGow.Client
 
         private void SetButtonLabel(string label) => openPackButton.GetComponentInChildren<Text>().text = label;
 
-        private void OpenPack()
+        private void OpenPack() => StartCoroutine(OpenRoutine());
+
+        // Choose, tear open, then the cards come out: three steps as one little script.
+        private IEnumerator OpenRoutine()
         {
             var pack = _generator.Open();
+            int chosen = carousel.SelectedIndex;
             openPackButton.interactable = false; // one pack at a time
             carousel.gameObject.SetActive(false);
+            SetStatus("Wische über die obere Kante");
 
+            tear.gameObject.SetActive(true);
+            yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent));
+            tear.gameObject.SetActive(false);
+
+            ShowStack(pack);
+        }
+
+        private void ShowStack(Pack pack)
+        {
             // Remove the previous pack first; each CardView frees its own texture in OnDestroy.
             foreach (Transform child in cardStack.transform) Destroy(child.gameObject);
             foreach (Transform child in cardGrid) Destroy(child.gameObject);

@@ -22,6 +22,8 @@ namespace MtgPaiGow.Client
         private const float PixelsPerPack = 320f;    // dragging this far moves the ring by one pack
         private static readonly Vector2 PackSize = new Vector2(560, 1000);
 
+        private string _setCode, _setName;
+        private IReadOnlyList<Card> _featured;
         private readonly List<PackView> _packs = new List<PackView>();
         private float _position;   // which pack is in front, as a fractional index; rotates smoothly
         private float _target;     // where _position is heading
@@ -39,6 +41,9 @@ namespace MtgPaiGow.Client
             foreach (var pack in _packs) Destroy(pack.gameObject);
             _packs.Clear();
             _canvas = GetComponentInParent<Canvas>();
+            _setCode = setCode;
+            _setName = setName;
+            _featured = featured;
 
             for (int i = 0; i < featured.Count; i++)
             {
@@ -48,15 +53,31 @@ namespace MtgPaiGow.Client
                 rect.SetParent(transform, false);
                 rect.sizeDelta = PackSize;
 
-                var view = go.AddComponent<PackView>();
-                view.Setup(setCode, setName, featured[i]);
-                // every pack gets its own foil colour: hues spread evenly around the colour wheel
-                float hue = i / (float)featured.Count;
-                view.SetFoilColors(Color.HSVToRGB(hue, 0.55f, 0.55f), Color.HSVToRGB(hue, 0.75f, 0.22f));
-                _packs.Add(view);
+                _packs.Add(CreatePack(go, i, null));
             }
             _position = _target = 0f;
             Layout();
+        }
+
+        // Fills a GameObject with the pack number i. Every pack gets its own foil colour: hues spread round the colour wheel.
+        private PackView CreatePack(GameObject go, int i, PackView artSource)
+        {
+            var view = go.AddComponent<PackView>();
+            view.Setup(_setCode, _setName, _featured[i], artSource);
+            float hue = i / (float)_featured.Count;
+            view.SetFoilColors(Color.HSVToRGB(hue, 0.55f, 0.55f), Color.HSVToRGB(hue, 0.75f, 0.22f));
+            return view;
+        }
+
+        // An identical, separate copy of pack i (for the tear-open view). The caller sizes it by anchors.
+        public PackView SpawnCopy(int i, Transform parent)
+        {
+            var go = new GameObject("Pack copy", typeof(RectTransform));
+            go.layer = gameObject.layer;
+            go.transform.SetParent(parent, false);
+            var view = CreatePack(go, i, _packs[i]);
+            view.AnimateShine = false; // two halves must not shine out of step
+            return view;
         }
 
         private void Update()

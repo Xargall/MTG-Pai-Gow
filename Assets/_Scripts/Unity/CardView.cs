@@ -175,7 +175,7 @@ namespace MtgPaiGow.Client
 
         // A soft rounded-square gradient: opaque in the middle (hidden behind the card), fading to
         // transparent at the edge, so only a halo shows around the card. Drawn once in code, no image file.
-        private static Sprite GlowSprite()
+        public static Sprite GlowSprite() // also used by the pack-opening flash
         {
             if (_glowSprite != null) return _glowSprite;
 

@@ -20,6 +20,7 @@ namespace MtgPaiGow.Client
         private RawImage _art;
         private Text _tagText, _titleText, _ribbonText;
         private Texture2D _artTexture;
+        private bool _ownsArt = true; // false when the texture is shared with another PackView (that one frees it)
         private float _clock;
         private bool _built;
 
@@ -37,14 +38,23 @@ namespace MtgPaiGow.Client
             _foil.SetColors(top, bottom);
         }
 
-        public void Setup(string setCode, string setName, Card featured)
+        // artSource: reuse the already loaded art of another pack instead of loading it again (used for copies).
+        public void Setup(string setCode, string setName, Card featured, PackView artSource = null)
         {
             if (!_built) Build();
 
             _tagText.text = setCode.ToUpperInvariant();
             _titleText.text = setName.ToUpperInvariant();
             _ribbonText.text = featured.Name.Split(new[] { " // " }, StringSplitOptions.None)[0]; // front side only
-            LoadArt(featured);
+            if (artSource != null && artSource._artTexture != null)
+            {
+                _ownsArt = false;
+                _artTexture = artSource._artTexture;
+                _art.texture = _artTexture;
+                _art.color = Color.white;
+                _art.uvRect = artSource._art.uvRect; // same crop, the window has the same proportions
+            }
+            else LoadArt(featured);
         }
 
         private void Update()
@@ -73,7 +83,7 @@ namespace MtgPaiGow.Client
                     Destroy(texture);
                     return;
                 }
-                if (_artTexture != null) Destroy(_artTexture);
+                if (_artTexture != null && _ownsArt) Destroy(_artTexture);
                 _artTexture = texture;
                 _art.texture = texture;
                 _art.color = Color.white;
@@ -184,7 +194,7 @@ namespace MtgPaiGow.Client
 
         private void OnDestroy()
         {
-            if (_artTexture != null) Destroy(_artTexture);
+            if (_artTexture != null && _ownsArt) Destroy(_artTexture);
         }
     }
 }
