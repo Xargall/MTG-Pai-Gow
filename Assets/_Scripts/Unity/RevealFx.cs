@@ -42,6 +42,7 @@ namespace MtgPaiGow.Client
         {
             if (rarity < Rarity.Rare) return;
             bool mythic = rarity == Rarity.Mythic;
+            if (mythic) SfxPlayer.Mythic(); else SfxPlayer.Rare();
             var center = (Vector2)transform.InverseTransformPoint(card.position);
 
             AddRing(center, mythic ? Orange : Gold, 0.9f, 0.35f, 2.6f);

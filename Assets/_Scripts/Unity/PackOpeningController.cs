@@ -203,6 +203,7 @@ namespace MtgPaiGow.Client
             {
                 SetStatus($"Karte {i + 1}/{views.Count}: tippen zum Aufdecken");
                 yield return WaitForTap();
+                SfxPlayer.Flip();
                 yield return views[i].Flip();
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
@@ -212,6 +213,7 @@ namespace MtgPaiGow.Client
                     ? $"Karte {i + 1}/{views.Count} ({rarity}!): tippen"
                     : $"Karte {i + 1}/{views.Count}: tippen für die nächste");
                 yield return WaitForTap();
+                SfxPlayer.Away();
                 yield return views[i].Dismiss();
             }
             ShowOverview(views);

@@ -76,6 +76,7 @@ namespace MtgPaiGow.Client
             _progress = 1f;
             ApplyProgress();
 
+            SfxPlayer.Tear();
             yield return Burst();
             Destroy(_root.gameObject);
         }
