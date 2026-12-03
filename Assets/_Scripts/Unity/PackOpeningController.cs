@@ -99,7 +99,11 @@ namespace MtgPaiGow.Client
                 yield return WaitForTap();
                 yield return views[i].Flip();
 
-                SetStatus($"Karte {i + 1}/{views.Count}: tippen für die nächste");
+                // Kept short for rare cards so the line fits on one row.
+                var rarity = views[i].Card.Rarity;
+                SetStatus(rarity >= Rarity.Rare
+                    ? $"Karte {i + 1}/{views.Count} ({rarity}!): tippen"
+                    : $"Karte {i + 1}/{views.Count}: tippen für die nächste");
                 yield return WaitForTap();
                 yield return views[i].Dismiss();
             }

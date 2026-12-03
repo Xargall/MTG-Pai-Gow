@@ -8,22 +8,39 @@ namespace MtgPaiGow.Client
 {
     // One card on screen. Starts face-down (the "Back" child covers the front), can flip and fly away.
     // Shows the card's name while the image loads (and keeps it if loading fails).
+    // Rare and mythic cards get a pop and a pulsing glow behind them once revealed.
     public class CardView : MonoBehaviour
     {
         private const float FlipHalfSeconds = 0.15f; // time to shrink to a thin line, and the same to grow again
         private const float DismissSeconds = 0.3f;
+        private const float PopSeconds = 0.25f;
+
+        private static readonly Color RareGlow = new Color(1f, 0.82f, 0.3f);
+        private static readonly Color MythicGlowA = new Color(1f, 0.45f, 0.1f);
+        private static readonly Color MythicGlowB = new Color(0.9f, 0.2f, 0.8f);
+
+        // Created once and shared by all cards.
+        private static Sprite _glowSprite;
 
         [SerializeField] private RawImage image;
         [SerializeField] private Text nameLabel;
         [SerializeField] private GameObject back;
+        [SerializeField] private Image glow; // sits behind the card and is larger than it
 
         private Texture2D _texture;
+        private Card _card;
+        private float _glowTime = -1f; // < 0 means "glow off"
+
+        public Card Card => _card;
 
         // Optional local card back: if Assets/Resources/Local/CardBack exists it replaces the built-in design.
         // That folder is not in git (see .gitignore), so a fresh clone simply shows the built-in back.
         // shortcut: loaded per card; Resources.Load caches the sprite, so it is cheap.
         private void Awake()
         {
+            glow.sprite = GlowSprite();
+            glow.gameObject.SetActive(false);
+
             var custom = Resources.Load<Sprite>("Local/CardBack");
             if (custom == null) return;
 
@@ -36,6 +53,7 @@ namespace MtgPaiGow.Client
         // async void again: called from the controller like an event, so failures are caught here.
         public async void Show(Card card)
         {
+            _card = card;
             nameLabel.text = card.Name;
             image.enabled = false; // an empty RawImage would draw a white rectangle
             try
@@ -64,11 +82,17 @@ namespace MtgPaiGow.Client
         {
             yield return ScaleX(1f, 0f);
             back.SetActive(false); // while the card is edge-on, swap back for front
+
+            bool special = _card != null && _card.Rarity >= Rarity.Rare;
+            if (special) StartGlow();
+
             yield return ScaleX(0f, 1f);
+            if (special) yield return Pop();
         }
 
         public IEnumerator Dismiss()
         {
+            StopGlow();
             var rect = (RectTransform)transform;
             var start = rect.anchoredPosition;
             var end = start + new Vector2(0, 1500);
@@ -83,10 +107,53 @@ namespace MtgPaiGow.Client
         // Puts a card that went through flip/dismiss into a neutral, face-up state (for the overview grid).
         public void ResetForGrid()
         {
+            StopGlow();
             transform.localScale = Vector3.one;
             transform.localRotation = Quaternion.identity;
             back.SetActive(false);
             gameObject.SetActive(true);
+        }
+
+        // The glow is animated in Update so it keeps pulsing for as long as the card is shown.
+        private void Update()
+        {
+            if (_glowTime < 0f) return;
+            _glowTime += Time.deltaTime;
+
+            float fadeIn = Mathf.Clamp01(_glowTime / 0.3f);
+            float pulse = 0.75f + 0.25f * Mathf.Sin(_glowTime * 4f);
+
+            Color color = RareGlow;
+            if (_card.Rarity == Rarity.Mythic)
+                color = Color.Lerp(MythicGlowA, MythicGlowB, 0.5f + 0.5f * Mathf.Sin(_glowTime * 2f));
+            color.a = fadeIn * pulse;
+            glow.color = color;
+        }
+
+        private void StartGlow()
+        {
+            _glowTime = 0f;
+            glow.color = new Color(1, 1, 1, 0);
+            glow.rectTransform.localScale = _card.Rarity == Rarity.Mythic ? new Vector3(1.1f, 1.1f, 1f) : Vector3.one;
+            glow.gameObject.SetActive(true);
+        }
+
+        private void StopGlow()
+        {
+            _glowTime = -1f;
+            glow.gameObject.SetActive(false);
+        }
+
+        // A short "bounce": grows by 8 % and settles back.
+        private IEnumerator Pop()
+        {
+            for (float t = 0; t < PopSeconds; t += Time.deltaTime)
+            {
+                float s = 1f + 0.08f * Mathf.Sin(Mathf.PI * t / PopSeconds);
+                transform.localScale = new Vector3(s, s, 1f);
+                yield return null;
+            }
+            transform.localScale = Vector3.one;
         }
 
         private IEnumerator ScaleX(float from, float to)
@@ -104,6 +171,37 @@ namespace MtgPaiGow.Client
             var scale = transform.localScale;
             scale.x = x;
             transform.localScale = scale;
+        }
+
+        // A soft rounded-square gradient: opaque in the middle (hidden behind the card), fading to
+        // transparent at the edge, so only a halo shows around the card. Drawn once in code, no image file.
+        private static Sprite GlowSprite()
+        {
+            if (_glowSprite != null) return _glowSprite;
+
+            const int size = 128;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float nx = (x + 0.5f) / size * 2f - 1f, ny = (y + 0.5f) / size * 2f - 1f;
+                    float d = Mathf.Pow(Mathf.Pow(Mathf.Abs(nx), 4) + Mathf.Pow(Mathf.Abs(ny), 4), 0.25f); // rounded square
+                    float a = Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.7f, 1f, d));
+                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply();
+
+            _glowSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
+            _glowSprite.hideFlags = HideFlags.HideAndDontSave;
+            return _glowSprite;
         }
 
         private void OnDestroy()

@@ -1657,9 +1657,9 @@ RectTransform:
   m_Children:
   - {fileID: 1178421483}
   - {fileID: 1995023241}
-  - {fileID: 1823285840}
   - {fileID: 809170415}
   - {fileID: 216669240}
+  - {fileID: 1823285840}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
