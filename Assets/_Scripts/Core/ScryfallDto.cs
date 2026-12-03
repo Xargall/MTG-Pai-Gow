@@ -1,0 +1,49 @@
+using System;
+
+namespace MtgPaiGow.Core.Scryfall
+{
+    // Shapes of Scryfall's JSON, only the fields we use. Names match the JSON exactly
+    // (snake_case) because Unity's JsonUtility maps by name and needs public fields.
+    // Missing JSON values arrive as "" / 0 / false, and nested objects are never null.
+
+    [Serializable]
+    public class ScryfallImageUris
+    {
+        public string small;
+        public string normal;
+    }
+
+    [Serializable]
+    public class ScryfallFace
+    {
+        public string name;
+        public string type_line;
+        public string power;
+        public string toughness;
+        public ScryfallImageUris image_uris;
+    }
+
+    [Serializable]
+    public class ScryfallCardDto
+    {
+        public string id;
+        public string name;
+        public string set;
+        public string set_name;
+        public string rarity;
+        public string type_line;
+        public string power;
+        public string toughness;
+        public ScryfallImageUris image_uris;
+        public ScryfallFace[] card_faces;
+    }
+
+    // One page of /cards/search; next_page is the URL of the following page while has_more is true.
+    [Serializable]
+    public class ScryfallPageDto
+    {
+        public ScryfallCardDto[] data;
+        public bool has_more;
+        public string next_page;
+    }
+}
