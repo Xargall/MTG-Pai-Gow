@@ -1,15 +1,21 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
 
 namespace MtgPaiGow.Client
 {
-    // One card on screen. Shows the card's name while the image loads (and keeps it if loading fails).
+    // One card on screen. Starts face-down (the "Back" child covers the front), can flip and fly away.
+    // Shows the card's name while the image loads (and keeps it if loading fails).
     public class CardView : MonoBehaviour
     {
+        private const float FlipHalfSeconds = 0.15f; // time to shrink to a thin line, and the same to grow again
+        private const float DismissSeconds = 0.3f;
+
         [SerializeField] private RawImage image;
         [SerializeField] private Text nameLabel;
+        [SerializeField] private GameObject back;
 
         private Texture2D _texture;
 
@@ -36,6 +42,54 @@ namespace MtgPaiGow.Client
             {
                 Debug.LogException(e);
             }
+        }
+
+        // Coroutines (IEnumerator + yield) spread an animation over many frames: each "yield return null"
+        // pauses here and continues next frame. The caller can wait for the whole thing with "yield return Flip()".
+        public IEnumerator Flip()
+        {
+            yield return ScaleX(1f, 0f);
+            back.SetActive(false); // while the card is edge-on, swap back for front
+            yield return ScaleX(0f, 1f);
+        }
+
+        public IEnumerator Dismiss()
+        {
+            var rect = (RectTransform)transform;
+            var start = rect.anchoredPosition;
+            var end = start + new Vector2(0, 1500);
+            for (float t = 0; t < DismissSeconds; t += Time.deltaTime)
+            {
+                rect.anchoredPosition = Vector2.Lerp(start, end, Mathf.SmoothStep(0, 1, t / DismissSeconds));
+                yield return null;
+            }
+            gameObject.SetActive(false);
+        }
+
+        // Puts a card that went through flip/dismiss into a neutral, face-up state (for the overview grid).
+        public void ResetForGrid()
+        {
+            transform.localScale = Vector3.one;
+            transform.localRotation = Quaternion.identity;
+            back.SetActive(false);
+            gameObject.SetActive(true);
+        }
+
+        private IEnumerator ScaleX(float from, float to)
+        {
+            for (float t = 0; t < FlipHalfSeconds; t += Time.deltaTime)
+            {
+                SetScaleX(Mathf.Lerp(from, to, Mathf.SmoothStep(0, 1, t / FlipHalfSeconds)));
+                yield return null;
+            }
+            SetScaleX(to);
+        }
+
+        private void SetScaleX(float x)
+        {
+            var scale = transform.localScale;
+            scale.x = x;
+            transform.localScale = scale;
         }
 
         private void OnDestroy()
