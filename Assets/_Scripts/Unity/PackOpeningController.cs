@@ -134,6 +134,7 @@ namespace MtgPaiGow.Client
         {
             collectionView.gameObject.SetActive(false);
             openPackButton.gameObject.SetActive(true);
+            collectionButton.gameObject.SetActive(true);
             openPackButton.interactable = true;
             SetCollectionButtonLabel("Sammlung");
             foreach (Transform child in cardGrid) Destroy(child.gameObject);
@@ -154,8 +155,8 @@ namespace MtgPaiGow.Client
         {
             var pack = _generator.Open();
             int chosen = carousel.SelectedIndex;
-            openPackButton.interactable = false; // one pack at a time
-            collectionButton.interactable = false;
+            openPackButton.gameObject.SetActive(false); // hidden while a pack is being opened: a greyed-out button only looks broken
+            collectionButton.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
             SetStatus("Wische über die obere Kante");
 
@@ -241,6 +242,8 @@ namespace MtgPaiGow.Client
             cardGrid.gameObject.SetActive(true);
             SetStatus($"Fertig: {views.Count} Karten");
             SetButtonLabel("Neues Pack");
+            collectionButton.gameObject.SetActive(true);
+            openPackButton.gameObject.SetActive(true);
             collectionButton.interactable = true;
             openPackButton.interactable = true;
         }

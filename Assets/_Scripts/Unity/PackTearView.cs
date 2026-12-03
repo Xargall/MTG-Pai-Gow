@@ -212,7 +212,7 @@ namespace MtgPaiGow.Client
                 _topGroup.alpha = 1f - Mathf.Clamp01((k - 0.3f) / 0.7f);
 
                 float flash = Mathf.Sin(Mathf.Clamp01(k / 0.6f) * Mathf.PI); // up and down once
-                _flash.color = new Color(1f, 0.93f, 0.7f, flash);
+                _flash.color = new Color(1f, 0.93f, 0.7f, GameSettings.ReduceFlashing ? flash * 0.25f : flash);
                 _flash.rectTransform.localScale = Vector3.one * (1f + k);
 
                 float body = 1f + 0.08f * Mathf.Clamp01(k / 0.4f);

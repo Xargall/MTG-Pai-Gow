@@ -31,8 +31,14 @@ namespace MtgPaiGow.Client
         private readonly List<Spark> _sparks = new List<Spark>();
         private readonly List<Ring> _rings = new List<Ring>();
         private Image _flash;
-        private float _flashAge = 99f, _shakeAge = 99f;
+        private float _flashAge = 99f;
+        private float _trauma, _shakeTime;   // trauma model: events add to it, it decays; the shake is trauma squared
         private Vector2 _shakeHome;
+        private bool _shaking;
+
+        private const float TraumaDecay = 1.6f;                   // trauma lost per second
+        private static readonly Vector2 MaxShake = new Vector2(26f, 18f); // canvas pixels at full trauma
+        private const float MaxRollDegrees = 1.5f;
 
         private static readonly Color Gold = new Color(1f, 0.85f, 0.4f);
         private static readonly Color Orange = new Color(1f, 0.5f, 0.15f);
@@ -74,15 +80,19 @@ namespace MtgPaiGow.Client
 
             if (mythic)
             {
-                if (_flash == null)
+                if (!GameSettings.ReduceFlashing && _flash == null)
                 {
                     _flash = NewImage("Flash", null);
                     var r = _flash.rectTransform;
                     r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero; // whole screen
                 }
                 _flashAge = 0f;
-                _shakeAge = 0f;
-                _shakeHome = shakeTarget.anchoredPosition;
+                if (!GameSettings.ReduceMotion)
+                {
+                    if (!_shaking) _shakeHome = shakeTarget.anchoredPosition; // remember where the stack rests, only when no shake is running
+                    _shaking = true;
+                    _trauma = Mathf.Clamp01(_trauma + 0.8f); // hits add up instead of restarting
+                }
             }
         }
 
@@ -112,17 +122,30 @@ namespace MtgPaiGow.Client
                 var c = r.image.color; c.a = 1f * (1f - k); r.image.color = c;
             }
 
-            if (_flash != null)
+            if (_flash != null && !GameSettings.ReduceFlashing)
             {
                 _flashAge += dt;
                 _flash.color = new Color(1f, 0.95f, 0.85f, Mathf.Clamp01(1f - _flashAge / 0.45f) * 0.16f);
             }
 
-            if (_shakeAge < 0.4f)
+            if (_shaking)
             {
-                _shakeAge += dt;
-                float strength = 18f * (1f - _shakeAge / 0.4f);
-                shakeTarget.anchoredPosition = _shakeAge >= 0.4f ? _shakeHome : _shakeHome + Random.insideUnitCircle * strength;
+                float real = Time.unscaledDeltaTime;            // real time: unaffected by any slow-motion
+                _trauma = Mathf.Max(_trauma - TraumaDecay * real, 0f);
+                _shakeTime += real * 30f;
+                float shake = _trauma * _trauma;
+                // Summed sines at unrelated rates: smooth movement, never a per-frame random buzz.
+                float x = 0.6f * Mathf.Sin(_shakeTime * 1.1f) + 0.4f * Mathf.Sin(_shakeTime * 2.3f + 1.7f);
+                float y = 0.6f * Mathf.Sin(_shakeTime * 1.3f + 4.1f) + 0.4f * Mathf.Sin(_shakeTime * 2.9f);
+                float roll = Mathf.Sin(_shakeTime * 0.9f + 2.2f);
+                shakeTarget.anchoredPosition = _shakeHome + new Vector2(MaxShake.x * x, MaxShake.y * y) * shake;
+                shakeTarget.localRotation = Quaternion.Euler(0f, 0f, MaxRollDegrees * roll * shake);
+                if (_trauma <= 0f)
+                {
+                    _shaking = false;                           // snap back to exactly the rest pose
+                    shakeTarget.anchoredPosition = _shakeHome;
+                    shakeTarget.localRotation = Quaternion.identity;
+                }
             }
         }
 
