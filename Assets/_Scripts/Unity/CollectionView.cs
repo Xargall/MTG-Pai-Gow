@@ -35,7 +35,7 @@ namespace MtgPaiGow.Client
             _header = header.gameObject.AddComponent<Text>();
             _header.font = font;
             _header.fontSize = 38;
-            _header.color = Color.white;
+            _header.color = UiStyle.TextDim;
             _header.alignment = TextAnchor.MiddleCenter;
             _header.raycastTarget = false;
 

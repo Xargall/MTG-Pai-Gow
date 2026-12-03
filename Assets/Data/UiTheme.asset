@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c90b0a76d453ed4e284c92297027facf, type: 3}
+  m_Name: UiTheme
+  m_EditorClassIdentifier: MtgPaiGow.Client::MtgPaiGow.Client.UiTheme
+  panelPlain: {fileID: 21300000, guid: f3584794e4d40064092fc59ee572ce6b, type: 3}
+  panelCut: {fileID: 21300000, guid: 6fcd67092493ed6f6accaaad0489945d, type: 3}
+  panelDouble: {fileID: 21300000, guid: 37f7ef3f76c5de4f0a57aa87de968b1e, type: 3}
+  panelGlass: {fileID: 21300000, guid: e479db1ea71ed2f7a88950456a460d67, type: 3}
+  borderDouble: {fileID: 21300000, guid: a58480ec17f312bad85335b5cae031fe, type: 3}
+  softGlow: {fileID: 21300000, guid: 85c324f26b53e09a384fff68a4c8bb49, type: 3}
+  ring: {fileID: 21300000, guid: 08601beb120b1275c8953c05dd126e80, type: 3}
+  sparkles:
+  - {fileID: 21300000, guid: 4e862e4c5ea1a8143b0e41fd7ee507a9, type: 3}
+  - {fileID: 21300000, guid: 500a20d4276ce4c50b4a724253148bc3, type: 3}
+  - {fileID: 21300000, guid: f2cc2e4679be5be4590caa75c7295e9a, type: 3}
+  - {fileID: 21300000, guid: 743a55e341cbfa464b488ee2db0a9371, type: 3}

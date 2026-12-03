@@ -1,0 +1,22 @@
+using UnityEngine;
+
+namespace MtgPaiGow.Client
+{
+    // The sprites of the look, as one asset. Sprites cannot be loaded by path at runtime, so they are dragged in here
+    // (Assets/Data/UiTheme.asset) and components that need them hold a reference to this asset.
+    [CreateAssetMenu(menuName = "Pack Battler/UI Theme")]
+    public class UiTheme : ScriptableObject
+    {
+        [Header("Frames (9-slice)")]
+        public Sprite panelPlain;
+        public Sprite panelCut;     // cut corners: buttons
+        public Sprite panelDouble;
+        public Sprite panelGlass;   // semi-transparent: banners
+        public Sprite borderDouble;
+
+        [Header("Light and particles")]
+        public Sprite softGlow;     // soft round blob
+        public Sprite ring;         // faint rune circle
+        public Sprite[] sparkles;   // little stars
+    }
+}
