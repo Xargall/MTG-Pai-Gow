@@ -124,7 +124,7 @@ namespace MtgPaiGow.Client
             foreach (Transform child in cardGrid) Destroy(child.gameObject);
             cardGrid.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
-            collectionView.Show(_cards, _collection);
+            collectionView.Show(_cards, _collection, reveal.FoilFor);
             openPackButton.gameObject.SetActive(false); // only "Zurück" is useful here
             SetCollectionButtonLabel("Zurück");
             SetStatus("Deine Sammlung");
@@ -205,6 +205,7 @@ namespace MtgPaiGow.Client
                 yield return WaitForTap();
                 SfxPlayer.Flip();
                 yield return views[i].Flip();
+                views[i].SetFoil(reveal.FoilFor(views[i].Card.Rarity));
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
                 // Kept short for rare cards so the line fits on one row.

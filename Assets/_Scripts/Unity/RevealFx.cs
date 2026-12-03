@@ -38,6 +38,9 @@ namespace MtgPaiGow.Client
         private static readonly Color Orange = new Color(1f, 0.5f, 0.15f);
         private static readonly Color Magenta = new Color(0.95f, 0.3f, 0.85f);
 
+        // The foil material for a card of this rarity, or null for commons and uncommons.
+        public Material FoilFor(Rarity rarity) => rarity == Rarity.Mythic ? theme.holoMythic : rarity == Rarity.Rare ? theme.holoRare : null;
+
         public void Play(RectTransform card, Rarity rarity)
         {
             if (rarity < Rarity.Rare) return;

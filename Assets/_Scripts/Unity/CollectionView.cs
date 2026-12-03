@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,11 +15,13 @@ namespace MtgPaiGow.Client
         private ScrollRect _scroll;
         private RectTransform _content;
         private GameObject _detail;
+        private Func<Rarity, Material> _foilFor;
         private RawImage _detailImage;
         private Text _detailLabel;
 
-        public void Show(IReadOnlyList<Card> allCards, Collection collection)
+        public void Show(IReadOnlyList<Card> allCards, Collection collection, Func<Rarity, Material> foilFor)
         {
+            _foilFor = foilFor;
             if (_content == null) Build();
 
             foreach (Transform child in _content) Destroy(child.gameObject); // frees the textures of the last visit
@@ -40,6 +43,7 @@ namespace MtgPaiGow.Client
         private void ShowDetail(Card card, int count, Texture texture)
         {
             _detailImage.texture = texture;
+            _detailImage.material = _foilFor(card.Rarity); // holographic for rare and mythic, null (plain) otherwise
             _detailLabel.text = count > 1 ? $"{card.Name}  (x{count})" : card.Name;
             _detail.SetActive(true);
             StartCoroutine(PopIn(_detailImage.rectTransform));

@@ -33,6 +33,9 @@ namespace MtgPaiGow.Client
 
         public Card Card => _card;
 
+        // Holographic foil over the card picture (null = plain).
+        public void SetFoil(Material material) => image.material = material;
+
         // Optional local card back: if Assets/Resources/Local/CardBack exists it replaces the built-in design.
         // That folder is not in git (see .gitignore), so a fresh clone simply shows the built-in back.
         // shortcut: loaded per card; Resources.Load caches the sprite, so it is cheap.

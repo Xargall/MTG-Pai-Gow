@@ -17,6 +17,7 @@ namespace MtgPaiGow.Client
         [Header("Light and particles")]
         public Sprite softGlow;     // soft round blob
         public Sprite ring;         // faint rune circle
+        public Material holoRare, holoMythic; // holographic foil shader materials for rare / mythic card pictures
         public Sprite lightRing;    // a ring of light that expands (reveal effects)
         public Sprite[] sparkles;   // little stars
     }
