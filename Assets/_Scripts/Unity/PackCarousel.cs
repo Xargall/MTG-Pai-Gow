@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using MtgPaiGow.Core;
+
+namespace MtgPaiGow.Client
+{
+    // The pack selection like in Pokémon TCG Pocket: the packs sit on an invisible RING seen from the side.
+    // The pack in front is biggest; the further round the ring, the smaller, higher up, darker and more turned.
+    // Swipe (or tap a side pack) to rotate the ring, tap the front pack to choose it.
+    // The ring is faked in 2D: each pack gets an angle, and sin/cos of that angle give sideways offset and depth.
+    public class PackCarousel : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
+    {
+        private const float AngleStep = 0.5f;        // radians between two neighbours (about 29 degrees)
+        private const float RadiusX = 640f;          // how far the ring is spread sideways (canvas pixels)
+        private const float PerspectiveStrength = 2.2f; // higher = back packs shrink faster
+        private const float LiftPerDepth = 170f;     // back packs sit higher, as if seen from slightly above
+        private const float MaxTurnDegrees = 38f;    // side packs are turned towards the centre
+        private const float VisibleRange = 3.3f;     // packs further away than this many places are hidden
+        private const float PixelsPerPack = 320f;    // dragging this far moves the ring by one pack
+        private static readonly Vector2 PackSize = new Vector2(560, 1000);
+
+        private readonly List<PackView> _packs = new List<PackView>();
+        private float _position;   // which pack is in front, as a fractional index; rotates smoothly
+        private float _target;     // where _position is heading
+        private bool _dragging;
+        private Canvas _canvas;
+
+        // Raised when the player taps the front pack.
+        public event Action<int> PackChosen;
+
+        public int SelectedIndex => Mod(Mathf.RoundToInt(_position), _packs.Count);
+
+        // featured: one card per pack, its art is the key art of that pack.
+        public void Setup(string setCode, string setName, IReadOnlyList<Card> featured)
+        {
+            foreach (var pack in _packs) Destroy(pack.gameObject);
+            _packs.Clear();
+            _canvas = GetComponentInParent<Canvas>();
+
+            for (int i = 0; i < featured.Count; i++)
+            {
+                var go = new GameObject("Pack " + (i + 1), typeof(RectTransform));
+                go.layer = gameObject.layer;
+                var rect = (RectTransform)go.transform;
+                rect.SetParent(transform, false);
+                rect.sizeDelta = PackSize;
+
+                var view = go.AddComponent<PackView>();
+                view.Setup(setCode, setName, featured[i]);
+                // every pack gets its own foil colour: hues spread evenly around the colour wheel
+                float hue = i / (float)featured.Count;
+                view.SetFoilColors(Color.HSVToRGB(hue, 0.55f, 0.55f), Color.HSVToRGB(hue, 0.75f, 0.22f));
+                _packs.Add(view);
+            }
+            _position = _target = 0f;
+            Layout();
+        }
+
+        private void Update()
+        {
+            if (_packs.Count == 0) return;
+            if (_dragging) _target = _position;
+            else _position = Mathf.Lerp(_position, _target, 1f - Mathf.Exp(-12f * Time.deltaTime)); // eases out, frame-rate independent
+            Layout();
+        }
+
+        // Places every pack from its angle on the ring. d = how many places it is from the front (negative = left).
+        private void Layout()
+        {
+            int n = _packs.Count;
+            var order = new List<(float depth, int index)>(n);
+            int front = SelectedIndex;
+
+            for (int i = 0; i < n; i++)
+            {
+                float d = Mathf.Repeat(i - _position + n / 2f, n) - n / 2f; // shortest way round the ring
+                var pack = _packs[i];
+                bool visible = Mathf.Abs(d) < VisibleRange;
+                if (pack.gameObject.activeSelf != visible) pack.gameObject.SetActive(visible);
+                if (!visible) continue;
+
+                float angle = d * AngleStep;
+                float depth = Mathf.Cos(angle);                   // 1 = in front, 0 = at the side of the ring
+                float scale = 1f / (1f + PerspectiveStrength * (1f - depth)); // perspective: farther = smaller
+
+                var rect = (RectTransform)pack.transform;
+                rect.anchoredPosition = new Vector2(Mathf.Sin(angle) * RadiusX, (1f - depth) * LiftPerDepth);
+                rect.localScale = new Vector3(scale, scale, 1f);
+                rect.localRotation = Quaternion.Euler(0f, Mathf.Sin(angle) * MaxTurnDegrees, 0f);
+
+                pack.SetDim(Mathf.Clamp01((1f - depth) * 1.1f));
+                pack.AnimateShine = i == front;
+                order.Add((depth, i));
+            }
+
+            // Draw order: smaller depth first, so the front pack is drawn on top of the others.
+            order.Sort((a, b) => a.depth.CompareTo(b.depth));
+            for (int k = 0; k < order.Count; k++) _packs[order[k].index].transform.SetSiblingIndex(k);
+        }
+
+        public void OnBeginDrag(PointerEventData e) => _dragging = true;
+
+        public void OnDrag(PointerEventData e)
+        {
+            float scaleFactor = _canvas != null ? _canvas.scaleFactor : 1f; // screen pixels -> canvas pixels
+            _position -= e.delta.x / scaleFactor / PixelsPerPack;
+        }
+
+        public void OnEndDrag(PointerEventData e)
+        {
+            _dragging = false;
+            _target = Mathf.Round(_position); // settle on the nearest pack
+        }
+
+        // A click (a press without dragging): the front pack is chosen, a side pack turns the ring one step.
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (_packs.Count == 0) return;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, e.position, e.pressEventCamera, out var local);
+
+            if (Mathf.Abs(local.x) < PackSize.x * 0.45f) PackChosen?.Invoke(SelectedIndex);
+            else _target = Mathf.Round(_position) + Mathf.Sign(local.x);
+        }
+
+        private static int Mod(int value, int n) => ((value % n) + n) % n;
+    }
+}

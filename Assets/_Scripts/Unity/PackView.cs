@@ -16,6 +16,7 @@ namespace MtgPaiGow.Client
         private static readonly Color OutlineColor = new Color(0.06f, 0.03f, 0.16f);
 
         private PackFoilGraphic _foil;
+        private Image _dim;
         private RawImage _art;
         private Text _tagText, _titleText, _ribbonText;
         private Texture2D _artTexture;
@@ -23,6 +24,18 @@ namespace MtgPaiGow.Client
         private bool _built;
 
         public bool AnimateShine = true;
+
+        // 0 = normal, 1 = black: packs further back in the carousel are darkened to look farther away.
+        public void SetDim(float amount)
+        {
+            if (_dim != null) _dim.color = new Color(0f, 0f, 0f, amount);
+        }
+
+        public void SetFoilColors(Color top, Color bottom)
+        {
+            if (!_built) Build();
+            _foil.SetColors(top, bottom);
+        }
 
         public void Setup(string setCode, string setName, Card featured)
         {
@@ -36,7 +49,12 @@ namespace MtgPaiGow.Client
 
         private void Update()
         {
-            if (!AnimateShine || _foil == null) return;
+            if (_foil == null) return;
+            if (!AnimateShine)
+            {
+                _foil.Shine = 2f; // stripe parked off the pack (the setter ignores unchanged values, so this is cheap)
+                return;
+            }
             _clock += Time.deltaTime;
             // sweeps across in about 3 s, then rests for about 1.7 s
             _foil.Shine = Mathf.Repeat(_clock * 0.35f, 1.6f);
@@ -118,6 +136,12 @@ namespace MtgPaiGow.Client
             _ribbonText = AddText(ribbon, font, "", 38, Color.white, TextAnchor.MiddleCenter);
 
             AddText(Child("Footer", transform, 0.2f, 0.078f, 0.8f, 0.135f), font, "14 KARTEN", 30, new Color(1f, 1f, 1f, 0.8f), TextAnchor.MiddleCenter);
+
+            // Drawn last, so it darkens everything on the pack.
+            var dim = Child("Dim", transform, 0, 0, 1, 1);
+            _dim = dim.gameObject.AddComponent<Image>();
+            _dim.color = Color.clear;
+            _dim.raycastTarget = false;
         }
 
         // A child RectTransform placed by anchors (fractions of the parent), with no pixel offsets.

@@ -18,22 +18,29 @@ namespace MtgPaiGow.Client
         [SerializeField] private CardView cardPrefab;
         [SerializeField] private Transform cardGrid;
         [SerializeField] private Button cardStack; // the tappable area the cards are stacked in
+        [SerializeField] private PackCarousel carousel; // the rotating pack selection
         [SerializeField] private string setCode = "fra";
 
         private static readonly Vector2 StackCardSize = new Vector2(600, 836); // card ratio 63:88
 
+        private const int PackChoices = 15; // packs shown in the carousel, like in Pokémon TCG Pocket
+
         private PackGenerator _generator;
+        private IReadOnlyList<Card> _cards;
+        private string _setName;
         private bool _tapped;
 
         private void OnEnable()
         {
-            openPackButton.onClick.AddListener(OnOpenPackClicked);
+            openPackButton.onClick.AddListener(OnButtonClicked);
+            carousel.PackChosen += OnPackChosen;
             cardStack.onClick.AddListener(OnStackTapped);
         }
 
         private void OnDisable()
         {
-            openPackButton.onClick.RemoveListener(OnOpenPackClicked);
+            openPackButton.onClick.RemoveListener(OnButtonClicked);
+            carousel.PackChosen -= OnPackChosen;
             cardStack.onClick.RemoveListener(OnStackTapped);
         }
 
@@ -44,6 +51,7 @@ namespace MtgPaiGow.Client
             openPackButton.interactable = false;
             cardStack.gameObject.SetActive(false);
             cardGrid.gameObject.SetActive(false);
+            carousel.gameObject.SetActive(false);
             SetStatus($"Lade Set {setCode} ...");
             try
             {
@@ -51,9 +59,13 @@ namespace MtgPaiGow.Client
                 var cards = await source.GetSetCardsAsync(setCode);
 
                 if (this == null) return; // the scene was closed while we were loading
-                _generator = new PackGenerator(setCode, cards, new System.Random());
-                SetStatus($"{cards.Count} Karten bereit");
+                var random = new System.Random();
+                _generator = new PackGenerator(setCode, cards, random);
+                _cards = cards;
+                _setName = cards[0].SetName;
+                carousel.Setup(setCode, _setName, PickKeyArt(cards, random, PackChoices));
                 openPackButton.interactable = true;
+                ShowCarousel();
             }
             catch (Exception e)
             {
@@ -62,10 +74,47 @@ namespace MtgPaiGow.Client
             }
         }
 
-        private void OnOpenPackClicked()
+        // Key art for the packs: random cards, rares and mythics first because they have the best art.
+        // shortcut: simple shuffle of the rare pool, later sets with fewer rares will just repeat cards, fine for now.
+        private static List<Card> PickKeyArt(IReadOnlyList<Card> cards, System.Random random, int count)
+        {
+            var pool = new List<Card>();
+            foreach (var card in cards) if (card.Rarity >= Rarity.Rare && !card.IsLand) pool.Add(card);
+            if (pool.Count < count) foreach (var card in cards) if (!pool.Contains(card)) pool.Add(card);
+
+            for (int i = pool.Count - 1; i > 0; i--) // Fisher-Yates shuffle
+            {
+                int j = random.Next(i + 1);
+                (pool[i], pool[j]) = (pool[j], pool[i]);
+            }
+            return pool.GetRange(0, Mathf.Min(count, pool.Count));
+        }
+
+        // One button, two jobs: while the carousel is shown it opens the front pack, afterwards it brings the carousel back.
+        private void OnButtonClicked()
+        {
+            if (carousel.gameObject.activeSelf) OpenPack();
+            else ShowCarousel();
+        }
+
+        private void OnPackChosen(int index) => OpenPack();
+
+        private void ShowCarousel()
+        {
+            foreach (Transform child in cardGrid) Destroy(child.gameObject);
+            cardGrid.gameObject.SetActive(false);
+            carousel.gameObject.SetActive(true);
+            SetButtonLabel("Pack öffnen");
+            SetStatus("Wische und wähle ein Pack");
+        }
+
+        private void SetButtonLabel(string label) => openPackButton.GetComponentInChildren<Text>().text = label;
+
+        private void OpenPack()
         {
             var pack = _generator.Open();
             openPackButton.interactable = false; // one pack at a time
+            carousel.gameObject.SetActive(false);
 
             // Remove the previous pack first; each CardView frees its own texture in OnDestroy.
             foreach (Transform child in cardStack.transform) Destroy(child.gameObject);
@@ -130,6 +179,7 @@ namespace MtgPaiGow.Client
             cardStack.gameObject.SetActive(false);
             cardGrid.gameObject.SetActive(true);
             SetStatus($"Fertig: {views.Count} Karten");
+            SetButtonLabel("Neues Pack");
             openPackButton.interactable = true;
         }
 
