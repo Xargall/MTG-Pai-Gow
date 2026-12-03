@@ -1,0 +1,166 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+using MtgPaiGow.Core;
+
+namespace MtgPaiGow.Client
+{
+    // A booster pack on screen, built entirely from code (no image files), after the look of real packs:
+    // foil wrapper with crimped ends, a header band with the set tag, key art from a card of the set,
+    // the set name as outlined title, a ribbon with the featured card's name, and a "14 cards" footer.
+    // Everything is positioned with anchors, so the pack looks the same at any size.
+    public class PackView : MonoBehaviour
+    {
+        private static readonly Color Accent = new Color(0.80f, 0.22f, 0.72f);
+        private static readonly Color TitleColor = new Color(1f, 0.95f, 0.78f);
+        private static readonly Color OutlineColor = new Color(0.06f, 0.03f, 0.16f);
+
+        private PackFoilGraphic _foil;
+        private RawImage _art;
+        private Text _tagText, _titleText, _ribbonText;
+        private Texture2D _artTexture;
+        private float _clock;
+        private bool _built;
+
+        public bool AnimateShine = true;
+
+        public void Setup(string setCode, string setName, Card featured)
+        {
+            if (!_built) Build();
+
+            _tagText.text = setCode.ToUpperInvariant();
+            _titleText.text = setName.ToUpperInvariant();
+            _ribbonText.text = featured.Name.Split(new[] { " // " }, StringSplitOptions.None)[0]; // front side only
+            LoadArt(featured);
+        }
+
+        private void Update()
+        {
+            if (!AnimateShine || _foil == null) return;
+            _clock += Time.deltaTime;
+            // sweeps across in about 3 s, then rests for about 1.7 s
+            _foil.Shine = Mathf.Repeat(_clock * 0.35f, 1.6f);
+        }
+
+        // async void again: called like an event, so failures are caught here.
+        private async void LoadArt(Card featured)
+        {
+            try
+            {
+                // shortcut: derives the cropped-art URL from the normal image URL; Scryfall's JSON has it as
+                // image_uris.art_crop, add a field to Card if this pattern ever changes.
+                var texture = await ImageLoader.LoadAsync(featured.ImageUrl.Replace("/normal/", "/art_crop/"));
+                if (this == null)
+                {
+                    Destroy(texture);
+                    return;
+                }
+                if (_artTexture != null) Destroy(_artTexture);
+                _artTexture = texture;
+                _art.texture = texture;
+                _art.color = Color.white;
+                _art.uvRect = CropToFill(texture, _art.rectTransform.rect);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
+
+        // Art crops are landscape, the window is portrait: show the middle part, like "object-fit: cover".
+        private static Rect CropToFill(Texture texture, Rect window)
+        {
+            float textureAspect = texture.width / (float)texture.height;
+            float windowAspect = window.width / window.height;
+            if (textureAspect > windowAspect)
+            {
+                float w = windowAspect / textureAspect;
+                return new Rect((1f - w) / 2f, 0f, w, 1f);
+            }
+            float h = textureAspect / windowAspect;
+            return new Rect(0f, (1f - h) / 2f, 1f, h);
+        }
+
+        private void Build()
+        {
+            _built = true;
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+            // Foil wrapper: fills the whole pack.
+            _foil = Child("Foil", transform, 0, 0, 1, 1).gameObject.AddComponent<PackFoilGraphic>();
+            _foil.raycastTarget = false;
+
+            // Header band with the brand and the set tag (like "A1" on Pokémon TCG Pocket packs).
+            var header = Child("Header", transform, 0.07f, 0.80f, 0.93f, 0.915f);
+            Tint(header, new Color(0f, 0f, 0f, 0.38f));
+            AddText(Child("Brand", header, 0.04f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 44, Color.white, TextAnchor.MiddleLeft);
+            var tag = Child("Tag", header, 0.70f, 0.18f, 0.97f, 0.82f);
+            Tint(tag, new Color(0f, 0f, 0f, 0.85f));
+            _tagText = AddText(tag, font, "", 36, Color.white, TextAnchor.MiddleCenter);
+
+            // Thin light seam under the header, then the art window with a light frame.
+            Tint(Child("Seam", transform, 0.07f, 0.795f, 0.93f, 0.803f), new Color(1f, 1f, 1f, 0.6f));
+            var frame = Child("ArtFrame", transform, 0.05f, 0.215f, 0.95f, 0.795f);
+            Tint(frame, new Color(1f, 1f, 1f, 0.55f));
+            var artRect = Child("Art", frame, 0.012f, 0.008f, 0.988f, 0.992f);
+            _art = artRect.gameObject.AddComponent<RawImage>();
+            _art.color = new Color(0.05f, 0.05f, 0.12f); // placeholder until the art has loaded
+            _art.raycastTarget = false;
+
+            // Title over the lower part of the art, ribbon with the featured card, footer.
+            _titleText = AddText(Child("Title", transform, 0.06f, 0.215f, 0.94f, 0.44f), font, "", 96, TitleColor, TextAnchor.MiddleCenter);
+            var outline = _titleText.gameObject.AddComponent<Outline>();
+            outline.effectColor = OutlineColor;
+            outline.effectDistance = new Vector2(4f, -4f);
+
+            var ribbon = Child("Ribbon", transform, 0.12f, 0.145f, 0.88f, 0.215f);
+            Tint(ribbon, Accent);
+            _ribbonText = AddText(ribbon, font, "", 38, Color.white, TextAnchor.MiddleCenter);
+
+            AddText(Child("Footer", transform, 0.2f, 0.078f, 0.8f, 0.135f), font, "14 KARTEN", 30, new Color(1f, 1f, 1f, 0.8f), TextAnchor.MiddleCenter);
+        }
+
+        // A child RectTransform placed by anchors (fractions of the parent), with no pixel offsets.
+        private RectTransform Child(string name, Transform parent, float xMin, float yMin, float xMax, float yMax)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.layer = gameObject.layer;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(xMin, yMin);
+            rect.anchorMax = new Vector2(xMax, yMax);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            return rect;
+        }
+
+        private static void Tint(RectTransform rect, Color color)
+        {
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+        }
+
+        // Text that shrinks to fit its box (best fit): long set names stay inside the pack.
+        // The Text lives on its own child: a GameObject may hold only one Graphic, and the box may already have an Image.
+        private Text AddText(RectTransform box, Font font, string content, int maxSize, Color color, TextAnchor anchor)
+        {
+            var text = Child("Label", box, 0, 0, 1, 1).gameObject.AddComponent<Text>();
+            text.font = font;
+            text.text = content;
+            text.color = color;
+            text.fontStyle = FontStyle.Bold;
+            text.alignment = anchor;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 12;
+            text.resizeTextMaxSize = maxSize;
+            text.raycastTarget = false;
+            return text;
+        }
+
+        private void OnDestroy()
+        {
+            if (_artTexture != null) Destroy(_artTexture);
+        }
+    }
+}
