@@ -38,6 +38,7 @@ namespace MtgPaiGow.Client
             using var request = UnityWebRequest.Get(url);
             request.SetRequestHeader("User-Agent", UserAgent);
             request.SetRequestHeader("Accept", "application/json");
+            request.timeout = 15; // seconds; without it a dead connection would hang the loading screen
 
             await request.SendWebRequest();
 
