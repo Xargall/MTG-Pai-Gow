@@ -6,10 +6,13 @@ namespace MtgPaiGow.Core
 {
     // Builds a 14-card pack after the official Play Booster layout (Wizards, Oct 2023):
     // 7 commons, 3 uncommons, 1 rare/mythic (mythic 1 in 7), 1 land, 2 wildcards.
-    // shortcut: no foils, The List, Special Guests or non-playable 15th card;
-    // wildcards are drawn uniformly from the whole set (Wizards gives no rarity odds for them).
+    // shortcut: no foils, The List, Special Guests or non-playable 15th card.
     public class PackGenerator
     {
+        // shortcut: Wizards publishes no wildcard odds; these percentages (Common..Mythic, sum 100)
+        // are an estimate. Tune them after playtesting.
+        private static readonly int[] WildcardWeights = { 60, 28, 10, 2 };
+
         private readonly string _setCode;
         private readonly List<Card> _commons;
         private readonly List<Card> _uncommons;
@@ -42,9 +45,27 @@ namespace MtgPaiGow.Core
             Draw(_uncommons, cards, 3);
             Draw(_random.Next(7) == 0 ? _mythics : _rares, cards, 1);
             Draw(_lands, cards, 1);
-            Draw(_all, cards, 2); // wildcards
+            DrawWildcard(cards);
+            DrawWildcard(cards);
 
             return new Pack(_setCode, cards);
+        }
+
+        // Rolls a rarity by weight first, then picks a card of that rarity (lands included).
+        private void DrawWildcard(List<Card> pack)
+        {
+            int roll = _random.Next(100);
+            int rarity = 0;
+            while (rarity < WildcardWeights.Length - 1 && roll >= WildcardWeights[rarity])
+            {
+                roll -= WildcardWeights[rarity];
+                rarity++;
+            }
+
+            var pool = _all.Where(c => (int)c.Rarity == rarity).ToList();
+            // A set without that rarity (or with all of them already in the pack) falls back to any card.
+            if (!pool.Any(c => !pack.Contains(c))) pool = _all;
+            Draw(pool, pack, 1);
         }
 
         // Picks `count` cards from the pool, never one that is already in the pack.

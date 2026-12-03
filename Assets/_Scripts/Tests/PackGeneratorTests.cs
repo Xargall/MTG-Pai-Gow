@@ -44,6 +44,25 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Wildcards_FavorCommonsOverRaresAndMythics()
+        {
+            // 20 cards per rarity: a uniform wildcard would add ~0.65 commons per pack, a weighted one ~1.1.
+            var set = new List<Card>();
+            foreach (Rarity r in Enum.GetValues(typeof(Rarity)))
+                for (int i = 0; i < 20; i++)
+                    set.Add(new Card($"{r}-{i}", $"{r} {i}", "fra", "Reality Fracture", r, "Creature", "http://x/img", 2, 2));
+            set.Add(new Card("land-1", "Forest", "fra", "Reality Fracture", Rarity.Common, "Basic Land", "http://x/img"));
+            set.Add(new Card("land-2", "Island", "fra", "Reality Fracture", Rarity.Common, "Basic Land", "http://x/img"));
+
+            var generator = new PackGenerator("fra", set, new Random(3));
+            int packs = 3000, commons = 0;
+            for (int i = 0; i < packs; i++)
+                commons += generator.Open().Cards.Count(c => !c.IsLand && c.Rarity == Rarity.Common);
+
+            Assert.Greater(commons / (double)packs, 7.9);
+        }
+
+        [Test]
         public void SameSeed_GivesSamePack()
         {
             var a = new PackGenerator("fra", FakeSet(), new Random(7)).Open();
