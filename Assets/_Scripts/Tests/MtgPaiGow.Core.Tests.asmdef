@@ -3,6 +3,7 @@
     "rootNamespace": "MtgPaiGow.Core.Tests",
     "references": [
         "MtgPaiGow.Core",
+        "MtgPaiGow.Client",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

@@ -1,0 +1,16 @@
+{
+    "name": "MtgPaiGow.Client",
+    "rootNamespace": "MtgPaiGow.Client",
+    "references": [
+        "MtgPaiGow.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
