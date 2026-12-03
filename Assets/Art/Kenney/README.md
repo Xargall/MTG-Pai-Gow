@@ -1,0 +1,7 @@
+# Kenney assets
+
+CC0 (public domain), by Kenney (www.kenney.nl). Credit is optional.
+- `UI/`: selection from "Fantasy UI Borders" 1.0 (https://kenney.nl/assets/fantasy-ui-borders)
+- `Particles/`: selection from "Particle Pack" 1.1 (https://kenney.nl/assets/particle-pack)
+
+Only the sprites we use were copied; the original ZIPs are not part of the repo.
