@@ -19,6 +19,20 @@ namespace MtgPaiGow.Client
 
         private Texture2D _texture;
 
+        // Optional local card back: if Assets/Resources/Local/CardBack exists it replaces the built-in design.
+        // That folder is not in git (see .gitignore), so a fresh clone simply shows the built-in back.
+        // shortcut: loaded per card; Resources.Load caches the sprite, so it is cheap.
+        private void Awake()
+        {
+            var custom = Resources.Load<Sprite>("Local/CardBack");
+            if (custom == null) return;
+
+            var frame = back.GetComponent<Image>();
+            frame.sprite = custom;
+            frame.color = Color.white;
+            foreach (Transform child in back.transform) child.gameObject.SetActive(false); // hide the built-in design
+        }
+
         // async void again: called from the controller like an event, so failures are caught here.
         public async void Show(Card card)
         {
