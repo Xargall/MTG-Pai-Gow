@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,6 +13,9 @@ namespace MtgPaiGow.Client
         private Text _header;
         private ScrollRect _scroll;
         private RectTransform _content;
+        private GameObject _detail;
+        private RawImage _detailImage;
+        private Text _detailLabel;
 
         public void Show(IReadOnlyList<Card> allCards, Collection collection)
         {
@@ -20,11 +24,36 @@ namespace MtgPaiGow.Client
             foreach (Transform child in _content) Destroy(child.gameObject); // frees the textures of the last visit
             _header.text = $"{collection.UniqueCount} von {allCards.Count} Karten · {collection.TotalCount} insgesamt";
             // owned cards first (in set order), then the ones still missing
-            foreach (var card in allCards) if (collection.CountOf(card.Id) > 0) CollectionCell.Create(_content, card, collection.CountOf(card.Id));
+            foreach (var card in allCards)
+            {
+                if (collection.CountOf(card.Id) == 0) continue;
+                CollectionCell.Create(_content, card, collection.CountOf(card.Id)).Tapped += ShowDetail;
+            }
             foreach (var card in allCards) if (collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0);
 
             _scroll.verticalNormalizedPosition = 1f; // back to the top
+            _detail.SetActive(false);
             gameObject.SetActive(true);
+        }
+
+        // A tapped card shown big over a dimmed screen; a tap anywhere closes it. The texture belongs to the cell, so it is only shown here.
+        private void ShowDetail(Card card, int count, Texture texture)
+        {
+            _detailImage.texture = texture;
+            _detailLabel.text = count > 1 ? $"{card.Name}  (x{count})" : card.Name;
+            _detail.SetActive(true);
+            StartCoroutine(PopIn(_detailImage.rectTransform));
+        }
+
+        private static IEnumerator PopIn(RectTransform rect)
+        {
+            for (float t = 0f; t < 0.2f; t += Time.deltaTime)
+            {
+                float s = Mathf.Lerp(0.85f, 1f, Mathf.SmoothStep(0f, 1f, t / 0.2f));
+                rect.localScale = new Vector3(s, s, 1f);
+                yield return null;
+            }
+            rect.localScale = Vector3.one;
         }
 
         private void Build()
@@ -61,6 +90,30 @@ namespace MtgPaiGow.Client
 
             _scroll.viewport = viewport;
             _scroll.content = _content;
+
+            // detail overlay, last child so it is drawn on top of everything
+            var overlay = Stretch("Detail", transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            overlay.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.82f); // dims and catches the closing tap
+            overlay.gameObject.AddComponent<Button>().onClick.AddListener(() => _detail.SetActive(false));
+            _detail = overlay.gameObject;
+
+            var card = Stretch("Card", overlay, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            card.sizeDelta = new Vector2(760, 1060); // card ratio 63:88 at a bigger size
+            card.anchoredPosition = new Vector2(0, 40);
+            _detailImage = card.gameObject.AddComponent<RawImage>();
+            _detailImage.raycastTarget = false;
+
+            var label = Stretch("Name", overlay, new Vector2(0f, 0f), new Vector2(1f, 0f), Vector2.zero, Vector2.zero);
+            label.sizeDelta = new Vector2(0, 90);
+            label.anchoredPosition = new Vector2(0, 35);
+            _detailLabel = label.gameObject.AddComponent<Text>();
+            _detailLabel.font = font;
+            _detailLabel.fontSize = 44;
+            _detailLabel.fontStyle = FontStyle.Bold;
+            _detailLabel.color = UiStyle.Text;
+            _detailLabel.alignment = TextAnchor.MiddleCenter;
+            _detailLabel.raycastTarget = false;
+            _detail.SetActive(false);
         }
 
         // A child that is stretched by anchors, with pixel offsets (min/max) added.

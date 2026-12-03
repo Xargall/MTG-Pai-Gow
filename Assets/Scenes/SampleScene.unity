@@ -610,6 +610,56 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &412935974
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 412935976}
+  - component: {fileID: 412935975}
+  m_Layer: 0
+  m_Name: RevealFx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &412935975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 412935974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55fd45a513508d19fa83d66ce66fea49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MtgPaiGow.Client::MtgPaiGow.Client.RevealFx
+  theme: {fileID: 11400000, guid: 49e9f7385d8a7630999e0e3f8bfe4557, type: 2}
+  shakeTarget: {fileID: 216669240}
+--- !u!224 &412935976
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 412935974}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1601036594}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1080, y: 1920}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &444178708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1836,6 +1886,7 @@ MonoBehaviour:
   tear: {fileID: 841660065}
   collectionButton: {fileID: 1744918463}
   collectionView: {fileID: 1736406599}
+  reveal: {fileID: 412935975}
   setCode: fra
 --- !u!4 &1418501548
 Transform:
@@ -1979,6 +2030,7 @@ RectTransform:
   - {fileID: 1995023241}
   - {fileID: 809170415}
   - {fileID: 216669240}
+  - {fileID: 412935976}
   - {fileID: 1173443889}
   - {fileID: 841660068}
   - {fileID: 1736406600}

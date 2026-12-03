@@ -19,6 +19,7 @@ MonoBehaviour:
   borderDouble: {fileID: 21300000, guid: a58480ec17f312bad85335b5cae031fe, type: 3}
   softGlow: {fileID: 21300000, guid: 85c324f26b53e09a384fff68a4c8bb49, type: 3}
   ring: {fileID: 21300000, guid: 08601beb120b1275c8953c05dd126e80, type: 3}
+  lightRing: {fileID: 21300000, guid: 0b43457b0c6ccf06e9afc08486e75a93, type: 3}
   sparkles:
   - {fileID: 21300000, guid: 4e862e4c5ea1a8143b0e41fd7ee507a9, type: 3}
   - {fileID: 21300000, guid: 500a20d4276ce4c50b4a724253148bc3, type: 3}

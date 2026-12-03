@@ -17,6 +17,7 @@ namespace MtgPaiGow.Client
         [Header("Light and particles")]
         public Sprite softGlow;     // soft round blob
         public Sprite ring;         // faint rune circle
+        public Sprite lightRing;    // a ring of light that expands (reveal effects)
         public Sprite[] sparkles;   // little stars
     }
 }

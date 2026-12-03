@@ -1,0 +1,147 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using MtgPaiGow.Core;
+
+namespace MtgPaiGow.Client
+{
+    // The "wow" when a rare or mythic card turns over: a spray of sparks, expanding rings of light and, for a mythic,
+    // a screen flash and a short shake of the card stack. Everything is made from the theme's sprites and animated in Update.
+    // This object is a full-canvas, centred rect, so positions below are canvas pixels from the middle of the screen.
+    public class RevealFx : MonoBehaviour
+    {
+        [SerializeField] private UiTheme theme;
+        [SerializeField] private RectTransform shakeTarget; // the card stack: shaken on a mythic
+
+        private class Spark
+        {
+            public RectTransform rect;
+            public Image image;
+            public Vector2 velocity;
+            public float age, life, spin;
+        }
+
+        private class Ring
+        {
+            public RectTransform rect;
+            public Image image;
+            public float age, life, startScale, endScale;
+        }
+
+        private readonly List<Spark> _sparks = new List<Spark>();
+        private readonly List<Ring> _rings = new List<Ring>();
+        private Image _flash;
+        private float _flashAge = 99f, _shakeAge = 99f;
+        private Vector2 _shakeHome;
+
+        private static readonly Color Gold = new Color(1f, 0.85f, 0.4f);
+        private static readonly Color Orange = new Color(1f, 0.5f, 0.15f);
+        private static readonly Color Magenta = new Color(0.95f, 0.3f, 0.85f);
+
+        public void Play(RectTransform card, Rarity rarity)
+        {
+            if (rarity < Rarity.Rare) return;
+            bool mythic = rarity == Rarity.Mythic;
+            var center = (Vector2)transform.InverseTransformPoint(card.position);
+
+            AddRing(center, mythic ? Orange : Gold, 0.9f, 0.35f, 2.6f);
+            if (mythic) AddRing(center, Magenta, 1.2f, 0.2f, 3.4f);
+
+            int count = mythic ? 46 : 22;
+            for (int i = 0; i < count; i++)
+            {
+                var sprite = theme.sparkles[Random.Range(0, theme.sparkles.Length)];
+                var image = NewImage("Spark", sprite);
+                float size = Random.Range(55f, mythic ? 170f : 130f);
+                image.rectTransform.sizeDelta = new Vector2(size, size);
+                image.rectTransform.anchoredPosition = center;
+                image.color = mythic ? Color.Lerp(Orange, Magenta, Random.value) : Color.Lerp(Gold, Color.white, Random.value);
+
+                float angle = Random.value * Mathf.PI * 2f, speed = Random.Range(300f, mythic ? 1100f : 800f);
+                _sparks.Add(new Spark
+                {
+                    rect = image.rectTransform,
+                    image = image,
+                    velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * speed,
+                    life = Random.Range(0.6f, 1.1f),
+                    spin = Random.Range(-240f, 240f)
+                });
+            }
+
+            if (mythic)
+            {
+                if (_flash == null)
+                {
+                    _flash = NewImage("Flash", null);
+                    var r = _flash.rectTransform;
+                    r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero; // whole screen
+                }
+                _flashAge = 0f;
+                _shakeAge = 0f;
+                _shakeHome = shakeTarget.anchoredPosition;
+            }
+        }
+
+        private void Update()
+        {
+            float dt = Time.deltaTime;
+
+            for (int i = _sparks.Count - 1; i >= 0; i--)
+            {
+                var s = _sparks[i];
+                s.age += dt;
+                if (s.age >= s.life) { Destroy(s.rect.gameObject); _sparks.RemoveAt(i); continue; }
+                s.velocity *= Mathf.Exp(-2.2f * dt);       // air drag: fast at first, then slowing
+                s.velocity.y -= 350f * dt;                 // a little gravity
+                s.rect.anchoredPosition += s.velocity * dt;
+                s.rect.localRotation = Quaternion.Euler(0f, 0f, s.age * s.spin);
+                var c = s.image.color; c.a = 1f - s.age / s.life; s.image.color = c;
+            }
+
+            for (int i = _rings.Count - 1; i >= 0; i--)
+            {
+                var r = _rings[i];
+                r.age += dt;
+                if (r.age >= r.life) { Destroy(r.rect.gameObject); _rings.RemoveAt(i); continue; }
+                float k = r.age / r.life;
+                r.rect.localScale = Vector3.one * Mathf.Lerp(r.startScale, r.endScale, 1f - (1f - k) * (1f - k)); // fast, then easing out
+                var c = r.image.color; c.a = 1f * (1f - k); r.image.color = c;
+            }
+
+            if (_flash != null)
+            {
+                _flashAge += dt;
+                _flash.color = new Color(1f, 0.95f, 0.85f, Mathf.Clamp01(1f - _flashAge / 0.45f) * 0.16f);
+            }
+
+            if (_shakeAge < 0.4f)
+            {
+                _shakeAge += dt;
+                float strength = 18f * (1f - _shakeAge / 0.4f);
+                shakeTarget.anchoredPosition = _shakeAge >= 0.4f ? _shakeHome : _shakeHome + Random.insideUnitCircle * strength;
+            }
+        }
+
+        private void AddRing(Vector2 center, Color color, float life, float startScale, float endScale)
+        {
+            var image = NewImage("Ring", theme.lightRing);
+            image.rectTransform.sizeDelta = new Vector2(400, 400);
+            image.rectTransform.anchoredPosition = center;
+            image.color = color;
+            _rings.Add(new Ring { rect = image.rectTransform, image = image, life = life, startScale = startScale, endScale = endScale });
+        }
+
+        private Image NewImage(string name, Sprite sprite)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.layer = gameObject.layer;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(transform, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            var image = go.GetComponent<Image>();
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            return image;
+        }
+    }
+}

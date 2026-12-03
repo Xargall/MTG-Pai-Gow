@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
 
@@ -7,10 +8,15 @@ namespace MtgPaiGow.Client
 {
     // One slot of the collection grid, built in code. Owned: card image plus a count badge when you have several.
     // Not owned: a dark slot with "?" and a coloured strip that hints at the rarity. Only owned cards load an image.
-    public class CollectionCell : MonoBehaviour
+    public class CollectionCell : MonoBehaviour, IPointerClickHandler
     {
         private RawImage _image;
         private Texture2D _texture;
+        private Card _card;
+        private int _count;
+
+        // Raised when an owned card is tapped. A drag does not count as a tap, so scrolling never opens a card.
+        public event Action<Card, int, Texture> Tapped;
 
         public static CollectionCell Create(Transform parent, Card card, int count)
         {
@@ -26,10 +32,12 @@ namespace MtgPaiGow.Client
         {
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             bool owned = count > 0;
+            _card = card;
+            _count = count;
 
             var bg = root.GetComponent<Image>();
             bg.color = owned ? new Color(0.16f, 0.17f, 0.24f) : new Color(0.09f, 0.10f, 0.15f);
-            bg.raycastTarget = false; // lets drags reach the ScrollRect behind
+            bg.raycastTarget = owned; // only owned cards can be tapped; drags still bubble up to the ScrollRect
 
             var image = Child("Image", transform, 0, 0, 1, 1).gameObject.AddComponent<RawImage>();
             image.raycastTarget = false;
@@ -52,6 +60,11 @@ namespace MtgPaiGow.Client
             }
 
             if (owned) Load(card);
+        }
+
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (_count > 0 && _image.texture != null) Tapped?.Invoke(_card, _count, _image.texture);
         }
 
         private async void Load(Card card)

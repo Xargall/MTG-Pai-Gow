@@ -22,6 +22,7 @@ namespace MtgPaiGow.Client
         [SerializeField] private PackTearView tear;     // the chosen pack, torn open by a swipe
         [SerializeField] private Button collectionButton;
         [SerializeField] private CollectionView collectionView;
+        [SerializeField] private RevealFx reveal; // sparks and light for rare and mythic cards
         [SerializeField] private string setCode = "fra";
 
         private static readonly Vector2 StackCardSize = new Vector2(600, 836); // card ratio 63:88
@@ -203,6 +204,7 @@ namespace MtgPaiGow.Client
                 SetStatus($"Karte {i + 1}/{views.Count}: tippen zum Aufdecken");
                 yield return WaitForTap();
                 yield return views[i].Flip();
+                reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
                 // Kept short for rare cards so the line fits on one row.
                 var rarity = views[i].Card.Rarity;
