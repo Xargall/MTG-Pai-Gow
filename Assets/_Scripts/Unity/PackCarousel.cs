@@ -93,6 +93,7 @@ namespace MtgPaiGow.Client
             view.Setup(_setCode, _setName, _featured[i], artSource);
             float hue = i / (float)_featured.Count;
             view.SetFoilColors(Color.HSVToRGB(hue, 0.55f, 0.55f), Color.HSVToRGB(hue, 0.75f, 0.22f));
+            view.SetGloss(theme.packGloss);
             return view;
         }
 

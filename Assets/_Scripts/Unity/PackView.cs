@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
 
@@ -15,7 +16,7 @@ namespace MtgPaiGow.Client
         private static readonly Color OutlineColor = new Color(0.06f, 0.03f, 0.16f);
 
         private PackFoilGraphic _foil;
-        private Image _dim;
+        private Image _dim, _gloss;
         private RawImage _art;
         private Text _tagText, _titleText, _subtitleText;
         private Texture2D _artTexture;
@@ -29,6 +30,18 @@ namespace MtgPaiGow.Client
         public void SetDim(float amount)
         {
             if (_dim != null) _dim.color = new Color(0f, 0f, 0f, amount);
+        }
+
+        // The crinkled foil with the pointer highlight, over the art and header (the crimps keep their own mesh).
+        // Added as the second last child: only the dim overlay is drawn above it.
+        public void SetGloss(Material material)
+        {
+            if (!_built) Build();
+            if (_gloss != null || material == null) return;
+            _gloss = Child("Gloss", transform, 0.012f, 0.07f, 0.988f, 0.925f).gameObject.AddComponent<Image>();
+            _gloss.material = material;
+            _gloss.raycastTarget = false;
+            _gloss.transform.SetSiblingIndex(_dim.transform.GetSiblingIndex());
         }
 
         public void SetFoilColors(Color top, Color bottom)
@@ -56,8 +69,38 @@ namespace MtgPaiGow.Client
             else LoadArt(featured);
         }
 
+        // Where the highlight sits, in screen 0..1: the mouse or the finger; without either it drifts slowly, so the foil still shimmers.
+        // Shared by all packs and updated once per frame; the shader reads it as the global _PackLight.
+        private static Vector2 _light = new Vector2(0.5f, 0.6f);
+        private static int _lightFrame = -1;
+        private static float _lastMoved = -100f;
+
+        private static void UpdateLight()
+        {
+            if (_lightFrame == Time.frameCount) return;
+            _lightFrame = Time.frameCount;
+
+            // The pointer drives the light while it is moving (or a finger is down); at rest it drifts, so the foil keeps shimmering.
+            // A mouse that never moved still reports (0, 0), which must not count as a position.
+            var touch = Touchscreen.current;
+            var mouse = Mouse.current;
+            bool touching = touch != null && touch.primaryTouch.press.isPressed;
+            if (touching || (mouse != null && mouse.delta.ReadValue().sqrMagnitude > 0f)) _lastMoved = Time.unscaledTime;
+
+            Vector2 target = new Vector2(0.5f + 0.25f * Mathf.Sin(Time.time * 0.5f), 0.55f + 0.2f * Mathf.Sin(Time.time * 0.37f + 1f));
+            if (Time.unscaledTime - _lastMoved < 3f)
+            {
+                Vector2 pixels = touching ? touch.primaryTouch.position.ReadValue() : mouse.position.ReadValue();
+                target = new Vector2(pixels.x / Screen.width, pixels.y / Screen.height);
+            }
+
+            _light = Vector2.Lerp(_light, target, 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
+            Shader.SetGlobalVector("_PackLight", new Vector4(_light.x, _light.y, 0f, 0f));
+        }
+
         private void Update()
         {
+            UpdateLight();
             if (_foil == null) return;
             if (!AnimateShine)
             {

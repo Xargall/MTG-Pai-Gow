@@ -3,7 +3,8 @@
     "rootNamespace": "MtgPaiGow.Client",
     "references": [
         "MtgPaiGow.Core",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
