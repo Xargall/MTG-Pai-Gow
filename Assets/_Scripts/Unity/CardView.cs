@@ -27,6 +27,10 @@ namespace MtgPaiGow.Client
         [SerializeField] private GameObject back;
         [SerializeField] private Image glow; // sits behind the card and is larger than it
 
+        private const float NewBadgeScale = 1.6f;   // for a card as big as in the reveal stack
+        private const float GridFramePx = 5f;
+
+        private RectTransform _newBadge;
         private Texture2D _texture;
         private Card _card;
         private float _glowTime = -1f; // < 0 means "glow off"
@@ -34,7 +38,7 @@ namespace MtgPaiGow.Client
         public Card Card => _card;
 
         // The NEU pill. Only added after the flip: the card back is drawn over every child, so an earlier pill would show through it.
-        public void MarkNew(UiTheme theme) => Badge.New(transform, theme, 1.6f);
+        public void MarkNew(UiTheme theme) => _newBadge = Badge.New(transform, theme, NewBadgeScale);
 
         // Holographic foil over the card picture (null = plain).
         public void SetFoil(Material material) => image.material = material;
@@ -111,8 +115,16 @@ namespace MtgPaiGow.Client
         }
 
         // Puts a card that went through flip/dismiss into a neutral, face-up state (for the overview grid).
-        public void ResetForGrid()
+        // cardScale: how much smaller the card is than in the reveal stack, so the badge shrinks with it.
+        // In the grid every card gets a frame in its rarity colour (the Bg shows around the slightly inset picture).
+        public void ResetForGrid(float cardScale)
         {
+            var bg = transform.Find("Bg").GetComponent<Image>();
+            bg.color = UiStyle.RarityColor(_card.Rarity);
+            image.rectTransform.offsetMin = new Vector2(GridFramePx, GridFramePx);
+            image.rectTransform.offsetMax = new Vector2(-GridFramePx, -GridFramePx);
+            if (_newBadge != null) Badge.Rescale(_newBadge, NewBadgeScale * cardScale);
+
             StopGlow();
             transform.localScale = Vector3.one;
             transform.localRotation = Quaternion.identity;

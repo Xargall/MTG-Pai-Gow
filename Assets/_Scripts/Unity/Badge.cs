@@ -16,8 +16,7 @@ namespace MtgPaiGow.Client
             var corner = new Vector2(right ? 1 : 0, bottom ? 0 : 1);
             pill.anchorMin = pill.anchorMax = pill.pivot = corner;
             pill.sizeDelta = new Vector2(104, 52);
-            pill.anchoredPosition = new Vector2(right ? -14 : 14, bottom ? 14 : -14) * scale;
-            pill.localScale = new Vector3(scale, scale, 1f);
+            Rescale(pill, scale);
 
             var image = go.GetComponent<Image>();
             image.material = theme.badgePill;
@@ -40,6 +39,13 @@ namespace MtgPaiGow.Client
             label.alignment = TextAnchor.MiddleCenter;
             label.raycastTarget = false;
             return pill;
+        }
+
+        // Size and corner margin both follow the scale, so a pill keeps its proportions on a smaller card.
+        public static void Rescale(RectTransform pill, float scale)
+        {
+            pill.localScale = new Vector3(scale, scale, 1f);
+            pill.anchoredPosition = new Vector2(pill.anchorMin.x > 0.5f ? -14 : 14, pill.anchorMin.y < 0.5f ? 14 : -14) * scale;
         }
 
         public static RectTransform Count(Transform parent, UiTheme theme, int count, float scale = 1f) =>

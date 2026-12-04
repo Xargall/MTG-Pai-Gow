@@ -41,7 +41,7 @@ namespace MtgPaiGow.Client
 
             var bg = root.GetComponent<Image>(); // the frame
             bg.material = theme.cardPlain;
-            bg.color = owned ? RarityColor(card.Rarity) : new Color(0.09f, 0.10f, 0.15f);
+            bg.color = owned ? UiStyle.RarityColor(card.Rarity) : new Color(0.09f, 0.10f, 0.15f);
             bg.raycastTarget = owned; // only owned cards can be tapped; drags still bubble up to the ScrollRect
 
             var image = Child("Image", transform, 0, 0, 1, 1).gameObject.AddComponent<RawImage>();
@@ -82,17 +82,6 @@ namespace MtgPaiGow.Client
             catch (Exception e)
             {
                 Debug.LogException(e);
-            }
-        }
-
-        private static Color RarityColor(Rarity rarity)
-        {
-            switch (rarity)
-            {
-                case Rarity.Uncommon: return new Color(0.7f, 0.8f, 0.9f);
-                case Rarity.Rare: return new Color(1f, 0.82f, 0.3f);
-                case Rarity.Mythic: return new Color(1f, 0.4f, 0.15f);
-                default: return new Color(0.45f, 0.45f, 0.5f);
             }
         }
 
