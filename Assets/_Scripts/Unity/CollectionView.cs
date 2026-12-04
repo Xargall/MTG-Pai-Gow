@@ -11,7 +11,18 @@ namespace MtgPaiGow.Client
     // The scroll area is built in code: ScrollRect (does the dragging) > Viewport (RectMask2D clips) > Content (the grid).
     public class CollectionView : MonoBehaviour
     {
+        private static readonly string[] FilterNames = { "Alle", "Common", "Uncommon", "Rare", "Mythic" }; // index 0 = all, else rarity + 1
+
         private Text _header;
+        private RectTransform _progressFill;
+        private Image _progressFillImage;
+        private readonly Image[] _chipImages = new Image[FilterNames.Length];
+        private readonly Text[] _chipTexts = new Text[FilterNames.Length];
+        private int _filter; // index into FilterNames
+        private IReadOnlyList<Card> _allCards;
+        private Collection _collection;
+        private UiTheme _theme;
+        private ICollection<string> _newIds;
         private ScrollRect _scroll;
         private RectTransform _content;
         private GameObject _detail;
@@ -22,21 +33,55 @@ namespace MtgPaiGow.Client
         public void Show(IReadOnlyList<Card> allCards, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
         {
             _foilFor = foilFor;
+            _allCards = allCards;
+            _collection = collection;
+            _theme = theme;
+            _newIds = newIds;
+            _filter = 0; // a fresh visit starts unfiltered
             if (_content == null) Build();
 
-            foreach (Transform child in _content) Destroy(child.gameObject); // frees the textures of the last visit
-            _header.text = $"{collection.UniqueCount} von {allCards.Count} Karten · {collection.TotalCount} insgesamt";
-            // owned cards first (in set order), then the ones still missing
-            foreach (var card in allCards)
-            {
-                if (collection.CountOf(card.Id) == 0) continue;
-                CollectionCell.Create(_content, card, collection.CountOf(card.Id), theme, newIds.Contains(card.Id)).Tapped += ShowDetail;
-            }
-            foreach (var card in allCards) if (collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0, theme, false);
-
-            _scroll.verticalNormalizedPosition = 1f; // back to the top
+            Refresh();
             _detail.SetActive(false);
             gameObject.SetActive(true);
+        }
+
+        // Rebuilds the grid for the current filter and updates the header, the progress bar and the chips.
+        private void Refresh()
+        {
+            foreach (Transform child in _content) Destroy(child.gameObject); // frees the textures of the last view
+
+            var shown = new List<Card>();
+            foreach (var card in _allCards) if (_filter == 0 || (int)card.Rarity == _filter - 1) shown.Add(card);
+            int owned = 0;
+            foreach (var card in shown) if (_collection.CountOf(card.Id) > 0) owned++;
+
+            // owned cards first (in set order), then the ones still missing
+            foreach (var card in shown)
+            {
+                int count = _collection.CountOf(card.Id);
+                if (count > 0) CollectionCell.Create(_content, card, count, _theme, _newIds.Contains(card.Id)).Tapped += ShowDetail;
+            }
+            foreach (var card in shown) if (_collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0, _theme, false);
+
+            _header.text = _filter == 0
+                ? $"{owned} von {shown.Count} Karten · {_collection.TotalCount} insgesamt"
+                : $"{owned} von {shown.Count} {FilterNames[_filter]}";
+            _progressFill.anchorMax = new Vector2(shown.Count == 0 ? 0f : (float)owned / shown.Count, 1f);
+            _progressFillImage.color = _filter == 0 ? UiStyle.Accent : UiStyle.RarityColor((Rarity)(_filter - 1));
+
+            for (int i = 0; i < FilterNames.Length; i++)
+            {
+                _chipImages[i].color = i == _filter ? UiStyle.Accent : UiStyle.Secondary;
+                _chipTexts[i].color = i == _filter ? UiStyle.AccentText : UiStyle.Text;
+            }
+            _scroll.verticalNormalizedPosition = 1f; // back to the top
+        }
+
+        private void SetFilter(int filter)
+        {
+            if (filter == _filter) return;
+            _filter = filter;
+            Refresh();
         }
 
         // A tapped card shown big over a dimmed screen; a tap anywhere closes it. The texture belongs to the cell, so it is only shown here.
@@ -64,15 +109,52 @@ namespace MtgPaiGow.Client
         {
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
-            var header = Stretch("Header", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -80), Vector2.zero);
+            var header = Stretch("Header", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -60), Vector2.zero);
             _header = header.gameObject.AddComponent<Text>();
             _header.font = font;
-            _header.fontSize = 38;
+            _header.fontSize = 36;
             _header.color = UiStyle.TextDim;
             _header.alignment = TextAnchor.MiddleCenter;
             _header.raycastTarget = false;
 
-            var scrollRect = Stretch("Scroll", transform, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0, -90));
+            // progress bar: a dark track with a coloured fill that grows to the right
+            var track = Stretch("Progress", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(40, -80), new Vector2(-40, -64));
+            var trackImage = track.gameObject.AddComponent<Image>();
+            trackImage.color = new Color(0f, 0f, 0f, 0.45f);
+            trackImage.raycastTarget = false;
+            _progressFill = Stretch("Fill", track, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            _progressFillImage = _progressFill.gameObject.AddComponent<Image>();
+            _progressFillImage.raycastTarget = false;
+
+            // filter chips: round-ended pills (the BadgePill material is made for a 2:1 shape)
+            var row = Stretch("Filters", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -170), new Vector2(0, -92));
+            var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 12f;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = layout.childControlHeight = false;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+            for (int i = 0; i < FilterNames.Length; i++)
+            {
+                int index = i;
+                var chip = Stretch(FilterNames[i], row, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                chip.anchorMin = chip.anchorMax = new Vector2(0.5f, 0.5f);
+                chip.sizeDelta = new Vector2(150, 75);
+                _chipImages[i] = chip.gameObject.AddComponent<Image>();
+                _chipImages[i].material = _theme.badgePill;
+                chip.gameObject.AddComponent<Button>().onClick.AddListener(() => SetFilter(index));
+                var chipLabel = Stretch("Label", chip, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                _chipTexts[i] = chipLabel.gameObject.AddComponent<Text>();
+                _chipTexts[i].font = font;
+                _chipTexts[i].text = FilterNames[i];
+                _chipTexts[i].resizeTextForBestFit = true; // "Uncommon" would wrap at the full size
+                _chipTexts[i].resizeTextMinSize = 16;
+                _chipTexts[i].resizeTextMaxSize = 28;
+                _chipTexts[i].fontStyle = FontStyle.Bold;
+                _chipTexts[i].alignment = TextAnchor.MiddleCenter;
+                _chipTexts[i].raycastTarget = false;
+            }
+
+            var scrollRect = Stretch("Scroll", transform, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0, -185));
             scrollRect.gameObject.AddComponent<Image>().color = Color.clear; // something to hit, so drags are received
             _scroll = scrollRect.gameObject.AddComponent<ScrollRect>();
             _scroll.horizontal = false;
