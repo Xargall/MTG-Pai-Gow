@@ -20,19 +20,19 @@ namespace MtgPaiGow.Client
         // Raised when an owned card is tapped. A drag does not count as a tap, so scrolling never opens a card.
         public event Action<Card, int, Texture> Tapped;
 
-        public static CollectionCell Create(Transform parent, Card card, int count, UiTheme theme)
+        public static CollectionCell Create(Transform parent, Card card, int count, UiTheme theme, bool isNew)
         {
             var go = new GameObject(card.Name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
             go.layer = parent.gameObject.layer;
             var cell = go.AddComponent<CollectionCell>();
-            cell.Build(go, card, count, theme);
+            cell.Build(go, card, count, theme, isNew);
             return cell;
         }
 
-        // Owned: a rarity-coloured frame with the card picture inset, plus a count pill when you have several.
+        // Owned: a rarity-coloured frame with the card picture inset, a count pill when you have several, NEU for cards of the last pack.
         // Not owned: the same rounded slot, dark, with "?".
-        private void Build(GameObject root, Card card, int count, UiTheme theme)
+        private void Build(GameObject root, Card card, int count, UiTheme theme, bool isNew)
         {
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             bool owned = count > 0;
@@ -54,23 +54,10 @@ namespace MtgPaiGow.Client
 
             if (!owned) AddText(Child("Unknown", transform, 0, 0.2f, 1, 0.8f), font, "?", 120, new Color(1, 1, 1, 0.12f));
 
-            if (count > 1) AddPill(theme, font, "x" + count);
+            if (count > 1) Badge.Count(transform, theme, count);
+            if (isNew) Badge.New(transform, theme);
 
             if (owned) Load(card);
-        }
-
-        // A round-ended label in the bottom right corner.
-        private void AddPill(UiTheme theme, Font font, string content)
-        {
-            var pill = Child("Badge", transform, 1, 0, 1, 0);
-            pill.pivot = new Vector2(1, 0);
-            pill.sizeDelta = new Vector2(104, 52);
-            pill.anchoredPosition = new Vector2(-14, 14);
-            var image = pill.gameObject.AddComponent<Image>();
-            image.material = theme.badgePill;
-            image.color = new Color(0.05f, 0.05f, 0.09f, 0.9f);
-            image.raycastTarget = false;
-            AddText(Child("Label", pill, 0, 0, 1, 1), font, content, 34, Color.white);
         }
 
         public void OnPointerClick(PointerEventData e)

@@ -22,6 +22,9 @@ namespace MtgPaiGow.Client
         [SerializeField] private PackTearView tear;     // the chosen pack, torn open by a swipe
         [SerializeField] private Button collectionButton;
         [SerializeField] private CollectionView collectionView;
+        // shortcut: "new" is remembered for the last pack of this session only; persist it if it should survive a restart.
+        private readonly HashSet<string> _newIds = new HashSet<string>();
+        private bool[] _packIsNew;
         [SerializeField] private RevealFx reveal; // sparks and light for rare and mythic cards
         [SerializeField] private string setCode = "fra";
 
@@ -124,7 +127,7 @@ namespace MtgPaiGow.Client
             foreach (Transform child in cardGrid) Destroy(child.gameObject);
             cardGrid.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
-            collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor);
+            collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
             openPackButton.gameObject.SetActive(false); // only "Zurück" is useful here
             SetCollectionButtonLabel("Zurück");
             SetStatus("Deine Sammlung");
@@ -165,6 +168,11 @@ namespace MtgPaiGow.Client
             tear.gameObject.SetActive(false);
 
             // The cards are yours from the moment the pack is open, even if the game is closed during the reveal.
+            // Which cards of this pack you did not own before (a second copy inside the same pack is no longer new).
+            _newIds.Clear();
+            _packIsNew = new bool[pack.Cards.Count];
+            for (int i = 0; i < pack.Cards.Count; i++)
+                _packIsNew[i] = _collection.CountOf(pack.Cards[i].Id) == 0 && _newIds.Add(pack.Cards[i].Id);
             _collection.Add(pack.Cards);
             try { _store.Save(_collection); }
             catch (Exception e) { Debug.LogException(e); }
@@ -207,6 +215,7 @@ namespace MtgPaiGow.Client
                 SfxPlayer.Flip();
                 views[i].SetFoil(reveal.FoilFor(views[i].Card.Rarity)); // before the flip, so the face never shows square corners
                 yield return views[i].Flip();
+                if (_packIsNew[i]) views[i].MarkNew(reveal.Theme);
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
                 // Kept short for rare cards so the line fits on one row.

@@ -19,7 +19,7 @@ namespace MtgPaiGow.Client
         private RawImage _detailImage;
         private Text _detailLabel;
 
-        public void Show(IReadOnlyList<Card> allCards, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor)
+        public void Show(IReadOnlyList<Card> allCards, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
         {
             _foilFor = foilFor;
             if (_content == null) Build();
@@ -30,9 +30,9 @@ namespace MtgPaiGow.Client
             foreach (var card in allCards)
             {
                 if (collection.CountOf(card.Id) == 0) continue;
-                CollectionCell.Create(_content, card, collection.CountOf(card.Id), theme).Tapped += ShowDetail;
+                CollectionCell.Create(_content, card, collection.CountOf(card.Id), theme, newIds.Contains(card.Id)).Tapped += ShowDetail;
             }
-            foreach (var card in allCards) if (collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0, theme);
+            foreach (var card in allCards) if (collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0, theme, false);
 
             _scroll.verticalNormalizedPosition = 1f; // back to the top
             _detail.SetActive(false);

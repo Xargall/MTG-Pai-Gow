@@ -33,6 +33,9 @@ namespace MtgPaiGow.Client
 
         public Card Card => _card;
 
+        // The NEU pill. Only added after the flip: the card back is drawn over every child, so an earlier pill would show through it.
+        public void MarkNew(UiTheme theme) => Badge.New(transform, theme, 1.6f);
+
         // Holographic foil over the card picture (null = plain).
         public void SetFoil(Material material) => image.material = material;
 
