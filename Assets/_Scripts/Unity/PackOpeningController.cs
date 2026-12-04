@@ -124,7 +124,7 @@ namespace MtgPaiGow.Client
             foreach (Transform child in cardGrid) Destroy(child.gameObject);
             cardGrid.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
-            collectionView.Show(_cards, _collection, reveal.FoilFor);
+            collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor);
             openPackButton.gameObject.SetActive(false); // only "Zurück" is useful here
             SetCollectionButtonLabel("Zurück");
             SetStatus("Deine Sammlung");

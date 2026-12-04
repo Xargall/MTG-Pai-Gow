@@ -45,6 +45,8 @@ namespace MtgPaiGow.Client
         private static readonly Color Magenta = new Color(0.95f, 0.3f, 0.85f);
 
         // The material for a card picture: holographic foil for rare/mythic, plain rounded corners otherwise.
+        public UiTheme Theme => theme;
+
         public Material FoilFor(Rarity rarity) => rarity == Rarity.Mythic ? theme.holoMythic : rarity == Rarity.Rare ? theme.holoRare : theme.cardPlain;
 
         public void Play(RectTransform card, Rarity rarity)
