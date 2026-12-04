@@ -18,6 +18,7 @@ namespace MtgPaiGow.Client
         private const float PerspectiveStrength = 2.2f; // higher = back packs shrink faster
         private const float LiftPerDepth = 170f;     // back packs sit higher, as if seen from slightly above
         private const float MaxTurnDegrees = 38f;    // side packs are turned towards the centre
+        private const float ReflectionRange = 2.2f;  // only packs closer than this to the front get a reflection (saves drawing)
         private const float VisibleRange = 3.3f;     // packs further away than this many places are hidden
         private const float PixelsPerPack = 320f;    // dragging this far moves the ring by one pack
         private static readonly Vector2 PackSize = new Vector2(560, 1000);
@@ -28,6 +29,11 @@ namespace MtgPaiGow.Client
         private string _setCode, _setName;
         private IReadOnlyList<Card> _featured;
         private readonly List<PackView> _packs = new List<PackView>();
+        private readonly List<PackView> _reflections = new List<PackView>(); // mirrored, dimmed copies on the "floor", one per pack
+        private RectTransform _floor;                                         // clips the reflections to a strip under the packs (RectMask2D)
+        private GradientGraphic _floorFade;                                   // hides the reflections more and more towards the bottom
+        private const float FloorTop = -300f;    // top of the strip: above the front pack's base, so the higher side packs can reflect too
+        private const float FloorHeight = 620f;
         private float _position;   // which pack is in front, as a fractional index; rotates smoothly
         private float _target;     // where _position is heading
         private bool _dragging;
@@ -42,11 +48,14 @@ namespace MtgPaiGow.Client
         public void Setup(string setCode, string setName, IReadOnlyList<Card> featured)
         {
             foreach (var pack in _packs) Destroy(pack.gameObject);
+            foreach (var reflection in _reflections) Destroy(reflection.gameObject);
             _packs.Clear();
+            _reflections.Clear();
             _canvas = GetComponentInParent<Canvas>();
             _setCode = setCode;
             _setName = setName;
             _featured = featured;
+            if (_floor == null) BuildFloor();
 
             for (int i = 0; i < featured.Count; i++)
             {
@@ -57,12 +66,13 @@ namespace MtgPaiGow.Client
                 rect.sizeDelta = PackSize;
 
                 _packs.Add(CreatePack(go, i, null));
+                _reflections.Add(CreateReflection(i));
             }
             if (_spotlight == null)
             {
                 _spotlight = Decor("Spotlight", new Vector2(1900, 2100), new Vector2(0, 90));
                 _shadow = Decor("Shadow", new Vector2(700, 150), new Vector2(0, -510));
-                _shadow.color = new Color(0f, 0f, 0f, 0.5f);
+                _shadow.color = new Color(0f, 0f, 0f, 0.35f);
                 _spotlight.transform.SetAsFirstSibling();
                 _shadow.transform.SetSiblingIndex(1);
             }
@@ -82,6 +92,50 @@ namespace MtgPaiGow.Client
             image.sprite = theme.softGlow;
             image.raycastTarget = false; // the carousel's own Image must receive the swipes
             return image;
+        }
+
+        // A mirror image of pack i: flipped upside down, dimmed and see-through. Shares the art of the real pack.
+        private PackView CreateReflection(int i)
+        {
+            var go = new GameObject("Reflection " + (i + 1), typeof(RectTransform), typeof(CanvasGroup));
+            go.layer = gameObject.layer;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(_floor, false);
+            rect.sizeDelta = PackSize;
+            go.GetComponent<CanvasGroup>().alpha = 0.3f;
+            var view = go.AddComponent<PackView>();
+            view.Setup(_setCode, _setName, _featured[i], _packs[i]);
+            float hue = i / (float)_featured.Count;
+            view.SetFoilColors(Color.HSVToRGB(hue, 0.55f, 0.55f), Color.HSVToRGB(hue, 0.75f, 0.22f));
+            view.AnimateShine = false;
+            view.SetDim(0.3f);
+            view.HideTexts();
+            go.SetActive(false);
+            return view;
+        }
+
+        // The floor: a strip right under the packs that clips the reflections, with a gradient on top of them that fades them
+        // out (from clear to the background colour). Both live in the strip, so nothing leaks below it.
+        private void BuildFloor()
+        {
+            var go = new GameObject("Floor", typeof(RectTransform), typeof(RectMask2D));
+            go.layer = gameObject.layer;
+            _floor = (RectTransform)go.transform;
+            _floor.SetParent(transform, false);
+            _floor.sizeDelta = new Vector2(1400, FloorHeight);
+            _floor.anchoredPosition = new Vector2(0, FloorTop - FloorHeight * 0.5f);
+
+            var fadeGo = new GameObject("Fade", typeof(RectTransform), typeof(GradientGraphic));
+            fadeGo.layer = gameObject.layer;
+            var fadeRect = (RectTransform)fadeGo.transform;
+            fadeRect.SetParent(_floor, false);
+            fadeRect.anchorMin = Vector2.zero;
+            fadeRect.anchorMax = Vector2.one;
+            fadeRect.offsetMin = fadeRect.offsetMax = Vector2.zero;
+            _floorFade = fadeGo.GetComponent<GradientGraphic>();
+            var floor = UiStyle.BackgroundBottom;
+            _floorFade.SetColors(new Color(floor.r, floor.g, floor.b, 0f), new Color(floor.r, floor.g, floor.b, 1f));
+            _floorFade.raycastTarget = false;
         }
 
         private Color FoilHue(int i) => Color.HSVToRGB(Mathf.Repeat(i, _packs.Count) / _packs.Count, 0.6f, 1f);
@@ -143,6 +197,20 @@ namespace MtgPaiGow.Client
                 pack.SetDim(Mathf.Clamp01((1f - depth) * 1.1f));
                 pack.AnimateShine = i == front;
                 order.Add((depth, i));
+
+                // The mirror image sits just under the pack's base: flipped, the same size and turn.
+                var mirror = _reflections[i];
+                bool reflect = Mathf.Abs(d) < ReflectionRange;
+                if (mirror.gameObject.activeSelf != reflect) mirror.gameObject.SetActive(reflect);
+                if (reflect)
+                {
+                    var mirrorRect = (RectTransform)mirror.transform;
+                    float halfHeight = PackSize.y * 0.5f * scale;
+                    mirrorRect.anchoredPosition = new Vector2(rect.anchoredPosition.x, rect.anchoredPosition.y - 2f * halfHeight - 10f * scale) - _floor.anchoredPosition; // the strip is the parent
+                    mirrorRect.localScale = new Vector3(scale, -scale, 1f);
+                    mirrorRect.localRotation = rect.localRotation;
+                    mirror.SetDim(Mathf.Clamp01(0.3f + (1f - depth) * 0.8f));
+                }
             }
 
             // The light takes the colour of the pack in front, and blends smoothly while the ring turns.
@@ -151,9 +219,15 @@ namespace MtgPaiGow.Client
             hue.a = 0.8f;
             _spotlight.color = hue;
 
-            // Draw order: smaller depth first, so the front pack is drawn on top of the others (the two decor images stay below).
+            // Draw order: the two decor images, then the floor strip (reflections, fade on top), then the packs.
+            // Smaller depth first, so the front pack is drawn on top of the others.
             order.Sort((a, b) => a.depth.CompareTo(b.depth));
-            for (int k = 0; k < order.Count; k++) _packs[order[k].index].transform.SetSiblingIndex(k + 2);
+            int slot = 0;
+            foreach (var entry in order) _reflections[entry.index].transform.SetSiblingIndex(slot++);
+            _floorFade.transform.SetAsLastSibling();
+            _floor.SetSiblingIndex(2);
+            slot = 3;
+            foreach (var entry in order) _packs[entry.index].transform.SetSiblingIndex(slot++);
         }
 
         public void OnBeginDrag(PointerEventData e) => _dragging = true;

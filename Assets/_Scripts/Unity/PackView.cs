@@ -18,7 +18,7 @@ namespace MtgPaiGow.Client
         private PackFoilGraphic _foil;
         private Image _dim, _gloss;
         private RawImage _art;
-        private Text _tagText, _titleText, _subtitleText;
+        private Text _tagText, _titleText, _subtitleText, _brandText;
         private Texture2D _artTexture;
         private bool _ownsArt = true; // false when the texture is shared with another PackView (that one frees it)
         private float _clock;
@@ -44,6 +44,13 @@ namespace MtgPaiGow.Client
             _gloss.transform.SetSiblingIndex(_dim.transform.GetSiblingIndex());
         }
 
+        // Reflections show only the picture and the foil, no lettering.
+        public void HideTexts()
+        {
+            if (!_built) Build();
+            _brandText.enabled = _tagText.enabled = _titleText.enabled = _subtitleText.enabled = false;
+        }
+
         public void SetFoilColors(Color top, Color bottom)
         {
             if (!_built) Build();
@@ -58,15 +65,26 @@ namespace MtgPaiGow.Client
             _tagText.text = setCode.ToUpperInvariant();
             _titleText.text = setName.ToUpperInvariant();
             _subtitleText.text = featured.Name.Split(new[] { " // " }, StringSplitOptions.None)[0]; // front side only
-            if (artSource != null && artSource._artTexture != null)
+            if (artSource != null)
             {
                 _ownsArt = false;
-                _artTexture = artSource._artTexture;
-                _art.texture = _artTexture;
-                _art.color = Color.white;
-                _art.uvRect = artSource._art.uvRect; // same crop, the window has the same proportions
+                _follow = artSource;
+                TakeArtFromSource();
             }
             else LoadArt(featured);
+        }
+
+        // The source may still be loading its art: copies wait for it (see Update) instead of loading the picture a second time.
+        private PackView _follow;
+
+        private void TakeArtFromSource()
+        {
+            if (_follow == null || _follow._artTexture == null) return;
+            _artTexture = _follow._artTexture;
+            _art.texture = _artTexture;
+            _art.color = Color.white;
+            _art.uvRect = _follow._art.uvRect; // same crop, the window has the same proportions
+            _follow = null;
         }
 
         // Where the highlight sits, in screen 0..1: the mouse or the finger; without either it drifts slowly, so the foil still shimmers.
@@ -101,6 +119,7 @@ namespace MtgPaiGow.Client
         private void Update()
         {
             UpdateLight();
+            if (_follow != null) TakeArtFromSource();
             if (_foil == null) return;
             if (!AnimateShine)
             {
@@ -174,7 +193,7 @@ namespace MtgPaiGow.Client
             // Slim header band under the top crimp (the tear line, 0.925, runs just above it): brand on the left, set tag on the right (like "A1" on Pokémon TCG Pocket packs).
             var header = Child("Header", transform, 0.012f, 0.845f, 0.988f, 0.925f);
             Tint(header, new Color(0f, 0f, 0f, 0.45f));
-            AddText(Child("Brand", header, 0.05f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAnchor.MiddleLeft);
+            _brandText = AddText(Child("Brand", header, 0.05f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAnchor.MiddleLeft);
             var tag = Child("Tag", header, 0.72f, 0.18f, 0.96f, 0.82f);
             Tint(tag, new Color(0f, 0f, 0f, 0.85f));
             _tagText = AddText(tag, font, "", 34, Color.white, TextAnchor.MiddleCenter);
