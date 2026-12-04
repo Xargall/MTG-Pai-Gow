@@ -6,19 +6,18 @@ using MtgPaiGow.Core;
 namespace MtgPaiGow.Client
 {
     // A booster pack on screen, built entirely from code (no image files), after the look of real packs:
-    // foil wrapper with crimped ends, a header band with the set tag, key art from a card of the set,
-    // the set name as outlined title, a ribbon with the featured card's name, and a "14 cards" footer.
+    // foil wrapper with crimped ends, a slim header band with the set tag, key art from a card of the set filling the body,
+    // the set name as outlined title and the featured card's name as a quiet line under it.
     // Everything is positioned with anchors, so the pack looks the same at any size.
     public class PackView : MonoBehaviour
     {
-        private static readonly Color Accent = new Color(0.80f, 0.22f, 0.72f);
         private static readonly Color TitleColor = new Color(1f, 0.95f, 0.78f);
         private static readonly Color OutlineColor = new Color(0.06f, 0.03f, 0.16f);
 
         private PackFoilGraphic _foil;
         private Image _dim;
         private RawImage _art;
-        private Text _tagText, _titleText, _ribbonText;
+        private Text _tagText, _titleText, _subtitleText;
         private Texture2D _artTexture;
         private bool _ownsArt = true; // false when the texture is shared with another PackView (that one frees it)
         private float _clock;
@@ -45,7 +44,7 @@ namespace MtgPaiGow.Client
 
             _tagText.text = setCode.ToUpperInvariant();
             _titleText.text = setName.ToUpperInvariant();
-            _ribbonText.text = featured.Name.Split(new[] { " // " }, StringSplitOptions.None)[0]; // front side only
+            _subtitleText.text = featured.Name.Split(new[] { " // " }, StringSplitOptions.None)[0]; // front side only
             if (artSource != null && artSource._artTexture != null)
             {
                 _ownsArt = false;
@@ -118,34 +117,32 @@ namespace MtgPaiGow.Client
             _foil = Child("Foil", transform, 0, 0, 1, 1).gameObject.AddComponent<PackFoilGraphic>();
             _foil.raycastTarget = false;
 
-            // Header band with the brand and the set tag (like "A1" on Pokémon TCG Pocket packs).
-            var header = Child("Header", transform, 0.07f, 0.80f, 0.93f, 0.915f);
-            Tint(header, new Color(0f, 0f, 0f, 0.38f));
-            AddText(Child("Brand", header, 0.04f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 44, Color.white, TextAnchor.MiddleLeft);
-            var tag = Child("Tag", header, 0.70f, 0.18f, 0.97f, 0.82f);
-            Tint(tag, new Color(0f, 0f, 0f, 0.85f));
-            _tagText = AddText(tag, font, "", 36, Color.white, TextAnchor.MiddleCenter);
-
-            // Thin light seam under the header, then the art window with a light frame.
-            Tint(Child("Seam", transform, 0.07f, 0.795f, 0.93f, 0.803f), new Color(1f, 1f, 1f, 0.6f));
-            var frame = Child("ArtFrame", transform, 0.05f, 0.215f, 0.95f, 0.795f);
-            Tint(frame, new Color(1f, 1f, 1f, 0.55f));
-            var artRect = Child("Art", frame, 0.012f, 0.008f, 0.988f, 0.992f);
+            // Key art fills the whole body of the pack, edge to edge between the two crimps (no frame, no box).
+            var artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);
             _art = artRect.gameObject.AddComponent<RawImage>();
             _art.color = new Color(0.05f, 0.05f, 0.12f); // placeholder until the art has loaded
             _art.raycastTarget = false;
 
-            // Title over the lower part of the art, ribbon with the featured card, footer.
-            _titleText = AddText(Child("Title", transform, 0.06f, 0.215f, 0.94f, 0.44f), font, "", 96, TitleColor, TextAnchor.MiddleCenter);
+            // The lower part of the art fades to dark so the title stays readable on any picture.
+            var fade = Child("Fade", transform, 0.012f, 0.07f, 0.988f, 0.5f).gameObject.AddComponent<GradientGraphic>();
+            fade.SetColors(new Color(0f, 0f, 0f, 0f), new Color(0.02f, 0.01f, 0.08f, 0.85f));
+            fade.raycastTarget = false;
+
+            // Slim header band under the top crimp (the tear line, 0.925, runs just above it): brand on the left, set tag on the right (like "A1" on Pokémon TCG Pocket packs).
+            var header = Child("Header", transform, 0.012f, 0.845f, 0.988f, 0.925f);
+            Tint(header, new Color(0f, 0f, 0f, 0.45f));
+            AddText(Child("Brand", header, 0.05f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAnchor.MiddleLeft);
+            var tag = Child("Tag", header, 0.72f, 0.18f, 0.96f, 0.82f);
+            Tint(tag, new Color(0f, 0f, 0f, 0.85f));
+            _tagText = AddText(tag, font, "", 34, Color.white, TextAnchor.MiddleCenter);
+            Tint(Child("Seam", transform, 0.012f, 0.841f, 0.988f, 0.847f), new Color(1f, 1f, 1f, 0.6f));
+
+            // Set name as the big title near the bottom, the featured card as a quiet line under it.
+            _titleText = AddText(Child("Title", transform, 0.06f, 0.13f, 0.94f, 0.33f), font, "", 96, TitleColor, TextAnchor.MiddleCenter);
             var outline = _titleText.gameObject.AddComponent<Outline>();
             outline.effectColor = OutlineColor;
             outline.effectDistance = new Vector2(4f, -4f);
-
-            var ribbon = Child("Ribbon", transform, 0.12f, 0.145f, 0.88f, 0.215f);
-            Tint(ribbon, Accent);
-            _ribbonText = AddText(ribbon, font, "", 38, Color.white, TextAnchor.MiddleCenter);
-
-            AddText(Child("Footer", transform, 0.2f, 0.078f, 0.8f, 0.135f), font, "14 KARTEN", 30, new Color(1f, 1f, 1f, 0.8f), TextAnchor.MiddleCenter);
+            _subtitleText = AddText(Child("Subtitle", transform, 0.1f, 0.085f, 0.9f, 0.135f), font, "", 32, new Color(1f, 0.95f, 0.78f, 0.85f), TextAnchor.MiddleCenter);
 
             // Drawn last, so it darkens everything on the pack.
             var dim = Child("Dim", transform, 0, 0, 1, 1);
