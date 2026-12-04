@@ -19,6 +19,7 @@ MonoBehaviour:
   borderDouble: {fileID: 21300000, guid: a58480ec17f312bad85335b5cae031fe, type: 3}
   softGlow: {fileID: 21300000, guid: 85c324f26b53e09a384fff68a4c8bb49, type: 3}
   ring: {fileID: 21300000, guid: 08601beb120b1275c8953c05dd126e80, type: 3}
+  cardPlain: {fileID: 2100000, guid: d0794e994da8b2827901f87c5ebd78a6, type: 2}
   holoRare: {fileID: 2100000, guid: 9c3c5710c9fe8fda292d57964cada02f, type: 2}
   holoMythic: {fileID: 2100000, guid: d29c80269ae316ddab42c4fb3d4c3e82, type: 2}
   lightRing: {fileID: 21300000, guid: 0b43457b0c6ccf06e9afc08486e75a93, type: 3}

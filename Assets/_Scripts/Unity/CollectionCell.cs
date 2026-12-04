@@ -18,17 +18,17 @@ namespace MtgPaiGow.Client
         // Raised when an owned card is tapped. A drag does not count as a tap, so scrolling never opens a card.
         public event Action<Card, int, Texture> Tapped;
 
-        public static CollectionCell Create(Transform parent, Card card, int count)
+        public static CollectionCell Create(Transform parent, Card card, int count, Material cardMaterial)
         {
             var go = new GameObject(card.Name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
             go.layer = parent.gameObject.layer;
             var cell = go.AddComponent<CollectionCell>();
-            cell.Build(go, card, count);
+            cell.Build(go, card, count, cardMaterial);
             return cell;
         }
 
-        private void Build(GameObject root, Card card, int count)
+        private void Build(GameObject root, Card card, int count, Material cardMaterial)
         {
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             bool owned = count > 0;
@@ -41,6 +41,7 @@ namespace MtgPaiGow.Client
 
             var image = Child("Image", transform, 0, 0, 1, 1).gameObject.AddComponent<RawImage>();
             image.raycastTarget = false;
+            image.material = cardMaterial;
             image.enabled = false; // an empty RawImage would draw a white rectangle
             _image = image;
 

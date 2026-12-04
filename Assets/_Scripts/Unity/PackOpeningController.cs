@@ -205,8 +205,8 @@ namespace MtgPaiGow.Client
                 SetStatus($"Karte {i + 1}/{views.Count}: tippen zum Aufdecken");
                 yield return WaitForTap();
                 SfxPlayer.Flip();
+                views[i].SetFoil(reveal.FoilFor(views[i].Card.Rarity)); // before the flip, so the face never shows square corners
                 yield return views[i].Flip();
-                views[i].SetFoil(reveal.FoilFor(views[i].Card.Rarity));
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
                 // Kept short for rare cards so the line fits on one row.

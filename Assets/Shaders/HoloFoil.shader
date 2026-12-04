@@ -10,6 +10,8 @@ Shader "MtgPaiGow/HoloFoil"
         _Color ("Tint", Color) = (1,1,1,1)
         _Strength ("Rainbow strength", Range(0, 2)) = 0.6
         _Glitter ("Glitter strength", Range(0, 2)) = 0.5
+        _Radius ("Corner radius (fraction of width)", Range(0, 0.5)) = 0.05
+        _Aspect ("Card width / height", Float) = 0.7167
 
         // standard UI properties, so masks (RectMask2D, Mask) keep working
         _StencilComp ("Stencil Comparison", Float) = 8
@@ -35,6 +37,7 @@ Shader "MtgPaiGow/HoloFoil"
             #pragma fragment frag
             #include "UnityCG.cginc"
             #include "UnityUI.cginc"
+            #include "CardRound.cginc"
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
 
             struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
@@ -43,7 +46,7 @@ Shader "MtgPaiGow/HoloFoil"
             sampler2D _MainTex;
             fixed4 _Color;
             float4 _ClipRect;
-            float _Strength, _Glitter;
+            float _Strength, _Glitter, _Radius, _Aspect;
 
             v2f vert (appdata v)
             {
@@ -84,6 +87,8 @@ Shader "MtgPaiGow/HoloFoil"
                 float dist = length(frac(uv * grid) - 0.5);
                 float dot_ = step(0.93, h) * twinkle * smoothstep(0.4, 0.0, dist);
                 c.rgb += dot_ * _Glitter;
+
+                c.a *= CardRoundAlpha(uv, _Radius, _Aspect);
 
                 #ifdef UNITY_UI_CLIP_RECT
                 c.a *= UnityGet2DClipping(i.world.xy, _ClipRect);

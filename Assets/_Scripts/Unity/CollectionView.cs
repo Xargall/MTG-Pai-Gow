@@ -30,9 +30,9 @@ namespace MtgPaiGow.Client
             foreach (var card in allCards)
             {
                 if (collection.CountOf(card.Id) == 0) continue;
-                CollectionCell.Create(_content, card, collection.CountOf(card.Id)).Tapped += ShowDetail;
+                CollectionCell.Create(_content, card, collection.CountOf(card.Id), _foilFor(Rarity.Common)).Tapped += ShowDetail;
             }
-            foreach (var card in allCards) if (collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0);
+            foreach (var card in allCards) if (collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0, null);
 
             _scroll.verticalNormalizedPosition = 1f; // back to the top
             _detail.SetActive(false);
@@ -43,7 +43,7 @@ namespace MtgPaiGow.Client
         private void ShowDetail(Card card, int count, Texture texture)
         {
             _detailImage.texture = texture;
-            _detailImage.material = _foilFor(card.Rarity); // holographic for rare and mythic, null (plain) otherwise
+            _detailImage.material = _foilFor(card.Rarity); // holographic for rare and mythic, rounded plain otherwise
             _detailLabel.text = count > 1 ? $"{card.Name}  (x{count})" : card.Name;
             _detail.SetActive(true);
             StartCoroutine(PopIn(_detailImage.rectTransform));
