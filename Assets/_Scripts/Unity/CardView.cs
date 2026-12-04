@@ -27,7 +27,8 @@ namespace MtgPaiGow.Client
         [SerializeField] private GameObject back;
         [SerializeField] private Image glow; // sits behind the card and is larger than it
 
-        private const float NewBadgeScale = 1.6f;   // for a card as big as in the reveal stack
+        private const float NewBadgeScale = 1.15f;  // for a card as big as in the reveal stack
+        private const float GridBadgeScale = 0.6f;
         private const float GridFramePx = 5f;
 
         private RectTransform _newBadge;
@@ -115,15 +116,14 @@ namespace MtgPaiGow.Client
         }
 
         // Puts a card that went through flip/dismiss into a neutral, face-up state (for the overview grid).
-        // cardScale: how much smaller the card is than in the reveal stack, so the badge shrinks with it.
         // In the grid every card gets a frame in its rarity colour (the Bg shows around the slightly inset picture).
-        public void ResetForGrid(float cardScale)
+        public void ResetForGrid()
         {
             var bg = transform.Find("Bg").GetComponent<Image>();
             bg.color = UiStyle.RarityColor(_card.Rarity);
             image.rectTransform.offsetMin = new Vector2(GridFramePx, GridFramePx);
             image.rectTransform.offsetMax = new Vector2(-GridFramePx, -GridFramePx);
-            if (_newBadge != null) Badge.Rescale(_newBadge, NewBadgeScale * cardScale);
+            if (_newBadge != null) Badge.Rescale(_newBadge, GridBadgeScale);
 
             StopGlow();
             transform.localScale = Vector3.one;

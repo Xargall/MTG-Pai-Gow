@@ -52,6 +52,6 @@ namespace MtgPaiGow.Client
             Create(parent, theme, "x" + count, new Color(0.05f, 0.05f, 0.09f, 0.9f), Color.white, true, true, scale);
 
         public static RectTransform New(Transform parent, UiTheme theme, float scale = 1f) =>
-            Create(parent, theme, "NEU", UiStyle.Accent, UiStyle.AccentText, false, false, scale);
+            Create(parent, theme, "NEU", UiStyle.Accent, UiStyle.AccentText, false, true, scale); // bottom left: top left would cover the card name
     }
 }

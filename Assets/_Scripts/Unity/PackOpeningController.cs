@@ -245,7 +245,7 @@ namespace MtgPaiGow.Client
             foreach (var view in views)
             {
                 view.transform.SetParent(cardGrid, false);
-                view.ResetForGrid(cardGrid.GetComponent<GridLayoutGroup>().cellSize.x / StackCardSize.x);
+                view.ResetForGrid();
             }
             cardStack.gameObject.SetActive(false);
             cardGrid.gameObject.SetActive(true);
