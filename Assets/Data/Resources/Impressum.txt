@@ -1,0 +1,15 @@
+IMPRESSUM
+
+Verantwortlich:
+[Vor- und Nachname]
+[Straße und Hausnummer]
+[PLZ und Ort]
+E-Mail: [E-Mail-Adresse]
+
+Dies ist ein privates, nicht kommerzielles Lernprojekt.
+
+MTG Pack Battler ist inoffiziell. Es steht in keiner Verbindung zu Wizards of the Coast und wird von dort weder unterstützt noch gebilligt. Magic: The Gathering ist eine Marke von Wizards of the Coast LLC.
+
+Kartendaten und Kartenbilder: Scryfall (scryfall.com).
+Schrift: Cinzel, SIL Open Font License 1.1.
+Grafiken: Kenney (CC0). Klänge: Kenney, artisticdude und rubberduck (CC0).

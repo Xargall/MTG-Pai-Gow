@@ -14,7 +14,7 @@ namespace MtgPaiGow.Client
 
         private Text _homeLabel, _collectionLabel;
         private Image _homeMark, _collectionMark;
-        private GameObject _bar, _home;
+        private GameObject _bar, _home, _legal;
         private Text _progress;
         private RectTransform _progressFill;
         private RectTransform _packHolder;
@@ -32,6 +32,7 @@ namespace MtgPaiGow.Client
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             menu.BuildHome(theme);
             menu.BuildBar(theme);
+            menu.BuildLegal(theme); // last: drawn above everything else
             return menu;
         }
 
@@ -104,6 +105,50 @@ namespace MtgPaiGow.Client
             label.text = "Packs öffnen";
             label.fontStyle = FontStyle.Bold;
             button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
+        }
+
+        // The legal notice: a small link at the bottom of Home and a full-screen overlay with the text
+        // from Resources/Impressum.txt (edit that file, no code needed).
+        private void BuildLegal(UiTheme theme)
+        {
+            var link = new GameObject("LegalLink", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            link.transform.SetParent(_home.transform, false);
+            var linkRect = (RectTransform)link.transform;
+            linkRect.anchorMin = linkRect.anchorMax = new Vector2(0.5f, 0.03f);
+            linkRect.sizeDelta = new Vector2(360, 80);
+            link.GetComponent<Image>().color = Color.clear; // only there to catch taps
+            var linkText = AddText("Label", linkRect, 34, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(360, 80));
+            linkText.text = "Impressum";
+
+            _legal = new GameObject("Legal", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            _legal.transform.SetParent(transform, false);
+            var rect = (RectTransform)_legal.transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            _legal.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.82f); // dims and blocks taps behind it
+
+            var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel));
+            panelGo.transform.SetParent(rect, false);
+            var panelRect = (RectTransform)panelGo.transform;
+            panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0.5f);
+            panelRect.sizeDelta = new Vector2(960, 1300);
+            var panel = panelGo.GetComponent<SmoothPanel>();
+            panel.material = theme.smoothPanel; panel.raycastTarget = false;
+            panel.Style(new Color(0.20f, 0.18f, 0.45f), new Color(0.12f, 0.11f, 0.30f), new Color(0.62f, 0.56f, 1f, 0.35f), 28f, 2f, 20f, 0.4f); // opaque: the text behind must not shine through
+
+            var body = AddText("Text", panelRect, 36, UiStyle.Text, new Vector2(0.5f, 0.55f), new Vector2(860, 1000));
+            body.alignment = TextAnchor.UpperLeft;
+            var file = Resources.Load<TextAsset>("Impressum");
+            body.text = file != null ? file.text : "Impressum fehlt (Assets/Resources/Impressum.txt).";
+
+            var close = AddButton("Close", panelRect, theme, new Vector2(460, 120), new Vector2(0.5f, 0f));
+            ((RectTransform)close.transform).anchoredPosition = new Vector2(0, 90);
+            var closeLabel = AddText("Label", (RectTransform)close.transform, 54, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(420, 100), theme.titleFont);
+            closeLabel.text = "Schließen";
+
+            link.GetComponent<Button>().onClick.AddListener(() => _legal.SetActive(true));
+            close.onClick.AddListener(() => _legal.SetActive(false));
+            _legal.SetActive(false);
         }
 
         private void BuildBar(UiTheme theme)
