@@ -179,6 +179,10 @@ namespace MtgPaiGow.Client
             _foil = Child("Foil", transform, 0, 0, 1, 1).gameObject.AddComponent<PackFoilGraphic>();
             _foil.raycastTarget = false;
 
+            // Embossed pattern in both crimps: the same rows of rings, drawn once at the top and once at the bottom.
+            AddCrimpPattern(0.943f, 0.99f);
+            AddCrimpPattern(0.01f, 0.057f);
+
             // Key art fills the whole body of the pack, edge to edge between the two crimps (no frame, no box).
             var artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);
             _art = artRect.gameObject.AddComponent<RawImage>();
@@ -211,6 +215,52 @@ namespace MtgPaiGow.Client
             _dim = dim.gameObject.AddComponent<Image>();
             _dim.color = Color.clear;
             _dim.raycastTarget = false;
+        }
+
+        // A band of the tiled ring pattern inside a crimp. One tile holds two rings, staggered, so the rows interlock.
+        // The tile count comes from fractions: a pack is always about 0.56 wide for its height, so the rings keep their shape at any size.
+        private void AddCrimpPattern(float yMin, float yMax)
+        {
+            var image = Child("CrimpPattern", transform, 0.02f, yMin, 0.98f, yMax).gameObject.AddComponent<RawImage>();
+            image.texture = CrimpTexture();
+            image.uvRect = new Rect(0f, 0f, 5.76f, 0.5f); // 12 rings across, one row high
+            image.raycastTarget = false;
+        }
+
+        private static Texture2D _crimpTexture;
+
+        // 2x2 cells, rings at (1/4, 1/4) and (3/4, 3/4). Light rim plus a dark copy shifted down-right: that reads as pressed into the foil.
+        private static Texture2D CrimpTexture()
+        {
+            if (_crimpTexture != null) return _crimpTexture;
+            const int size = 128;
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float light = RingCoverage(x, y), dark = RingCoverage(x - 2, y + 2);
+                byte shade = (byte)(light > 0.01f ? 255 : 0);
+                float alpha = Mathf.Max(0.5f * light, 0.4f * dark * (1f - light));
+                pixels[y * size + x] = new Color32(shade, shade, shade, (byte)(alpha * 255f));
+            }
+            _crimpTexture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear };
+            _crimpTexture.SetPixels32(pixels);
+            _crimpTexture.Apply();
+            return _crimpTexture;
+        }
+
+        // 1 inside a ring with a dot in the middle, soft at the edges; two of them per tile.
+        private static float RingCoverage(float x, float y)
+        {
+            float best = 0f;
+            foreach (var c in new[] { 32f, 96f })
+            {
+                float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c));
+                float ring = Mathf.Clamp01(1.5f - Mathf.Abs(d - 22f) / 2.2f + 0.5f); // ring about 4 px wide
+                float dot = Mathf.Clamp01(7.5f - d);
+                best = Mathf.Max(best, Mathf.Max(ring, dot));
+            }
+            return best;
         }
 
         // A child RectTransform placed by anchors (fractions of the parent), with no pixel offsets.
