@@ -106,8 +106,7 @@ namespace MtgPaiGow.Client
             go.GetComponent<CanvasGroup>().alpha = 0.3f;
             var view = go.AddComponent<PackView>();
             view.Setup(_setCode, _setName, _featured[i], _packs[i]);
-            float hue = i / (float)_featured.Count;
-            view.SetFoilColors(Color.HSVToRGB(hue, 0.55f, 0.55f), Color.HSVToRGB(hue, 0.75f, 0.22f));
+            ApplyFoilColors(view, i);
             view.AnimateShine = false;
             view.SetDim(0.3f);
             view.HideTexts();
@@ -139,15 +138,21 @@ namespace MtgPaiGow.Client
             _floorFade.raycastTarget = false;
         }
 
-        private Color FoilHue(int i) => Color.HSVToRGB(Mathf.Repeat(i, _packs.Count) / _packs.Count, 0.6f, 1f);
+        // Vivid foil like the Pocket packs: saturated and bright at the crimp, deeper further down. Starts at violet and goes round the wheel.
+        private void ApplyFoilColors(PackView view, int i)
+        {
+            float hue = Mathf.Repeat(0.75f + i / (float)_featured.Count, 1f);
+            view.SetFoilColors(Color.HSVToRGB(hue, 0.7f, 1f), Color.HSVToRGB(hue, 0.9f, 0.55f));
+        }
+
+        private Color FoilHue(int i) => Color.HSVToRGB(Mathf.Repeat(0.75f + Mathf.Repeat(i, _packs.Count) / _packs.Count, 1f), 0.6f, 1f); // same hue as the pack's foil
 
         // Fills a GameObject with the pack number i. Every pack gets its own foil colour: hues spread round the colour wheel.
         private PackView CreatePack(GameObject go, int i, PackView artSource)
         {
             var view = go.AddComponent<PackView>();
             view.Setup(_setCode, _setName, _featured[i], artSource);
-            float hue = i / (float)_featured.Count;
-            view.SetFoilColors(Color.HSVToRGB(hue, 0.55f, 0.55f), Color.HSVToRGB(hue, 0.75f, 0.22f));
+            ApplyFoilColors(view, i);
             view.SetGloss(theme.packGloss);
             return view;
         }
