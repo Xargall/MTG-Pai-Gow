@@ -15,7 +15,9 @@ namespace MtgPaiGow.Client
         private Text _homeLabel, _collectionLabel;
         private Image _homeMark, _collectionMark;
         private GameObject _bar, _home;
-        private Text _title, _progress;
+        private Text _progress;
+        private RectTransform _packHolder;
+        private bool _packSpawned;
 
         // Creates the menu under the canvas (as the last children, so it is drawn above the other screens' backgrounds
         // but below nothing important: the bar sits at the very bottom where no other screen draws).
@@ -41,9 +43,16 @@ namespace MtgPaiGow.Client
             Mark(_collectionLabel, _collectionMark, tab == 1);
         }
 
-        public void ShowHome(string setName, int owned, int total)
+        // spawn creates the pack picture inside the holder; it is made once and then stays.
+        public void ShowHome(int owned, int total, Func<Transform, PackView> spawn)
         {
-            _title.text = setName;
+            if (!_packSpawned)
+            {
+                _packSpawned = true;
+                var view = (RectTransform)spawn(_packHolder).transform;
+                view.anchorMin = Vector2.zero; view.anchorMax = Vector2.one;
+                view.offsetMin = view.offsetMax = Vector2.zero;
+            }
             _progress.text = $"{owned} von {total} Karten gesammelt";
             _home.SetActive(true);
         }
@@ -58,11 +67,19 @@ namespace MtgPaiGow.Client
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = new Vector2(0, BarHeight); rect.offsetMax = Vector2.zero;
 
-            _title = AddText("Title", rect, 84, UiStyle.Text, new Vector2(0.5f, 0.6f), new Vector2(980, 130));
-            _progress = AddText("Progress", rect, 44, UiStyle.TextDim, new Vector2(0.5f, 0.6f) , new Vector2(980, 80));
-            ((RectTransform)_progress.transform).anchoredPosition = new Vector2(0, -110);
+            // The pack itself is the hero of the screen, as in Pocket; tapping it opens the pack selection too.
+            var holder = new GameObject("Pack", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            holder.transform.SetParent(rect, false);
+            _packHolder = (RectTransform)holder.transform;
+            _packHolder.anchorMin = _packHolder.anchorMax = new Vector2(0.5f, 0.57f);
+            _packHolder.sizeDelta = new Vector2(504, 900);
+            holder.GetComponent<Image>().color = Color.clear;
+            holder.GetComponent<Button>().transition = Selectable.Transition.None;
+            holder.GetComponent<Button>().onClick.AddListener(() => OpenPacksPressed?.Invoke());
 
-            var button = AddButton("OpenPacks", rect, theme, UiStyle.Accent, new Vector2(700, 180), new Vector2(0.5f, 0.4f));
+            _progress = AddText("Progress", rect, 44, UiStyle.TextDim, new Vector2(0.5f, 0.27f), new Vector2(980, 80));
+
+            var button = AddButton("OpenPacks", rect, theme, UiStyle.Accent, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
             var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160));
             label.text = "Packs öffnen";
             button.onClick.AddListener(() => OpenPacksPressed?.Invoke());

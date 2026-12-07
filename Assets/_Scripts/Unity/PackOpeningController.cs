@@ -123,8 +123,8 @@ namespace MtgPaiGow.Client
             ClearGrid();
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
-            _menu.ShowHome(_setName, _collection.UniqueCount, _cards.Count);
-            SetStatus("Hauptmenü");
+            _menu.ShowHome(_collection.UniqueCount, _cards.Count, parent => carousel.SpawnCopy(0, parent));
+            SetStatus(_setName);
         }
 
         private void ShowCollection()
