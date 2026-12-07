@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -180,8 +181,8 @@ namespace MtgPaiGow.Client
             _foil.raycastTarget = false;
 
             // Embossed pattern in both crimps: the same rows of rings, drawn once at the top and once at the bottom.
-            AddCrimpPattern(0.943f, 0.99f);
-            AddCrimpPattern(0.01f, 0.057f);
+            AddCrimpPattern(0.943f, 0.99f, 11);
+            AddCrimpPattern(0.01f, 0.057f, 29);
 
             // Key art fills the whole body of the pack, edge to edge between the two crimps (no frame, no box).
             var artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);
@@ -217,50 +218,65 @@ namespace MtgPaiGow.Client
             _dim.raycastTarget = false;
         }
 
-        // A band of the tiled ring pattern inside a crimp. One tile holds two rings, staggered, so the rows interlock.
-        // The tile count comes from fractions: a pack is always about 0.56 wide for its height, so the rings keep their shape at any size.
-        private void AddCrimpPattern(float yMin, float yMax)
+        // A band of faint rings scattered over a crimp. Each band is one texture, not tiled, so the rings do not repeat in a grid.
+        // The texture has the proportions of the band (a pack is always about 0.56 wide for its height), so the rings stay round at any size.
+        private void AddCrimpPattern(float yMin, float yMax, int seed)
         {
             var image = Child("CrimpPattern", transform, 0.02f, yMin, 0.98f, yMax).gameObject.AddComponent<RawImage>();
-            image.texture = CrimpTexture();
-            image.uvRect = new Rect(0f, 0f, 5.76f, 0.5f); // 12 rings across, one row high
+            image.texture = CrimpTexture(seed);
             image.raycastTarget = false;
         }
 
-        private static Texture2D _crimpTexture;
+        private static readonly Dictionary<int, Texture2D> CrimpTextures = new Dictionary<int, Texture2D>();
 
-        // 2x2 cells, rings at (1/4, 1/4) and (3/4, 3/4). Light rim plus a dark copy shifted down-right: that reads as pressed into the foil.
-        private static Texture2D CrimpTexture()
+        // Rings of different size and strength at random places (the same seed always gives the same picture).
+        // Light rim plus a dark copy shifted down-right: that reads as pressed into the foil, but only just.
+        private static Texture2D CrimpTexture(int seed)
         {
-            if (_crimpTexture != null) return _crimpTexture;
-            const int size = 128;
-            var pixels = new Color32[size * size];
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
+            if (CrimpTextures.TryGetValue(seed, out var cached)) return cached;
+            const int width = 768, height = 67;
+            var random = new System.Random(seed);
+            var rings = new List<(float x, float y, float radius, float strength, bool dot)>();
+            for (int tries = 0; tries < 60 && rings.Count < 11; tries++)
             {
-                float light = RingCoverage(x, y), dark = RingCoverage(x - 2, y + 2);
-                byte shade = (byte)(light > 0.01f ? 255 : 0);
-                float alpha = Mathf.Max(0.5f * light, 0.4f * dark * (1f - light));
-                pixels[y * size + x] = new Color32(shade, shade, shade, (byte)(alpha * 255f));
+                float radius = 8f + (float)random.NextDouble() * 12f;
+                float x = radius + (float)random.NextDouble() * (width - 2f * radius);
+                float y = radius + 3f + (float)random.NextDouble() * (height - 2f * radius - 6f);
+                bool free = true;
+                foreach (var other in rings)
+                    if (Mathf.Abs(other.x - x) < 55f + radius) { free = false; break; } // keep them apart sideways, so none touch
+                if (free) rings.Add((x, y, radius, 0.35f + (float)random.NextDouble() * 0.65f, random.NextDouble() < 0.5));
             }
-            _crimpTexture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear };
-            _crimpTexture.SetPixels32(pixels);
-            _crimpTexture.Apply();
-            return _crimpTexture;
+
+            var pixels = new Color32[width * height];
+            for (int py = 0; py < height; py++)
+            for (int px = 0; px < width; px++)
+            {
+                float light = 0f, dark = 0f;
+                foreach (var ring in rings)
+                {
+                    light = Mathf.Max(light, ring.strength * RingCoverage(px - ring.x, py - ring.y, ring));
+                    dark = Mathf.Max(dark, ring.strength * RingCoverage(px - 2f - ring.x, py + 2f - ring.y, ring));
+                }
+                byte shade = (byte)(light > 0.02f ? 255 : 0);
+                float alpha = Mathf.Max(0.2f * light, 0.16f * dark * (1f - light));
+                pixels[py * width + px] = new Color32(shade, shade, shade, (byte)(alpha * 255f));
+            }
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            CrimpTextures[seed] = texture;
+            return texture;
         }
 
-        // 1 inside a ring with a dot in the middle, soft at the edges; two of them per tile.
-        private static float RingCoverage(float x, float y)
+        // 1 on a ring (with a dot in the middle for some), soft at the edges. dx, dy: distance from the ring's centre.
+        private static float RingCoverage(float dx, float dy, (float x, float y, float radius, float strength, bool dot) ring)
         {
-            float best = 0f;
-            foreach (var c in new[] { 32f, 96f })
-            {
-                float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c));
-                float ring = Mathf.Clamp01(1.5f - Mathf.Abs(d - 22f) / 2.2f + 0.5f); // ring about 4 px wide
-                float dot = Mathf.Clamp01(7.5f - d);
-                best = Mathf.Max(best, Mathf.Max(ring, dot));
-            }
-            return best;
+            float d = Mathf.Sqrt(dx * dx + dy * dy);
+            float line = Mathf.Max(2.5f, ring.radius * 0.2f);
+            float coverage = Mathf.Clamp01(2f - Mathf.Abs(d - ring.radius) / (line * 0.5f));
+            if (ring.dot) coverage = Mathf.Max(coverage, Mathf.Clamp01(ring.radius * 0.32f + 1f - d));
+            return coverage;
         }
 
         // A child RectTransform placed by anchors (fractions of the parent), with no pixel offsets.
