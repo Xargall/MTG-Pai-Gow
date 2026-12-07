@@ -202,10 +202,16 @@ namespace MtgPaiGow.Client
         // One coroutine runs the whole reveal as a simple script: wait for a tap, flip, wait, send away, repeat.
         private IEnumerator RevealRoutine(List<CardView> views, bool fromFront)
         {
+            // Opened from the front, every card of the pack lies face up; from the back they are all hidden until flipped.
+            foreach (var view in views)
+            {
+                view.SetFoil(reveal.FoilFor(view.Card.Rarity)); // before showing the face, so it never shows square corners
+                if (fromFront) view.ShowFace();
+            }
+
             for (int i = 0; i < views.Count; i++)
             {
-                views[i].SetFoil(reveal.FoilFor(views[i].Card.Rarity)); // before showing the face, so it never shows square corners
-                if (i == 0 && fromFront) views[i].ShowFace(); // front side up: the first card is there already
+                if (fromFront) views[i].BeginSpecial(); // its glow starts when it is the top card
                 else
                 {
                     SetStatus($"Karte {i + 1}/{views.Count}: tippen zum Aufdecken");

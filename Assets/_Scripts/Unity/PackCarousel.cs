@@ -48,10 +48,11 @@ namespace MtgPaiGow.Client
         // Packs can be turned over: a flipped pack shows its back from the front side of the ring (and its front from behind).
         private readonly List<bool> _flipped = new List<bool>();
         private int _flipIndex = -1;       // the pack that is turning right now, or -1
-        private float _flipClock;          // 0..1 over the turn; the faces swap at one half, when the pack is edge-on
-        private bool _flipSwapped;
-        private const float FlipSeconds = 0.4f;
-        private const float FlipDragMin = 150f; // a vertical swipe at least this long (canvas pixels) turns the pack over
+        private float _flipClock;          // 0..1 = how far it has turned (half = edge-on, where the faces swap)
+        private bool _flipHeld;            // the finger is still on it and drives the turn
+        private float _flipTarget;         // after letting go it settles at 0 (back to where it was) or 1 (turned over)
+        private const float FlipSeconds = 0.25f;  // the settling after letting go
+        private const float TurnDistance = 360f;   // a sideways swipe this long (canvas pixels) turns the pack all the way
 
         public bool IsFlipped(int i) => _flipped[i];
 
@@ -187,11 +188,14 @@ namespace MtgPaiGow.Client
         private void Update()
         {
             if (_packs.Count == 0) return;
-            if (_flipIndex >= 0)
+            if (_flipIndex >= 0 && !_flipHeld)
             {
-                _flipClock += Time.deltaTime / FlipSeconds;
-                if (_flipClock >= 0.5f && !_flipSwapped) { _flipSwapped = true; _flipped[_flipIndex] = !_flipped[_flipIndex]; }
-                if (_flipClock >= 1f) _flipIndex = -1;
+                _flipClock = Mathf.MoveTowards(_flipClock, _flipTarget, Time.deltaTime / FlipSeconds);
+                if (Mathf.Approximately(_flipClock, _flipTarget))
+                {
+                    if (_flipTarget > 0.5f) _flipped[_flipIndex] = !_flipped[_flipIndex]; // the new face stays when the turn is over
+                    _flipIndex = -1;
+                }
             }
             if (_dragging) _target = _position;
             else _position = Mathf.Lerp(_position, _target, 1f - Mathf.Exp(-12f * Time.deltaTime)); // eases out, frame-rate independent
@@ -221,7 +225,7 @@ namespace MtgPaiGow.Client
 
                 float depth = Mathf.Cos(angle);                   // 1 = in front, 0 = at the side of the ring, below 0 = on the far side
                 bool behind = depth < 0f;                         // on the far side the pack shows its back
-                bool showBack = behind != _flipped[i];
+                bool showBack = (behind != _flipped[i]) != (i == _flipIndex && _flipClock >= 0.5f); // past the edge-on point the other face shows
                 pack.ShowBack(showBack);
                 float turn = i == _flipIndex ? Mathf.Max(0.02f, Mathf.Abs(Mathf.Cos(_flipClock * Mathf.PI))) : 1f; // narrow while turning over
                 float scale = Mathf.Max(BackScale, 1f / (1f + PerspectiveStrength * (1f - depth))); // perspective: farther = smaller, but not tiny
@@ -271,35 +275,46 @@ namespace MtgPaiGow.Client
         }
 
         private Vector2 _dragTotal;
+        private bool _turning;   // this drag started on the front pack: it turns the pack instead of the ring
 
         public void OnBeginDrag(PointerEventData e)
         {
-            _dragging = true;
             _dragTotal = Vector2.zero;
+            _turning = false;
+            if (_packs.Count > 0 && _flipIndex < 0)
+            {
+                RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, e.pressPosition, e.pressEventCamera, out var local);
+                _turning = Mathf.Abs(local.x) < PackSize.x * 0.45f;
+            }
+            if (_turning)
+            {
+                _target = Mathf.Round(_position);
+                _flipIndex = SelectedIndex;
+                _flipClock = 0f;
+                _flipHeld = true;
+            }
+            else _dragging = true;
         }
 
         public void OnDrag(PointerEventData e)
         {
             float scaleFactor = _canvas != null ? _canvas.scaleFactor : 1f; // screen pixels -> canvas pixels
-            _position -= e.delta.x / scaleFactor / PixelsPerPack;
             _dragTotal += e.delta / scaleFactor;
+            if (_turning) _flipClock = Mathf.Clamp01(Mathf.Abs(_dragTotal.x) / TurnDistance); // the pack follows the finger
+            else _position -= e.delta.x / scaleFactor / PixelsPerPack;
         }
 
         public void OnEndDrag(PointerEventData e)
         {
+            if (_turning)
+            {
+                _flipHeld = false;
+                _flipTarget = _flipClock >= 0.5f ? 1f : 0f; // past the half it turns over, otherwise it falls back
+                _turning = false;
+                return;
+            }
             _dragging = false;
             _target = Mathf.Round(_position); // settle on the nearest pack
-            if (Mathf.Abs(_dragTotal.y) > FlipDragMin && Mathf.Abs(_dragTotal.y) > 2f * Mathf.Abs(_dragTotal.x)) Flip(); // a mostly vertical swipe
-        }
-
-        // Turns the front pack over.
-        private void Flip()
-        {
-            if (_flipIndex >= 0 || _packs.Count == 0) return;
-            _target = Mathf.Round(_position);
-            _flipIndex = SelectedIndex;
-            _flipClock = 0f;
-            _flipSwapped = false;
         }
 
         // A click (a press without dragging): the front pack is chosen, a side pack turns the ring one step.

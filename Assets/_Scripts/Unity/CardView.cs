@@ -101,10 +101,12 @@ namespace MtgPaiGow.Client
             if (special) yield return Pop();
         }
 
-        // Face up at once, without the turn: for a pack that was opened from its front.
-        public void ShowFace()
+        // Face up at once, without the turn: for the cards of a pack that was opened from its front.
+        public void ShowFace() => back.SetActive(false);
+
+        // The glow of rare cards, started when the card comes to the top (a flip does this by itself).
+        public void BeginSpecial()
         {
-            back.SetActive(false);
             if (_card != null && _card.Rarity >= Rarity.Rare) StartGlow();
         }
 
