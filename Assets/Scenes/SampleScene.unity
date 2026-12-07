@@ -1071,7 +1071,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1342770145}
   - component: {fileID: 1342770147}
-  - component: {fileID: 1342770146}
+  - component: {fileID: 1342770148}
   m_Layer: 0
   m_Name: StatusPanel
   m_TagString: Untagged
@@ -1098,36 +1098,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -120}
   m_SizeDelta: {x: -70, y: 130}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &1342770146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1342770144}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.17, g: 0.15, b: 0.4, a: 0.92}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e479db1ea71ed2f7a88950456a460d67, type: 3}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 0.4
 --- !u!222 &1342770147
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1136,6 +1106,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1342770144}
   m_CullTransparentMesh: 1
+--- !u!114 &1342770148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342770144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d56fe1043a328d59b2cd68f1fb6b550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MtgPaiGow.Client::MtgPaiGow.Client.SmoothPanel
+  m_Material: {fileID: 2100000, guid: 2f7e5f5ddebd874c3b1712668b72fd21, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  topColor: {r: 0.21, g: 0.19, b: 0.47, a: 0.94}
+  bottomColor: {r: 0.13, g: 0.12, b: 0.32, a: 0.94}
+  borderColor: {r: 0.62, g: 0.56, b: 1, a: 0.35}
+  radius: 28
+  borderWidth: 2
+  shadowBlur: 20
+  shadowStrength: 0.4
 --- !u!114 &1366631724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1928,7 +1925,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 19
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -2127,8 +2124,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1823285840}
   - component: {fileID: 1823285843}
-  - component: {fileID: 1823285842}
   - component: {fileID: 1823285841}
+  - component: {fileID: 1823285844}
   m_Layer: 5
   m_Name: OpenPackButton
   m_TagString: Untagged
@@ -2196,40 +2193,10 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 1823285842}
+  m_TargetGraphic: {fileID: 1823285844}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1823285842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1823285839}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.96, g: 0.76, b: 0.28, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6fcd67092493ed6f6accaaad0489945d, type: 3}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 0.25
 --- !u!222 &1823285843
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2238,6 +2205,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1823285839}
   m_CullTransparentMesh: 1
+--- !u!114 &1823285844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823285839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d56fe1043a328d59b2cd68f1fb6b550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MtgPaiGow.Client::MtgPaiGow.Client.SmoothPanel
+  m_Material: {fileID: 2100000, guid: 2f7e5f5ddebd874c3b1712668b72fd21, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  topColor: {r: 1, g: 0.85, b: 0.42, a: 1}
+  bottomColor: {r: 0.93, g: 0.66, b: 0.2, a: 1}
+  borderColor: {r: 1, g: 0.96, b: 0.75, a: 0.7}
+  radius: 36
+  borderWidth: 2
+  shadowBlur: 24
+  shadowStrength: 0.5
 --- !u!1 &1995023240
 GameObject:
   m_ObjectHideFlags: 0

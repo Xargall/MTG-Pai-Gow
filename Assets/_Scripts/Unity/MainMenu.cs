@@ -79,7 +79,7 @@ namespace MtgPaiGow.Client
 
             _progress = AddText("Progress", rect, 44, UiStyle.TextDim, new Vector2(0.5f, 0.27f), new Vector2(980, 80));
 
-            var button = AddButton("OpenPacks", rect, theme, UiStyle.Accent, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
+            var button = AddButton("OpenPacks", rect, theme, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
             var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160));
             label.text = "Packs öffnen";
             label.fontStyle = FontStyle.Bold;
@@ -148,18 +148,17 @@ namespace MtgPaiGow.Client
             return text;
         }
 
-        private static Button AddButton(string name, RectTransform parent, UiTheme theme, Color color, Vector2 size, Vector2 anchor)
+        // A gold smooth button; the SmoothPanel is its target graphic, so the hover and press tints work.
+        private static Button AddButton(string name, RectTransform parent, UiTheme theme, Vector2 size, Vector2 anchor)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel), typeof(Button));
             go.transform.SetParent(parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = rect.anchorMax = anchor;
             rect.sizeDelta = size;
-            var image = go.GetComponent<Image>();
-            image.sprite = theme.panelCut;
-            image.type = Image.Type.Sliced;
-            image.pixelsPerUnitMultiplier = UiStyle.FrameScale;
-            image.color = color;
+            var panel = go.GetComponent<SmoothPanel>();
+            panel.material = theme.smoothPanel;
+            panel.StyleGold();
             return go.GetComponent<Button>();
         }
     }

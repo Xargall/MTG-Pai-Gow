@@ -20,6 +20,7 @@ namespace MtgPaiGow.Client
         public Material packGloss; // foil crinkles and pointer highlight over the pack art
         public Material cardInner, badgePill; // cardInner: smaller corner radius for pictures inset in a frame; badgePill: round-ended label background
         public Material cardPlain, holoRare, holoMythic; // cardPlain: rounded corners only; holo*: // holographic foil shader materials for rare / mythic card pictures
+        public Material smoothPanel; // Data/SmoothPanel.mat: rounded gradient panels drawn by the SmoothPanel shader
         public Sprite lightRing;    // a ring of light that expands (reveal effects)
         public Sprite[] sparkles;   // little stars
     }

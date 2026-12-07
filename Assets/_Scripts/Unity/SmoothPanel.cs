@@ -25,6 +25,10 @@ namespace MtgPaiGow.Client
             SetVerticesDirty();
         }
 
+        // The two looks of the app: gold for buttons, dark glass for bands and panels.
+        public void StyleGold() => Style(new Color(1f, 0.85f, 0.42f), new Color(0.93f, 0.66f, 0.20f), new Color(1f, 0.96f, 0.75f, 0.7f), 36f, 2f, 24f, 0.5f);
+        public void StyleGlass() => Style(new Color(0.21f, 0.19f, 0.47f, 0.94f), new Color(0.13f, 0.12f, 0.32f, 0.94f), new Color(0.62f, 0.56f, 1f, 0.35f), 28f, 2f, 20f, 0.4f);
+
         // A Graphic's own colour (and the button's tint transitions) multiplies the gradient, so disabled buttons get dimmed.
         protected override void OnPopulateMesh(VertexHelper vh)
         {
