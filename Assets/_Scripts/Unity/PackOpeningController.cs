@@ -59,7 +59,7 @@ namespace MtgPaiGow.Client
         // so every failure must be caught here, or it would vanish silently.
         private async void Start()
         {
-            openPackButton.interactable = false;
+            openPackButton.gameObject.SetActive(false); // opening a pack is a tap on the pack itself; the button only comes back as "Neues Pack"
             collectionButton.interactable = false;
             collectionView.gameObject.SetActive(false);
             _store = new CollectionStore(Application.persistentDataPath);
@@ -80,7 +80,6 @@ namespace MtgPaiGow.Client
                 _cards = cards;
                 _setName = cards[0].SetName;
                 carousel.Setup(setCode, _setName, PickKeyArt(cards, random, PackChoices));
-                openPackButton.interactable = true;
                 collectionButton.interactable = true;
                 ShowCarousel();
             }
@@ -107,12 +106,8 @@ namespace MtgPaiGow.Client
             return pool.GetRange(0, Mathf.Min(count, pool.Count));
         }
 
-        // One button, two jobs: while the carousel is shown it opens the front pack, afterwards it brings the carousel back.
-        private void OnButtonClicked()
-        {
-            if (carousel.gameObject.activeSelf) OpenPack();
-            else ShowCarousel();
-        }
+        // Only visible after a pack was opened ("Neues Pack"): brings the carousel back.
+        private void OnButtonClicked() => ShowCarousel();
 
         private void OnPackChosen(int index) => OpenPack();
 
@@ -136,15 +131,13 @@ namespace MtgPaiGow.Client
         private void ShowCarousel()
         {
             collectionView.gameObject.SetActive(false);
-            openPackButton.gameObject.SetActive(true);
+            openPackButton.gameObject.SetActive(false);
             collectionButton.gameObject.SetActive(true);
-            openPackButton.interactable = true;
             SetCollectionButtonLabel("Sammlung");
             foreach (Transform child in cardGrid) Destroy(child.gameObject);
             cardGrid.gameObject.SetActive(false);
             carousel.gameObject.SetActive(true);
-            SetButtonLabel("Pack öffnen");
-            SetStatus("Wische und wähle ein Pack");
+            SetStatus("Tippe auf ein Pack zum Öffnen");
         }
 
         private void SetCollectionButtonLabel(string label) => collectionButton.GetComponentInChildren<Text>().text = label;
