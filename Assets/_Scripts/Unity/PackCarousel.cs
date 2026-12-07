@@ -13,13 +13,13 @@ namespace MtgPaiGow.Client
     // The ring is faked in 2D: each pack gets an angle, and sin/cos of that angle give sideways offset and depth.
     public class PackCarousel : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
     {
-        private const float AngleStep = 0.5f;        // radians between two neighbours (about 29 degrees)
-        private const float RadiusX = 640f;          // how far the ring is spread sideways (canvas pixels)
+        private const float AngleStep = 0.7f;        // radians between two neighbours (about 40 degrees)
+        private const float RadiusX = 800f;          // how far the ring is spread sideways (canvas pixels)
         private const float PerspectiveStrength = 2.2f; // higher = back packs shrink faster
         private const float LiftPerDepth = 170f;     // back packs sit higher, as if seen from slightly above
         private const float MaxTurnDegrees = 38f;    // side packs are turned towards the centre
-        private const float ReflectionRange = 2.2f;  // only packs closer than this to the front get a reflection (saves drawing)
-        private const float VisibleRange = 3.3f;     // packs further away than this many places are hidden
+        private const float ReflectionRange = 1.6f;  // only packs closer than this to the front get a reflection (saves drawing)
+        private const float VisibleRange = 2.2f;      // packs further away than this many places are hidden
         private const float PixelsPerPack = 320f;    // dragging this far moves the ring by one pack
         private static readonly Vector2 PackSize = new Vector2(560, 1000);
 
@@ -32,8 +32,9 @@ namespace MtgPaiGow.Client
         private readonly List<PackView> _reflections = new List<PackView>(); // mirrored, dimmed copies on the "floor", one per pack
         private RectTransform _floor;                                         // clips the reflections to a strip under the packs (RectMask2D)
         private GradientGraphic _floorFade;                                   // hides the reflections more and more towards the bottom
+        private const float FloatGap = 100f;     // air between a pack and its reflection, so the packs seem to hover
         private const float FloorTop = -300f;    // top of the strip: above the front pack's base, so the higher side packs can reflect too
-        private const float FloorHeight = 620f;
+        private const float FloorHeight = 800f;
         private float _position;   // which pack is in front, as a fractional index; rotates smoothly
         private float _target;     // where _position is heading
         private bool _dragging;
@@ -206,7 +207,7 @@ namespace MtgPaiGow.Client
                 {
                     var mirrorRect = (RectTransform)mirror.transform;
                     float halfHeight = PackSize.y * 0.5f * scale;
-                    mirrorRect.anchoredPosition = new Vector2(rect.anchoredPosition.x, rect.anchoredPosition.y - 2f * halfHeight - 10f * scale) - _floor.anchoredPosition; // the strip is the parent
+                    mirrorRect.anchoredPosition = new Vector2(rect.anchoredPosition.x, rect.anchoredPosition.y - 2f * halfHeight - FloatGap * scale) - _floor.anchoredPosition; // the strip is the parent
                     mirrorRect.localScale = new Vector3(scale, -scale, 1f);
                     mirrorRect.localRotation = rect.localRotation;
                     mirror.SetDim(Mathf.Clamp01(0.3f + (1f - depth) * 0.8f));
