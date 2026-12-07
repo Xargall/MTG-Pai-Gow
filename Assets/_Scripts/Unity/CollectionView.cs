@@ -129,7 +129,7 @@ namespace MtgPaiGow.Client
             // filter chips: round-ended pills (the BadgePill material is made for a 2:1 shape)
             var row = Stretch("Filters", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -170), new Vector2(0, -92));
             var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.spacing = 12f;
+            layout.spacing = 10f;
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = layout.childControlHeight = false;
             layout.childForceExpandWidth = layout.childForceExpandHeight = false;
@@ -138,11 +138,11 @@ namespace MtgPaiGow.Client
                 int index = i;
                 var chip = Stretch(FilterNames[i], row, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
                 chip.anchorMin = chip.anchorMax = new Vector2(0.5f, 0.5f);
-                chip.sizeDelta = new Vector2(150, 75);
+                chip.sizeDelta = new Vector2(160, 75);
                 _chipImages[i] = chip.gameObject.AddComponent<Image>();
                 _chipImages[i].material = _theme.badgePill;
                 chip.gameObject.AddComponent<Button>().onClick.AddListener(() => SetFilter(index));
-                var chipLabel = Stretch("Label", chip, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                var chipLabel = Stretch("Label", chip, Vector2.zero, Vector2.one, new Vector2(16, 0), new Vector2(-16, 0)); // room left and right of the text
                 _chipTexts[i] = chipLabel.gameObject.AddComponent<Text>();
                 _chipTexts[i].font = font;
                 _chipTexts[i].text = FilterNames[i];

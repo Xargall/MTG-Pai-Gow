@@ -16,6 +16,7 @@ namespace MtgPaiGow.Client
         private Image _homeMark, _collectionMark;
         private GameObject _bar, _home;
         private Text _progress;
+        private RectTransform _progressFill;
         private RectTransform _packHolder;
         private bool _packSpawned;
 
@@ -54,6 +55,7 @@ namespace MtgPaiGow.Client
                 view.offsetMin = view.offsetMax = Vector2.zero;
             }
             _progress.text = $"{owned} von {total} Karten gesammelt";
+            _progressFill.anchorMax = new Vector2(total == 0 ? 0f : (float)owned / total, 1f);
             _home.SetActive(true);
         }
 
@@ -77,7 +79,25 @@ namespace MtgPaiGow.Client
             holder.GetComponent<Button>().transition = Selectable.Transition.None;
             holder.GetComponent<Button>().onClick.AddListener(() => OpenPacksPressed?.Invoke());
 
-            _progress = AddText("Progress", rect, 44, UiStyle.TextDim, new Vector2(0.5f, 0.27f), new Vector2(980, 80));
+            _progress = AddText("Progress", rect, 44, UiStyle.Text, new Vector2(0.5f, 0.275f), new Vector2(980, 70));
+
+            // thin collection bar under the text: dark track, gold fill that grows to the right
+            var track = new GameObject("Track", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            track.transform.SetParent(rect, false);
+            var trackRect = (RectTransform)track.transform;
+            trackRect.anchorMin = trackRect.anchorMax = new Vector2(0.5f, 0.245f);
+            trackRect.sizeDelta = new Vector2(600, 16);
+            var trackImage = track.GetComponent<Image>();
+            trackImage.color = new Color(0f, 0f, 0f, 0.45f);
+            trackImage.raycastTarget = false;
+            var fill = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            fill.transform.SetParent(track.transform, false);
+            _progressFill = (RectTransform)fill.transform;
+            _progressFill.anchorMin = Vector2.zero; _progressFill.anchorMax = Vector2.one;
+            _progressFill.offsetMin = _progressFill.offsetMax = Vector2.zero;
+            var fillImage = fill.GetComponent<Image>();
+            fillImage.color = UiStyle.Accent;
+            fillImage.raycastTarget = false;
 
             var button = AddButton("OpenPacks", rect, theme, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
             var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160), theme.titleFont);
@@ -127,7 +147,7 @@ namespace MtgPaiGow.Client
         // Active tab: cream text and a gold line on top, like Pocket's highlighted icon.
         private static void Mark(Text label, Image mark, bool active)
         {
-            label.color = active ? UiStyle.Text : UiStyle.TextDim;
+            label.color = active ? UiStyle.Accent : UiStyle.TextDim;
             mark.color = active ? UiStyle.Accent : Color.clear;
         }
 
