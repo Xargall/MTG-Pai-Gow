@@ -1,0 +1,148 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace MtgPaiGow.Client
+{
+    // The main menu like in Pokémon TCG Pocket: a bottom bar with the tabs (Home, Sammlung) and the home screen
+    // with the big "Packs öffnen" button. Built in code, so the scene needs no extra objects.
+    public class MainMenu : MonoBehaviour
+    {
+        public const float BarHeight = 150f;
+
+        public event Action HomeSelected, CollectionSelected, OpenPacksPressed;
+
+        private Text _homeLabel, _collectionLabel;
+        private Image _homeMark, _collectionMark;
+        private GameObject _bar, _home;
+        private Text _title, _progress;
+
+        // Creates the menu under the canvas (as the last children, so it is drawn above the other screens' backgrounds
+        // but below nothing important: the bar sits at the very bottom where no other screen draws).
+        public static MainMenu Create(Transform canvas, UiTheme theme)
+        {
+            var root = new GameObject("MainMenu", typeof(RectTransform), typeof(MainMenu));
+            root.transform.SetParent(canvas, false);
+            var menu = root.GetComponent<MainMenu>();
+            var rect = (RectTransform)root.transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            menu.BuildHome(theme);
+            menu.BuildBar(theme);
+            return menu;
+        }
+
+        public void SetBarVisible(bool visible) => _bar.SetActive(visible);
+
+        // Highlights the tab; -1 = none (while a pack is selected or opened).
+        public void SetTab(int tab)
+        {
+            Mark(_homeLabel, _homeMark, tab == 0);
+            Mark(_collectionLabel, _collectionMark, tab == 1);
+        }
+
+        public void ShowHome(string setName, int owned, int total)
+        {
+            _title.text = setName;
+            _progress.text = $"{owned} von {total} Karten gesammelt";
+            _home.SetActive(true);
+        }
+
+        public void HideHome() => _home.SetActive(false);
+
+        private void BuildHome(UiTheme theme)
+        {
+            _home = new GameObject("Home", typeof(RectTransform));
+            _home.transform.SetParent(transform, false);
+            var rect = (RectTransform)_home.transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(0, BarHeight); rect.offsetMax = Vector2.zero;
+
+            _title = AddText("Title", rect, 84, UiStyle.Text, new Vector2(0.5f, 0.6f), new Vector2(980, 130));
+            _progress = AddText("Progress", rect, 44, UiStyle.TextDim, new Vector2(0.5f, 0.6f) , new Vector2(980, 80));
+            ((RectTransform)_progress.transform).anchoredPosition = new Vector2(0, -110);
+
+            var button = AddButton("OpenPacks", rect, theme, UiStyle.Accent, new Vector2(700, 180), new Vector2(0.5f, 0.4f));
+            var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160));
+            label.text = "Packs öffnen";
+            button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
+        }
+
+        private void BuildBar(UiTheme theme)
+        {
+            _bar = new GameObject("Bar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            _bar.transform.SetParent(transform, false);
+            var rect = (RectTransform)_bar.transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = new Vector2(1, 0);
+            rect.pivot = new Vector2(0.5f, 0);
+            rect.sizeDelta = new Vector2(0, BarHeight);
+            _bar.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.10f, 0.96f); // darker than the background
+
+            BuildTab(rect, "Home", 0, out _homeLabel, out _homeMark, () => HomeSelected?.Invoke());
+            BuildTab(rect, "Sammlung", 1, out _collectionLabel, out _collectionMark, () => CollectionSelected?.Invoke());
+            SetTab(0);
+        }
+
+        private void BuildTab(RectTransform bar, string text, int index, out Text label, out Image mark, Action onClick)
+        {
+            var go = new GameObject(text, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            go.transform.SetParent(bar, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = new Vector2(index * 0.5f, 0); rect.anchorMax = new Vector2(index * 0.5f + 0.5f, 1);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            go.GetComponent<Image>().color = Color.clear; // invisible, only there to catch taps
+            go.GetComponent<Button>().onClick.AddListener(() => onClick());
+
+            label = AddText("Label", rect, 52, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(480, 90));
+            label.text = text;
+
+            var markGo = new GameObject("Mark", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            markGo.transform.SetParent(rect, false);
+            var markRect = (RectTransform)markGo.transform;
+            markRect.anchorMin = new Vector2(0.25f, 1); markRect.anchorMax = new Vector2(0.75f, 1);
+            markRect.pivot = new Vector2(0.5f, 1);
+            markRect.sizeDelta = new Vector2(0, 8);
+            mark = markGo.GetComponent<Image>();
+            mark.raycastTarget = false;
+        }
+
+        // Active tab: cream text and a gold line on top, like Pocket's highlighted icon.
+        private static void Mark(Text label, Image mark, bool active)
+        {
+            label.color = active ? UiStyle.Text : UiStyle.TextDim;
+            mark.color = active ? UiStyle.Accent : Color.clear;
+        }
+
+        private static Text AddText(string name, RectTransform parent, int size, Color color, Vector2 anchor, Vector2 sizeDelta)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.sizeDelta = sizeDelta;
+            var text = go.GetComponent<Text>();
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.fontSize = size;
+            text.color = color;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.raycastTarget = false;
+            return text;
+        }
+
+        private static Button AddButton(string name, RectTransform parent, UiTheme theme, Color color, Vector2 size, Vector2 anchor)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.sizeDelta = size;
+            var image = go.GetComponent<Image>();
+            image.sprite = theme.panelCut;
+            image.type = Image.Type.Sliced;
+            image.pixelsPerUnitMultiplier = 1f / UiStyle.FrameScale;
+            image.color = color;
+            return go.GetComponent<Button>();
+        }
+    }
+}

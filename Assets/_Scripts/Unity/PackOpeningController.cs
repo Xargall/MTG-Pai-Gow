@@ -20,7 +20,6 @@ namespace MtgPaiGow.Client
         [SerializeField] private Button cardStack; // the tappable area the cards are stacked in
         [SerializeField] private PackCarousel carousel; // the rotating pack selection
         [SerializeField] private PackTearView tear;     // the chosen pack, torn open by a swipe
-        [SerializeField] private Button collectionButton;
         [SerializeField] private CollectionView collectionView;
         // shortcut: "new" is remembered for the last pack of this session only; persist it if it should survive a restart.
         private readonly HashSet<string> _newIds = new HashSet<string>();
@@ -38,11 +37,11 @@ namespace MtgPaiGow.Client
         private IReadOnlyList<Card> _cards;
         private string _setName;
         private bool _tapped;
+        private MainMenu _menu;
 
         private void OnEnable()
         {
             openPackButton.onClick.AddListener(OnButtonClicked);
-            collectionButton.onClick.AddListener(OnCollectionClicked);
             carousel.PackChosen += OnPackChosen;
             cardStack.onClick.AddListener(OnStackTapped);
         }
@@ -50,7 +49,6 @@ namespace MtgPaiGow.Client
         private void OnDisable()
         {
             openPackButton.onClick.RemoveListener(OnButtonClicked);
-            collectionButton.onClick.RemoveListener(OnCollectionClicked);
             carousel.PackChosen -= OnPackChosen;
             cardStack.onClick.RemoveListener(OnStackTapped);
         }
@@ -60,7 +58,9 @@ namespace MtgPaiGow.Client
         private async void Start()
         {
             openPackButton.gameObject.SetActive(false); // opening a pack is a tap on the pack itself; the button only comes back as "Neues Pack"
-            collectionButton.interactable = false;
+            var buttonRect = (RectTransform)openPackButton.transform; // sits above the bottom bar
+            buttonRect.sizeDelta = new Vector2(700, 140);
+            buttonRect.anchoredPosition = new Vector2(0, MainMenu.BarHeight + 80);
             collectionView.gameObject.SetActive(false);
             _store = new CollectionStore(Application.persistentDataPath);
             _collection = _store.Load();
@@ -80,8 +80,11 @@ namespace MtgPaiGow.Client
                 _cards = cards;
                 _setName = cards[0].SetName;
                 carousel.Setup(setCode, _setName, PickKeyArt(cards, random, PackChoices));
-                collectionButton.interactable = true;
-                ShowCarousel();
+                _menu = MainMenu.Create(statusText.canvas.transform, reveal.Theme);
+                _menu.HomeSelected += ShowHome;
+                _menu.CollectionSelected += ShowCollection;
+                _menu.OpenPacksPressed += ShowCarousel;
+                ShowHome();
             }
             catch (Exception e)
             {
@@ -111,20 +114,27 @@ namespace MtgPaiGow.Client
 
         private void OnPackChosen(int index) => OpenPack();
 
-        // The second button switches between the pack selection and the collection.
-        private void OnCollectionClicked()
+        // Home: the main menu with the big "Packs öffnen" button.
+        private void ShowHome()
         {
-            if (collectionView.gameObject.activeSelf)
-            {
-                ShowCarousel();
-                return;
-            }
-            foreach (Transform child in cardGrid) Destroy(child.gameObject);
-            cardGrid.gameObject.SetActive(false);
+            collectionView.gameObject.SetActive(false);
+            openPackButton.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
+            ClearGrid();
+            _menu.SetBarVisible(true);
+            _menu.SetTab(0);
+            _menu.ShowHome(_setName, _collection.UniqueCount, _cards.Count);
+            SetStatus("Hauptmenü");
+        }
+
+        private void ShowCollection()
+        {
+            ClearGrid();
+            carousel.gameObject.SetActive(false);
+            openPackButton.gameObject.SetActive(false);
+            _menu.HideHome();
+            _menu.SetTab(1);
             collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
-            openPackButton.gameObject.SetActive(false); // only "Zurück" is useful here
-            SetCollectionButtonLabel("Zurück");
             SetStatus("Deine Sammlung");
         }
 
@@ -132,15 +142,18 @@ namespace MtgPaiGow.Client
         {
             collectionView.gameObject.SetActive(false);
             openPackButton.gameObject.SetActive(false);
-            collectionButton.gameObject.SetActive(true);
-            SetCollectionButtonLabel("Sammlung");
-            foreach (Transform child in cardGrid) Destroy(child.gameObject);
-            cardGrid.gameObject.SetActive(false);
+            _menu.HideHome();
+            _menu.SetTab(0);
+            ClearGrid();
             carousel.gameObject.SetActive(true);
             SetStatus("Tippe auf ein Pack zum Öffnen");
         }
 
-        private void SetCollectionButtonLabel(string label) => collectionButton.GetComponentInChildren<Text>().text = label;
+        private void ClearGrid()
+        {
+            foreach (Transform child in cardGrid) Destroy(child.gameObject);
+            cardGrid.gameObject.SetActive(false);
+        }
 
         private void SetButtonLabel(string label) => openPackButton.GetComponentInChildren<Text>().text = label;
 
@@ -153,7 +166,7 @@ namespace MtgPaiGow.Client
             int chosen = carousel.SelectedIndex;
             bool fromFront = !carousel.IsFlipped(chosen); // opened from the front, the first card is face up at once
             openPackButton.gameObject.SetActive(false); // hidden while a pack is being opened: a greyed-out button only looks broken
-            collectionButton.gameObject.SetActive(false);
+            _menu.SetBarVisible(false);
             carousel.gameObject.SetActive(false);
             SetStatus("Wische über die obere Kante");
 
@@ -255,9 +268,8 @@ namespace MtgPaiGow.Client
             cardGrid.gameObject.SetActive(true);
             SetStatus($"Fertig: {views.Count} Karten");
             SetButtonLabel("Neues Pack");
-            collectionButton.gameObject.SetActive(true);
+            _menu.SetBarVisible(true);
             openPackButton.gameObject.SetActive(true);
-            collectionButton.interactable = true;
             openPackButton.interactable = true;
         }
 
