@@ -80,7 +80,7 @@ namespace MtgPaiGow.Client
             _progress = AddText("Progress", rect, 44, UiStyle.TextDim, new Vector2(0.5f, 0.27f), new Vector2(980, 80));
 
             var button = AddButton("OpenPacks", rect, theme, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
-            var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160));
+            var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160), theme.titleFont);
             label.text = "Packs öffnen";
             label.fontStyle = FontStyle.Bold;
             button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
@@ -96,12 +96,12 @@ namespace MtgPaiGow.Client
             rect.sizeDelta = new Vector2(0, BarHeight);
             _bar.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.10f, 0.96f); // darker than the background
 
-            BuildTab(rect, "Home", 0, out _homeLabel, out _homeMark, () => HomeSelected?.Invoke());
-            BuildTab(rect, "Sammlung", 1, out _collectionLabel, out _collectionMark, () => CollectionSelected?.Invoke());
+            BuildTab(rect, theme, "Home", 0, out _homeLabel, out _homeMark, () => HomeSelected?.Invoke());
+            BuildTab(rect, theme, "Sammlung", 1, out _collectionLabel, out _collectionMark, () => CollectionSelected?.Invoke());
             SetTab(0);
         }
 
-        private void BuildTab(RectTransform bar, string text, int index, out Text label, out Image mark, Action onClick)
+        private void BuildTab(RectTransform bar, UiTheme theme, string text, int index, out Text label, out Image mark, Action onClick)
         {
             var go = new GameObject(text, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             go.transform.SetParent(bar, false);
@@ -111,7 +111,7 @@ namespace MtgPaiGow.Client
             go.GetComponent<Image>().color = Color.clear; // invisible, only there to catch taps
             go.GetComponent<Button>().onClick.AddListener(() => onClick());
 
-            label = AddText("Label", rect, 52, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(480, 90));
+            label = AddText("Label", rect, 52, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(480, 90), theme.titleFont);
             label.text = text;
 
             var markGo = new GameObject("Mark", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -131,7 +131,7 @@ namespace MtgPaiGow.Client
             mark.color = active ? UiStyle.Accent : Color.clear;
         }
 
-        private static Text AddText(string name, RectTransform parent, int size, Color color, Vector2 anchor, Vector2 sizeDelta)
+        private static Text AddText(string name, RectTransform parent, int size, Color color, Vector2 anchor, Vector2 sizeDelta, Font font = null)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             go.transform.SetParent(parent, false);
@@ -139,7 +139,7 @@ namespace MtgPaiGow.Client
             rect.anchorMin = rect.anchorMax = anchor;
             rect.sizeDelta = sizeDelta;
             var text = go.GetComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = size;
             text.color = color;
             text.alignment = TextAnchor.MiddleCenter;

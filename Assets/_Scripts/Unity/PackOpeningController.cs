@@ -288,7 +288,7 @@ namespace MtgPaiGow.Client
             rect.anchoredPosition = new Vector2(0f, -292f);
             rect.sizeDelta = new Vector2(-120f, 44f);
             var text = go.GetComponent<Text>();
-            text.font = statusText.font;
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); // the hint is small text: plain font
             text.fontSize = 38;
             text.color = UiStyle.TextDim;
             text.alignment = TextAnchor.MiddleCenter;

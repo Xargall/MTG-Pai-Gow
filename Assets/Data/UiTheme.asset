@@ -17,6 +17,7 @@ MonoBehaviour:
   panelDouble: {fileID: 21300000, guid: 37f7ef3f76c5de4f0a57aa87de968b1e, type: 3}
   panelGlass: {fileID: 21300000, guid: e479db1ea71ed2f7a88950456a460d67, type: 3}
   borderDouble: {fileID: 21300000, guid: a58480ec17f312bad85335b5cae031fe, type: 3}
+  titleFont: {fileID: 12800000, guid: 3df2d9c8ddf7269c8b1704c83cef9359, type: 3}
   softGlow: {fileID: 21300000, guid: 85c324f26b53e09a384fff68a4c8bb49, type: 3}
   ring: {fileID: 21300000, guid: 08601beb120b1275c8953c05dd126e80, type: 3}
   packGloss: {fileID: 2100000, guid: 5437492a3b54ce39bb9fef64789f30c0, type: 2}

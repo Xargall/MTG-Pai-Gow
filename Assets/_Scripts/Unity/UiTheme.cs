@@ -14,6 +14,9 @@ namespace MtgPaiGow.Client
         public Sprite panelGlass;   // semi-transparent: banners
         public Sprite borderDouble;
 
+        [Header("Fonts")]
+        public Font titleFont;      // Cinzel (OFL): titles, buttons, tabs; small text stays in the plain default font
+
         [Header("Light and particles")]
         public Sprite softGlow;     // soft round blob
         public Sprite ring;         // faint rune circle
