@@ -45,6 +45,16 @@ namespace MtgPaiGow.Client
         // Raised when the player taps the front pack.
         public event Action<int> PackChosen;
 
+        // Packs can be turned over: a flipped pack shows its back from the front side of the ring (and its front from behind).
+        private readonly List<bool> _flipped = new List<bool>();
+        private int _flipIndex = -1;       // the pack that is turning right now, or -1
+        private float _flipClock;          // 0..1 over the turn; the faces swap at one half, when the pack is edge-on
+        private bool _flipSwapped;
+        private const float FlipSeconds = 0.4f;
+        private const float FlipDragMin = 150f; // a vertical swipe at least this long (canvas pixels) turns the pack over
+
+        public bool IsFlipped(int i) => _flipped[i];
+
         public int SelectedIndex => Mod(Mathf.RoundToInt(_position), _packs.Count);
 
         // featured: one card per pack, its art is the key art of that pack.
@@ -54,6 +64,8 @@ namespace MtgPaiGow.Client
             foreach (var reflection in _reflections) Destroy(reflection.gameObject);
             _packs.Clear();
             _reflections.Clear();
+            _flipped.Clear();
+            _flipIndex = -1;
             _canvas = GetComponentInParent<Canvas>();
             _setCode = setCode;
             _setName = setName;
@@ -69,6 +81,7 @@ namespace MtgPaiGow.Client
                 rect.sizeDelta = PackSize;
 
                 _packs.Add(CreatePack(go, i, null));
+                _flipped.Add(false);
                 _reflections.Add(CreateReflection(i));
             }
             if (_spotlight == null)
@@ -167,12 +180,19 @@ namespace MtgPaiGow.Client
             go.transform.SetParent(parent, false);
             var view = CreatePack(go, i, _packs[i]);
             view.AnimateShine = false; // two halves must not shine out of step
+            view.ShowBack(_flipped[i]);
             return view;
         }
 
         private void Update()
         {
             if (_packs.Count == 0) return;
+            if (_flipIndex >= 0)
+            {
+                _flipClock += Time.deltaTime / FlipSeconds;
+                if (_flipClock >= 0.5f && !_flipSwapped) { _flipSwapped = true; _flipped[_flipIndex] = !_flipped[_flipIndex]; }
+                if (_flipClock >= 1f) _flipIndex = -1;
+            }
             if (_dragging) _target = _position;
             else _position = Mathf.Lerp(_position, _target, 1f - Mathf.Exp(-12f * Time.deltaTime)); // eases out, frame-rate independent
             Layout();
@@ -201,14 +221,16 @@ namespace MtgPaiGow.Client
 
                 float depth = Mathf.Cos(angle);                   // 1 = in front, 0 = at the side of the ring, below 0 = on the far side
                 bool behind = depth < 0f;                         // on the far side the pack shows its back
-                pack.ShowBack(behind);
+                bool showBack = behind != _flipped[i];
+                pack.ShowBack(showBack);
+                float turn = i == _flipIndex ? Mathf.Max(0.02f, Mathf.Abs(Mathf.Cos(_flipClock * Mathf.PI))) : 1f; // narrow while turning over
                 float scale = Mathf.Max(BackScale, 1f / (1f + PerspectiveStrength * (1f - depth))); // perspective: farther = smaller, but not tiny
                 // the side packs sit higher than the front one; the ones behind come back down to the same height as the front, like in Pocket
                 float lift = behind ? Mathf.Lerp(LiftPerDepth, 0f, -depth) : (1f - depth) * LiftPerDepth;
 
                 var rect = (RectTransform)pack.transform;
                 rect.anchoredPosition = new Vector2(x, lift);
-                rect.localScale = new Vector3(scale, scale, 1f);
+                rect.localScale = new Vector3(scale * turn, scale, 1f);
                 rect.localRotation = Quaternion.Euler(0f, Mathf.Sin(angle) * MaxTurnDegrees, 0f);
 
                 pack.SetDim(Mathf.Min(Mathf.Clamp01((1f - depth) * 1.1f), 0.55f)); // never fully dark: the ones behind stay readable
@@ -224,7 +246,8 @@ namespace MtgPaiGow.Client
                     var mirrorRect = (RectTransform)mirror.transform;
                     float halfHeight = PackSize.y * 0.5f * scale;
                     mirrorRect.anchoredPosition = new Vector2(rect.anchoredPosition.x, rect.anchoredPosition.y - 2f * halfHeight - FloatGap * scale) - _floor.anchoredPosition; // the strip is the parent
-                    mirrorRect.localScale = new Vector3(scale, -scale, 1f);
+                    mirrorRect.localScale = new Vector3(scale * turn, -scale, 1f);
+                    mirror.ShowBack(showBack);
                     mirrorRect.localRotation = rect.localRotation;
                     mirror.SetDim(Mathf.Clamp01(0.3f + (1f - depth) * 0.8f));
                 }
@@ -247,18 +270,36 @@ namespace MtgPaiGow.Client
             foreach (var entry in order) _packs[entry.index].transform.SetSiblingIndex(slot++);
         }
 
-        public void OnBeginDrag(PointerEventData e) => _dragging = true;
+        private Vector2 _dragTotal;
+
+        public void OnBeginDrag(PointerEventData e)
+        {
+            _dragging = true;
+            _dragTotal = Vector2.zero;
+        }
 
         public void OnDrag(PointerEventData e)
         {
             float scaleFactor = _canvas != null ? _canvas.scaleFactor : 1f; // screen pixels -> canvas pixels
             _position -= e.delta.x / scaleFactor / PixelsPerPack;
+            _dragTotal += e.delta / scaleFactor;
         }
 
         public void OnEndDrag(PointerEventData e)
         {
             _dragging = false;
             _target = Mathf.Round(_position); // settle on the nearest pack
+            if (Mathf.Abs(_dragTotal.y) > FlipDragMin && Mathf.Abs(_dragTotal.y) > 2f * Mathf.Abs(_dragTotal.x)) Flip(); // a mostly vertical swipe
+        }
+
+        // Turns the front pack over.
+        private void Flip()
+        {
+            if (_flipIndex >= 0 || _packs.Count == 0) return;
+            _target = Mathf.Round(_position);
+            _flipIndex = SelectedIndex;
+            _flipClock = 0f;
+            _flipSwapped = false;
         }
 
         // A click (a press without dragging): the front pack is chosen, a side pack turns the ring one step.
@@ -267,6 +308,7 @@ namespace MtgPaiGow.Client
             if (_packs.Count == 0) return;
             RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, e.position, e.pressEventCamera, out var local);
 
+            if (_flipIndex >= 0) return; // not while it is turning
             if (Mathf.Abs(local.x) < PackSize.x * 0.45f) PackChosen?.Invoke(SelectedIndex);
             else _target = Mathf.Round(_position) + Mathf.Sign(local.x);
         }

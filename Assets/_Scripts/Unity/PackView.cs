@@ -25,6 +25,7 @@ namespace MtgPaiGow.Client
         private float _clock;
         private bool _built;
         private readonly List<GameObject> _frontOnly = new List<GameObject>(); // lettering and the fade: only on the front
+        private RectTransform _artRect;
         private GameObject _backStrip;                                         // light strip with the colour symbols: only on the back
         private bool _showsBack;
 
@@ -38,6 +39,7 @@ namespace MtgPaiGow.Client
             _showsBack = back;
             foreach (var go in _frontOnly) go.SetActive(!back);
             _backStrip.SetActive(back);
+            _artRect.anchorMax = new Vector2(0.988f, back ? 0.925f : 0.845f); // no header on the back: the picture goes up to the crimp
         }
 
         // 0 = normal, 1 = black: packs further back in the carousel are darkened to look farther away.
@@ -198,7 +200,7 @@ namespace MtgPaiGow.Client
             AddCrimpPattern(0.01f, 0.057f, 29);
 
             // Key art fills the whole body of the pack, edge to edge between the two crimps (no frame, no box).
-            var artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);
+            var artRect = _artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);
             _art = artRect.gameObject.AddComponent<RawImage>();
             _art.color = new Color(0.05f, 0.05f, 0.12f); // placeholder until the art has loaded
             _art.raycastTarget = false;

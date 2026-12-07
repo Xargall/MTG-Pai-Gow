@@ -101,6 +101,13 @@ namespace MtgPaiGow.Client
             if (special) yield return Pop();
         }
 
+        // Face up at once, without the turn: for a pack that was opened from its front.
+        public void ShowFace()
+        {
+            back.SetActive(false);
+            if (_card != null && _card.Rarity >= Rarity.Rare) StartGlow();
+        }
+
         public IEnumerator Dismiss()
         {
             StopGlow();

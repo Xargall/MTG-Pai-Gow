@@ -151,6 +151,7 @@ namespace MtgPaiGow.Client
         {
             var pack = _generator.Open();
             int chosen = carousel.SelectedIndex;
+            bool fromFront = !carousel.IsFlipped(chosen); // opened from the front, the first card is face up at once
             openPackButton.gameObject.SetActive(false); // hidden while a pack is being opened: a greyed-out button only looks broken
             collectionButton.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
@@ -170,10 +171,10 @@ namespace MtgPaiGow.Client
             try { _store.Save(_collection); }
             catch (Exception e) { Debug.LogException(e); }
 
-            ShowStack(pack);
+            ShowStack(pack, fromFront);
         }
 
-        private void ShowStack(Pack pack)
+        private void ShowStack(Pack pack, bool fromFront)
         {
             // Remove the previous pack first; each CardView frees its own texture in OnDestroy.
             foreach (Transform child in cardStack.transform) Destroy(child.gameObject);
@@ -195,19 +196,23 @@ namespace MtgPaiGow.Client
                 views.Insert(0, view); // keep pack order: views[0] is the top card
             }
 
-            StartCoroutine(RevealRoutine(views));
+            StartCoroutine(RevealRoutine(views, fromFront));
         }
 
         // One coroutine runs the whole reveal as a simple script: wait for a tap, flip, wait, send away, repeat.
-        private IEnumerator RevealRoutine(List<CardView> views)
+        private IEnumerator RevealRoutine(List<CardView> views, bool fromFront)
         {
             for (int i = 0; i < views.Count; i++)
             {
-                SetStatus($"Karte {i + 1}/{views.Count}: tippen zum Aufdecken");
-                yield return WaitForTap();
-                SfxPlayer.Flip();
-                views[i].SetFoil(reveal.FoilFor(views[i].Card.Rarity)); // before the flip, so the face never shows square corners
-                yield return views[i].Flip();
+                views[i].SetFoil(reveal.FoilFor(views[i].Card.Rarity)); // before showing the face, so it never shows square corners
+                if (i == 0 && fromFront) views[i].ShowFace(); // front side up: the first card is there already
+                else
+                {
+                    SetStatus($"Karte {i + 1}/{views.Count}: tippen zum Aufdecken");
+                    yield return WaitForTap();
+                    SfxPlayer.Flip();
+                    yield return views[i].Flip();
+                }
                 if (_packIsNew[i]) views[i].MarkNew(reveal.Theme);
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
