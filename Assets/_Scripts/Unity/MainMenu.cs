@@ -82,6 +82,7 @@ namespace MtgPaiGow.Client
             var button = AddButton("OpenPacks", rect, theme, UiStyle.Accent, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
             var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160));
             label.text = "Packs öffnen";
+            label.fontStyle = FontStyle.Bold;
             button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
         }
 
@@ -157,7 +158,7 @@ namespace MtgPaiGow.Client
             var image = go.GetComponent<Image>();
             image.sprite = theme.panelCut;
             image.type = Image.Type.Sliced;
-            image.pixelsPerUnitMultiplier = 1f / UiStyle.FrameScale;
+            image.pixelsPerUnitMultiplier = UiStyle.FrameScale;
             image.color = color;
             return go.GetComponent<Button>();
         }
