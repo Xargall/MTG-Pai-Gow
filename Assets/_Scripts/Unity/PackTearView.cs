@@ -17,8 +17,9 @@ namespace MtgPaiGow.Client
     {
         private const float TearY = 0.925f;                          // tear line, as a fraction of the pack height (below the crimp)
         private const float CompleteAt = 0.5f;                       // swiped this far = it tears the rest by itself
-        private const float EdgeHeight = 26f;                        // height of the ragged foil edge in pixels
+        private const float EdgeHeight = 34f;                        // height of the ragged foil edge in pixels
         private static readonly Vector2 PackSize = new Vector2(700, 1250);
+        private const float DimAlpha = 0.6f;                         // how dark the surroundings get while tearing
         private static readonly Color Silver = new Color(0.86f, 0.88f, 0.97f);
 
         [SerializeField] private UiTheme theme;
@@ -33,7 +34,8 @@ namespace MtgPaiGow.Client
 
         private RectTransform _root, _top, _body, _edgeTop, _edgeBody;
         private CanvasGroup _topGroup, _bodyGroup;
-        private Image _line, _flash, _tip, _spot;
+        private RectTransform _seam, _stripGlow; // soft bars of light along the tear, built from gradients
+        private Image _line, _flash, _tip, _spot, _dim;
         private readonly List<Spark> _sparks = new List<Spark>();
         private Canvas _canvas;
         private float _progress;           // 0 = closed, 1 = torn along the whole top edge
@@ -54,10 +56,12 @@ namespace MtgPaiGow.Client
                 float k = Mathf.SmoothStep(0f, 1f, t / 0.3f);
                 _root.localScale = Vector3.one * Mathf.Lerp(0.8f, 1f, k);
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * k);
+                _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * k);
                 yield return null;
             }
             _root.localScale = Vector3.one;
             _spot.color = WithAlpha(UiStyle.Glow, 0.55f);
+            _dim.color = new Color(0f, 0f, 0.05f, DimAlpha);
 
             // wait for the swipe: the progress falls back when the finger lets go too early
             while (!_finish)
@@ -90,6 +94,15 @@ namespace MtgPaiGow.Client
             _root.anchorMin = _root.anchorMax = new Vector2(0.5f, 0.5f);
             _root.sizeDelta = PackSize;
 
+            // the surroundings go dark while the pack is torn, so the seam of light stands out
+            var dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
+            dim.layer = gameObject.layer;
+            dim.transform.SetParent(_root, false);
+            ((RectTransform)dim.transform).sizeDelta = new Vector2(4000, 4000);
+            _dim = dim.GetComponent<Image>();
+            _dim.color = Color.clear;
+            _dim.raycastTarget = false;
+
             // light behind the pack, bigger than the pack itself
             _spot = Sprite("Spotlight", _root, theme.softGlow, new Vector2(1400, 1700), new Vector2(0.5f, 0.5f), Vector2.zero);
 
@@ -104,8 +117,13 @@ namespace MtgPaiGow.Client
             var line = new GameObject("TearLine", typeof(RectTransform), typeof(Image));
             line.transform.SetParent(_root, false);
             _line = line.GetComponent<Image>();
-            _line.color = new Color(1f, 0.95f, 0.7f);
+            _line.color = new Color(1f, 0.97f, 0.9f); // white-hot core
             _line.raycastTarget = false;
+            var pink = new Color(1f, 0.45f, 0.9f, 0.55f);
+            var clear = new Color(pink.r, pink.g, pink.b, 0f);
+            _seam = Bar("TearGlow", _root, pink, clear, true); // pink halo above and below the core
+            _seam.SetSiblingIndex(line.transform.GetSiblingIndex()); // behind the core
+            _stripGlow = Bar("StripGlow", _top, pink, clear, false); // under the strip: the light flies off with it
             _tip = Sprite("Tip", _root, theme.sparkles[3], new Vector2(200, 200), new Vector2(0f, TearY), Vector2.zero);
             _tip.color = new Color(1f, 0.95f, 0.75f, 0f);
 
@@ -150,6 +168,30 @@ namespace MtgPaiGow.Client
             return rect;
         }
 
+        // A soft bar of light: fades from colour at the middle to clear at both sides (symmetric), or from the bottom up (not symmetric).
+        private RectTransform Bar(string name, Transform parent, Color core, Color clear, bool symmetric)
+        {
+            var bar = new GameObject(name, typeof(RectTransform));
+            bar.layer = gameObject.layer;
+            var rect = (RectTransform)bar.transform;
+            rect.SetParent(parent, false);
+            for (int half = 0; half < (symmetric ? 2 : 1); half++)
+            {
+                var go = new GameObject("Half", typeof(RectTransform), typeof(GradientGraphic));
+                go.layer = gameObject.layer;
+                var r = (RectTransform)go.transform;
+                r.SetParent(rect, false);
+                r.anchorMin = new Vector2(0f, symmetric && half == 0 ? 0.5f : 0f);
+                r.anchorMax = new Vector2(1f, symmetric && half == 1 ? 0.5f : 1f);
+                r.offsetMin = r.offsetMax = Vector2.zero;
+                var g = go.GetComponent<GradientGraphic>();
+                g.raycastTarget = false;
+                // upper half: core at the bottom, clear at the top; lower half the other way round
+                if (symmetric && half == 1) g.SetColors(core, clear); else g.SetColors(clear, core);
+            }
+            return rect;
+        }
+
         private Image Sprite(string name, Transform parent, Sprite sprite, Vector2 size, Vector2 anchor, Vector2 position)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
@@ -171,9 +213,21 @@ namespace MtgPaiGow.Client
             var rect = _line.rectTransform;
             rect.anchorMin = new Vector2(0f, TearY);
             rect.anchorMax = new Vector2(_progress, TearY);
-            rect.offsetMin = new Vector2(0f, -3f);
-            rect.offsetMax = new Vector2(0f, 3f);
-            _line.enabled = _progress > 0.01f;
+            rect.offsetMin = new Vector2(0f, -4f);
+            rect.offsetMax = new Vector2(0f, 4f);
+            bool torn = _progress > 0.01f;
+            _line.enabled = torn;
+            _seam.gameObject.SetActive(torn);
+            _stripGlow.gameObject.SetActive(torn);
+
+            _seam.anchorMin = new Vector2(0f, TearY);
+            _seam.anchorMax = new Vector2(_progress, TearY);
+            _seam.offsetMin = new Vector2(0f, -45f);
+            _seam.offsetMax = new Vector2(0f, 45f);
+            _stripGlow.anchorMin = Vector2.zero;
+            _stripGlow.anchorMax = new Vector2(_progress, 0f);
+            _stripGlow.offsetMin = Vector2.zero;
+            _stripGlow.offsetMax = new Vector2(0f, 40f);
 
             // edge of the body: anchored to the top of its window, hanging down; edge of the strip: at its bottom, pointing up
             _edgeBody.anchorMin = new Vector2(0f, 1f);
@@ -199,6 +253,7 @@ namespace MtgPaiGow.Client
         {
             const float flyAway = 0.7f, total = 0.95f;
             _line.enabled = false;
+            _seam.gameObject.SetActive(false);
             _tip.color = Color.clear;
             SpawnSparks(36);
 
@@ -219,6 +274,7 @@ namespace MtgPaiGow.Client
                 _body.localScale = new Vector3(body, body, 1f);
                 _bodyGroup.alpha = 1f - Mathf.Clamp01((k - 0.35f) / 0.65f);
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * _bodyGroup.alpha);
+                _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * (1f - t / total)); // light comes back with the cards
 
                 UpdateSparks(Time.deltaTime);
                 yield return null;

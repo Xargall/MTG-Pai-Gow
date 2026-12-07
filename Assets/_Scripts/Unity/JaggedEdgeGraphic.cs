@@ -9,7 +9,7 @@ namespace MtgPaiGow.Client
     [RequireComponent(typeof(CanvasRenderer))]
     public class JaggedEdgeGraphic : MaskableGraphic
     {
-        private const float ToothWidth = 18f;
+        private const float ToothWidth = 11f;
 
         public bool pointsDown = true; // true: straight edge on top, teeth hang down
 
@@ -20,11 +20,11 @@ namespace MtgPaiGow.Client
             if (r.width <= 1f || r.height <= 1f) return;
 
             int teeth = Mathf.Max(1, Mathf.CeilToInt(r.width / ToothWidth));
-            Color bright = color, dark = color * new Color(0.65f, 0.68f, 0.8f, 1f); // the ragged side is a bit darker
+            Color bright = Color.Lerp(color, Color.white, 0.55f), dark = color * new Color(0.65f, 0.68f, 0.8f, 1f); // the ragged side is a bit darker
             for (int i = 0; i <= teeth; i++)
             {
                 float x = r.xMin + Mathf.Min(i * ToothWidth, r.width);
-                float depth = (0.35f + 0.65f * Hash(i)) * r.height;
+                float depth = (0.3f + 0.45f * Hash(i) + 0.25f * Hash(i / 3 + 101)) * r.height; // fine teeth plus a slower wobble
                 float yBase = pointsDown ? r.yMax : r.yMin;
                 float yEdge = pointsDown ? r.yMax - depth : r.yMin + depth;
                 vh.AddVert(new Vector3(x, yBase), bright, Vector2.zero);
