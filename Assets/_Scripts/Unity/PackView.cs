@@ -24,8 +24,21 @@ namespace MtgPaiGow.Client
         private bool _ownsArt = true; // false when the texture is shared with another PackView (that one frees it)
         private float _clock;
         private bool _built;
+        private readonly List<GameObject> _frontOnly = new List<GameObject>(); // lettering and the fade: only on the front
+        private GameObject _backStrip;                                         // light strip with the colour symbols: only on the back
+        private bool _showsBack;
 
         public bool AnimateShine = true;
+
+        // The back of the pack, as seen on the far side of the carousel: no lettering, a light strip with the colour symbols in the middle.
+        public void ShowBack(bool back)
+        {
+            if (!_built) Build();
+            if (_showsBack == back) return;
+            _showsBack = back;
+            foreach (var go in _frontOnly) go.SetActive(!back);
+            _backStrip.SetActive(back);
+        }
 
         // 0 = normal, 1 = black: packs further back in the carousel are darkened to look farther away.
         public void SetDim(float amount)
@@ -192,30 +205,91 @@ namespace MtgPaiGow.Client
 
             // The lower part of the art fades to dark so the title stays readable on any picture.
             var fade = Child("Fade", transform, 0.012f, 0.07f, 0.988f, 0.5f).gameObject.AddComponent<GradientGraphic>();
+            _frontOnly.Add(fade.gameObject);
             fade.SetColors(new Color(0f, 0f, 0f, 0f), new Color(0.02f, 0.01f, 0.08f, 0.85f));
             fade.raycastTarget = false;
 
             // Slim header band under the top crimp (the tear line, 0.925, runs just above it): brand on the left, set tag on the right (like "A1" on Pokémon TCG Pocket packs).
             var header = Child("Header", transform, 0.012f, 0.845f, 0.988f, 0.925f);
+            _frontOnly.Add(header.gameObject);
             Tint(header, new Color(0f, 0f, 0f, 0.45f));
             _brandText = AddText(Child("Brand", header, 0.05f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAnchor.MiddleLeft);
             var tag = Child("Tag", header, 0.72f, 0.18f, 0.96f, 0.82f);
             Tint(tag, new Color(0f, 0f, 0f, 0.85f));
             _tagText = AddText(tag, font, "", 34, Color.white, TextAnchor.MiddleCenter);
-            Tint(Child("Seam", transform, 0.012f, 0.841f, 0.988f, 0.847f), new Color(1f, 1f, 1f, 0.6f));
+            var seam = Child("Seam", transform, 0.012f, 0.841f, 0.988f, 0.847f);
+            Tint(seam, new Color(1f, 1f, 1f, 0.6f));
+            _frontOnly.Add(seam.gameObject);
 
             // Set name as the big title near the bottom, the featured card as a quiet line under it.
-            _titleText = AddText(Child("Title", transform, 0.06f, 0.13f, 0.94f, 0.33f), font, "", 96, TitleColor, TextAnchor.MiddleCenter);
+            var titleRect = Child("Title", transform, 0.06f, 0.13f, 0.94f, 0.33f);
+            _frontOnly.Add(titleRect.gameObject);
+            _titleText = AddText(titleRect, font, "", 96, TitleColor, TextAnchor.MiddleCenter);
             var outline = _titleText.gameObject.AddComponent<Outline>();
             outline.effectColor = OutlineColor;
             outline.effectDistance = new Vector2(4f, -4f);
-            _subtitleText = AddText(Child("Subtitle", transform, 0.1f, 0.085f, 0.9f, 0.135f), font, "", 32, new Color(1f, 0.95f, 0.78f, 0.85f), TextAnchor.MiddleCenter);
+            var subtitleRect = Child("Subtitle", transform, 0.1f, 0.085f, 0.9f, 0.135f);
+            _frontOnly.Add(subtitleRect.gameObject);
+            _subtitleText = AddText(subtitleRect, font, "", 32, new Color(1f, 0.95f, 0.78f, 0.85f), TextAnchor.MiddleCenter);
+
+            BuildBackStrip();
 
             // Drawn last, so it darkens everything on the pack.
             var dim = Child("Dim", transform, 0, 0, 1, 1);
             _dim = dim.gameObject.AddComponent<Image>();
             _dim.color = Color.clear;
             _dim.raycastTarget = false;
+        }
+
+        // The back: a pale strip down the middle with the five colours of magic, colourless and multicolour as round symbols.
+        private static readonly Color[] BackSymbols =
+        {
+            new Color(0.98f, 0.95f, 0.78f), new Color(0.25f, 0.55f, 0.95f), new Color(0.30f, 0.24f, 0.36f), new Color(0.90f, 0.30f, 0.20f),
+            new Color(0.20f, 0.65f, 0.35f), new Color(0.72f, 0.74f, 0.78f), new Color(0.95f, 0.75f, 0.25f)
+        };
+
+        private void BuildBackStrip()
+        {
+            var strip = Child("BackStrip", transform, 0.435f, 0.07f, 0.565f, 0.925f);
+            _backStrip = strip.gameObject;
+            var gradient = strip.gameObject.AddComponent<GradientGraphic>();
+            gradient.SetColors(new Color(0.97f, 0.97f, 1f, 0.96f), new Color(0.80f, 0.82f, 0.92f, 0.96f));
+            gradient.raycastTarget = false;
+            for (int i = 0; i < BackSymbols.Length; i++)
+            {
+                float centre = 0.92f - i * (0.84f / (BackSymbols.Length - 1)); // evenly from top to bottom of the strip
+                var dot = Child("Symbol", strip, 0.1f, centre - 0.0385f, 0.9f, centre + 0.0385f);
+                var image = dot.gameObject.AddComponent<Image>();
+                image.sprite = SymbolSprite();
+                image.color = BackSymbols[i];
+                image.raycastTarget = false;
+                image.preserveAspect = true;
+            }
+            _backStrip.SetActive(false);
+        }
+
+        private static Sprite _symbolSprite;
+
+        // A round button: dark rim, lighter middle, tinted per symbol through Image.color.
+        private static Sprite SymbolSprite()
+        {
+            if (_symbolSprite != null) return _symbolSprite;
+            const int size = 64;
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float d = Mathf.Sqrt((x - 31.5f) * (x - 31.5f) + (y - 31.5f) * (y - 31.5f)) / 31.5f;
+                float edge = Mathf.Clamp01((1f - d) * 20f);                       // soft outer edge
+                float shade = d > 0.82f ? 0.45f : Mathf.Lerp(1f, 0.8f, d / 0.82f); // dark rim, then a gentle fall-off to the middle
+                byte c = (byte)(shade * 255f);
+                pixels[y * size + x] = new Color32(c, c, c, (byte)(edge * 255f));
+            }
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            _symbolSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+            return _symbolSprite;
         }
 
         // A band of faint rings scattered over a crimp. Each band is one texture, not tiled, so the rings do not repeat in a grid.

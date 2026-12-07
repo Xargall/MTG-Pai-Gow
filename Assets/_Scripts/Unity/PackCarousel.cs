@@ -13,13 +13,15 @@ namespace MtgPaiGow.Client
     // The ring is faked in 2D: each pack gets an angle, and sin/cos of that angle give sideways offset and depth.
     public class PackCarousel : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
     {
-        private const float AngleStep = 0.7f;        // radians between two neighbours (about 40 degrees)
+        private const float AngleStep = 0.685f;       // radians between two neighbours (about 40 degrees)
         private const float RadiusX = 800f;          // how far the ring is spread sideways (canvas pixels)
         private const float PerspectiveStrength = 2.2f; // higher = back packs shrink faster
         private const float LiftPerDepth = 170f;     // back packs sit higher, as if seen from slightly above
         private const float MaxTurnDegrees = 38f;    // side packs are turned towards the centre
         private const float ReflectionRange = 1.6f;  // only packs closer than this to the front get a reflection (saves drawing)
-        private const float VisibleRange = 2.2f;      // packs further away than this many places are hidden
+        private const float VisibleRange = 4.6f;      // packs further away than this many places are hidden
+        private const float MaxX = 700f;            // packs further out than this (canvas pixels from the middle) are hidden
+        private const float BackScale = 0.26f;       // smallest size, for the packs on the far side
         private const float PixelsPerPack = 320f;    // dragging this far moves the ring by one pack
         private static readonly Vector2 PackSize = new Vector2(560, 1000);
 
@@ -187,20 +189,29 @@ namespace MtgPaiGow.Client
             {
                 float d = Mathf.Repeat(i - _position + n / 2f, n) - n / 2f; // shortest way round the ring
                 var pack = _packs[i];
-                bool visible = Mathf.Abs(d) < VisibleRange;
-                if (pack.gameObject.activeSelf != visible) pack.gameObject.SetActive(visible);
-                if (!visible) continue;
-
                 float angle = d * AngleStep;
-                float depth = Mathf.Cos(angle);                   // 1 = in front, 0 = at the side of the ring
-                float scale = 1f / (1f + PerspectiveStrength * (1f - depth)); // perspective: farther = smaller
+                float x = Mathf.Sin(angle) * RadiusX;
+                bool visible = Mathf.Abs(d) < VisibleRange && Mathf.Abs(x) < MaxX; // packs far out at the side are off screen anyway
+                if (pack.gameObject.activeSelf != visible) pack.gameObject.SetActive(visible);
+                if (!visible)
+                {
+                    if (_reflections[i].gameObject.activeSelf) _reflections[i].gameObject.SetActive(false); // no reflection of a hidden pack
+                    continue;
+                }
+
+                float depth = Mathf.Cos(angle);                   // 1 = in front, 0 = at the side of the ring, below 0 = on the far side
+                bool behind = depth < 0f;                         // on the far side the pack shows its back
+                pack.ShowBack(behind);
+                float scale = Mathf.Max(BackScale, 1f / (1f + PerspectiveStrength * (1f - depth))); // perspective: farther = smaller, but not tiny
+                // the side packs sit higher than the front one; the ones behind come back down to the same height as the front, like in Pocket
+                float lift = behind ? Mathf.Lerp(LiftPerDepth, 0f, -depth) : (1f - depth) * LiftPerDepth;
 
                 var rect = (RectTransform)pack.transform;
-                rect.anchoredPosition = new Vector2(Mathf.Sin(angle) * RadiusX, (1f - depth) * LiftPerDepth);
+                rect.anchoredPosition = new Vector2(x, lift);
                 rect.localScale = new Vector3(scale, scale, 1f);
                 rect.localRotation = Quaternion.Euler(0f, Mathf.Sin(angle) * MaxTurnDegrees, 0f);
 
-                pack.SetDim(Mathf.Clamp01((1f - depth) * 1.1f));
+                pack.SetDim(Mathf.Min(Mathf.Clamp01((1f - depth) * 1.1f), 0.55f)); // never fully dark: the ones behind stay readable
                 pack.AnimateShine = i == front;
                 order.Add((depth, i));
 
