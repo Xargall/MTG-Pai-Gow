@@ -38,6 +38,7 @@ namespace MtgPaiGow.Client
         private string _setName;
         private bool _tapped;
         private MainMenu _menu;
+        private Text _hint;
 
         private void OnEnable()
         {
@@ -135,7 +136,7 @@ namespace MtgPaiGow.Client
             _menu.HideHome();
             _menu.SetTab(1);
             collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
-            SetStatus("Deine Sammlung");
+            SetStatus("Sammlung");
         }
 
         private void ShowCarousel()
@@ -146,7 +147,7 @@ namespace MtgPaiGow.Client
             _menu.SetTab(0);
             ClearGrid();
             carousel.gameObject.SetActive(true);
-            SetStatus("Tippe auf ein Pack zum Öffnen");
+            SetStatus("Packs", "Tippe zum Öffnen, wische zum Drehen");
         }
 
         private void ClearGrid()
@@ -168,7 +169,7 @@ namespace MtgPaiGow.Client
             openPackButton.gameObject.SetActive(false); // hidden while a pack is being opened: a greyed-out button only looks broken
             _menu.SetBarVisible(false);
             carousel.gameObject.SetActive(false);
-            SetStatus("Wische über die obere Kante");
+            SetStatus("Pack öffnen", "Wische über die obere Kante");
 
             tear.gameObject.SetActive(true);
             yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent));
@@ -227,7 +228,7 @@ namespace MtgPaiGow.Client
                 if (fromFront) views[i].BeginSpecial(); // its glow starts when it is the top card
                 else
                 {
-                    SetStatus($"Karte {i + 1}/{views.Count}: tippen zum Aufdecken");
+                    SetStatus($"Karte {i + 1}/{views.Count}", "Tippen zum Aufdecken");
                     yield return WaitForTap();
                     SfxPlayer.Flip();
                     yield return views[i].Flip();
@@ -235,11 +236,8 @@ namespace MtgPaiGow.Client
                 if (_packIsNew[i]) views[i].MarkNew(reveal.Theme);
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
-                // Kept short for rare cards so the line fits on one row.
                 var rarity = views[i].Card.Rarity;
-                SetStatus(rarity >= Rarity.Rare
-                    ? $"Karte {i + 1}/{views.Count} ({rarity}!): tippen"
-                    : $"Karte {i + 1}/{views.Count}: tippen für die nächste");
+                SetStatus($"Karte {i + 1}/{views.Count}", rarity >= Rarity.Rare ? $"{rarity}! Tippen für die nächste" : "Tippen für die nächste");
                 yield return WaitForTap();
                 SfxPlayer.Away();
                 yield return views[i].Dismiss();
@@ -266,13 +264,36 @@ namespace MtgPaiGow.Client
             }
             cardStack.gameObject.SetActive(false);
             cardGrid.gameObject.SetActive(true);
-            SetStatus($"Fertig: {views.Count} Karten");
+            SetStatus("Dein Fund", $"{views.Count} Karten");
             SetButtonLabel("Neues Pack");
             _menu.SetBarVisible(true);
             openPackButton.gameObject.SetActive(true);
             openPackButton.interactable = true;
         }
 
-        private void SetStatus(string text) => statusText.text = text;
+        // The band shows the title of the screen; the small line under it says what to do.
+        private void SetStatus(string title, string hint = "")
+        {
+            statusText.text = title;
+            if (_hint == null) _hint = CreateHint();
+            _hint.text = hint;
+        }
+
+        private Text CreateHint()
+        {
+            var go = new GameObject("Hint", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            go.transform.SetParent(statusText.transform.parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = new Vector2(0f, 1f); rect.anchorMax = new Vector2(1f, 1f);
+            rect.anchoredPosition = new Vector2(0f, -292f);
+            rect.sizeDelta = new Vector2(-120f, 44f);
+            var text = go.GetComponent<Text>();
+            text.font = statusText.font;
+            text.fontSize = 38;
+            text.color = UiStyle.TextDim;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.raycastTarget = false;
+            return text;
+        }
     }
 }
