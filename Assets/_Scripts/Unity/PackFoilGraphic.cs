@@ -11,8 +11,10 @@ namespace MtgPaiGow.Client
     [RequireComponent(typeof(CanvasRenderer))] // without it a Graphic has nothing to draw with
     public class PackFoilGraphic : MaskableGraphic
     {
-        private const int Teeth = 24;             // zigzag teeth along one edge (2 vertices each)
-        private const int BodyRows = 14;          // vertical subdivisions of the smooth body
+        private const int Teeth = 44;             // zigzag teeth along one edge (2 vertices each)
+        private const int BodyRows = 14;
+        private const int CrimpRows = 6;          // vertical subdivisions of one crimp band (the shading profile runs across them)
+        private const float ShadowHeight = 0.012f; // how far below the seam its shadow starts, relative to the pack          // vertical subdivisions of the smooth body
         private const float CrimpHeight = 0.065f; // height of one crimp band, relative to the pack
         private const float ToothDepth = 0.007f;  // how far the teeth dip in, relative to the pack
 
@@ -47,18 +49,22 @@ namespace MtgPaiGow.Client
             float w = r.width, h = r.height;
             if (w <= 0f || h <= 0f) return;
 
-            float crimp = h * CrimpHeight, depth = h * ToothDepth;
+            float crimp = h * CrimpHeight, depth = h * ToothDepth, shadow = h * ShadowHeight;
             int cols = Teeth * 2;
-            int rowCount = BodyRows + 3; // top edge, crimp end, BodyRows more body rows, bottom edge
 
-            for (int row = 0; row < rowCount; row++)
+            // Rows from top to bottom: the top crimp (outer edge ... seam), the body (its first and last row carry
+            // the shadow of the seam), the bottom crimp (seam ... outer edge). t = 0 on the outer edge, 1 on the seam, -1 in the body.
+            var rows = new System.Collections.Generic.List<(float y, float t, bool shade)>();
+            for (int k = 0; k <= CrimpRows; k++) rows.Add((crimp * k / CrimpRows, k / (float)CrimpRows, false));
+            for (int j = 0; j <= BodyRows; j++)
+                rows.Add((Mathf.Lerp(crimp + shadow, h - crimp - shadow, j / (float)BodyRows), -1f, j == 0 || j == BodyRows));
+            for (int k = CrimpRows; k >= 0; k--) rows.Add((h - crimp * k / CrimpRows, k / (float)CrimpRows, false));
+
+            for (int row = 0; row < rows.Count; row++)
             {
-                bool topEdge = row == 0, bottomEdge = row == rowCount - 1;
-                float yFromTop = topEdge ? 0f
-                    : bottomEdge ? h
-                    : crimp + (h - 2f * crimp) * (row - 1) / BodyRows;
+                var (yFromTop, t, shade) = rows[row];
+                bool topEdge = row == 0, bottomEdge = row == rows.Count - 1;
                 float v = yFromTop / h;
-                bool inCrimp = row <= 1 || row >= rowCount - 2;
 
                 // slightly narrower at the sealed ends than in the middle: a pillow shape
                 float inset = w * 0.015f * (1f - Mathf.Sin(Mathf.PI * v));
@@ -73,11 +79,11 @@ namespace MtgPaiGow.Client
                         if (bottomEdge) y -= depth;
                     }
                     var position = new Vector3(r.xMin + inset + u * (w - 2f * inset), r.yMax - y);
-                    vh.AddVert(position, VertexColor(u, v, col, inCrimp), new Vector2(u, 1f - v));
+                    vh.AddVert(position, VertexColor(u, v, col, t, shade), new Vector2(u, 1f - v));
                 }
             }
 
-            for (int row = 0; row < rowCount - 1; row++)
+            for (int row = 0; row < rows.Count - 1; row++)
             {
                 for (int col = 0; col < cols; col++)
                 {
@@ -89,7 +95,7 @@ namespace MtgPaiGow.Client
             }
         }
 
-        private Color VertexColor(float u, float v, int col, bool inCrimp)
+        private Color VertexColor(float u, float v, int col, float crimpT, bool shade)
         {
             Color c = Color.Lerp(topColor, bottomColor, v);
 
@@ -97,14 +103,23 @@ namespace MtgPaiGow.Client
             float edge = Mathf.Min(u, 1f - u);
             c *= Mathf.Lerp(0.6f, 1f, Mathf.SmoothStep(0f, 1f, edge / 0.12f));
 
-            // crimp ridges: alternating dark and darker columns, so the heat seal looks corrugated
-            if (inCrimp) c *= col % 2 == 0 ? 0.65f : 0.42f;
+            float light = 0f;
+            if (crimpT >= 0f)
+            {
+                // ridges: the dark/light columns are strongest in the middle of the band and flatten out at both rims
+                float ridge = col % 2 == 0 ? 0f : 1f;
+                float contrast = Mathf.Sin(Mathf.PI * Mathf.Clamp01(crimpT)) * 0.6f + 0.25f;
+                c *= Mathf.Lerp(0.78f, 0.78f - contrast * 0.45f, ridge);
+                // bright rim on the outer edge and a bright seam line where the crimp meets the body: foil catching the light
+                light += 0.22f * Mathf.Clamp01(1f - crimpT / 0.25f) + 0.28f * Mathf.Clamp01((crimpT - 0.75f) / 0.25f);
+            }
+            else if (shade) c *= 0.55f; // the seam casts a soft shadow on the body below it
 
             // highlights: one fixed soft reflection and one moving stripe, both slanted
             float slant = u + 0.35f * v;
             float moving = Mathf.Pow(Mathf.Clamp01(1f - Mathf.Abs(slant - (_shine * 1.7f - 0.3f)) / 0.14f), 2f) * 0.45f;
             float fixedLight = Mathf.Pow(Mathf.Clamp01(1f - Mathf.Abs(slant - 0.28f) / 0.10f), 2f) * 0.12f;
-            float light = moving + fixedLight;
+            light += moving + fixedLight;
             c.r += light; c.g += light; c.b += light;
             c.a = 1f;
 
