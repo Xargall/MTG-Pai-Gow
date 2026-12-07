@@ -318,14 +318,35 @@ namespace MtgPaiGow.Client
         }
 
         // A click (a press without dragging): the front pack is chosen, a side pack turns the ring one step.
+        // At a low frame rate a quick swipe can start, move and end inside ONE frame: Unity then reports a click instead of a drag.
+        // A click that moved clearly is treated as the swipe it was, otherwise swiping over the pack would open it.
         public void OnPointerClick(PointerEventData e)
         {
-            if (_packs.Count == 0) return;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, e.position, e.pressEventCamera, out var local);
+            if (_packs.Count == 0 || e.dragging || _flipIndex >= 0) return; // a real drag was handled by the drag methods already
 
-            if (_flipIndex >= 0) return; // not while it is turning
+            float scaleFactor = _canvas != null ? _canvas.scaleFactor : 1f;
+            float moved = (e.position.x - e.pressPosition.x) / scaleFactor; // canvas pixels, sideways
+            if (Mathf.Abs(moved) > ClickSlop) { SwipeInOneFrame(e, moved); return; }
+
+            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, e.position, e.pressEventCamera, out var local);
             if (Mathf.Abs(local.x) < PackSize.x * 0.45f) PackChosen?.Invoke(SelectedIndex);
             else _target = Mathf.Round(_position) + Mathf.Sign(local.x);
+        }
+
+        private const float ClickSlop = 30f; // a click that moved further than this (canvas pixels) was a swipe
+
+        private void SwipeInOneFrame(PointerEventData e, float moved)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, e.pressPosition, e.pressEventCamera, out var start);
+            _target = Mathf.Round(_position);
+            if (Mathf.Abs(start.x) < PackSize.x * 0.45f)
+            {
+                _flipIndex = SelectedIndex; // started on the front pack: turn it over
+                _flipClock = 0f;
+                _flipHeld = false;
+                _flipTarget = 1f;
+            }
+            else _target -= Mathf.Sign(moved); // started beside it: move the ring one place
         }
 
         private static int Mod(int value, int n) => ((value % n) + n) % n;
