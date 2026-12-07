@@ -5,3 +5,4 @@ CC0 (public domain), by Kenney (www.kenney.nl). Credit is optional.
 - `Particles/`: selection from "Particle Pack" 1.1 (https://kenney.nl/assets/particle-pack)
 
 Only the sprites we use were copied; the original ZIPs are not part of the repo.
+- `Icons/`: `icon-home.png` from "Game Icons" (https://kenney.nl/assets/game-icons), `icon-cards.png` from "Board Game Icons" 1.1 (https://kenney.nl/assets/board-game-icons); white versions, CC0.

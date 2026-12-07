@@ -13,7 +13,7 @@ namespace MtgPaiGow.Client
         public event Action HomeSelected, CollectionSelected, OpenPacksPressed;
 
         private Text _homeLabel, _collectionLabel;
-        private Image _homeMark, _collectionMark;
+        private Image _homeMark, _collectionMark, _homeIcon, _collectionIcon;
         private GameObject _bar, _home, _legal;
         private Text _progress;
         private RectTransform _progressFill;
@@ -41,8 +41,8 @@ namespace MtgPaiGow.Client
         // Highlights the tab; -1 = none (while a pack is selected or opened).
         public void SetTab(int tab)
         {
-            Mark(_homeLabel, _homeMark, tab == 0);
-            Mark(_collectionLabel, _collectionMark, tab == 1);
+            Mark(_homeLabel, _homeMark, _homeIcon, tab == 0);
+            Mark(_collectionLabel, _collectionMark, _collectionIcon, tab == 1);
         }
 
         // spawn creates the pack picture inside the holder; it is made once and then stays.
@@ -161,12 +161,12 @@ namespace MtgPaiGow.Client
             rect.sizeDelta = new Vector2(0, BarHeight);
             _bar.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.10f, 0.96f); // darker than the background
 
-            BuildTab(rect, theme, "Home", 0, out _homeLabel, out _homeMark, () => HomeSelected?.Invoke());
-            BuildTab(rect, theme, "Sammlung", 1, out _collectionLabel, out _collectionMark, () => CollectionSelected?.Invoke());
+            BuildTab(rect, theme, "Home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
+            BuildTab(rect, theme, "Sammlung", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
             SetTab(0);
         }
 
-        private void BuildTab(RectTransform bar, UiTheme theme, string text, int index, out Text label, out Image mark, Action onClick)
+        private void BuildTab(RectTransform bar, UiTheme theme, string text, Sprite icon, int index, out Text label, out Image mark, out Image iconImage, Action onClick)
         {
             var go = new GameObject(text, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             go.transform.SetParent(bar, false);
@@ -176,8 +176,18 @@ namespace MtgPaiGow.Client
             go.GetComponent<Image>().color = Color.clear; // invisible, only there to catch taps
             go.GetComponent<Button>().onClick.AddListener(() => onClick());
 
-            label = AddText("Label", rect, 52, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(480, 90), theme.titleFont);
+            label = AddText("Label", rect, 38, UiStyle.TextDim, new Vector2(0.5f, 0.28f), new Vector2(480, 60), theme.titleFont);
             label.text = text;
+
+            var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            iconGo.transform.SetParent(rect, false);
+            var iconRect = (RectTransform)iconGo.transform;
+            iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.68f);
+            iconRect.sizeDelta = new Vector2(72, 72);
+            iconImage = iconGo.GetComponent<Image>();
+            iconImage.sprite = icon;
+            iconImage.preserveAspect = true;
+            iconImage.raycastTarget = false;
 
             var markGo = new GameObject("Mark", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             markGo.transform.SetParent(rect, false);
@@ -190,9 +200,9 @@ namespace MtgPaiGow.Client
         }
 
         // Active tab: cream text and a gold line on top, like Pocket's highlighted icon.
-        private static void Mark(Text label, Image mark, bool active)
+        private static void Mark(Text label, Image mark, Image icon, bool active)
         {
-            label.color = active ? UiStyle.Accent : UiStyle.TextDim;
+            label.color = icon.color = active ? UiStyle.Accent : UiStyle.TextDim;
             mark.color = active ? UiStyle.Accent : Color.clear;
         }
 
