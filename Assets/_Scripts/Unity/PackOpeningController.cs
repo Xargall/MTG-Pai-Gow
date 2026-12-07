@@ -58,9 +58,9 @@ namespace MtgPaiGow.Client
         private async void Start()
         {
             openPackButton.gameObject.SetActive(false); // opening a pack is a tap on the pack itself; the button only comes back as "Neues Pack"
-            var buttonRect = (RectTransform)openPackButton.transform; // sits above the bottom bar
+            var buttonRect = (RectTransform)openPackButton.transform; // pivot is at its bottom edge: sits just above the bottom bar, below the last card row
             buttonRect.sizeDelta = new Vector2(700, 140);
-            buttonRect.anchoredPosition = new Vector2(0, MainMenu.BarHeight + 80);
+            buttonRect.anchoredPosition = new Vector2(0, MainMenu.BarHeight + 32);
             collectionView.gameObject.SetActive(false);
             _store = new CollectionStore(Application.persistentDataPath);
             _collection = _store.Load();
