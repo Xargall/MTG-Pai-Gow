@@ -64,11 +64,7 @@ namespace MtgPaiGow.Client
             foreach (var card in _cards) StartCoroutine(card.FlipBack());
             yield return new WaitForSeconds(0.4f);
 
-            for (int n = 0; n < 6; n++) // random swaps of two places
-            {
-                int a = UnityEngine.Random.Range(0, _cards.Count), b = (a + UnityEngine.Random.Range(1, _cards.Count)) % _cards.Count;
-                yield return Swap((RectTransform)_cards[a].transform, (RectTransform)_cards[b].transform, 0.18f);
-            }
+            yield return Orbit();
         }
 
         // Waits until the player taps one of the (face-down) cards; the result is in Picked.
@@ -216,18 +212,47 @@ namespace MtgPaiGow.Client
             row.anchoredPosition = end;
         }
 
-        private static IEnumerator Swap(RectTransform a, RectTransform b, float seconds)
+        // One continuous movement, computed from the time every frame (no steps, so it stays smooth):
+        // the cards gather on a ring, circle with an eased start and stop, and settle into the row in a random order.
+        private IEnumerator Orbit()
         {
-            Vector2 pa = a.anchoredPosition, pb = b.anchoredPosition;
+            int n = _cards.Count;
+            var rects = new RectTransform[n];
+            var start = new Vector2[n];
+            var end = new Vector2[n];
+            Vector2 center = Vector2.zero;
+            for (int i = 0; i < n; i++)
+            {
+                rects[i] = (RectTransform)_cards[i].transform;
+                start[i] = rects[i].anchoredPosition;
+                center += start[i] / n;
+            }
+            var order = new List<int>();
+            for (int i = 0; i < n; i++) order.Add(i);
+            for (int i = n - 1; i > 0; i--) // Fisher-Yates: card i ends up where card order[i] was
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (order[i], order[j]) = (order[j], order[i]);
+            }
+            for (int i = 0; i < n; i++) end[i] = start[order[i]];
+
+            bool calm = GameSettings.ReduceMotion; // short and without circling
+            float seconds = calm ? 0.6f : 2.4f, turns = calm ? 0f : 2f, radius = 250f;
             for (float t = 0; t < seconds; t += Time.deltaTime)
             {
-                float k = Mathf.SmoothStep(0, 1, t / seconds);
-                a.anchoredPosition = Vector2.Lerp(pa, pb, k);
-                b.anchoredPosition = Vector2.Lerp(pb, pa, k);
+                float u = t / seconds;
+                float angle = Mathf.SmoothStep(0, 1, u) * turns * 2f * Mathf.PI;
+                float gather = Mathf.SmoothStep(0, 1, u / 0.2f);          // first 20 %: onto the ring
+                float settle = Mathf.SmoothStep(0, 1, (u - 0.8f) / 0.2f); // last 20 %: into the row
+                for (int i = 0; i < n; i++)
+                {
+                    float a = angle + i * 2f * Mathf.PI / n;
+                    var ring = center + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * radius;
+                    rects[i].anchoredPosition = Vector2.Lerp(Vector2.Lerp(start[i], ring, gather), end[i], settle);
+                }
                 yield return null;
             }
-            a.anchoredPosition = pb;
-            b.anchoredPosition = pa;
+            for (int i = 0; i < n; i++) rects[i].anchoredPosition = end[i];
         }
     }
 }
