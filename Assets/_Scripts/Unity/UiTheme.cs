@@ -15,7 +15,7 @@ namespace MtgPaiGow.Client
         public Sprite borderDouble;
 
         [Header("Icons (white, tinted in code)")]
-        public Sprite iconHome, iconCards;
+        public Sprite iconHome, iconCards, iconShuffle;
 
         [Header("Fonts")]
         public Font titleFont;      // Cinzel (OFL): titles, buttons, tabs; small text stays in the plain default font

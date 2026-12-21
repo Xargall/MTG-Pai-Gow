@@ -164,8 +164,7 @@ namespace MtgPaiGow.Client
 
             BuildTab(rect, theme, "Home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
             BuildTab(rect, theme, "Sammlung", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
-            // shortcut: the Wonder Pick tab reuses the cards icon until it gets its own (Kenney cards_shuffle is noted in the roadmap).
-            BuildTab(rect, theme, "Wunderwahl", theme.iconCards, 2, out _wonderLabel, out _wonderMark, out _wonderIcon, () => WonderSelected?.Invoke());
+            BuildTab(rect, theme, "Wunderwahl", theme.iconShuffle, 2, out _wonderLabel, out _wonderMark, out _wonderIcon, () => WonderSelected?.Invoke());
             SetTab(0);
         }
 
