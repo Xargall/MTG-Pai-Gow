@@ -112,13 +112,19 @@ namespace MtgPaiGow.Client
             _picked = null;
             foreach (var card in _cards)
             {
+                // The card art does not catch clicks (its images are not raycast targets), so the button gets an invisible hit area.
+                card.gameObject.AddComponent<Image>().color = Color.clear;
                 var button = card.gameObject.AddComponent<Button>();
                 button.transition = Selectable.Transition.None;
                 var captured = card;
                 button.onClick.AddListener(() => _picked = captured);
             }
             while (_picked == null) yield return null;
-            foreach (var card in _cards) Destroy(card.GetComponent<Button>());
+            foreach (var card in _cards)
+            {
+                Destroy(card.GetComponent<Button>());
+                Destroy(card.GetComponent<Image>()); // the invisible hit area
+            }
         }
 
         // The picked card grows to the middle of the screen while the other four fade out.
