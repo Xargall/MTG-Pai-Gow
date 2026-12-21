@@ -1,7 +1,7 @@
 # Story 004: Localisation (German and English)
 
 > **Epic**: MTG Pack Battler
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
@@ -92,7 +92,7 @@ Assets/Data/UiTheme.asset
 **Story Type**: Integration
 **Required evidence**: EditMode tests (`Assets/_Scripts/Tests`) plus the UI screenshots named in the criteria.
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode tests (LocalizerTests, 8) and screenshots in production/qa/evidence/story-004-localisation/
 
 ---
 
@@ -100,3 +100,18 @@ Assets/Data/UiTheme.asset
 
 - Depends on: None
 - Unlocks: story 001 (its new strings use the keys), story 002 (battle texts)
+
+## Completion Notes
+**Completed**: 2026-12-21
+**Criteria**: 8/8 passing (system-language start not observed; pack opening and reveal texts not looked at in either language)
+**Deviations**: None in scope. Advisory: pack opening and reveal screens unobserved.
+**Test Evidence**: `Assets/_Scripts/Tests/LocalizerTests.cs` (tests waived at qa.level minimal, written anyway); screenshots in `production/qa/evidence/story-004-localisation/`
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- German rarity chips: Gewöhnlich / Ungewöhnlich / Selten / Mythisch (`de.txt`) · kept 2026-12-21
+- English tab label "Wonder Pick" (`en.txt`) · kept 2026-12-21
+- PlayerPrefs key `language` (`Loc.cs`) · kept 2026-12-21
+- "PACK BATTLER" brand text untranslated (`PackView.cs`) · kept 2026-12-21
+- Broken `{0}` placeholder returns unformatted text; duplicate key keeps the last (`Localizer.cs`) · kept 2026-12-21
+- `LocalizedText` re-reads labels on language change (`LocalizedText.cs`) · kept 2026-12-21

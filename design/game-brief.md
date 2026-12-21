@@ -44,7 +44,7 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 - [ ] Release pacing: 1 pack per 6 h (only the unlimited dev build exists; INTENT UNKNOWN: pack timer and top bar are next)
 - [ ] Pai Gow battle vs Kai (open; low priority; scoring of lands/spells undecided)
 - [ ] Android APK build
-- [ ] German and English UI (localisation, key-based text layer)
+- [x] German and English UI (localisation, key-based text layer)
 
 ## Keep
 -

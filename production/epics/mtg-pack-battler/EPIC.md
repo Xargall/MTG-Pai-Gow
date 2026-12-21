@@ -11,7 +11,7 @@
 | 001 | Release pacing, top bar and UI foundation | Integration | Ready | N/A |
 | 002 | Pai Gow battle against Kai | Integration | Ready | N/A |
 | 003 | Android APK build | Integration | Ready | N/A |
-| 004 | Localisation (German and English) | Integration | Ready | N/A |
+| 004 | Localisation (German and English) | Integration | Complete | N/A |
 
 Build order: 004 before 001 (the new top-bar strings use the localisation keys), then 002, then 003.
 
