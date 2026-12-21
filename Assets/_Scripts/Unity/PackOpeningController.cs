@@ -30,6 +30,11 @@ namespace MtgPaiGow.Client
         private static readonly Vector2 StackCardSize = new Vector2(600, 836); // card ratio 63:88
 
         private const int PackChoices = 15; // packs shown in the carousel, like in Pokémon TCG Pocket
+        private const int WonderPicks = 4;  // rows on the Wonder Pick screen
+        private const string EnergyKey = "energy", EnergySinceKey = "energySince";
+
+        // Editor and development builds never run out of energy; only a release build counts it.
+        private static bool UnlimitedEnergy => Debug.isDebugBuild;
 
         private PackGenerator _generator;
         private Collection _collection;
@@ -39,6 +44,8 @@ namespace MtgPaiGow.Client
         private bool _tapped;
         private MainMenu _menu;
         private Text _hint;
+        private WonderPickView _wonder;
+        private Energy _energy;
 
         private void OnEnable()
         {
@@ -65,6 +72,7 @@ namespace MtgPaiGow.Client
             collectionView.gameObject.SetActive(false);
             _store = new CollectionStore(Application.persistentDataPath);
             _collection = _store.Load();
+            _energy = LoadEnergy();
             cardStack.gameObject.SetActive(false);
             cardGrid.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
@@ -81,9 +89,14 @@ namespace MtgPaiGow.Client
                 _cards = cards;
                 _setName = cards[0].SetName;
                 carousel.Setup(setCode, _setName, PickKeyArt(cards, random, PackChoices));
+                // created before the menu, so the bottom bar is drawn above it
+                _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
+                _wonder.transform.SetParent(statusText.canvas.transform, false);
+                _wonder.gameObject.SetActive(false);
                 _menu = MainMenu.Create(statusText.canvas.transform, reveal.Theme);
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
+                _menu.WonderSelected += ShowWonder;
                 _menu.OpenPacksPressed += ShowCarousel;
                 ShowHome();
             }
@@ -152,8 +165,81 @@ namespace MtgPaiGow.Client
 
         private void ClearGrid()
         {
+            if (_wonder != null) _wonder.gameObject.SetActive(false); // every other screen starts by clearing, so this hides Wonder Pick too
             foreach (Transform child in cardGrid) Destroy(child.gameObject);
             cardGrid.gameObject.SetActive(false);
+        }
+
+        // Wonder Pick: a few rows of 5 cards; pick a row (1 energy), the cards are shuffled face-down, pick one card.
+        private void ShowWonder()
+        {
+            collectionView.gameObject.SetActive(false);
+            openPackButton.gameObject.SetActive(false);
+            carousel.gameObject.SetActive(false);
+            ClearGrid();
+            _menu.HideHome();
+            _menu.SetBarVisible(true);
+            _menu.SetTab(2);
+
+            var picks = new List<Pack>();
+            for (int i = 0; i < WonderPicks; i++) picks.Add(_generator.OpenWonderPick());
+            bool canPick = UnlimitedEnergy || _energy.Current(DateTime.UtcNow) > 0;
+            _wonder.gameObject.SetActive(true);
+            _wonder.Show(picks, _collection, reveal.Theme, cardPrefab, reveal.FoilFor, canPick, row => StartCoroutine(WonderRoutine(row)));
+            SetStatus("Wunderwahl", (canPick ? "Wähle eine Reihe · " : "Keine Energie · ") + EnergyText());
+        }
+
+        private IEnumerator WonderRoutine(int row)
+        {
+            if (!UnlimitedEnergy)
+            {
+                if (!_energy.TrySpend(DateTime.UtcNow)) yield break;
+                SaveEnergy();
+            }
+            _menu.SetBarVisible(false); // no tab switch in the middle of a pick
+            SetStatus("Wunderwahl", "Die Karten werden gemischt");
+            yield return _wonder.ShuffleRoutine(row);
+
+            SetStatus("Wunderwahl", "Tippe eine Karte");
+            yield return _wonder.WaitForCard();
+            var view = _wonder.Picked;
+
+            // Yours from the moment you picked it, like with packs.
+            _collection.Add(new List<Card> { view.Card });
+            try { _store.Save(_collection); }
+            catch (Exception e) { Debug.LogException(e); }
+
+            SfxPlayer.Flip();
+            yield return view.Flip();
+            reveal.Play((RectTransform)view.transform, view.Card.Rarity);
+            SetStatus("Du erhältst", view.Card.Name);
+            yield return _wonder.WaitForTap();
+            ShowWonder();
+        }
+
+        private string EnergyText()
+        {
+            if (UnlimitedEnergy) return "Energie unbegrenzt (Dev)";
+            var now = DateTime.UtcNow;
+            int current = _energy.Current(now);
+            if (current >= Energy.Max) return $"Energie {current}/{Energy.Max}";
+            var wait = _energy.UntilNext(now);
+            return $"Energie {current}/{Energy.Max}, nächste in {(int)wait.TotalHours}:{wait.Minutes:00} h";
+        }
+
+        private static Energy LoadEnergy()
+        {
+            var now = DateTime.UtcNow;
+            if (!PlayerPrefs.HasKey(EnergyKey)) return new Energy(Energy.Max, now);
+            long ticks = long.TryParse(PlayerPrefs.GetString(EnergySinceKey), out var parsed) ? parsed : now.Ticks;
+            return new Energy(PlayerPrefs.GetInt(EnergyKey), new DateTime(ticks, DateTimeKind.Utc));
+        }
+
+        private void SaveEnergy()
+        {
+            PlayerPrefs.SetInt(EnergyKey, _energy.StoredRaw);
+            PlayerPrefs.SetString(EnergySinceKey, _energy.Since.Ticks.ToString());
+            PlayerPrefs.Save();
         }
 
         private void SetButtonLabel(string label) => openPackButton.GetComponentInChildren<Text>().text = label;

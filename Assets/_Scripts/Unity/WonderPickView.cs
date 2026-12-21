@@ -1,0 +1,206 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using MtgPaiGow.Core;
+
+namespace MtgPaiGow.Client
+{
+    // The Wonder Pick screen: one row per pick with its 5 cards face up (NEU badge on the ones you do not own yet).
+    // Tapping a row turns its cards over, shuffles them, and you tap one. The controller handles energy and the collection.
+    public class WonderPickView : MonoBehaviour
+    {
+        private const float RowHeight = 330f, RowGap = 16f, CardW = 190f, CardH = 265f, CardGap = 10f;
+        private const float NewBadgeScale = 0.55f;
+
+        private readonly List<GameObject> _rows = new List<GameObject>();
+        private readonly List<CardView> _cards = new List<CardView>(); // the cards of the tapped row
+        private RectTransform _list;
+        private Button _tapCatcher;
+        private CardView _picked;
+        private bool _tapped;
+
+        public CardView Picked => _picked;
+
+        // Builds one row per pick. canPick = false (no energy) shows the rows but ignores taps.
+        public void Show(IReadOnlyList<Pack> picks, Collection collection, UiTheme theme, CardView prefab, Func<Rarity, Material> foilFor, bool canPick, Action<int> onRowTapped)
+        {
+            EnsureBuilt();
+            foreach (var row in _rows) Destroy(row);
+            _rows.Clear();
+            _tapCatcher.gameObject.SetActive(false);
+
+            var newCounts = new int[picks.Count];
+            int best = 0;
+            for (int i = 0; i < picks.Count; i++)
+            {
+                foreach (var card in picks[i].Cards) if (collection.CountOf(card.Id) == 0) newCounts[i]++;
+                best = Mathf.Max(best, newCounts[i]);
+            }
+            for (int i = 0; i < picks.Count; i++)
+                _rows.Add(BuildRow(i, picks[i], newCounts[i], newCounts[i] == best && best > 0, collection, theme, prefab, foilFor, canPick, onRowTapped));
+        }
+
+        // The tapped row stays and moves to the middle, the others fade out; then its cards turn over and are shuffled.
+        public IEnumerator ShuffleRoutine(int rowIndex)
+        {
+            var chosen = _rows[rowIndex];
+            _cards.Clear();
+            foreach (Transform child in chosen.transform)
+            {
+                var view = child.GetComponent<CardView>();
+                if (view != null) _cards.Add(view);
+            }
+            foreach (var row in _rows) row.GetComponent<Button>().interactable = false;
+            for (int i = 0; i < _rows.Count; i++)
+                if (i != rowIndex) StartCoroutine(Fade(_rows[i].GetComponent<CanvasGroup>(), 0.25f));
+            chosen.transform.Find("Count").gameObject.SetActive(false);
+            yield return MoveRow((RectTransform)chosen.transform, 0.3f);
+
+            foreach (var card in _cards) StartCoroutine(card.FlipBack());
+            yield return new WaitForSeconds(0.4f);
+
+            for (int n = 0; n < 6; n++) // random swaps of two places
+            {
+                int a = UnityEngine.Random.Range(0, _cards.Count), b = (a + UnityEngine.Random.Range(1, _cards.Count)) % _cards.Count;
+                yield return Swap((RectTransform)_cards[a].transform, (RectTransform)_cards[b].transform, 0.18f);
+            }
+        }
+
+        // Waits until the player taps one of the (face-down) cards; the result is in Picked.
+        public IEnumerator WaitForCard()
+        {
+            _picked = null;
+            foreach (var card in _cards)
+            {
+                var button = card.gameObject.AddComponent<Button>();
+                button.transition = Selectable.Transition.None;
+                var captured = card;
+                button.onClick.AddListener(() => _picked = captured);
+            }
+            while (_picked == null) yield return null;
+            foreach (var card in _cards) Destroy(card.GetComponent<Button>());
+        }
+
+        // Taps anywhere on the screen (used after the card was revealed).
+        public IEnumerator WaitForTap()
+        {
+            _tapped = false;
+            _tapCatcher.gameObject.SetActive(true);
+            while (!_tapped) yield return null;
+            _tapCatcher.gameObject.SetActive(false);
+        }
+
+        private void EnsureBuilt()
+        {
+            if (_list != null) return;
+            var rect = (RectTransform)transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(0, MainMenu.BarHeight);
+            rect.offsetMax = new Vector2(0, -330); // below the header band
+
+            _list = new GameObject("Rows", typeof(RectTransform)).GetComponent<RectTransform>();
+            _list.SetParent(rect, false);
+            _list.anchorMin = Vector2.zero; _list.anchorMax = Vector2.one;
+            _list.offsetMin = _list.offsetMax = Vector2.zero;
+
+            var catcher = new GameObject("TapCatcher", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            catcher.transform.SetParent(rect, false);
+            var catcherRect = (RectTransform)catcher.transform;
+            catcherRect.anchorMin = Vector2.zero; catcherRect.anchorMax = Vector2.one;
+            catcherRect.offsetMin = catcherRect.offsetMax = Vector2.zero;
+            catcher.GetComponent<Image>().color = Color.clear;
+            _tapCatcher = catcher.GetComponent<Button>();
+            _tapCatcher.transition = Selectable.Transition.None;
+            _tapCatcher.onClick.AddListener(() => _tapped = true);
+        }
+
+        private GameObject BuildRow(int index, Pack pick, int newCount, bool isBest, Collection collection, UiTheme theme, CardView prefab, Func<Rarity, Material> foilFor, bool canPick, Action<int> onRowTapped)
+        {
+            var go = new GameObject("Pick " + (index + 1), typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel), typeof(Button), typeof(CanvasGroup));
+            go.transform.SetParent(_list, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = new Vector2(0, 1); rect.anchorMax = new Vector2(1, 1); rect.pivot = new Vector2(0.5f, 1);
+            rect.offsetMin = new Vector2(30, 0); rect.offsetMax = new Vector2(-30, 0);
+            rect.sizeDelta = new Vector2(rect.sizeDelta.x, RowHeight);
+            rect.anchoredPosition = new Vector2(0, -20 - index * (RowHeight + RowGap));
+
+            var panel = go.GetComponent<SmoothPanel>();
+            panel.material = theme.smoothPanel;
+            panel.StyleGlass();
+            var button = go.GetComponent<Button>();
+            button.interactable = canPick;
+            button.onClick.AddListener(() => onRowTapped(index));
+            go.GetComponent<CanvasGroup>().alpha = canPick ? 1f : 0.55f;
+
+            var label = new GameObject("Count", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            label.transform.SetParent(rect, false);
+            var labelRect = (RectTransform)label.transform;
+            labelRect.anchorMin = new Vector2(0, 1); labelRect.anchorMax = new Vector2(1, 1); labelRect.pivot = new Vector2(0, 1);
+            labelRect.offsetMin = new Vector2(24, -50); labelRect.offsetMax = new Vector2(-24, -4);
+            var text = label.GetComponent<Text>();
+            text.font = theme.titleFont != null ? theme.titleFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.fontSize = 34;
+            text.alignment = TextAnchor.MiddleLeft;
+            text.raycastTarget = false;
+            text.text = newCount == 0 ? "Keine neuen Karten" : newCount == 1 ? "1 neue Karte" : newCount + " neue Karten";
+            text.color = isBest ? UiStyle.Accent : newCount == 0 ? UiStyle.TextDim : UiStyle.Text;
+
+            // Row cards are children of the row, so a tap on a card also reaches the row's button.
+            for (int c = 0; c < pick.Cards.Count; c++)
+            {
+                var view = Instantiate(prefab, rect);
+                var cardRect = (RectTransform)view.transform;
+                cardRect.anchorMin = cardRect.anchorMax = Vector2.zero;
+                cardRect.pivot = new Vector2(0.5f, 0.5f);
+                cardRect.sizeDelta = new Vector2(CardW, CardH);
+                float startX = (rect.rect.width > 0 ? rect.rect.width : 1020f) / 2f - (5 * CardW + 4 * CardGap) / 2f + CardW / 2f;
+                cardRect.anchoredPosition = new Vector2(startX + c * (CardW + CardGap), 12 + CardH / 2f);
+                var card = pick.Cards[c];
+                view.Show(card);
+                view.SetFoil(foilFor(card.Rarity)); // before the face is shown, so it never has square corners
+                view.ShowFace();
+                if (collection.CountOf(card.Id) == 0) view.MarkNew(theme, NewBadgeScale);
+                view.gameObject.name = "Card " + c;
+            }
+            return go;
+        }
+
+        private static IEnumerator Fade(CanvasGroup group, float seconds)
+        {
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                group.alpha = 1f - t / seconds;
+                yield return null;
+            }
+            group.gameObject.SetActive(false);
+        }
+
+        private IEnumerator MoveRow(RectTransform row, float seconds)
+        {
+            var start = row.anchoredPosition;
+            var end = new Vector2(0, -(_list.rect.height - RowHeight) / 2f);
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                row.anchoredPosition = Vector2.Lerp(start, end, Mathf.SmoothStep(0, 1, t / seconds));
+                yield return null;
+            }
+            row.anchoredPosition = end;
+        }
+
+        private static IEnumerator Swap(RectTransform a, RectTransform b, float seconds)
+        {
+            Vector2 pa = a.anchoredPosition, pb = b.anchoredPosition;
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                float k = Mathf.SmoothStep(0, 1, t / seconds);
+                a.anchoredPosition = Vector2.Lerp(pa, pb, k);
+                b.anchoredPosition = Vector2.Lerp(pb, pa, k);
+                yield return null;
+            }
+            a.anchoredPosition = pb;
+            b.anchoredPosition = pa;
+        }
+    }
+}

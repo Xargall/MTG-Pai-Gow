@@ -39,7 +39,7 @@ namespace MtgPaiGow.Client
         public Card Card => _card;
 
         // The NEU pill. Only added after the flip: the card back is drawn over every child, so an earlier pill would show through it.
-        public void MarkNew(UiTheme theme) => _newBadge = Badge.New(transform, theme, NewBadgeScale);
+        public void MarkNew(UiTheme theme, float scale = NewBadgeScale) => _newBadge = Badge.New(transform, theme, scale);
 
         // Holographic foil over the card picture (null = plain).
         public void SetFoil(Material material) => image.material = material;
@@ -93,12 +93,24 @@ namespace MtgPaiGow.Client
         {
             yield return ScaleX(1f, 0f);
             back.SetActive(false); // while the card is edge-on, swap back for front
+            if (_newBadge != null) _newBadge.gameObject.SetActive(true);
 
             bool special = _card != null && _card.Rarity >= Rarity.Rare;
             if (special) StartGlow();
 
             yield return ScaleX(0f, 1f);
             if (special) yield return Pop();
+        }
+
+        // Turns a face-up card back over (the Wonder Pick shuffles its cards face-down). The NEU pill is hidden,
+        // because it is a later child than the back and would otherwise be drawn over it.
+        public IEnumerator FlipBack()
+        {
+            yield return ScaleX(1f, 0f);
+            back.SetActive(true);
+            if (_newBadge != null) _newBadge.gameObject.SetActive(false);
+            StopGlow();
+            yield return ScaleX(0f, 1f);
         }
 
         // Face up at once, without the turn: for the cards of a pack that was opened from its front.

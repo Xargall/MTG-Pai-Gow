@@ -10,10 +10,10 @@ namespace MtgPaiGow.Client
     {
         public const float BarHeight = 150f;
 
-        public event Action HomeSelected, CollectionSelected, OpenPacksPressed;
+        public event Action HomeSelected, CollectionSelected, WonderSelected, OpenPacksPressed;
 
-        private Text _homeLabel, _collectionLabel;
-        private Image _homeMark, _collectionMark, _homeIcon, _collectionIcon;
+        private Text _homeLabel, _collectionLabel, _wonderLabel;
+        private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
         private Text _progress;
         private RectTransform _progressFill;
@@ -43,6 +43,7 @@ namespace MtgPaiGow.Client
         {
             Mark(_homeLabel, _homeMark, _homeIcon, tab == 0);
             Mark(_collectionLabel, _collectionMark, _collectionIcon, tab == 1);
+            Mark(_wonderLabel, _wonderMark, _wonderIcon, tab == 2);
         }
 
         // spawn creates the pack picture inside the holder; it is made once and then stays.
@@ -163,6 +164,8 @@ namespace MtgPaiGow.Client
 
             BuildTab(rect, theme, "Home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
             BuildTab(rect, theme, "Sammlung", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
+            // shortcut: the Wonder Pick tab reuses the cards icon until it gets its own (Kenney cards_shuffle is noted in the roadmap).
+            BuildTab(rect, theme, "Wunderwahl", theme.iconCards, 2, out _wonderLabel, out _wonderMark, out _wonderIcon, () => WonderSelected?.Invoke());
             SetTab(0);
         }
 
@@ -171,12 +174,12 @@ namespace MtgPaiGow.Client
             var go = new GameObject(text, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             go.transform.SetParent(bar, false);
             var rect = (RectTransform)go.transform;
-            rect.anchorMin = new Vector2(index * 0.5f, 0); rect.anchorMax = new Vector2(index * 0.5f + 0.5f, 1);
+            rect.anchorMin = new Vector2(index / 3f, 0); rect.anchorMax = new Vector2((index + 1) / 3f, 1);
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             go.GetComponent<Image>().color = Color.clear; // invisible, only there to catch taps
             go.GetComponent<Button>().onClick.AddListener(() => onClick());
 
-            label = AddText("Label", rect, 38, UiStyle.TextDim, new Vector2(0.5f, 0.28f), new Vector2(480, 60), theme.titleFont);
+            label = AddText("Label", rect, 38, UiStyle.TextDim, new Vector2(0.5f, 0.28f), new Vector2(320, 60), theme.titleFont);
             label.text = text;
 
             var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
