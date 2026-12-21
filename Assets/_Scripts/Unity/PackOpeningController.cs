@@ -211,6 +211,7 @@ namespace MtgPaiGow.Client
 
             SfxPlayer.Flip();
             yield return view.Flip();
+            yield return _wonder.EnlargePicked();
             reveal.Play((RectTransform)view.transform, view.Card.Rarity);
             SetStatus("Du erhältst", view.Card.Name);
             yield return _wonder.WaitForTap();

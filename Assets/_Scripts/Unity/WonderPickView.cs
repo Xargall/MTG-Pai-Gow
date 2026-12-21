@@ -19,6 +19,7 @@ namespace MtgPaiGow.Client
         private RectTransform _list;
         private Button _tapCatcher;
         private CardView _picked;
+        private GameObject _chosenRow;
         private bool _tapped;
 
         public CardView Picked => _picked;
@@ -27,6 +28,8 @@ namespace MtgPaiGow.Client
         public void Show(IReadOnlyList<Pack> picks, Collection collection, UiTheme theme, CardView prefab, Func<Rarity, Material> foilFor, bool canPick, Action<int> onRowTapped)
         {
             EnsureBuilt();
+            if (_picked != null) Destroy(_picked.gameObject); // it was lifted out of its row, so the row's destroy would miss it
+            _picked = null;
             foreach (var row in _rows) Destroy(row);
             _rows.Clear();
             _tapCatcher.gameObject.SetActive(false);
@@ -45,7 +48,7 @@ namespace MtgPaiGow.Client
         // The tapped row stays and moves to the middle, the others fade out; then its cards turn over and are shuffled.
         public IEnumerator ShuffleRoutine(int rowIndex)
         {
-            var chosen = _rows[rowIndex];
+            var chosen = _chosenRow = _rows[rowIndex];
             _cards.Clear();
             foreach (Transform child in chosen.transform)
             {
@@ -83,11 +86,35 @@ namespace MtgPaiGow.Client
             foreach (var card in _cards) Destroy(card.GetComponent<Button>());
         }
 
+        // The picked card leaves its row and grows to the middle of the screen while the row fades out.
+        public IEnumerator EnlargePicked()
+        {
+            var rect = (RectTransform)_picked.transform;
+            rect.SetParent(transform, true); // out of the row, so it does not fade with it
+            var group = _chosenRow.GetComponent<CanvasGroup>();
+            var root = (RectTransform)transform;
+            var start = rect.anchoredPosition;
+            var end = new Vector2(root.rect.width / 2f, root.rect.height / 2f);
+            const float seconds = 0.4f, endScale = 3f;
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                float k = Mathf.SmoothStep(0, 1, t / seconds);
+                rect.anchoredPosition = Vector2.Lerp(start, end, k);
+                rect.localScale = Vector3.one * Mathf.Lerp(1f, endScale, k);
+                group.alpha = 1f - k;
+                yield return null;
+            }
+            rect.anchoredPosition = end;
+            rect.localScale = Vector3.one * endScale;
+            _chosenRow.SetActive(false);
+        }
+
         // Taps anywhere on the screen (used after the card was revealed).
         public IEnumerator WaitForTap()
         {
             _tapped = false;
             _tapCatcher.gameObject.SetActive(true);
+            _tapCatcher.transform.SetAsLastSibling(); // above the enlarged card, which would otherwise swallow the tap
             while (!_tapped) yield return null;
             _tapCatcher.gameObject.SetActive(false);
         }
