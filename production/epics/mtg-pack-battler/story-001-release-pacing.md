@@ -1,17 +1,17 @@
-# Story 001: Release pacing: pack timer and top bar
+# Story 001: Release pacing, top bar and UI foundation
 
 > **Epic**: MTG Pack Battler
 > **Status**: Ready
 > **Layer**: Feature
 > **Type**: Integration
-> **Estimate**: M
+> **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
 > **Last Updated**:
 
 ## Context
 
-**GDD**: `design/game-brief.md`
-**Requirement**: Brief MVP feature 4 (Release pacing: 1 pack per 6 h)
+**GDD**: `design/game-brief.md`, `design/ui-baseline.md`
+**Requirement**: Brief MVP feature 4 (Release pacing: 1 pack per 6 h), plus the UI baseline's "Fix before Story 001" and "Fix with the top bar"
 
 **ADR Governing Implementation**: N/A (minimal — no ADRs)
 **ADR Decision Summary**: N/A (minimal — no ADRs)
@@ -26,25 +26,35 @@
 
 ## Acceptance Criteria
 
-*From the brief's Goal & fail state and the Features item, plus the author's pacing decision (4 packs per day = 1 pack per 6 h; unlimited in the dev build):*
+*From the brief, the author's pacing decision (1 pack per 6 h, max 4 stored, unlimited in the dev build) and the 2026-12-21 design review (`design/ui-baseline.md`):*
 
-- [ ] In a release build, opening a pack costs 1 pack from a stock (max 4) that regenerates by 1 every 6 hours.
-- [ ] In the editor and in debug/dev builds, pack opening stays unlimited (as today).
-- [ ] With an empty stock, the open button is disabled and the time until the next pack is shown.
-- [ ] A top bar shows the pack stock with a countdown to the next pack, and the Wonder Pick energy as icons (max 5, plus a "+" for more).
-- [ ] Every Wonder Pick row shows its cost ("1 Energie").
-- [ ] The stock and its timer survive an app restart; a clock set back never grants extra packs and never takes packs away.
-- [ ] The rule lives in `Core` without Unity references and never reads the clock itself (`now` is passed in), like `Energy`.
-- [ ] EditMode tests cover: regeneration over time, full stock, clock set back, spending at 0.
-- [ ] A retained screenshot of the top bar (stock, empty state, countdown) is in `production/qa/evidence/`.
+- [ ] **Pacing rule:** in a release build, opening a pack costs 1 pack from a stock (max 4) that regenerates by 1 every 6 hours; in the editor and debug/dev builds opening stays unlimited (as today).
+- [ ] **Empty stock:** the open button is disabled and the time until the next pack is shown, using one shared state component (empty, disabled with countdown) that later also serves offline and error states.
+- [ ] **Header zone:** the empty title banner is replaced by a fixed top bar: pack stock with countdown on the left, Wonder Pick energy as icons (max 5, plus "+") on the right, a gear at the far end; the screen title becomes small. The text "Energie unbegrenzt (Dev)" no longer appears on screen.
+- [ ] **Wonder Pick cost:** every Wonder Pick row shows its cost ("1 Energie").
+- [ ] **Settings overlay:** the gear opens an overlay with Reduce Motion, Reduce Flashing and the Impressum; the Impressum link leaves Home.
+- [ ] **Safe area:** a root RectTransform under the canvas converts `Screen.safeArea` to anchors; the top bar and the bottom bar hang on it, the backdrop stays full screen.
+- [ ] **Screen control:** one `Show(Screen)` keeps exactly one screen active; `PackOpeningController` no longer switches screens with scattered `SetActive`; the pacing rule lives in its own class, not in the controller.
+- [ ] **Design tokens:** everything new uses `UiStyle` tokens (type scale, colour roles Surface/SurfaceRaised/Border/New/Danger, spacing 8/16/24/32, one corner radius); no new hard-coded colours; every new tappable element is at least 120 px.
+- [ ] **State and tests:** the stock and its timer survive an app restart; a clock set back never grants extra packs and never takes packs away; the rule lives in `Core` without Unity references and never reads the clock itself (`now` is passed in, like `Energy`); EditMode tests cover regeneration, full stock, clock set back and spending at 0.
+- [ ] **Evidence:** retained screenshots in `production/qa/evidence/`: top bar (stock, empty state with countdown), settings overlay, and the layout with a simulated safe-area inset.
 
 **Decided (author, 2026-12-21):** the pack stock holds at most 4 (= one day of regeneration).
+
+**Still open (INTENT UNKNOWN), decide with the author while implementing:**
+- Icon language: energy and timer icons use the existing Kenney set until the author decides on slimmer own icons.
+- The type-scale values (Display 70 / H1 54 / H2 44 / Body 44 / Caption 34) and the colour roles are the art director's proposal in `design/ui-baseline.md`, not confirmed.
+- Text system (TMP or legacy `Text`, localisation layer): not decided; keep using legacy `Text` for now and do not add a localisation layer in this story.
 
 ---
 
 ## Implementation Notes
 
-`Assets/_Scripts/Core/Energy.cs` already implements "stored value + since timestamp, +1 per interval, max N" with the clock passed in. Reuse or generalise it instead of writing a second timer. Persistence for energy is in `PackOpeningController` (`EnergyKey`, `EnergySinceKey` in PlayerPrefs). Test UI clicks through the EventSystem raycast, not only `onClick.Invoke()` (project rule in `CLAUDE.md`).
+`Assets/_Scripts/Core/Energy.cs` already implements "stored value + since timestamp, +1 per interval, max N" with the clock passed in. Reuse or generalise it instead of writing a second timer. Persistence for energy is in `PackOpeningController` (`EnergyKey`, `EnergySinceKey` in PlayerPrefs); move it out together with the pacing rule.
+
+Order of work (each step ends in a commit): tokens in `UiStyle` → safe-area root → screen control → top bar with state component → pacing rule and tests → settings overlay → screenshots. Keep the timer tick at one update per second, and put the top bar on its own sub-canvas so the backdrop animation does not rebuild it every frame (review finding, unmeasured).
+
+Test UI clicks through the EventSystem raycast, not only `onClick.Invoke()` (project rule in `CLAUDE.md`). Screen Y runs bottom-up.
 
 ---
 
@@ -52,17 +62,21 @@
 
 *Handled by neighbouring stories — do not implement here:*
 
-- Story 002: the battle
-- Wonder Pick skip button (separate polish item, not in the brief's Features)
+- Story 002: the battle, including the 4th bottom-bar tab for it (the bar must only not break when a 4th tab is added)
+- Story 003: Android build and fixed portrait orientation
+- Audio foundation (mixer, volume setting, wiring the ambient music): no story yet
+- Wonder Pick skip button
 
 ---
 
 ## Files
 
 - `Assets/_Scripts/Core/Energy.cs` (reuse or generalise)
-- `Assets/_Scripts/Unity/PackOpeningController.cs`
-- `Assets/_Scripts/Unity/MainMenu.cs` (top bar)
-- `Assets/_Scripts/Unity/WonderPickView.cs` (cost pill)
+- `Assets/_Scripts/Unity/UiStyle.cs` (tokens)
+- `Assets/_Scripts/Unity/PackOpeningController.cs` (shrinks to an orchestrator)
+- `Assets/_Scripts/Unity/MainMenu.cs` (top bar, bottom bar on safe area)
+- `Assets/_Scripts/Unity/WonderPickView.cs` (cost label)
+- new: screen control, safe-area root, settings overlay (under `Assets/_Scripts/Unity/`)
 - `Assets/_Scripts/Tests/EnergyTests.cs` (plus tests for any new Core type)
 
 ---
@@ -78,7 +92,7 @@
 *Governed by `qa.level`.*
 
 **Story Type**: Integration
-**Required evidence**: EditMode test (EditMode tests live in `Assets/_Scripts/Tests`) OR playtest note, plus the UI screenshot named in the criteria.
+**Required evidence**: EditMode test (EditMode tests live in `Assets/_Scripts/Tests`) OR playtest note, plus the UI screenshots named in the criteria.
 
 **Status**: [ ] Not yet created
 
@@ -87,4 +101,4 @@
 ## Dependencies
 
 - Depends on: None
-- Unlocks: None
+- Unlocks: story 002 (battle tab, screen control), story 003 (safe area)

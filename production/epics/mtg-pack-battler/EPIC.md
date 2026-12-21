@@ -8,7 +8,7 @@
 
 | # | Story | Type | Status | ADR |
 |---|-------|------|--------|-----|
-| 001 | Release pacing: pack timer and top bar | Integration | Ready | N/A |
+| 001 | Release pacing, top bar and UI foundation | Integration | Ready | N/A |
 | 002 | Pai Gow battle against Kai | Integration | Ready | N/A |
 | 003 | Android APK build | Integration | Ready | N/A |
 

@@ -37,6 +37,7 @@
 - [ ] The match rules live in `Core` without Unity references and have EditMode tests (round result, match result, pack transfer incl. draw).
 - [ ] A battle UI lets the player build decks, play the 4 rounds and see the result; a retained screenshot of each screen is in `production/qa/evidence/`.
 - [ ] Taking the packs updates the saved collection.
+- [ ] The battle is entered through a 4th tab in the bottom bar, next to Wonder Pick (author's decision, 2026-12-21); the bar stays readable with 4 tabs (270 px each, "WUNDERWAHL" label re-fitted).
 
 **Open questions (INTENT UNKNOWN), decide with the author before implementing:**
 - How lands and spells score in a round (author's earlier proposal, NOT confirmed: only creatures fight, lands count nothing, each spell gives +1/+1 to its mini-deck).
@@ -86,5 +87,5 @@ Keep `Core` free of Unity references (asmdef `noEngineReferences`). Card data: `
 
 ## Dependencies
 
-- Depends on: None (planned after story 001 by the brief's Build order)
+- Depends on: story 001 (screen control and safe-area bar; planned after it by the brief's Build order)
 - Unlocks: None
