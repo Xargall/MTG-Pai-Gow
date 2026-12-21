@@ -70,7 +70,7 @@ namespace MtgPaiGow.Client
             layout.childAlignment = TextAnchor.MiddleRight;
             layout.childControlWidth = layout.childControlHeight = false;
             layout.childForceExpandWidth = layout.childForceExpandHeight = false;
-            var star = theme.sparkles != null && theme.sparkles.Length > 0 ? theme.sparkles[0] : null; // shortcut: a particle star stands in for an energy icon, replace with own art when the author picks icons
+            var star = theme.iconEnergy;
             for (int i = 0; i < Energy.Max; i++) bar._energy[i] = Icon("Energy " + (i + 1), rowRect, star, IconSize);
             var plus = MainMenu.AddText("Plus", rowRect, UiStyle.Body, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(40, 64));
             plus.text = "+";

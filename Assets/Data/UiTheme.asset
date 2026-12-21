@@ -20,6 +20,8 @@ MonoBehaviour:
   iconHome: {fileID: -5868491393682293730, guid: e33fcb4717096b9d38394d63090d683d, type: 3}
   iconCards: {fileID: -1891849090505384118, guid: 0a93739121a5777119d1767db3a26e4d, type: 3}
   iconShuffle: {fileID: 21300000, guid: 7ec40e6a166ef7508b5a34ce5410937e, type: 3}
+  iconGear: {fileID: 21300000, guid: ea45accea4f7884b787e1cc927e6ae20, type: 3}
+  iconEnergy: {fileID: 21300000, guid: 5a52b3cb74f6ebb48a044d8de7c3c198, type: 3}
   titleFont: {fileID: 12800000, guid: 3df2d9c8ddf7269c8b1704c83cef9359, type: 3}
   textDe: {fileID: 4900000, guid: f1e9ac7183b780a978cc12ed74d23ecd, type: 3}
   textEn: {fileID: 4900000, guid: 2aa6a9f92d3129643baa70691e42b435, type: 3}

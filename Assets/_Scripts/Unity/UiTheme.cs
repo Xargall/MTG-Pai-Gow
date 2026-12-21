@@ -16,7 +16,8 @@ namespace MtgPaiGow.Client
 
         [Header("Icons (white, tinted in code)")]
         public Sprite iconHome, iconCards, iconShuffle;
-        public Sprite iconGear;     // settings button in the top bar (no gear in the Kenney set yet: import one and assign it)
+        public Sprite iconGear;     // settings button in the top bar
+        public Sprite iconEnergy;   // one point of Wonder Pick energy in the top bar
 
         [Header("Fonts")]
         public Font titleFont;      // Cinzel (OFL): titles, buttons, tabs; small text stays in the plain default font

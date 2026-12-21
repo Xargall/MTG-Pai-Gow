@@ -3,11 +3,11 @@ Reviewed-Content-Hash: Assets/_Scripts/Core/PackStock.cs ff7b07afd2f83db9485eb84
 Reviewed-Content-Hash: Assets/_Scripts/Core/SafeArea.cs dd66c215436204763bdd2f39da6e14f44df5f002
 Reviewed-Content-Hash: Assets/_Scripts/Core/Energy.cs 20f9e6f68d1bb819de1d914e207a62255f39108d
 Reviewed-Content-Hash: Assets/_Scripts/Unity/UiStyle.cs b3851dd690fccabeab3bab16f68e5d74260e5e7a
-Reviewed-Content-Hash: Assets/_Scripts/Unity/UiTheme.cs a6b10dbd1a7bfc6a4ccb870fdd48c10761115e98
+Reviewed-Content-Hash: Assets/_Scripts/Unity/UiTheme.cs 4591dd759ce158e9de112199b888975616aa17ac
 Reviewed-Content-Hash: Assets/_Scripts/Unity/ScreenControl.cs 8b9bd0df7b7c92c063620ff12d4f440b32b02898
 Reviewed-Content-Hash: Assets/_Scripts/Unity/SafeAreaRoot.cs 91db61f510dc760ed5bf7f3a67e0e4188b146dfc
 Reviewed-Content-Hash: Assets/_Scripts/Unity/PacingStore.cs b2c3d46aec58fd1e84c9c51510b98059523c9d12
-Reviewed-Content-Hash: Assets/_Scripts/Unity/TopBar.cs 028432c8b37b3f12a03cf63e1641d3c1cbc95bcb
+Reviewed-Content-Hash: Assets/_Scripts/Unity/TopBar.cs 40f3bfd0921059206a7e69bec1007738ed4286d7
 Reviewed-Content-Hash: Assets/_Scripts/Unity/StateBadge.cs 19822b4789bf34b849f25c37cf5502aad94e3f1e
 Reviewed-Content-Hash: Assets/_Scripts/Unity/SettingsOverlay.cs 95641d893e67ef6eba14773be40cfbc02bef21dd
 Reviewed-Content-Hash: Assets/_Scripts/Unity/MainMenu.cs 8715d9b5590422882bb2ba434a402e7103cffd0f
@@ -19,3 +19,4 @@ Reviewed-Content-Hash: Assets/_Scripts/Tests/PackStockTests.cs 38ef4347e100394a9
 Reviewed-Content-Hash: Assets/_Scripts/Tests/SafeAreaTests.cs da745f0c1f25c8c166083f95ea242c0c94cab393
 Reviewed-Content-Hash: Assets/Data/Localization/de.txt 04f5c975d9e99c7a4d674e06ed453246b554f490
 Reviewed-Content-Hash: Assets/Data/Localization/en.txt 4372f2861daf1e99f916f10249fa53dabb58ab3a
+Reviewed-Content-Hash: Assets/Data/UiTheme.asset 66807e90fe9ae42d7472bbda801d29b28d46d836
