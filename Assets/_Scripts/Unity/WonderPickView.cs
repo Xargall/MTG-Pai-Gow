@@ -274,10 +274,17 @@ namespace MtgPaiGow.Client
                     float a = angle + i * 2f * Mathf.PI / n;
                     var ring = center + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * radius;
                     rects[i].anchoredPosition = Vector2.Lerp(Vector2.Lerp(start[i], ring, gather), end[i], settle);
+                    // Tilt like a swirl of loose cards: each swings with its own phase, plus a fixed slant; zero at the start and the end.
+                    float tilt = calm ? 0f : gather * (1f - settle) * (Mathf.Sin(a + i * 1.7f) * 18f + (i - 2) * 5f);
+                    rects[i].localRotation = Quaternion.Euler(0f, 0f, tilt);
                 }
                 yield return null;
             }
-            for (int i = 0; i < n; i++) rects[i].anchoredPosition = end[i];
+            for (int i = 0; i < n; i++)
+            {
+                rects[i].anchoredPosition = end[i];
+                rects[i].localRotation = Quaternion.identity;
+            }
         }
     }
 }
