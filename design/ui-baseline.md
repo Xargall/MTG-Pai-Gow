@@ -37,10 +37,12 @@
   Wiring comes with the audio foundation (mixer Music group, volume setting, streaming import). The author has not
   listened to it in the game yet; the author's own judgement of how it sounds is still to come.
 
+- Localisation: German and English UI, key-based text layer before more strings appear (story 004). Card data stays English *(inferred)*.
+
 ## Open decisions (author) — INTENT UNKNOWN
 - Icon language: stay with Kenney, or slimmer own icons (also for energy and timer)? The Wonder Pick icon is unclear.
 - Pack carousel: calm it (dim neighbours, drop the dark lower row)?
-- Text system: TMP or legacy `Text`, and whether a `Loc.Get(key)` layer comes before more strings appear.
+- Text rendering: TMP or legacy `Text` (the localisation layer itself is decided).
 
 ## Later / performance (infer from code, measure first)
 - `PackCarousel.Layout()` allocates a list every frame; `BackdropView` touches every sparkle each frame;

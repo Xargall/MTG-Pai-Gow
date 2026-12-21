@@ -44,6 +44,7 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 - [ ] Release pacing: 1 pack per 6 h (only the unlimited dev build exists; INTENT UNKNOWN: pack timer and top bar are next)
 - [ ] Pai Gow battle vs Kai (open; low priority; scoring of lands/spells undecided)
 - [ ] Android APK build
+- [ ] German and English UI (localisation, key-based text layer)
 
 ## Keep
 -
@@ -56,14 +57,16 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 - Multiplayer / online
 - Real money / shop
 - More sets for now (only `fra`; later sets follow the same pattern)
+- Translating card names and rules text: they stay as Scryfall delivers them *(inferred)*
 
 ## Build order
 1. Pack opening (done)
 2. Collection (done)
 3. Wonder Pick (done; skip button and energy pill still open)
-4. Release pacing: pack timer and top bar
-5. Pai Gow battle vs Kai
-6. Android APK
+4. Localisation German and English (before the top bar, so new strings use keys)
+5. Release pacing: pack timer and top bar
+6. Pai Gow battle vs Kai
+7. Android APK
 
 ---
 **Kill condition:** INTENT UNKNOWN — not stated

@@ -32,7 +32,7 @@
 - [ ] **Empty stock:** the open button is disabled and the time until the next pack is shown, using one shared state component (empty, disabled with countdown) that later also serves offline and error states.
 - [ ] **Header zone:** the empty title banner is replaced by a fixed top bar: pack stock with countdown on the left, Wonder Pick energy as icons (max 5, plus "+") on the right, a gear at the far end; the screen title becomes small. The text "Energie unbegrenzt (Dev)" no longer appears on screen.
 - [ ] **Wonder Pick cost:** every Wonder Pick row shows its cost ("1 Energie").
-- [ ] **Settings overlay:** the gear opens an overlay with Reduce Motion, Reduce Flashing and the Impressum; the Impressum link leaves Home.
+- [ ] **Settings overlay:** the gear opens an overlay with the language switch (German/English, from story 004), Reduce Motion, Reduce Flashing and the Impressum; the Impressum link leaves Home.
 - [ ] **Safe area:** a root RectTransform under the canvas converts `Screen.safeArea` to anchors; the top bar and the bottom bar hang on it, the backdrop stays full screen.
 - [ ] **Screen control:** one `Show(Screen)` keeps exactly one screen active; `PackOpeningController` no longer switches screens with scattered `SetActive`; the pacing rule lives in its own class, not in the controller.
 - [ ] **Design tokens:** everything new uses `UiStyle` tokens (type scale, colour roles Surface/SurfaceRaised/Border/New/Danger, spacing 8/16/24/32, one corner radius); no new hard-coded colours; every new tappable element is at least 120 px.
@@ -44,7 +44,7 @@
 **Still open (INTENT UNKNOWN), decide with the author while implementing:**
 - Icon language: energy and timer icons use the existing Kenney set until the author decides on slimmer own icons.
 - The type-scale values (Display 70 / H1 54 / H2 44 / Body 44 / Caption 34) and the colour roles are the art director's proposal in `design/ui-baseline.md`, not confirmed.
-- Text system (TMP or legacy `Text`, localisation layer): not decided; keep using legacy `Text` for now and do not add a localisation layer in this story.
+- TMP versus legacy `Text`: not decided; keep legacy `Text`. All new strings of this story go through the localisation keys of story 004 (German and English), none are hard-coded.
 
 ---
 
@@ -100,5 +100,5 @@ Test UI clicks through the EventSystem raycast, not only `onClick.Invoke()` (pro
 
 ## Dependencies
 
-- Depends on: None
+- Depends on: `production/epics/mtg-pack-battler/story-004-localisation.md` (key-based text layer, German and English)
 - Unlocks: story 002 (battle tab, screen control), story 003 (safe area)
