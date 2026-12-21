@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace MtgPaiGow.Client
 {
     // The main menu like in Pokémon TCG Pocket: a bottom bar with the tabs (Home, Sammlung) and the home screen
-    // with the big "Packs öffnen" button. Built in code, so the scene needs no extra objects.
+    // with the big "open packs" button. All texts come from Loc and are re-applied when the language changes. Built in code, so the scene needs no extra objects.
     public class MainMenu : MonoBehaviour
     {
         public const float BarHeight = 150f;
@@ -19,6 +19,33 @@ namespace MtgPaiGow.Client
         private RectTransform _progressFill;
         private RectTransform _packHolder;
         private bool _packSpawned;
+        private int _owned, _total;
+        private Text _openLabel, _legalLinkLabel, _closeLabel, _legalBody;
+
+        private void OnEnable() => Loc.LanguageChanged += ApplyTexts;
+        private void OnDisable() => Loc.LanguageChanged -= ApplyTexts;
+
+        // Re-applies every static label and the progress line.
+        private void ApplyTexts()
+        {
+            _homeLabel.text = Loc.Get("tab.home");
+            _collectionLabel.text = Loc.Get("tab.collection");
+            _wonderLabel.text = Loc.Get("tab.wonder");
+            _openLabel.text = Loc.Get("home.openPacks");
+            _legalLinkLabel.text = Loc.Get("legal.link");
+            _closeLabel.text = Loc.Get("legal.close");
+            if (_legalMissing) SetLegalBody(); // the Impressum file itself is not translated
+            if (_packSpawned) _progress.text = Loc.Get("home.progress", _owned, _total);
+        }
+
+        private bool _legalMissing;
+
+        private void SetLegalBody()
+        {
+            var file = Resources.Load<TextAsset>("Impressum");
+            _legalMissing = file == null;
+            _legalBody.text = file != null ? file.text : Loc.Get("legal.missing");
+        }
 
         // Creates the menu under the canvas (as the last children, so it is drawn above the other screens' backgrounds
         // but below nothing important: the bar sits at the very bottom where no other screen draws).
@@ -56,7 +83,8 @@ namespace MtgPaiGow.Client
                 view.anchorMin = Vector2.zero; view.anchorMax = Vector2.one;
                 view.offsetMin = view.offsetMax = Vector2.zero;
             }
-            _progress.text = $"{owned} von {total} Karten gesammelt";
+            _owned = owned; _total = total;
+            _progress.text = Loc.Get("home.progress", owned, total);
             _progressFill.anchorMax = new Vector2(total == 0 ? 0f : (float)owned / total, 1f);
             _home.SetActive(true);
         }
@@ -103,7 +131,8 @@ namespace MtgPaiGow.Client
 
             var button = AddButton("OpenPacks", rect, theme, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
             var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160), theme.titleFont);
-            label.text = "Packs öffnen";
+            label.text = Loc.Get("home.openPacks");
+            _openLabel = label;
             label.fontStyle = FontStyle.Bold;
             button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
         }
@@ -119,7 +148,8 @@ namespace MtgPaiGow.Client
             linkRect.sizeDelta = new Vector2(360, 80);
             link.GetComponent<Image>().color = Color.clear; // only there to catch taps
             var linkText = AddText("Label", linkRect, 34, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(360, 80));
-            linkText.text = "Impressum";
+            linkText.text = Loc.Get("legal.link");
+            _legalLinkLabel = linkText;
 
             _legal = new GameObject("Legal", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             _legal.transform.SetParent(transform, false);
@@ -139,13 +169,14 @@ namespace MtgPaiGow.Client
 
             var body = AddText("Text", panelRect, 36, UiStyle.Text, new Vector2(0.5f, 0.55f), new Vector2(860, 1000));
             body.alignment = TextAnchor.UpperLeft;
-            var file = Resources.Load<TextAsset>("Impressum");
-            body.text = file != null ? file.text : "Impressum fehlt (Assets/Resources/Impressum.txt).";
+            _legalBody = body;
+            SetLegalBody();
 
             var close = AddButton("Close", panelRect, theme, new Vector2(460, 120), new Vector2(0.5f, 0f));
             ((RectTransform)close.transform).anchoredPosition = new Vector2(0, 90);
             var closeLabel = AddText("Label", (RectTransform)close.transform, 54, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(420, 100), theme.titleFont);
-            closeLabel.text = "Schließen";
+            closeLabel.text = Loc.Get("legal.close");
+            _closeLabel = closeLabel;
 
             link.GetComponent<Button>().onClick.AddListener(() => _legal.SetActive(true));
             close.onClick.AddListener(() => _legal.SetActive(false));
@@ -162,15 +193,15 @@ namespace MtgPaiGow.Client
             rect.sizeDelta = new Vector2(0, BarHeight);
             _bar.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.10f, 0.96f); // darker than the background
 
-            BuildTab(rect, theme, "Home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
-            BuildTab(rect, theme, "Sammlung", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
-            BuildTab(rect, theme, "Wunderwahl", theme.iconShuffle, 2, out _wonderLabel, out _wonderMark, out _wonderIcon, () => WonderSelected?.Invoke());
+            BuildTab(rect, theme, "tab.home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
+            BuildTab(rect, theme, "tab.collection", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
+            BuildTab(rect, theme, "tab.wonder", theme.iconShuffle, 2, out _wonderLabel, out _wonderMark, out _wonderIcon, () => WonderSelected?.Invoke());
             SetTab(0);
         }
 
-        private void BuildTab(RectTransform bar, UiTheme theme, string text, Sprite icon, int index, out Text label, out Image mark, out Image iconImage, Action onClick)
+        private void BuildTab(RectTransform bar, UiTheme theme, string key, Sprite icon, int index, out Text label, out Image mark, out Image iconImage, Action onClick)
         {
-            var go = new GameObject(text, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            var go = new GameObject(key, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             go.transform.SetParent(bar, false);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = new Vector2(index / 3f, 0); rect.anchorMax = new Vector2((index + 1) / 3f, 1);
@@ -179,7 +210,7 @@ namespace MtgPaiGow.Client
             go.GetComponent<Button>().onClick.AddListener(() => onClick());
 
             label = AddText("Label", rect, 38, UiStyle.TextDim, new Vector2(0.5f, 0.28f), new Vector2(320, 60), theme.titleFont);
-            label.text = text;
+            label.text = Loc.Get(key);
 
             var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             iconGo.transform.SetParent(rect, false);

@@ -11,7 +11,8 @@ namespace MtgPaiGow.Client
     // The scroll area is built in code: ScrollRect (does the dragging) > Viewport (RectMask2D clips) > Content (the grid).
     public class CollectionView : MonoBehaviour
     {
-        private static readonly string[] FilterNames = { "Alle", "Common", "Uncommon", "Rare", "Mythic" }; // index 0 = all, else rarity + 1
+        private static readonly string[] FilterNames = { "All", "Common", "Uncommon", "Rare", "Mythic" }; // object names; index 0 = all, else rarity + 1
+        private static string FilterText(int filter) => filter == 0 ? Loc.Get("collection.all") : Loc.RarityName((Rarity)(filter - 1));
 
         private Text _header;
         private RectTransform _progressFill;
@@ -45,6 +46,12 @@ namespace MtgPaiGow.Client
             gameObject.SetActive(true);
         }
 
+        private void OnEnable() => Loc.LanguageChanged += OnLanguageChanged;
+        private void OnDisable() => Loc.LanguageChanged -= OnLanguageChanged;
+
+        // shortcut: the whole grid is rebuilt (scroll position resets), fine for a rare language switch; refresh only the texts if it ever annoys.
+        private void OnLanguageChanged() { if (_content != null) Refresh(); }
+
         // Rebuilds the grid for the current filter and updates the header, the progress bar and the chips.
         private void Refresh()
         {
@@ -64,13 +71,14 @@ namespace MtgPaiGow.Client
             foreach (var card in shown) if (_collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0, _theme, false);
 
             _header.text = _filter == 0
-                ? $"{owned} von {shown.Count} Karten · {_collection.TotalCount} insgesamt"
-                : $"{owned} von {shown.Count} {FilterNames[_filter]}";
+                ? Loc.Get("collection.header", owned, shown.Count, _collection.TotalCount)
+                : Loc.Get("collection.headerFiltered", owned, shown.Count, FilterText(_filter));
             _progressFill.anchorMax = new Vector2(shown.Count == 0 ? 0f : (float)owned / shown.Count, 1f);
             _progressFillImage.color = _filter == 0 ? UiStyle.Accent : UiStyle.RarityColor((Rarity)(_filter - 1));
 
             for (int i = 0; i < FilterNames.Length; i++)
             {
+                _chipTexts[i].text = FilterText(i);
                 _chipImages[i].color = i == _filter ? UiStyle.Accent : UiStyle.Secondary;
                 _chipTexts[i].color = i == _filter ? UiStyle.AccentText : UiStyle.Text;
             }
@@ -145,7 +153,6 @@ namespace MtgPaiGow.Client
                 var chipLabel = Stretch("Label", chip, Vector2.zero, Vector2.one, new Vector2(16, 0), new Vector2(-16, 0)); // room left and right of the text
                 _chipTexts[i] = chipLabel.gameObject.AddComponent<Text>();
                 _chipTexts[i].font = font;
-                _chipTexts[i].text = FilterNames[i];
                 _chipTexts[i].resizeTextForBestFit = true; // "Uncommon" would wrap at the full size
                 _chipTexts[i].resizeTextMinSize = 16;
                 _chipTexts[i].resizeTextMaxSize = 28;

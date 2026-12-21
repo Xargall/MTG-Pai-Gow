@@ -20,6 +20,9 @@ namespace MtgPaiGow.Client
         [Header("Fonts")]
         public Font titleFont;      // Cinzel (OFL): titles, buttons, tabs; small text stays in the plain default font
 
+        [Header("Texts")]
+        public TextAsset textDe, textEn; // Data/Localization/de.txt and en.txt, read by Loc
+
         [Header("Light and particles")]
         public Sprite softGlow;     // soft round blob
         public Sprite ring;         // faint rune circle

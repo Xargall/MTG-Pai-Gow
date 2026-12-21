@@ -1,12 +1,12 @@
 # Story 004: Localisation (German and English)
 
 > **Epic**: MTG Pack Battler
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: M
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**:
+> **Last Updated**: 2026-12-21
 
 ## Context
 
@@ -65,12 +65,19 @@ Rarity names (Common, Uncommon, Rare, Mythic) are shown on filter chips; transla
 
 ## Files
 
-- new: key lookup in `Assets/_Scripts/Core/` (no Unity references)
-- new: loader / current-language holder and the two language files under `Assets/_Scripts/Unity/` and `Assets/Data/`
-- `Assets/_Scripts/Unity/MainMenu.cs`, `PackOpeningController.cs`, `WonderPickView.cs`, `CollectionView.cs` (replace literals)
-- `Assets/_Scripts/Tests/` (lookup tests)
-
----
+Assets/_Scripts/Core/Localizer.cs
+Assets/_Scripts/Unity/Loc.cs
+Assets/_Scripts/Unity/LocalizedText.cs
+Assets/_Scripts/Unity/UiTheme.cs
+Assets/_Scripts/Unity/MainMenu.cs
+Assets/_Scripts/Unity/PackOpeningController.cs
+Assets/_Scripts/Unity/WonderPickView.cs
+Assets/_Scripts/Unity/CollectionView.cs
+Assets/_Scripts/Unity/Badge.cs
+Assets/_Scripts/Tests/LocalizerTests.cs
+Assets/Data/Localization/de.txt
+Assets/Data/Localization/en.txt
+Assets/Data/UiTheme.asset
 
 ## QA Test Cases
 

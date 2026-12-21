@@ -1,0 +1,13 @@
+Reviewed-Content-Hash: Assets/_Scripts/Core/Localizer.cs 4c2378722cc2cf6d5c846f3bbc7352a77a4c6ab7
+Reviewed-Content-Hash: Assets/_Scripts/Unity/Loc.cs 7818de03556c5b8a819e24624ec6784c66b300b0
+Reviewed-Content-Hash: Assets/_Scripts/Unity/LocalizedText.cs 505d2649c47bcacaf6a45043b3dc32ea8ccb72bb
+Reviewed-Content-Hash: Assets/_Scripts/Unity/UiTheme.cs cdb10c4ef67fe00f0cf36e0c62b97ad390d27a7a
+Reviewed-Content-Hash: Assets/_Scripts/Unity/MainMenu.cs 5e81422c3d100f1c0bdd944dc774429290d6bc7c
+Reviewed-Content-Hash: Assets/_Scripts/Unity/PackOpeningController.cs 6c29703e4769a490ef38a396cbed4e70da28a0ba
+Reviewed-Content-Hash: Assets/_Scripts/Unity/WonderPickView.cs 2b120450ce651fb120aa9ca1d29742128ab4380d
+Reviewed-Content-Hash: Assets/_Scripts/Unity/CollectionView.cs 7e81e5ba7d9c75739adda3f5ead49125e3e04076
+Reviewed-Content-Hash: Assets/_Scripts/Unity/Badge.cs 35295a6fd31a599f131b99b9e29c64b4673b903c
+Reviewed-Content-Hash: Assets/_Scripts/Tests/LocalizerTests.cs 678dadbc3806df67e65f0d47ab4f03460eab89fc
+Reviewed-Content-Hash: Assets/Data/Localization/de.txt caf00c0ac9b748e1eb866d8aed76f7ed1db4ffdf
+Reviewed-Content-Hash: Assets/Data/Localization/en.txt 5184a2aaf0ccf04cdc8a959a654975fdb0aeafb9
+Reviewed-Content-Hash: Assets/Data/UiTheme.asset e974362cf05fafbce2439a46407795fbcfeafa11

@@ -49,6 +49,7 @@ namespace MtgPaiGow.Client
 
         private void OnEnable()
         {
+            Loc.LanguageChanged += ApplyStatus;
             openPackButton.onClick.AddListener(OnButtonClicked);
             carousel.PackChosen += OnPackChosen;
             cardStack.onClick.AddListener(OnStackTapped);
@@ -56,6 +57,7 @@ namespace MtgPaiGow.Client
 
         private void OnDisable()
         {
+            Loc.LanguageChanged -= ApplyStatus;
             openPackButton.onClick.RemoveListener(OnButtonClicked);
             carousel.PackChosen -= OnPackChosen;
             cardStack.onClick.RemoveListener(OnStackTapped);
@@ -65,7 +67,8 @@ namespace MtgPaiGow.Client
         // so every failure must be caught here, or it would vanish silently.
         private async void Start()
         {
-            openPackButton.gameObject.SetActive(false); // opening a pack is a tap on the pack itself; the button only comes back as "Neues Pack"
+            Loc.Init(reveal.Theme); // before the first text
+            openPackButton.gameObject.SetActive(false); // opening a pack is a tap on the pack itself; the button only comes back as "New pack"
             var buttonRect = (RectTransform)openPackButton.transform; // pivot is at its bottom edge: sits just above the bottom bar, below the last card row
             buttonRect.sizeDelta = new Vector2(700, 140);
             buttonRect.anchoredPosition = new Vector2(0, MainMenu.BarHeight + 32);
@@ -77,7 +80,7 @@ namespace MtgPaiGow.Client
             cardGrid.gameObject.SetActive(false);
             carousel.gameObject.SetActive(false);
             tear.gameObject.SetActive(false);
-            SetStatus($"Lade Set {setCode} ...");
+            SetStatus(() => (Loc.Get("status.loadingSet", setCode), ""));
             try
             {
                 var source = new CachedCardSource(new ScryfallCardSource(), Application.persistentDataPath, TimeSpan.FromDays(7));
@@ -103,7 +106,7 @@ namespace MtgPaiGow.Client
             catch (Exception e)
             {
                 Debug.LogException(e);
-                if (this != null) SetStatus("Karten konnten nicht geladen werden");
+                if (this != null) SetStatus("status.loadFailed");
             }
         }
 
@@ -123,7 +126,7 @@ namespace MtgPaiGow.Client
             return pool.GetRange(0, Mathf.Min(count, pool.Count));
         }
 
-        // Only visible after a pack was opened ("Neues Pack"): brings the carousel back.
+        // Only visible after a pack was opened ("New pack"): brings the carousel back.
         private void OnButtonClicked() => ShowCarousel();
 
         private void OnPackChosen(int index) => OpenPack();
@@ -138,7 +141,7 @@ namespace MtgPaiGow.Client
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
             _menu.ShowHome(_collection.UniqueCount, _cards.Count, parent => carousel.SpawnCopy(0, parent));
-            SetStatus(_setName);
+            SetStatus(() => (_setName, "")); // Scryfall data, not translated
         }
 
         private void ShowCollection()
@@ -149,7 +152,7 @@ namespace MtgPaiGow.Client
             _menu.HideHome();
             _menu.SetTab(1);
             collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
-            SetStatus("Sammlung");
+            SetStatus("status.collection");
         }
 
         private void ShowCarousel()
@@ -160,7 +163,7 @@ namespace MtgPaiGow.Client
             _menu.SetTab(0);
             ClearGrid();
             carousel.gameObject.SetActive(true);
-            SetStatus("Packs", "Tippe zum Öffnen, wische zum Drehen");
+            SetStatus("status.packs", "status.packsHint");
         }
 
         private void ClearGrid()
@@ -186,7 +189,7 @@ namespace MtgPaiGow.Client
             bool canPick = UnlimitedEnergy || _energy.Current(DateTime.UtcNow) > 0;
             _wonder.gameObject.SetActive(true);
             _wonder.Show(picks, _collection, reveal.Theme, cardPrefab, reveal.FoilFor, canPick, row => StartCoroutine(WonderRoutine(row)));
-            SetStatus("Wunderwahl", (canPick ? "Wähle eine Reihe · " : "Keine Energie · ") + EnergyText());
+            SetStatus(() => (Loc.Get("status.wonder"), Loc.Get(canPick ? "wonder.pickRow" : "wonder.noEnergy") + " · " + EnergyText()));
         }
 
         private IEnumerator WonderRoutine(int row)
@@ -197,13 +200,13 @@ namespace MtgPaiGow.Client
                 SaveEnergy();
             }
             _menu.SetBarVisible(false); // no tab switch in the middle of a pick
-            SetStatus("Wunderwahl", "Das sind die Karten dieser Wahl");
+            SetStatus("status.wonder", "wonder.present");
             yield return _wonder.PresentRoutine(row);
             yield return new WaitForSeconds(1.2f); // time to look at them before they are turned over
-            SetStatus("Wunderwahl", "Die Karten werden gemischt");
+            SetStatus("status.wonder", "wonder.shuffling");
             yield return _wonder.ShuffleRoutine();
 
-            SetStatus("Wunderwahl", "Tippe eine Karte");
+            SetStatus("status.wonder", "wonder.pickCard");
             yield return _wonder.WaitForCard();
             var view = _wonder.Picked;
 
@@ -216,19 +219,19 @@ namespace MtgPaiGow.Client
             yield return view.Flip();
             yield return _wonder.EnlargePicked();
             reveal.Play((RectTransform)view.transform, view.Card.Rarity);
-            SetStatus("Du erhältst", view.Card.Name);
+            SetStatus(() => (Loc.Get("wonder.receive"), view.Card.Name));
             yield return _wonder.WaitForTap();
             ShowWonder();
         }
 
         private string EnergyText()
         {
-            if (UnlimitedEnergy) return "Energie unbegrenzt (Dev)";
+            if (UnlimitedEnergy) return Loc.Get("energy.unlimited");
             var now = DateTime.UtcNow;
             int current = _energy.Current(now);
-            if (current >= Energy.Max) return $"Energie {current}/{Energy.Max}";
+            if (current >= Energy.Max) return Loc.Get("energy.full", current, Energy.Max);
             var wait = _energy.UntilNext(now);
-            return $"Energie {current}/{Energy.Max}, nächste in {(int)wait.TotalHours}:{wait.Minutes:00} h";
+            return Loc.Get("energy.next", current, Energy.Max, (int)wait.TotalHours, wait.Minutes);
         }
 
         private static Energy LoadEnergy()
@@ -246,7 +249,13 @@ namespace MtgPaiGow.Client
             PlayerPrefs.Save();
         }
 
-        private void SetButtonLabel(string label) => openPackButton.GetComponentInChildren<Text>().text = label;
+        private string _buttonLabelKey;
+
+        private void SetButtonLabel(string key)
+        {
+            _buttonLabelKey = key;
+            openPackButton.GetComponentInChildren<Text>().text = Loc.Get(key);
+        }
 
         private void OpenPack() => StartCoroutine(OpenRoutine());
 
@@ -259,7 +268,7 @@ namespace MtgPaiGow.Client
             openPackButton.gameObject.SetActive(false); // hidden while a pack is being opened: a greyed-out button only looks broken
             _menu.SetBarVisible(false);
             carousel.gameObject.SetActive(false);
-            SetStatus("Pack öffnen", "Wische über die obere Kante");
+            SetStatus("open.title", "open.swipe");
 
             tear.gameObject.SetActive(true);
             yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent));
@@ -318,7 +327,8 @@ namespace MtgPaiGow.Client
                 if (fromFront) views[i].BeginSpecial(); // its glow starts when it is the top card
                 else
                 {
-                    SetStatus($"Karte {i + 1}/{views.Count}", "Tippen zum Aufdecken");
+                    int n = i + 1, total = views.Count;
+                    SetStatus(() => (Loc.Get("reveal.cardOf", n, total), Loc.Get("reveal.tapFlip")));
                     yield return WaitForTap();
                     SfxPlayer.Flip();
                     yield return views[i].Flip();
@@ -327,7 +337,8 @@ namespace MtgPaiGow.Client
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
                 var rarity = views[i].Card.Rarity;
-                SetStatus($"Karte {i + 1}/{views.Count}", rarity >= Rarity.Rare ? $"{rarity}! Tippen für die nächste" : "Tippen für die nächste");
+                int cardNo = i + 1, cardTotal = views.Count;
+                SetStatus(() => (Loc.Get("reveal.cardOf", cardNo, cardTotal), rarity >= Rarity.Rare ? Loc.Get("reveal.rareNext", Loc.RarityName(rarity)) : Loc.Get("reveal.tapNext")));
                 yield return WaitForTap();
                 SfxPlayer.Away();
                 yield return views[i].Dismiss();
@@ -354,19 +365,36 @@ namespace MtgPaiGow.Client
             }
             cardStack.gameObject.SetActive(false);
             cardGrid.gameObject.SetActive(true);
-            SetStatus("Dein Fund", $"{views.Count} Karten");
-            SetButtonLabel("Neues Pack");
+            int count = views.Count;
+            SetStatus(() => (Loc.Get("overview.title"), Loc.Get("overview.count", count)));
+            SetButtonLabel("overview.newPack");
             _menu.SetBarVisible(true);
             openPackButton.gameObject.SetActive(true);
             openPackButton.interactable = true;
         }
 
         // The band shows the title of the screen; the small line under it says what to do.
-        private void SetStatus(string title, string hint = "")
+        // The status is kept as a function, so it can be rebuilt in the other language when Loc.LanguageChanged fires.
+        // Keys are the common case; the lambda form is for lines with arguments or data (set name, card name).
+        private Func<(string title, string hint)> _status;
+
+        private void SetStatus(string titleKey, string hintKey = null) =>
+            SetStatus(() => (Loc.Get(titleKey), hintKey == null ? "" : Loc.Get(hintKey)));
+
+        private void SetStatus(Func<(string title, string hint)> status)
         {
+            _status = status;
+            ApplyStatus();
+        }
+
+        private void ApplyStatus()
+        {
+            if (_status == null) return;
+            var (title, hint) = _status();
             statusText.text = title;
             if (_hint == null) _hint = CreateHint();
             _hint.text = hint;
+            if (_buttonLabelKey != null) openPackButton.GetComponentInChildren<Text>().text = Loc.Get(_buttonLabelKey);
         }
 
         private Text CreateHint()

@@ -1,0 +1,57 @@
+# Deutsche UI-Texte. Format: key = value (am ersten '=' getrennt); {0}, {1} sind Platzhalter.
+# Jeder Schluessel muss auch in en.txt stehen.
+
+home.openPacks = Packs öffnen
+home.progress = {0} von {1} Karten gesammelt
+
+legal.link = Impressum
+legal.close = Schließen
+legal.missing = Impressum fehlt (Assets/Resources/Impressum.txt).
+
+tab.home = Home
+tab.collection = Sammlung
+tab.wonder = Wunderwahl
+
+status.loadingSet = Lade Set {0} ...
+status.loadFailed = Karten konnten nicht geladen werden
+status.collection = Sammlung
+status.packs = Packs
+status.packsHint = Tippe zum Öffnen, wische zum Drehen
+status.wonder = Wunderwahl
+
+wonder.pickRow = Wähle eine Reihe
+wonder.noEnergy = Keine Energie
+wonder.present = Das sind die Karten dieser Wahl
+wonder.shuffling = Die Karten werden gemischt
+wonder.pickCard = Tippe eine Karte
+wonder.receive = Du erhältst
+wonder.noNew = Keine neuen Karten
+wonder.oneNew = 1 neue Karte
+wonder.manyNew = {0} neue Karten
+
+energy.unlimited = Energie unbegrenzt (Dev)
+energy.full = Energie {0}/{1}
+energy.next = Energie {0}/{1}, nächste in {2}:{3:00} h
+
+open.title = Pack öffnen
+open.swipe = Wische über die obere Kante
+
+reveal.cardOf = Karte {0}/{1}
+reveal.tapFlip = Tippen zum Aufdecken
+reveal.tapNext = Tippen für die nächste
+reveal.rareNext = {0}! Tippen für die nächste
+
+overview.title = Dein Fund
+overview.count = {0} Karten
+overview.newPack = Neues Pack
+
+collection.all = Alle
+collection.header = {0} von {1} Karten · {2} insgesamt
+collection.headerFiltered = {0} von {1} {2}
+
+rarity.common = Gewöhnlich
+rarity.uncommon = Ungewöhnlich
+rarity.rare = Selten
+rarity.mythic = Mythisch
+
+badge.new = NEU

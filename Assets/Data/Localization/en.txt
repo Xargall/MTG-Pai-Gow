@@ -1,0 +1,57 @@
+# English UI texts. Format: key = value (split at the first '='); {0}, {1} are placeholders.
+# Every key must also exist in de.txt.
+
+home.openPacks = Open packs
+home.progress = {0} of {1} cards collected
+
+legal.link = Legal notice
+legal.close = Close
+legal.missing = Legal notice missing (Assets/Resources/Impressum.txt).
+
+tab.home = Home
+tab.collection = Collection
+tab.wonder = Wonder Pick
+
+status.loadingSet = Loading set {0} ...
+status.loadFailed = Could not load the cards
+status.collection = Collection
+status.packs = Packs
+status.packsHint = Tap to open, swipe to rotate
+status.wonder = Wonder Pick
+
+wonder.pickRow = Pick a row
+wonder.noEnergy = No energy
+wonder.present = These are the cards of this pick
+wonder.shuffling = The cards are being shuffled
+wonder.pickCard = Tap a card
+wonder.receive = You receive
+wonder.noNew = No new cards
+wonder.oneNew = 1 new card
+wonder.manyNew = {0} new cards
+
+energy.unlimited = Energy unlimited (dev)
+energy.full = Energy {0}/{1}
+energy.next = Energy {0}/{1}, next in {2}:{3:00} h
+
+open.title = Open pack
+open.swipe = Swipe across the top edge
+
+reveal.cardOf = Card {0}/{1}
+reveal.tapFlip = Tap to reveal
+reveal.tapNext = Tap for the next
+reveal.rareNext = {0}! Tap for the next
+
+overview.title = Your haul
+overview.count = {0} cards
+overview.newPack = New pack
+
+collection.all = All
+collection.header = {0} of {1} cards · {2} in total
+collection.headerFiltered = {0} of {1} {2}
+
+rarity.common = Common
+rarity.uncommon = Uncommon
+rarity.rare = Rare
+rarity.mythic = Mythic
+
+badge.new = NEW

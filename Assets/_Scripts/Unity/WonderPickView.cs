@@ -231,7 +231,7 @@ namespace MtgPaiGow.Client
             text.fontSize = 34;
             text.alignment = TextAnchor.MiddleLeft;
             text.raycastTarget = false;
-            text.text = newCount == 0 ? "Keine neuen Karten" : newCount == 1 ? "1 neue Karte" : newCount + " neue Karten";
+            LocalizedText.Bind(text, () => newCount == 0 ? Loc.Get("wonder.noNew") : newCount == 1 ? Loc.Get("wonder.oneNew") : Loc.Get("wonder.manyNew", newCount));
             text.color = isBest ? UiStyle.Accent : newCount == 0 ? UiStyle.TextDim : UiStyle.Text;
 
             // Row cards are children of the row, so a tap on a card also reaches the row's button.

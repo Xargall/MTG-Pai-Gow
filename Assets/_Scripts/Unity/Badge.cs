@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace MtgPaiGow.Client
 {
-    // One look for every small label on a card (count, NEU): a round-ended pill in a corner of its parent.
+    // One look for every small label on a card (count, NEW): a round-ended pill in a corner of its parent.
     // Built at 104 x 52 (the BadgePill material is made for that ratio) and enlarged with scale for big cards.
     public static class Badge
     {
@@ -51,7 +51,11 @@ namespace MtgPaiGow.Client
         public static RectTransform Count(Transform parent, UiTheme theme, int count, float scale = 1f) =>
             Create(parent, theme, "x" + count, new Color(0.05f, 0.05f, 0.09f, 0.9f), Color.white, true, true, scale);
 
-        public static RectTransform New(Transform parent, UiTheme theme, float scale = 1f) =>
-            Create(parent, theme, "NEU", UiStyle.Accent, UiStyle.AccentText, false, true, scale); // bottom left: top left would cover the card name
+        public static RectTransform New(Transform parent, UiTheme theme, float scale = 1f)
+        {
+            var pill = Create(parent, theme, Loc.Get("badge.new"), UiStyle.Accent, UiStyle.AccentText, false, true, scale); // bottom left: top left would cover the card name
+            LocalizedText.Bind(pill.GetComponentInChildren<Text>(), () => Loc.Get("badge.new"));
+            return pill;
+        }
     }
 }
