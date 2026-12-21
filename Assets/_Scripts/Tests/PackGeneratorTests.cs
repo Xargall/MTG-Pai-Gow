@@ -72,6 +72,18 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void WonderPick_HasFiveDistinctCards()
+        {
+            var generator = new PackGenerator("fra", FakeSet(), new Random(5));
+            for (int i = 0; i < 50; i++)
+            {
+                var ids = generator.OpenWonderPick().Cards.Select(c => c.Id).ToList();
+                Assert.AreEqual(5, ids.Count);
+                Assert.AreEqual(5, ids.Distinct().Count());
+            }
+        }
+
+        [Test]
         public void TooSmallSet_Throws()
         {
             var tiny = FakeSet().Take(5).ToList();

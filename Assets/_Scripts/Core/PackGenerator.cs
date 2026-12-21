@@ -51,6 +51,14 @@ namespace MtgPaiGow.Core
             return new Pack(_setCode, cards);
         }
 
+        // Wonder Pick: 5 distinct cards, drawn from a normal pack so the rarity odds stay the same.
+        // shortcut: the rare slot of the pack is in the 5 only 5 times in 14; give picks a guaranteed highlight if they feel dull.
+        public Pack OpenWonderPick()
+        {
+            var cards = Open().Cards.OrderBy(_ => _random.Next()).Take(5).ToList();
+            return new Pack(_setCode, cards);
+        }
+
         // Rolls a rarity by weight first, then picks a card of that rarity (lands included).
         private void DrawWildcard(List<Card> pack)
         {
