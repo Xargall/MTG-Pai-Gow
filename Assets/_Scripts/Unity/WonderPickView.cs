@@ -262,28 +262,46 @@ namespace MtgPaiGow.Client
             for (int i = 0; i < n; i++) end[i] = start[order[i]];
 
             bool calm = GameSettings.ReduceMotion; // short and without circling
-            float seconds = calm ? 0.6f : 2.4f, turns = calm ? 0f : 2f, radius = 250f;
+            float seconds = calm ? 0.6f : 2.4f, turns = calm ? 0f : 2f, radiusX = 300f, radiusY = 190f;
+            int first = int.MaxValue;
+            foreach (var rect in rects) first = Mathf.Min(first, rect.GetSiblingIndex());
+            var near = new float[n];
+            var byDepth = new int[n];
             for (float t = 0; t < seconds; t += Time.deltaTime)
             {
                 float u = t / seconds;
                 float angle = Mathf.SmoothStep(0, 1, u) * turns * 2f * Mathf.PI;
                 float gather = Mathf.SmoothStep(0, 1, u / 0.2f);          // first 20 %: onto the ring
                 float settle = Mathf.SmoothStep(0, 1, (u - 0.8f) / 0.2f); // last 20 %: into the row
+                float fx = calm ? 0f : gather * (1f - settle);            // strength of the 3D look: zero at the start and the end
+                float breathe = 1f + 0.22f * Mathf.Sin(u * 4f * Mathf.PI); // the ring swells and shrinks twice, so it is a swirl and not a rigid ring
                 for (int i = 0; i < n; i++)
                 {
                     float a = angle + i * 2f * Mathf.PI / n;
-                    var ring = center + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * radius;
+                    // An ellipse looks like a ring lying tilted in space: the top is far away, the bottom is near.
+                    var ring = center + new Vector2(Mathf.Sin(a) * radiusX, Mathf.Cos(a) * radiusY) * breathe;
                     rects[i].anchoredPosition = Vector2.Lerp(Vector2.Lerp(start[i], ring, gather), end[i], settle);
-                    // Tilt like a swirl of loose cards: each swings with its own phase, plus a fixed slant; zero at the start and the end.
-                    float tilt = calm ? 0f : gather * (1f - settle) * (Mathf.Sin(a + i * 1.7f) * 18f + (i - 2) * 5f);
+
+                    near[i] = -Mathf.Cos(a);
+                    float size = BigScale * (1f + fx * 0.2f * near[i]); // near cards are bigger
+                    float squeeze = 1f - fx * 0.3f * (1f - Mathf.Abs(Mathf.Cos(a * 1.5f + i * 2.1f))); // a card turning edge-on a little
+                    rects[i].localScale = new Vector3(size * squeeze, size, 1f);
+
+                    // Each card also swings like a loose card, plus a fixed slant.
+                    float tilt = fx * (Mathf.Sin(a + i * 1.7f) * 18f + (i - 2) * 5f);
                     rects[i].localRotation = Quaternion.Euler(0f, 0f, tilt);
+                    byDepth[i] = i;
                 }
+                // Near cards are drawn on top of far ones: later sibling = drawn later.
+                System.Array.Sort(byDepth, (x, y) => near[x].CompareTo(near[y]));
+                for (int r = 0; r < n; r++) rects[byDepth[r]].SetSiblingIndex(first + r);
                 yield return null;
             }
             for (int i = 0; i < n; i++)
             {
                 rects[i].anchoredPosition = end[i];
                 rects[i].localRotation = Quaternion.identity;
+                rects[i].localScale = Vector3.one * BigScale;
             }
         }
     }
