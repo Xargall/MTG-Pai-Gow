@@ -8,11 +8,13 @@ using MtgPaiGow.Core;
 namespace MtgPaiGow.Client
 {
     // The Wonder Pick screen: one row per pick with its 5 cards face up (NEU badge on the ones you do not own yet).
-    // Tapping a row turns its cards over, shuffles them, and you tap one. The controller handles energy and the collection.
+    // Tapping a row shows its cards big, turns them over, shuffles them, and you tap one. The controller handles energy and the collection.
     public class WonderPickView : MonoBehaviour
     {
         private const float RowHeight = 330f, RowGap = 16f, CardW = 190f, CardH = 265f, CardGap = 10f;
         private const float NewBadgeScale = 0.55f;
+        private const float BigScale = 1.55f, BigSpacing = 330f, BigRowOffset = 220f; // the 3 + 2 layout of the tapped pick
+
 
         private readonly List<GameObject> _rows = new List<GameObject>();
         private readonly List<CardView> _cards = new List<CardView>(); // the cards of the tapped row
@@ -28,7 +30,8 @@ namespace MtgPaiGow.Client
         public void Show(IReadOnlyList<Pack> picks, Collection collection, UiTheme theme, CardView prefab, Func<Rarity, Material> foilFor, bool canPick, Action<int> onRowTapped)
         {
             EnsureBuilt();
-            if (_picked != null) Destroy(_picked.gameObject); // it was lifted out of its row, so the row's destroy would miss it
+            foreach (var card in _cards) if (card != null) Destroy(card.gameObject); // lifted out of their row, so the row's destroy misses them
+            _cards.Clear();
             _picked = null;
             foreach (var row in _rows) Destroy(row);
             _rows.Clear();
@@ -45,26 +48,60 @@ namespace MtgPaiGow.Client
                 _rows.Add(BuildRow(i, picks[i], newCounts[i], newCounts[i] == best && best > 0, collection, theme, prefab, foilFor, canPick, onRowTapped));
         }
 
-        // The tapped row stays and moves to the middle, the others fade out; then its cards turn over and are shuffled.
-        public IEnumerator ShuffleRoutine(int rowIndex)
+        // The tapped pick: the other rows fade out, its cards leave the row and move to a big 3 + 2 layout, still face up.
+        public IEnumerator PresentRoutine(int rowIndex)
         {
-            var chosen = _chosenRow = _rows[rowIndex];
+            _chosenRow = _rows[rowIndex];
             _cards.Clear();
-            foreach (Transform child in chosen.transform)
+            foreach (Transform child in _chosenRow.transform)
             {
                 var view = child.GetComponent<CardView>();
                 if (view != null) _cards.Add(view);
             }
-            foreach (var row in _rows) row.GetComponent<Button>().interactable = false;
-            for (int i = 0; i < _rows.Count; i++)
-                if (i != rowIndex) StartCoroutine(Fade(_rows[i].GetComponent<CanvasGroup>(), 0.25f));
-            chosen.transform.Find("Count").gameObject.SetActive(false);
-            yield return MoveRow((RectTransform)chosen.transform, 0.3f);
+            foreach (var row in _rows)
+            {
+                row.GetComponent<Button>().interactable = false;
+                StartCoroutine(Fade(row.GetComponent<CanvasGroup>(), 0.3f));
+            }
+            foreach (var card in _cards)
+            {
+                card.transform.SetParent(transform, true); // out of the row, so the fade does not touch them
+                card.gameObject.AddComponent<CanvasGroup>(); // for fading the other four after the pick
+            }
 
+            int n = _cards.Count;
+            var rects = new RectTransform[n];
+            var from = new Vector2[n];
+            for (int i = 0; i < n; i++) { rects[i] = (RectTransform)_cards[i].transform; from[i] = rects[i].anchoredPosition; }
+            const float seconds = 0.45f;
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                float k = Mathf.SmoothStep(0, 1, t / seconds);
+                for (int i = 0; i < n; i++)
+                {
+                    rects[i].anchoredPosition = Vector2.Lerp(from[i], Slot(i), k);
+                    rects[i].localScale = Vector3.one * Mathf.Lerp(1f, BigScale, k);
+                }
+                yield return null;
+            }
+            for (int i = 0; i < n; i++) { rects[i].anchoredPosition = Slot(i); rects[i].localScale = Vector3.one * BigScale; }
+        }
+
+        // Turns the cards face-down and shuffles them (after PresentRoutine).
+        public IEnumerator ShuffleRoutine()
+        {
             foreach (var card in _cards) StartCoroutine(card.FlipBack());
             yield return new WaitForSeconds(0.4f);
-
             yield return Orbit();
+        }
+
+        // 3 cards on top, 2 below, around the middle of the screen.
+        private Vector2 Slot(int i)
+        {
+            var root = (RectTransform)transform;
+            float cx = root.rect.width / 2f, cy = root.rect.height / 2f;
+            return i < 3 ? new Vector2(cx + (i - 1) * BigSpacing, cy + BigRowOffset)
+                         : new Vector2(cx + (i - 3.5f) * BigSpacing, cy - BigRowOffset);
         }
 
         // Waits until the player taps one of the (face-down) cards; the result is in Picked.
@@ -82,27 +119,27 @@ namespace MtgPaiGow.Client
             foreach (var card in _cards) Destroy(card.GetComponent<Button>());
         }
 
-        // The picked card leaves its row and grows to the middle of the screen while the row fades out.
+        // The picked card grows to the middle of the screen while the other four fade out.
         public IEnumerator EnlargePicked()
         {
             var rect = (RectTransform)_picked.transform;
-            rect.SetParent(transform, true); // out of the row, so it does not fade with it
-            var group = _chosenRow.GetComponent<CanvasGroup>();
+            rect.SetAsLastSibling();
             var root = (RectTransform)transform;
             var start = rect.anchoredPosition;
+            float startScale = rect.localScale.x;
             var end = new Vector2(root.rect.width / 2f, root.rect.height / 2f);
             const float seconds = 0.4f, endScale = 3f;
             for (float t = 0; t < seconds; t += Time.deltaTime)
             {
                 float k = Mathf.SmoothStep(0, 1, t / seconds);
                 rect.anchoredPosition = Vector2.Lerp(start, end, k);
-                rect.localScale = Vector3.one * Mathf.Lerp(1f, endScale, k);
-                group.alpha = 1f - k;
+                rect.localScale = Vector3.one * Mathf.Lerp(startScale, endScale, k);
+                foreach (var card in _cards) if (card != _picked) card.GetComponent<CanvasGroup>().alpha = 1f - k;
                 yield return null;
             }
             rect.anchoredPosition = end;
             rect.localScale = Vector3.one * endScale;
-            _chosenRow.SetActive(false);
+            foreach (var card in _cards) if (card != _picked) card.gameObject.SetActive(false);
         }
 
         // Taps anywhere on the screen (used after the card was revealed).
@@ -198,18 +235,6 @@ namespace MtgPaiGow.Client
                 yield return null;
             }
             group.gameObject.SetActive(false);
-        }
-
-        private IEnumerator MoveRow(RectTransform row, float seconds)
-        {
-            var start = row.anchoredPosition;
-            var end = new Vector2(0, -(_list.rect.height - RowHeight) / 2f);
-            for (float t = 0; t < seconds; t += Time.deltaTime)
-            {
-                row.anchoredPosition = Vector2.Lerp(start, end, Mathf.SmoothStep(0, 1, t / seconds));
-                yield return null;
-            }
-            row.anchoredPosition = end;
         }
 
         // One continuous movement, computed from the time every frame (no steps, so it stays smooth):

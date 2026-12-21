@@ -197,8 +197,11 @@ namespace MtgPaiGow.Client
                 SaveEnergy();
             }
             _menu.SetBarVisible(false); // no tab switch in the middle of a pick
+            SetStatus("Wunderwahl", "Das sind die Karten dieser Wahl");
+            yield return _wonder.PresentRoutine(row);
+            yield return new WaitForSeconds(1.2f); // time to look at them before they are turned over
             SetStatus("Wunderwahl", "Die Karten werden gemischt");
-            yield return _wonder.ShuffleRoutine(row);
+            yield return _wonder.ShuffleRoutine();
 
             SetStatus("Wunderwahl", "Tippe eine Karte");
             yield return _wonder.WaitForCard();
