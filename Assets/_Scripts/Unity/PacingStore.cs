@@ -14,8 +14,11 @@ namespace MtgPaiGow.Client
         private const string EnergyKey = "energy", EnergySinceKey = "energySince";
         private const string PacksKey = "packs", PacksSinceKey = "packsSince";
 
-        /// <summary>True in the editor and in development builds.</summary>
-        public static bool Unlimited => Application.isEditor || Debug.isDebugBuild;
+        /// <summary>Set to true (e.g. through the editor) to play with the real limits, also in the editor. Not saved.</summary>
+        public static bool ForceLimited;
+
+        /// <summary>True in the editor and in development builds, unless <see cref="ForceLimited"/> is set.</summary>
+        public static bool Unlimited => !ForceLimited && (Application.isEditor || Debug.isDebugBuild);
 
         /// <summary>Wonder Pick energy (read it for display; spend through <see cref="TrySpendEnergy"/>).</summary>
         public Energy Energy { get; }

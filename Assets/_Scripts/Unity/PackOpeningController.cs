@@ -30,6 +30,7 @@ namespace MtgPaiGow.Client
         private static readonly Vector2 StackCardSize = new Vector2(600, 836); // card ratio 63:88
 
         private const int PackChoices = 15; // packs shown in the carousel, like in Pokémon TCG Pocket
+        private const float TitleHeight = 64f;
         private const int WonderPicks = 4;  // rows on the Wonder Pick screen
 
         private PackGenerator _generator;
@@ -95,19 +96,56 @@ namespace MtgPaiGow.Client
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
                 _wonder.transform.SetParent(statusText.canvas.transform, false);
                 _screens.Register(AppScreen.WonderPick, _wonder.gameObject);
-                _safeArea = SafeAreaRoot.Create(statusText.canvas.transform).GetComponent<SafeAreaRoot>(); // the bottom bar hangs on it; the backdrop stays full screen
-                _menu = MainMenu.Create(statusText.canvas.transform, _safeArea.transform, reveal.Theme);
+                _safeArea = SafeAreaRoot.Create(statusText.canvas.transform).GetComponent<SafeAreaRoot>(); // the bars and all screens hang on it; the backdrop stays full screen
+                MoveIntoSafeArea(statusText.canvas.transform, _safeArea.transform);
+                LayoutTitle();
+                _menu = MainMenu.Create(statusText.canvas.transform, _safeArea.transform, reveal.Theme, _pacing);
                 _screens.Register(AppScreen.Home, _menu.HomeRoot);
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
                 _menu.OpenPacksPressed += ShowCarousel;
                 ShowHome();
+                StartCoroutine(PacingTick());
             }
             catch (Exception e)
             {
                 Debug.LogException(e);
                 if (this != null) SetStatus("status.loadFailed");
+            }
+        }
+
+        // Everything the scene put on the canvas, except the backdrop, moves under the safe-area root. SetParent(.., false) keeps
+        // the anchors, so without insets nothing moves; the sibling order (and so the draw order) is kept too.
+        private static void MoveIntoSafeArea(Transform canvas, Transform safeArea)
+        {
+            var banner = canvas.Find("StatusPanel"); // the empty title banner: replaced by the top bar
+            if (banner != null) banner.gameObject.SetActive(false);
+            var children = new List<Transform>();
+            foreach (Transform child in canvas) children.Add(child);
+            foreach (var child in children)
+                if (child != safeArea && child.GetComponent<BackdropView>() == null) child.SetParent(safeArea, false);
+        }
+
+        // The screen title is a small line right under the top bar (the hint line follows in CreateHint).
+        private void LayoutTitle()
+        {
+            var rect = statusText.rectTransform;
+            rect.anchorMin = new Vector2(0f, 1f); rect.anchorMax = new Vector2(1f, 1f); rect.pivot = new Vector2(0.5f, 1f);
+            rect.sizeDelta = new Vector2(-120f, TitleHeight);
+            rect.anchoredPosition = new Vector2(0f, -(TopBar.Height + UiStyle.Space8));
+            statusText.fontSize = UiStyle.H2;
+            statusText.resizeTextForBestFit = false;
+        }
+
+        // Once per second: counts the timers down in the top bar and on the Home button (not per frame, the text would be rebuilt for nothing).
+        private IEnumerator PacingTick()
+        {
+            var wait = new WaitForSeconds(1f);
+            while (true)
+            {
+                _menu.RefreshPacing(DateTime.UtcNow);
+                yield return wait;
             }
         }
 
@@ -132,8 +170,10 @@ namespace MtgPaiGow.Client
 
         private void OnPackChosen(int index)
         {
-            // shortcut: an empty stock just ignores the tap; the disabled state with countdown comes with the top bar.
-            if (_pacing.TrySpendPack(DateTime.UtcNow)) OpenPack();
+            var now = DateTime.UtcNow;
+            if (!_pacing.TrySpendPack(now)) { ShowHome(); return; } // empty stock: Home shows the disabled button with the countdown
+            _menu.RefreshPacing(now);
+            OpenPack();
         }
 
         // Home: the main menu with the big "Packs öffnen" button.
@@ -144,6 +184,7 @@ namespace MtgPaiGow.Client
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
             _menu.ShowHome(_collection.UniqueCount, _cards.Count, parent => carousel.SpawnCopy(0, parent));
+            _menu.RefreshPacing(DateTime.UtcNow);
             SetStatus(() => (_setName, "")); // Scryfall data, not translated
         }
 
@@ -158,6 +199,7 @@ namespace MtgPaiGow.Client
 
         private void ShowCarousel()
         {
+            if (!_pacing.CanOpenPack(DateTime.UtcNow)) { ShowHome(); return; } // no pack to open: show why instead
             _screens.Show(AppScreen.PackCarousel);
             _menu.SetTab(0);
             ClearGrid();
@@ -182,12 +224,13 @@ namespace MtgPaiGow.Client
             for (int i = 0; i < WonderPicks; i++) picks.Add(_generator.OpenWonderPick());
             bool canPick = _pacing.HasEnergy(DateTime.UtcNow);
             _wonder.Show(picks, _collection, reveal.Theme, cardPrefab, reveal.FoilFor, canPick, row => StartCoroutine(WonderRoutine(row)));
-            SetStatus(() => (Loc.Get("status.wonder"), Loc.Get(canPick ? "wonder.pickRow" : "wonder.noEnergy") + " · " + EnergyText()));
+            SetStatus(() => (Loc.Get("status.wonder"), Loc.Get(canPick ? "wonder.pickRow" : "wonder.noEnergy")));
         }
 
         private IEnumerator WonderRoutine(int row)
         {
             if (!_pacing.TrySpendEnergy(DateTime.UtcNow)) yield break;
+            _menu.RefreshPacing(DateTime.UtcNow);
             _menu.SetBarVisible(false); // no tab switch in the middle of a pick
             SetStatus("status.wonder", "wonder.present");
             yield return _wonder.PresentRoutine(row);
@@ -211,16 +254,6 @@ namespace MtgPaiGow.Client
             SetStatus(() => (Loc.Get("wonder.receive"), view.Card.Name));
             yield return _wonder.WaitForTap();
             ShowWonder();
-        }
-
-        private string EnergyText()
-        {
-            if (PacingStore.Unlimited) return Loc.Get("energy.unlimited");
-            var now = DateTime.UtcNow;
-            int current = _pacing.Energy.Current(now);
-            if (current >= Energy.Max) return Loc.Get("energy.full", current, Energy.Max);
-            var wait = _pacing.Energy.UntilNext(now);
-            return Loc.Get("energy.next", current, Energy.Max, (int)wait.TotalHours, wait.Minutes);
         }
 
         private string _buttonLabelKey;
@@ -371,11 +404,11 @@ namespace MtgPaiGow.Client
             go.transform.SetParent(statusText.transform.parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = new Vector2(0f, 1f); rect.anchorMax = new Vector2(1f, 1f);
-            rect.anchoredPosition = new Vector2(0f, -292f);
+            rect.anchoredPosition = new Vector2(0f, -(TopBar.Height + UiStyle.Space8 + TitleHeight + UiStyle.Space8 + 22f)); // just under the title
             rect.sizeDelta = new Vector2(-120f, 44f);
             var text = go.GetComponent<Text>();
             text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); // the hint is small text: plain font
-            text.fontSize = 38;
+            text.fontSize = UiStyle.Caption;
             text.color = UiStyle.TextDim;
             text.alignment = TextAnchor.MiddleCenter;
             text.raycastTarget = false;

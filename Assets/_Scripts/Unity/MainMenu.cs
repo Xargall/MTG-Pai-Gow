@@ -20,7 +20,12 @@ namespace MtgPaiGow.Client
         private RectTransform _packHolder;
         private bool _packSpawned;
         private int _owned, _total;
-        private Text _openLabel, _legalLinkLabel, _closeLabel, _legalBody;
+        private Text _openLabel, _closeLabel, _legalBody;
+        private Button _openButton;
+        private StateBadge _openState;
+        private TopBar _topBar;
+        private SettingsOverlay _settings;
+        private PacingStore _pacing;
 
         private void OnEnable() => Loc.LanguageChanged += ApplyTexts;
         private void OnDisable() => Loc.LanguageChanged -= ApplyTexts;
@@ -32,10 +37,10 @@ namespace MtgPaiGow.Client
             _collectionLabel.text = Loc.Get("tab.collection");
             _wonderLabel.text = Loc.Get("tab.wonder");
             _openLabel.text = Loc.Get("home.openPacks");
-            _legalLinkLabel.text = Loc.Get("legal.link");
             _closeLabel.text = Loc.Get("legal.close");
             if (_legalMissing) SetLegalBody(); // the Impressum file itself is not translated
             if (_packSpawned) _progress.text = Loc.Get("home.progress", _owned, _total);
+            RefreshPacing(DateTime.UtcNow);
         }
 
         private bool _legalMissing;
@@ -53,7 +58,7 @@ namespace MtgPaiGow.Client
         // Creates the menu on the safe-area root (as the last child, so it is drawn above the other screens' backgrounds
         // but below nothing important: the bar sits at the very bottom where no other screen draws).
         // The Impressum overlay hangs on the full canvas instead, so its dimming also covers the unsafe edges.
-        public static MainMenu Create(Transform canvas, Transform safeArea, UiTheme theme)
+        public static MainMenu Create(Transform canvas, Transform safeArea, UiTheme theme, PacingStore pacing)
         {
             var root = new GameObject("MainMenu", typeof(RectTransform), typeof(MainMenu));
             root.transform.SetParent(safeArea, false);
@@ -61,13 +66,33 @@ namespace MtgPaiGow.Client
             var rect = (RectTransform)root.transform;
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
+            menu._pacing = pacing;
             menu.BuildHome(theme);
             menu.BuildBar(theme);
-            menu.BuildLegal(canvas, theme); // last: drawn above everything else
+            menu._topBar = TopBar.Create(rect, theme);
+            menu._topBar.SettingsPressed += () => menu._settings.Open();
+            menu.BuildLegal(canvas, theme); // before the settings: the settings' Impressum link needs it, and it is drawn above them
+            menu._settings = SettingsOverlay.Create(canvas, theme, () => menu._legal.SetActive(true));
+            menu._legal.transform.SetAsLastSibling();
+            menu.RefreshPacing(DateTime.UtcNow);
             return menu;
         }
 
-        public void SetBarVisible(bool visible) => _bar.SetActive(visible);
+        /// <summary>
+        /// Updates the top bar and the Home button from the pacing state: with an empty stock the button is disabled and a
+        /// countdown shows under it. Call about once per second and after every spend. Usage: <c>menu.RefreshPacing(DateTime.UtcNow);</c>
+        /// </summary>
+        public void RefreshPacing(DateTime now)
+        {
+            if (_pacing == null) return;
+            _topBar.Refresh(_pacing, now);
+            bool canOpen = _pacing.CanOpenPack(now);
+            _openButton.interactable = canOpen;
+            if (canOpen) _openState.Clear();
+            else _openState.Set(StateKind.DisabledCountdown, Loc.Get("pack.empty", TopBar.Countdown(_pacing.Packs.UntilNext(now))));
+        }
+
+        public void SetBarVisible(bool visible) { _bar.SetActive(visible); _topBar.Root.SetActive(visible); }
 
         // Highlights the tab; -1 = none (while a pack is selected or opened).
         public void SetTab(int tab)
@@ -137,24 +162,16 @@ namespace MtgPaiGow.Client
             var label = AddText("Label", (RectTransform)button.transform, UiStyle.Display, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160), theme.titleFont);
             label.text = Loc.Get("home.openPacks");
             _openLabel = label;
+            _openButton = button;
+            _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.085f), new Vector2(980, 70));
             label.fontStyle = FontStyle.Bold;
             button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
         }
 
-        // The legal notice: a small link at the bottom of Home and a full-screen overlay with the text
+        // The legal notice: a full-screen overlay (opened from the settings) with the text
         // from Resources/Impressum.txt (edit that file, no code needed).
         private void BuildLegal(Transform canvas, UiTheme theme)
         {
-            var link = new GameObject("LegalLink", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-            link.transform.SetParent(_home.transform, false);
-            var linkRect = (RectTransform)link.transform;
-            linkRect.anchorMin = linkRect.anchorMax = new Vector2(0.5f, 0.03f);
-            linkRect.sizeDelta = new Vector2(360, 80);
-            link.GetComponent<Image>().color = Color.clear; // only there to catch taps
-            var linkText = AddText("Label", linkRect, UiStyle.Caption, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(360, 80));
-            linkText.text = Loc.Get("legal.link");
-            _legalLinkLabel = linkText;
-
             _legal = new GameObject("Legal", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             _legal.transform.SetParent(canvas, false);
             var rect = (RectTransform)_legal.transform;
@@ -182,7 +199,6 @@ namespace MtgPaiGow.Client
             closeLabel.text = Loc.Get("legal.close");
             _closeLabel = closeLabel;
 
-            link.GetComponent<Button>().onClick.AddListener(() => _legal.SetActive(true));
             close.onClick.AddListener(() => _legal.SetActive(false));
             _legal.SetActive(false);
         }
@@ -195,7 +211,7 @@ namespace MtgPaiGow.Client
             rect.anchorMin = Vector2.zero; rect.anchorMax = new Vector2(1, 0);
             rect.pivot = new Vector2(0.5f, 0);
             rect.sizeDelta = new Vector2(0, BarHeight);
-            _bar.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.10f, 0.96f); // darker than the background
+            _bar.GetComponent<Image>().color = UiStyle.Bar;
 
             BuildTab(rect, theme, "tab.home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
             BuildTab(rect, theme, "tab.collection", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
@@ -243,7 +259,7 @@ namespace MtgPaiGow.Client
             mark.color = active ? UiStyle.Accent : Color.clear;
         }
 
-        private static Text AddText(string name, RectTransform parent, int size, Color color, Vector2 anchor, Vector2 sizeDelta, Font font = null)
+        internal static Text AddText(string name, RectTransform parent, int size, Color color, Vector2 anchor, Vector2 sizeDelta, Font font = null)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             go.transform.SetParent(parent, false);
@@ -261,7 +277,7 @@ namespace MtgPaiGow.Client
         }
 
         // A gold smooth button; the SmoothPanel is its target graphic, so the hover and press tints work.
-        private static Button AddButton(string name, RectTransform parent, UiTheme theme, Vector2 size, Vector2 anchor)
+        internal static Button AddButton(string name, RectTransform parent, UiTheme theme, Vector2 size, Vector2 anchor)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel), typeof(Button));
             go.transform.SetParent(parent, false);

@@ -55,6 +55,7 @@ namespace MtgPaiGow.Client
 
         private void Update()
         {
+            if (GameSettings.ReduceMotion) return; // decorative motion only: ring, glow breathing and the drifting stars stand still
             _clock += Time.deltaTime;
             _ring.localRotation = Quaternion.Euler(0f, 0f, -_clock * 3f); // one turn in two minutes
             _glow.color = WithAlpha(UiStyle.Glow, 0.45f + 0.08f * Mathf.Sin(_clock * 0.8f)); // slow breathing

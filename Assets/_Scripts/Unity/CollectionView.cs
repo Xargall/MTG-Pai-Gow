@@ -128,14 +128,14 @@ namespace MtgPaiGow.Client
             // progress bar: a dark track with a coloured fill that grows to the right
             var track = Stretch("Progress", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(40, -80), new Vector2(-40, -64));
             var trackImage = track.gameObject.AddComponent<Image>();
-            trackImage.color = new Color(0f, 0f, 0f, 0.45f);
+            trackImage.color = UiStyle.Track;
             trackImage.raycastTarget = false;
             _progressFill = Stretch("Fill", track, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             _progressFillImage = _progressFill.gameObject.AddComponent<Image>();
             _progressFillImage.raycastTarget = false;
 
             // filter chips: round-ended pills (the BadgePill material is made for a 2:1 shape)
-            var row = Stretch("Filters", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -170), new Vector2(0, -92));
+            var row = Stretch("Filters", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -212), new Vector2(0, -92)); // 120 px high: the chips' hit areas
             var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.spacing = 10f;
             layout.childAlignment = TextAnchor.MiddleCenter;
@@ -144,13 +144,18 @@ namespace MtgPaiGow.Client
             for (int i = 0; i < FilterNames.Length; i++)
             {
                 int index = i;
+                // the hit area is 120 px high, the visible pill stays 75 px
                 var chip = Stretch(FilterNames[i], row, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
                 chip.anchorMin = chip.anchorMax = new Vector2(0.5f, 0.5f);
-                chip.sizeDelta = new Vector2(160, 75);
-                _chipImages[i] = chip.gameObject.AddComponent<Image>();
-                _chipImages[i].material = _theme.badgePill;
+                chip.sizeDelta = new Vector2(160, UiStyle.MinTouch);
+                chip.gameObject.AddComponent<Image>().color = Color.clear;
                 chip.gameObject.AddComponent<Button>().onClick.AddListener(() => SetFilter(index));
-                var chipLabel = Stretch("Label", chip, Vector2.zero, Vector2.one, new Vector2(16, 0), new Vector2(-16, 0)); // room left and right of the text
+                var pill = Stretch("Pill", chip, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+                pill.sizeDelta = new Vector2(160, 75);
+                _chipImages[i] = pill.gameObject.AddComponent<Image>();
+                _chipImages[i].material = _theme.badgePill;
+                _chipImages[i].raycastTarget = false;
+                var chipLabel = Stretch("Label", pill, Vector2.zero, Vector2.one, new Vector2(16, 0), new Vector2(-16, 0)); // room left and right of the text
                 _chipTexts[i] = chipLabel.gameObject.AddComponent<Text>();
                 _chipTexts[i].font = font;
                 _chipTexts[i].resizeTextForBestFit = true; // "Uncommon" would wrap at the full size
@@ -161,7 +166,7 @@ namespace MtgPaiGow.Client
                 _chipTexts[i].raycastTarget = false;
             }
 
-            var scrollRect = Stretch("Scroll", transform, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0, -185));
+            var scrollRect = Stretch("Scroll", transform, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0, -222));
             scrollRect.gameObject.AddComponent<Image>().color = Color.clear; // something to hit, so drags are received
             _scroll = scrollRect.gameObject.AddComponent<ScrollRect>();
             _scroll.horizontal = false;
@@ -186,7 +191,7 @@ namespace MtgPaiGow.Client
 
             // detail overlay, last child so it is drawn on top of everything
             var overlay = Stretch("Detail", transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            overlay.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.82f); // dims and catches the closing tap
+            overlay.gameObject.AddComponent<Image>().color = UiStyle.Scrim; // dims and catches the closing tap
             overlay.gameObject.AddComponent<Button>().onClick.AddListener(() => _detail.SetActive(false));
             _detail = overlay.gameObject;
 

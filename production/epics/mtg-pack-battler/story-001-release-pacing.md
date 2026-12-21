@@ -71,15 +71,27 @@ Test UI clicks through the EventSystem raycast, not only `onClick.Invoke()` (pro
 
 ## Files
 
-- `Assets/_Scripts/Core/Energy.cs` (reuse or generalise)
-- `Assets/_Scripts/Unity/UiStyle.cs` (tokens)
-- `Assets/_Scripts/Unity/PackOpeningController.cs` (shrinks to an orchestrator)
-- `Assets/_Scripts/Unity/MainMenu.cs` (top bar, bottom bar on safe area)
-- `Assets/_Scripts/Unity/WonderPickView.cs` (cost label)
-- new: screen control, safe-area root, settings overlay (under `Assets/_Scripts/Unity/`)
-- `Assets/_Scripts/Tests/EnergyTests.cs` (plus tests for any new Core type)
-
----
+Assets/_Scripts/Core/RechargeStock.cs
+Assets/_Scripts/Core/PackStock.cs
+Assets/_Scripts/Core/SafeArea.cs
+Assets/_Scripts/Core/Energy.cs
+Assets/_Scripts/Unity/UiStyle.cs
+Assets/_Scripts/Unity/UiTheme.cs
+Assets/_Scripts/Unity/ScreenControl.cs
+Assets/_Scripts/Unity/SafeAreaRoot.cs
+Assets/_Scripts/Unity/PacingStore.cs
+Assets/_Scripts/Unity/TopBar.cs
+Assets/_Scripts/Unity/StateBadge.cs
+Assets/_Scripts/Unity/SettingsOverlay.cs
+Assets/_Scripts/Unity/MainMenu.cs
+Assets/_Scripts/Unity/PackOpeningController.cs
+Assets/_Scripts/Unity/WonderPickView.cs
+Assets/_Scripts/Unity/CollectionView.cs
+Assets/_Scripts/Unity/BackdropView.cs
+Assets/_Scripts/Tests/PackStockTests.cs
+Assets/_Scripts/Tests/SafeAreaTests.cs
+Assets/Data/Localization/de.txt
+Assets/Data/Localization/en.txt
 
 ## QA Test Cases
 

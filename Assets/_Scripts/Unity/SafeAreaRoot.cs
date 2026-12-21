@@ -21,7 +21,10 @@ namespace MtgPaiGow.Client
         {
             var go = new GameObject("SafeArea", typeof(RectTransform), typeof(SafeAreaRoot));
             go.transform.SetParent(canvas, false);
-            return (RectTransform)go.transform;
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; // full screen until the first Update applies the safe area
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            return rect;
         }
 
         // Every frame is cheap here (two comparisons), and it also catches rotation and window resizing.

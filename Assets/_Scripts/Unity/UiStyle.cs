@@ -24,6 +24,7 @@ namespace MtgPaiGow.Client
         public static readonly Color New = Accent;                                    // "new" marks: the gold accent
         public static readonly Color Danger = new Color(0.90f, 0.30f, 0.30f);         // errors, destructive actions
         public static readonly Color Scrim = new Color(0f, 0f, 0f, 0.82f);            // dims and blocks what is behind an overlay
+        public static readonly Color Bar = new Color(0.04f, 0.04f, 0.10f, 0.96f);     // bottom tab bar, darker than the background
         public static readonly Color Track = new Color(0f, 0f, 0f, 0.45f);            // empty part of a progress bar
 
         // Type scale: the art director's proposal, NOT confirmed by the author yet (story 001, open decisions).

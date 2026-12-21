@@ -28,10 +28,8 @@ wonder.receive = You receive
 wonder.noNew = No new cards
 wonder.oneNew = 1 new card
 wonder.manyNew = {0} new cards
+wonder.cost = 1 energy
 
-energy.unlimited = Energy unlimited (dev)
-energy.full = Energy {0}/{1}
-energy.next = Energy {0}/{1}, next in {2}:{3:00} h
 
 open.title = Open pack
 open.swipe = Swipe across the top edge
@@ -55,3 +53,16 @@ rarity.rare = Rare
 rarity.mythic = Mythic
 
 badge.new = NEW
+
+pack.stock = Packs {0}/{1}
+pack.next = Next in {0}
+pack.empty = No packs, next in {0}
+
+settings.title = Settings
+settings.language = Language
+settings.reduceMotion = Reduce motion
+settings.reduceFlashing = Reduce flashing
+settings.on = On
+settings.off = Off
+lang.de = Deutsch
+lang.en = English

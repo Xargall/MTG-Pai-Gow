@@ -228,11 +228,25 @@ namespace MtgPaiGow.Client
             labelRect.offsetMin = new Vector2(24, -50); labelRect.offsetMax = new Vector2(-24, -4);
             var text = label.GetComponent<Text>();
             text.font = theme.titleFont != null ? theme.titleFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.fontSize = 34;
+            text.fontSize = UiStyle.Caption;
             text.alignment = TextAnchor.MiddleLeft;
             text.raycastTarget = false;
             LocalizedText.Bind(text, () => newCount == 0 ? Loc.Get("wonder.noNew") : newCount == 1 ? Loc.Get("wonder.oneNew") : Loc.Get("wonder.manyNew", newCount));
             text.color = isBest ? UiStyle.Accent : newCount == 0 ? UiStyle.TextDim : UiStyle.Text;
+
+            // what the pick costs, right-aligned in the same line as the header text
+            var cost = new GameObject("Cost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            cost.transform.SetParent(rect, false);
+            var costRect = (RectTransform)cost.transform;
+            costRect.anchorMin = new Vector2(0, 1); costRect.anchorMax = new Vector2(1, 1); costRect.pivot = new Vector2(1, 1);
+            costRect.offsetMin = new Vector2(24, -50); costRect.offsetMax = new Vector2(-24, -4);
+            var costText = cost.GetComponent<Text>();
+            costText.font = text.font;
+            costText.fontSize = UiStyle.Caption;
+            costText.color = UiStyle.TextDim;
+            costText.alignment = TextAnchor.MiddleRight;
+            costText.raycastTarget = false;
+            LocalizedText.Bind(costText, () => Loc.Get("wonder.cost"));
 
             // Row cards are children of the row, so a tap on a card also reaches the row's button.
             for (int c = 0; c < pick.Cards.Count; c++)
