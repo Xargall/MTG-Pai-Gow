@@ -28,7 +28,7 @@
 
 *From the brief's Goal & fail state and the Features item, plus the author's pacing decision (4 packs per day = 1 pack per 6 h; unlimited in the dev build):*
 
-- [ ] In a release build, opening a pack costs 1 pack from a stock that regenerates by 1 every 6 hours (4 per day).
+- [ ] In a release build, opening a pack costs 1 pack from a stock (max 4) that regenerates by 1 every 6 hours.
 - [ ] In the editor and in debug/dev builds, pack opening stays unlimited (as today).
 - [ ] With an empty stock, the open button is disabled and the time until the next pack is shown.
 - [ ] A top bar shows the pack stock with a countdown to the next pack, and the Wonder Pick energy as icons (max 5, plus a "+" for more).
@@ -38,7 +38,7 @@
 - [ ] EditMode tests cover: regeneration over time, full stock, clock set back, spending at 0.
 - [ ] A retained screenshot of the top bar (stock, empty state, countdown) is in `production/qa/evidence/`.
 
-**Open question (INTENT UNKNOWN):** maximum number of packs that can be stored. Decide with the author before implementing.
+**Decided (author, 2026-12-21):** the pack stock holds at most 4 (= one day of regeneration).
 
 ---
 
