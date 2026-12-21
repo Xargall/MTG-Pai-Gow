@@ -11,9 +11,9 @@ namespace MtgPaiGow.Client
     // Tapping a row shows its cards big, turns them over, shuffles them, and you tap one. The controller handles energy and the collection.
     public class WonderPickView : MonoBehaviour
     {
-        private const float RowHeight = 330f, RowGap = 16f, CardW = 190f, CardH = 265f, CardGap = 10f;
-        private const float NewBadgeScale = 0.55f;
-        private const float BigScale = 1.55f, BigSpacing = 330f, BigRowOffset = 220f; // the 3 + 2 layout of the tapped pick
+        private const float RowHeight = 650f, RowGap = 16f, CardW = 200f, CardH = 279f, CardStep = 222f, CardRowGap = 12f; // a row holds its cards as 3 + 2, like the big layout
+        private const float NewBadgeScale = 0.6f;
+        private const float BigScale = 1.475f, BigSpacing = 330f, BigRowOffset = 220f; // the 3 + 2 layout of the tapped pick
 
 
         private readonly List<GameObject> _rows = new List<GameObject>();
@@ -36,6 +36,8 @@ namespace MtgPaiGow.Client
             foreach (var row in _rows) Destroy(row);
             _rows.Clear();
             _tapCatcher.gameObject.SetActive(false);
+            _list.sizeDelta = new Vector2(0, 20 + picks.Count * (RowHeight + RowGap));
+            _list.anchoredPosition = Vector2.zero; // scrolled back to the top
 
             var newCounts = new int[picks.Count];
             int best = 0;
@@ -160,10 +162,25 @@ namespace MtgPaiGow.Client
             rect.offsetMin = new Vector2(0, MainMenu.BarHeight);
             rect.offsetMax = new Vector2(0, -330); // below the header band
 
+            // The picks are taller than the screen allows for all four, so the list scrolls (drag up and down).
+            var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+            viewport.transform.SetParent(rect, false);
+            var viewportRect = (RectTransform)viewport.transform;
+            viewportRect.anchorMin = Vector2.zero; viewportRect.anchorMax = Vector2.one;
+            viewportRect.offsetMin = viewportRect.offsetMax = Vector2.zero;
+            viewport.GetComponent<Image>().color = Color.clear; // catches drags in the gaps between the picks
+
             _list = new GameObject("Rows", typeof(RectTransform)).GetComponent<RectTransform>();
-            _list.SetParent(rect, false);
-            _list.anchorMin = Vector2.zero; _list.anchorMax = Vector2.one;
+            _list.SetParent(viewportRect, false);
+            _list.anchorMin = new Vector2(0, 1); _list.anchorMax = new Vector2(1, 1); _list.pivot = new Vector2(0.5f, 1);
             _list.offsetMin = _list.offsetMax = Vector2.zero;
+
+            var scroll = viewport.GetComponent<ScrollRect>();
+            scroll.content = _list;
+            scroll.viewport = viewportRect;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 60f;
 
             var catcher = new GameObject("TapCatcher", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             catcher.transform.SetParent(rect, false);
@@ -215,8 +232,11 @@ namespace MtgPaiGow.Client
                 cardRect.anchorMin = cardRect.anchorMax = Vector2.zero;
                 cardRect.pivot = new Vector2(0.5f, 0.5f);
                 cardRect.sizeDelta = new Vector2(CardW, CardH);
-                float startX = (rect.rect.width > 0 ? rect.rect.width : 1020f) / 2f - (5 * CardW + 4 * CardGap) / 2f + CardW / 2f;
-                cardRect.anchoredPosition = new Vector2(startX + c * (CardW + CardGap), 12 + CardH / 2f);
+                // 3 cards on top, 2 below (anchors are at the row's bottom left, so y counts from the bottom)
+                float midX = (rect.rect.width > 0 ? rect.rect.width : 1020f) / 2f;
+                float bottomY = 20 + CardH / 2f;
+                cardRect.anchoredPosition = c < 3 ? new Vector2(midX + (c - 1) * CardStep, bottomY + CardH + CardRowGap)
+                                                  : new Vector2(midX + (c - 3.5f) * CardStep, bottomY);
                 var card = pick.Cards[c];
                 view.Show(card);
                 view.SetFoil(foilFor(card.Rarity)); // before the face is shown, so it never has square corners
