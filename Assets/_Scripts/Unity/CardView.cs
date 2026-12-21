@@ -183,16 +183,17 @@ namespace MtgPaiGow.Client
             glow.gameObject.SetActive(false);
         }
 
-        // A short "bounce": grows by 8 % and settles back.
+        // A short "bounce": grows by 8 % and settles back to the size the card had (it may be scaled, e.g. in Wonder Pick).
         private IEnumerator Pop()
         {
+            float baseScale = transform.localScale.y;
             for (float t = 0; t < PopSeconds; t += Time.deltaTime)
             {
-                float s = 1f + 0.08f * Mathf.Sin(Mathf.PI * t / PopSeconds);
+                float s = baseScale * (1f + 0.08f * Mathf.Sin(Mathf.PI * t / PopSeconds));
                 transform.localScale = new Vector3(s, s, 1f);
                 yield return null;
             }
-            transform.localScale = Vector3.one;
+            transform.localScale = new Vector3(baseScale, baseScale, 1f);
         }
 
         private IEnumerator ScaleX(float from, float to)
@@ -205,10 +206,11 @@ namespace MtgPaiGow.Client
             SetScaleX(to);
         }
 
+        // x is relative to the card's own size (the height scale), so a flip also works on a card scaled up.
         private void SetScaleX(float x)
         {
             var scale = transform.localScale;
-            scale.x = x;
+            scale.x = x * scale.y;
             transform.localScale = scale;
         }
 
