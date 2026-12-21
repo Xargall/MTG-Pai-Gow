@@ -47,19 +47,23 @@ namespace MtgPaiGow.Client
             _legalBody.text = file != null ? file.text : Loc.Get("legal.missing");
         }
 
-        // Creates the menu under the canvas (as the last children, so it is drawn above the other screens' backgrounds
+        /// <summary>The Home screen's root object, for <see cref="ScreenControl"/>.</summary>
+        public GameObject HomeRoot => _home;
+
+        // Creates the menu on the safe-area root (as the last child, so it is drawn above the other screens' backgrounds
         // but below nothing important: the bar sits at the very bottom where no other screen draws).
-        public static MainMenu Create(Transform canvas, UiTheme theme)
+        // The Impressum overlay hangs on the full canvas instead, so its dimming also covers the unsafe edges.
+        public static MainMenu Create(Transform canvas, Transform safeArea, UiTheme theme)
         {
             var root = new GameObject("MainMenu", typeof(RectTransform), typeof(MainMenu));
-            root.transform.SetParent(canvas, false);
+            root.transform.SetParent(safeArea, false);
             var menu = root.GetComponent<MainMenu>();
             var rect = (RectTransform)root.transform;
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             menu.BuildHome(theme);
             menu.BuildBar(theme);
-            menu.BuildLegal(theme); // last: drawn above everything else
+            menu.BuildLegal(canvas, theme); // last: drawn above everything else
             return menu;
         }
 
@@ -109,7 +113,7 @@ namespace MtgPaiGow.Client
             holder.GetComponent<Button>().transition = Selectable.Transition.None;
             holder.GetComponent<Button>().onClick.AddListener(() => OpenPacksPressed?.Invoke());
 
-            _progress = AddText("Progress", rect, 44, UiStyle.Text, new Vector2(0.5f, 0.275f), new Vector2(980, 70));
+            _progress = AddText("Progress", rect, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.275f), new Vector2(980, 70));
 
             // thin collection bar under the text: dark track, gold fill that grows to the right
             var track = new GameObject("Track", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -118,7 +122,7 @@ namespace MtgPaiGow.Client
             trackRect.anchorMin = trackRect.anchorMax = new Vector2(0.5f, 0.245f);
             trackRect.sizeDelta = new Vector2(600, 16);
             var trackImage = track.GetComponent<Image>();
-            trackImage.color = new Color(0f, 0f, 0f, 0.45f);
+            trackImage.color = UiStyle.Track;
             trackImage.raycastTarget = false;
             var fill = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             fill.transform.SetParent(track.transform, false);
@@ -130,7 +134,7 @@ namespace MtgPaiGow.Client
             fillImage.raycastTarget = false;
 
             var button = AddButton("OpenPacks", rect, theme, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
-            var label = AddText("Label", (RectTransform)button.transform, 70, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160), theme.titleFont);
+            var label = AddText("Label", (RectTransform)button.transform, UiStyle.Display, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160), theme.titleFont);
             label.text = Loc.Get("home.openPacks");
             _openLabel = label;
             label.fontStyle = FontStyle.Bold;
@@ -139,7 +143,7 @@ namespace MtgPaiGow.Client
 
         // The legal notice: a small link at the bottom of Home and a full-screen overlay with the text
         // from Resources/Impressum.txt (edit that file, no code needed).
-        private void BuildLegal(UiTheme theme)
+        private void BuildLegal(Transform canvas, UiTheme theme)
         {
             var link = new GameObject("LegalLink", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             link.transform.SetParent(_home.transform, false);
@@ -147,16 +151,16 @@ namespace MtgPaiGow.Client
             linkRect.anchorMin = linkRect.anchorMax = new Vector2(0.5f, 0.03f);
             linkRect.sizeDelta = new Vector2(360, 80);
             link.GetComponent<Image>().color = Color.clear; // only there to catch taps
-            var linkText = AddText("Label", linkRect, 34, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(360, 80));
+            var linkText = AddText("Label", linkRect, UiStyle.Caption, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(360, 80));
             linkText.text = Loc.Get("legal.link");
             _legalLinkLabel = linkText;
 
             _legal = new GameObject("Legal", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            _legal.transform.SetParent(transform, false);
+            _legal.transform.SetParent(canvas, false);
             var rect = (RectTransform)_legal.transform;
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
-            _legal.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.82f); // dims and blocks taps behind it
+            _legal.GetComponent<Image>().color = UiStyle.Scrim; // dims and blocks taps behind it
 
             var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel));
             panelGo.transform.SetParent(rect, false);
@@ -165,7 +169,7 @@ namespace MtgPaiGow.Client
             panelRect.sizeDelta = new Vector2(960, 1300);
             var panel = panelGo.GetComponent<SmoothPanel>();
             panel.material = theme.smoothPanel; panel.raycastTarget = false;
-            panel.Style(new Color(0.20f, 0.18f, 0.45f), new Color(0.12f, 0.11f, 0.30f), new Color(0.62f, 0.56f, 1f, 0.35f), 28f, 2f, 20f, 0.4f); // opaque: the text behind must not shine through
+            panel.Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f); // opaque: the text behind must not shine through
 
             var body = AddText("Text", panelRect, 36, UiStyle.Text, new Vector2(0.5f, 0.55f), new Vector2(860, 1000));
             body.alignment = TextAnchor.UpperLeft;
@@ -174,7 +178,7 @@ namespace MtgPaiGow.Client
 
             var close = AddButton("Close", panelRect, theme, new Vector2(460, 120), new Vector2(0.5f, 0f));
             ((RectTransform)close.transform).anchoredPosition = new Vector2(0, 90);
-            var closeLabel = AddText("Label", (RectTransform)close.transform, 54, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(420, 100), theme.titleFont);
+            var closeLabel = AddText("Label", (RectTransform)close.transform, UiStyle.H1, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(420, 100), theme.titleFont);
             closeLabel.text = Loc.Get("legal.close");
             _closeLabel = closeLabel;
 

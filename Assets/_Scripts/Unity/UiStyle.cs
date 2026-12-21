@@ -17,6 +17,24 @@ namespace MtgPaiGow.Client
         public static readonly Color TextDim = new Color(0.98f, 0.94f, 0.84f, 0.65f);
         public static readonly Color PanelGlass = new Color(0.17f, 0.15f, 0.40f, 0.92f);
 
+        // Colour roles (design/ui-baseline.md). Surface, SurfaceRaised and Border are the values the Impressum panel used before.
+        public static readonly Color Surface = new Color(0.12f, 0.11f, 0.30f);        // panel bottom / opaque base
+        public static readonly Color SurfaceRaised = new Color(0.20f, 0.18f, 0.45f);  // panel top / raised
+        public static readonly Color Border = new Color(0.62f, 0.56f, 1f, 0.35f);
+        public static readonly Color New = Accent;                                    // "new" marks: the gold accent
+        public static readonly Color Danger = new Color(0.90f, 0.30f, 0.30f);         // errors, destructive actions
+        public static readonly Color Scrim = new Color(0f, 0f, 0f, 0.82f);            // dims and blocks what is behind an overlay
+        public static readonly Color Track = new Color(0f, 0f, 0f, 0.45f);            // empty part of a progress bar
+
+        // Type scale: the art director's proposal, NOT confirmed by the author yet (story 001, open decisions).
+        public const int Display = 70, H1 = 54, H2 = 44, Body = 44, Caption = 34;
+
+        // Spacing scale in canvas pixels.
+        public const float Space8 = 8f, Space16 = 16f, Space24 = 24f, Space32 = 32f;
+
+        public const float CornerRadius = 28f; // the one corner radius for panels
+        public const float MinTouch = 120f;    // smallest tappable size
+
         public static Color RarityColor(Rarity rarity)
         {
             switch (rarity)

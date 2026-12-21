@@ -1,12 +1,12 @@
 # Story 001: Release pacing, top bar and UI foundation
 
 > **Epic**: MTG Pack Battler
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**:
+> **Last Updated**: 2026-12-21
 
 ## Context
 

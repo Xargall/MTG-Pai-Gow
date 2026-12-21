@@ -31,10 +31,6 @@ namespace MtgPaiGow.Client
 
         private const int PackChoices = 15; // packs shown in the carousel, like in Pokémon TCG Pocket
         private const int WonderPicks = 4;  // rows on the Wonder Pick screen
-        private const string EnergyKey = "energy", EnergySinceKey = "energySince";
-
-        // Editor and development builds never run out of energy; only a release build counts it.
-        private static bool UnlimitedEnergy => Debug.isDebugBuild;
 
         private PackGenerator _generator;
         private Collection _collection;
@@ -45,7 +41,9 @@ namespace MtgPaiGow.Client
         private MainMenu _menu;
         private Text _hint;
         private WonderPickView _wonder;
-        private Energy _energy;
+        private PacingStore _pacing;
+        private readonly ScreenControl _screens = new ScreenControl();
+        private SafeAreaRoot _safeArea;
 
         private void OnEnable()
         {
@@ -68,18 +66,19 @@ namespace MtgPaiGow.Client
         private async void Start()
         {
             Loc.Init(reveal.Theme); // before the first text
-            openPackButton.gameObject.SetActive(false); // opening a pack is a tap on the pack itself; the button only comes back as "New pack"
+            // Opening a pack is a tap on the pack itself; the button only comes back as "New pack" (Overview).
+            _screens.Register(AppScreen.Collection, collectionView.gameObject);
+            _screens.Register(AppScreen.PackCarousel, carousel.gameObject);
+            _screens.Register(AppScreen.PackOpening, tear.gameObject);
+            _screens.Register(AppScreen.Reveal, cardStack.gameObject);
+            _screens.Register(AppScreen.Overview, cardGrid.gameObject, openPackButton.gameObject);
+            _screens.Show(AppScreen.Loading);
             var buttonRect = (RectTransform)openPackButton.transform; // pivot is at its bottom edge: sits just above the bottom bar, below the last card row
             buttonRect.sizeDelta = new Vector2(700, 140);
-            buttonRect.anchoredPosition = new Vector2(0, MainMenu.BarHeight + 32);
-            collectionView.gameObject.SetActive(false);
+            buttonRect.anchoredPosition = new Vector2(0, MainMenu.BarHeight + UiStyle.Space32);
             _store = new CollectionStore(Application.persistentDataPath);
             _collection = _store.Load();
-            _energy = LoadEnergy();
-            cardStack.gameObject.SetActive(false);
-            cardGrid.gameObject.SetActive(false);
-            carousel.gameObject.SetActive(false);
-            tear.gameObject.SetActive(false);
+            _pacing = new PacingStore();
             SetStatus(() => (Loc.Get("status.loadingSet", setCode), ""));
             try
             {
@@ -95,8 +94,10 @@ namespace MtgPaiGow.Client
                 // created before the menu, so the bottom bar is drawn above it
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
                 _wonder.transform.SetParent(statusText.canvas.transform, false);
-                _wonder.gameObject.SetActive(false);
-                _menu = MainMenu.Create(statusText.canvas.transform, reveal.Theme);
+                _screens.Register(AppScreen.WonderPick, _wonder.gameObject);
+                _safeArea = SafeAreaRoot.Create(statusText.canvas.transform).GetComponent<SafeAreaRoot>(); // the bottom bar hangs on it; the backdrop stays full screen
+                _menu = MainMenu.Create(statusText.canvas.transform, _safeArea.transform, reveal.Theme);
+                _screens.Register(AppScreen.Home, _menu.HomeRoot);
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
@@ -129,14 +130,16 @@ namespace MtgPaiGow.Client
         // Only visible after a pack was opened ("New pack"): brings the carousel back.
         private void OnButtonClicked() => ShowCarousel();
 
-        private void OnPackChosen(int index) => OpenPack();
+        private void OnPackChosen(int index)
+        {
+            // shortcut: an empty stock just ignores the tap; the disabled state with countdown comes with the top bar.
+            if (_pacing.TrySpendPack(DateTime.UtcNow)) OpenPack();
+        }
 
         // Home: the main menu with the big "Packs öffnen" button.
         private void ShowHome()
         {
-            collectionView.gameObject.SetActive(false);
-            openPackButton.gameObject.SetActive(false);
-            carousel.gameObject.SetActive(false);
+            _screens.Show(AppScreen.Home);
             ClearGrid();
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
@@ -146,10 +149,8 @@ namespace MtgPaiGow.Client
 
         private void ShowCollection()
         {
+            _screens.Show(AppScreen.Collection);
             ClearGrid();
-            carousel.gameObject.SetActive(false);
-            openPackButton.gameObject.SetActive(false);
-            _menu.HideHome();
             _menu.SetTab(1);
             collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
             SetStatus("status.collection");
@@ -157,48 +158,36 @@ namespace MtgPaiGow.Client
 
         private void ShowCarousel()
         {
-            collectionView.gameObject.SetActive(false);
-            openPackButton.gameObject.SetActive(false);
-            _menu.HideHome();
+            _screens.Show(AppScreen.PackCarousel);
             _menu.SetTab(0);
             ClearGrid();
-            carousel.gameObject.SetActive(true);
             SetStatus("status.packs", "status.packsHint");
         }
 
+        // Frees the cards of the last overview; whether the grid is shown is up to _screens.
         private void ClearGrid()
         {
-            if (_wonder != null) _wonder.gameObject.SetActive(false); // every other screen starts by clearing, so this hides Wonder Pick too
             foreach (Transform child in cardGrid) Destroy(child.gameObject);
-            cardGrid.gameObject.SetActive(false);
         }
 
         // Wonder Pick: a few rows of 5 cards; pick a row (1 energy), the cards are shuffled face-down, pick one card.
         private void ShowWonder()
         {
-            collectionView.gameObject.SetActive(false);
-            openPackButton.gameObject.SetActive(false);
-            carousel.gameObject.SetActive(false);
+            _screens.Show(AppScreen.WonderPick);
             ClearGrid();
-            _menu.HideHome();
             _menu.SetBarVisible(true);
             _menu.SetTab(2);
 
             var picks = new List<Pack>();
             for (int i = 0; i < WonderPicks; i++) picks.Add(_generator.OpenWonderPick());
-            bool canPick = UnlimitedEnergy || _energy.Current(DateTime.UtcNow) > 0;
-            _wonder.gameObject.SetActive(true);
+            bool canPick = _pacing.HasEnergy(DateTime.UtcNow);
             _wonder.Show(picks, _collection, reveal.Theme, cardPrefab, reveal.FoilFor, canPick, row => StartCoroutine(WonderRoutine(row)));
             SetStatus(() => (Loc.Get("status.wonder"), Loc.Get(canPick ? "wonder.pickRow" : "wonder.noEnergy") + " · " + EnergyText()));
         }
 
         private IEnumerator WonderRoutine(int row)
         {
-            if (!UnlimitedEnergy)
-            {
-                if (!_energy.TrySpend(DateTime.UtcNow)) yield break;
-                SaveEnergy();
-            }
+            if (!_pacing.TrySpendEnergy(DateTime.UtcNow)) yield break;
             _menu.SetBarVisible(false); // no tab switch in the middle of a pick
             SetStatus("status.wonder", "wonder.present");
             yield return _wonder.PresentRoutine(row);
@@ -226,27 +215,12 @@ namespace MtgPaiGow.Client
 
         private string EnergyText()
         {
-            if (UnlimitedEnergy) return Loc.Get("energy.unlimited");
+            if (PacingStore.Unlimited) return Loc.Get("energy.unlimited");
             var now = DateTime.UtcNow;
-            int current = _energy.Current(now);
+            int current = _pacing.Energy.Current(now);
             if (current >= Energy.Max) return Loc.Get("energy.full", current, Energy.Max);
-            var wait = _energy.UntilNext(now);
+            var wait = _pacing.Energy.UntilNext(now);
             return Loc.Get("energy.next", current, Energy.Max, (int)wait.TotalHours, wait.Minutes);
-        }
-
-        private static Energy LoadEnergy()
-        {
-            var now = DateTime.UtcNow;
-            if (!PlayerPrefs.HasKey(EnergyKey)) return new Energy(Energy.Max, now);
-            long ticks = long.TryParse(PlayerPrefs.GetString(EnergySinceKey), out var parsed) ? parsed : now.Ticks;
-            return new Energy(PlayerPrefs.GetInt(EnergyKey), new DateTime(ticks, DateTimeKind.Utc));
-        }
-
-        private void SaveEnergy()
-        {
-            PlayerPrefs.SetInt(EnergyKey, _energy.StoredRaw);
-            PlayerPrefs.SetString(EnergySinceKey, _energy.Since.Ticks.ToString());
-            PlayerPrefs.Save();
         }
 
         private string _buttonLabelKey;
@@ -265,14 +239,11 @@ namespace MtgPaiGow.Client
             var pack = _generator.Open();
             int chosen = carousel.SelectedIndex;
             bool fromFront = !carousel.IsFlipped(chosen); // opened from the front, the first card is face up at once
-            openPackButton.gameObject.SetActive(false); // hidden while a pack is being opened: a greyed-out button only looks broken
             _menu.SetBarVisible(false);
-            carousel.gameObject.SetActive(false);
+            _screens.Show(AppScreen.PackOpening); // hides the carousel and the "New pack" button
             SetStatus("open.title", "open.swipe");
 
-            tear.gameObject.SetActive(true);
             yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent));
-            tear.gameObject.SetActive(false);
 
             // The cards are yours from the moment the pack is open, even if the game is closed during the reveal.
             // Which cards of this pack you did not own before (a second copy inside the same pack is no longer new).
@@ -291,9 +262,8 @@ namespace MtgPaiGow.Client
         {
             // Remove the previous pack first; each CardView frees its own texture in OnDestroy.
             foreach (Transform child in cardStack.transform) Destroy(child.gameObject);
-            foreach (Transform child in cardGrid) Destroy(child.gameObject);
-            cardGrid.gameObject.SetActive(false);
-            cardStack.gameObject.SetActive(true);
+            ClearGrid();
+            _screens.Show(AppScreen.Reveal);
 
             // Created from the last card to the first: a later sibling is drawn on top,
             // so the first card of the pack ends up on top of the stack.
@@ -363,13 +333,11 @@ namespace MtgPaiGow.Client
                 view.transform.SetParent(cardGrid, false);
                 view.ResetForGrid();
             }
-            cardStack.gameObject.SetActive(false);
-            cardGrid.gameObject.SetActive(true);
+            _screens.Show(AppScreen.Overview);
             int count = views.Count;
             SetStatus(() => (Loc.Get("overview.title"), Loc.Get("overview.count", count)));
             SetButtonLabel("overview.newPack");
             _menu.SetBarVisible(true);
-            openPackButton.gameObject.SetActive(true);
             openPackButton.interactable = true;
         }
 
