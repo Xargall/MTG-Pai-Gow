@@ -136,17 +136,21 @@ namespace MtgPaiGow.Client
             var start = rect.anchoredPosition;
             float startScale = rect.localScale.x;
             var end = new Vector2(root.rect.width / 2f, root.rect.height / 2f);
-            const float seconds = 0.4f, endScale = 3f;
+            const float seconds = 0.4f, endScale = 3f; // 200 px * 3 = 600 px wide, like a card in the pack reveal
+            const float badgeOnScreen = 1.15f;          // the NEU pill is that big on a 600 px card there
+            float badgeStart = NewBadgeScale * startScale;
             for (float t = 0; t < seconds; t += Time.deltaTime)
             {
                 float k = Mathf.SmoothStep(0, 1, t / seconds);
                 rect.anchoredPosition = Vector2.Lerp(start, end, k);
                 rect.localScale = Vector3.one * Mathf.Lerp(startScale, endScale, k);
+                _picked.SetNewBadgeScale(Mathf.Lerp(badgeStart, badgeOnScreen, k) / rect.localScale.x); // the pill's own scale is relative to the card
                 foreach (var card in _cards) if (card != _picked) card.GetComponent<CanvasGroup>().alpha = 1f - k;
                 yield return null;
             }
             rect.anchoredPosition = end;
             rect.localScale = Vector3.one * endScale;
+            _picked.SetNewBadgeScale(badgeOnScreen / endScale);
             foreach (var card in _cards) if (card != _picked) card.gameObject.SetActive(false);
         }
 
