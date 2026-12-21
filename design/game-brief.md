@@ -41,7 +41,7 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 - [x] Pack opening: 14-card Play Booster layout, carousel, tear gesture, stacked reveal with rarity effects
 - [x] Collection with owned counts, detail view, "?" slots
 - [x] Wonder Pick: several picks, NEU badges, shuffle, 1 energy (max 5, +1 per 6 h)
-- [ ] Release pacing: 1 pack per 6 h (only the unlimited dev build exists; INTENT UNKNOWN: pack timer and top bar are next)
+- [x] Release pacing: 1 pack per 6 h, max 4 stored, unlimited in the editor and dev builds (story 001)
 - [ ] Pai Gow battle vs Kai (open; low priority; scoring of lands/spells undecided)
 - [ ] Android APK build
 - [x] German and English UI (localisation, key-based text layer)

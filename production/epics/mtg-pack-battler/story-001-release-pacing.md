@@ -1,7 +1,7 @@
 # Story 001: Release pacing, top bar and UI foundation
 
 > **Epic**: MTG Pack Battler
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: L
@@ -106,7 +106,7 @@ Assets/Data/Localization/en.txt
 **Story Type**: Integration
 **Required evidence**: EditMode test (EditMode tests live in `Assets/_Scripts/Tests`) OR playtest note, plus the UI screenshots named in the criteria.
 
-**Status**: [ ] Not yet created
+**Status**: [x] EditMode tests `PackStockTests` (7) and `SafeAreaTests` (2) in `Assets/_Scripts/Tests`; UI screenshots in `production/qa/evidence/story-001-release-pacing/`
 
 ---
 
@@ -114,3 +114,16 @@ Assets/Data/Localization/en.txt
 
 - Depends on: `production/epics/mtg-pack-battler/story-004-localisation.md` (key-based text layer, German and English)
 - Unlocks: story 002 (battle tab, screen control), story 003 (safe area)
+
+## Completion Notes
+**Completed**: 2026-12-21
+**Criteria**: 10/10 passing (none deferred)
+**Deviations**: Advisory, logged as TD-001 to TD-003 in `docs/tech-debt-register.md`: pack touches the progress text at a 100 px inset; tear gesture, reveal/overview and Collection chips not observed; four older screenshots show the pre-icon gear and stars. Out of scope but committed: Kenney icons (`a684c2f`).
+**Test Evidence**: `Assets/_Scripts/Tests/PackStockTests.cs`, `SafeAreaTests.cs`; screenshots in `production/qa/evidence/story-001-release-pacing/`
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- UI tokens in `UiStyle.cs`: New = accent gold, Danger (0.90, 0.30, 0.30), Surface/SurfaceRaised/Border from the old Impressum panel, Scrim, Track, corner radius 28, type scale 70/54/44/44/34 · kept 2026-12-21
+- Top bar 120 px, icons 56 px, energy icon = Kenney star placeholder (icon language still open) · kept 2026-12-21
+- Wording in `de.txt`/`en.txt` (Packs 3/4, Nächstes in, Keine Packs, 1 Energie, Bewegung/Blitze reduzieren, Deutsch/English) · kept 2026-12-21
+- Fresh install starts with a full stock of 4; a pack is spent on tap before the tear; "+" is not tappable; `PacingStore.ForceLimited`; chips 160x120 hit area; settings panel 960x1040; Reduce Motion and Reduce Flashing wiring · kept 2026-12-21
