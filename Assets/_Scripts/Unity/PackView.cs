@@ -199,6 +199,9 @@ namespace MtgPaiGow.Client
             // Embossed pattern in both crimps: the same rows of rings, drawn once at the top and once at the bottom.
             AddCrimpPattern(0.943f, 0.99f, 11);
             AddCrimpPattern(0.01f, 0.057f, 29);
+            // a thin dark line where each crimp meets the pack, like the pressed edge of the foil
+            Tint(Child("CrimpEdgeTop", transform, 0.012f, 0.925f, 0.988f, 0.929f), new Color(0f, 0f, 0.05f, 0.45f));
+            Tint(Child("CrimpEdgeBottom", transform, 0.012f, 0.071f, 0.988f, 0.075f), new Color(0f, 0f, 0.05f, 0.45f));
 
             // Key art fills the whole body of the pack, edge to edge between the two crimps (no frame, no box).
             var artRect = _artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);
@@ -314,16 +317,10 @@ namespace MtgPaiGow.Client
             const int width = 768, height = 67;
             var random = new System.Random(seed);
             var rings = new List<(float x, float y, float radius, float strength, bool dot)>();
-            for (int tries = 0; tries < 60 && rings.Count < 11; tries++)
-            {
-                float radius = 8f + (float)random.NextDouble() * 12f;
-                float x = radius + (float)random.NextDouble() * (width - 2f * radius);
-                float y = radius + 3f + (float)random.NextDouble() * (height - 2f * radius - 6f);
-                bool free = true;
-                foreach (var other in rings)
-                    if (Mathf.Abs(other.x - x) < 55f + radius) { free = false; break; } // keep them apart sideways, so none touch
-                if (free) rings.Add((x, y, radius, 0.35f + (float)random.NextDouble() * 0.65f, random.NextDouble() < 0.5));
-            }
+            // one regular row: same size, same distance, same strength (the seed only decides which rings have a dot)
+            const int count = 8;
+            for (int i = 0; i < count; i++)
+                rings.Add(((i + 0.5f) * width / count, height * 0.5f, 13f, 1f, random.NextDouble() < 0.5));
 
             var pixels = new Color32[width * height];
             for (int py = 0; py < height; py++)
@@ -336,7 +333,7 @@ namespace MtgPaiGow.Client
                     dark = Mathf.Max(dark, ring.strength * RingCoverage(px - 2f - ring.x, py + 2f - ring.y, ring));
                 }
                 byte shade = (byte)(light > 0.02f ? 255 : 0);
-                float alpha = Mathf.Max(0.2f * light, 0.16f * dark * (1f - light));
+                float alpha = Mathf.Max(0.32f * light, 0.3f * dark * (1f - light)); // light rim up left, shadow down right: pressed in
                 pixels[py * width + px] = new Color32(shade, shade, shade, (byte)(alpha * 255f));
             }
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };

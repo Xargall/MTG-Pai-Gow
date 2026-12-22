@@ -20,7 +20,8 @@ namespace MtgPaiGow.Client
         private const float TearY = 0.925f;                          // tear line, as a fraction of the pack height (below the crimp)
         private const float CompleteAt = 0.5f;                       // swiped this far = it tears the rest by itself
         private static readonly Vector2 PackSize = new Vector2(700, 1250);
-        private const float DimAlpha = 0.6f;                         // how dark the surroundings get while tearing
+        private static readonly Color DimTint = new Color(0.07f, 0.02f, 0.16f); // violet, not grey: keeps the colours of the pack and the rays
+        private const float DimAlpha = 0.4f;                         // how dark the surroundings get while tearing
 
         [SerializeField] private UiTheme theme;
 
@@ -47,7 +48,7 @@ namespace MtgPaiGow.Client
             switch (best)
             {
                 case Rarity.Mythic: return new BurstLook { main = new Color(0.86f, 0.45f, 1f), edge = new Color(1f, 0.82f, 0.35f), rays = 12, sparks = 64, zoom = 0.10f, flashSeconds = 0.12f, shake = 4f };
-                case Rarity.Rare: return new BurstLook { main = new Color(1f, 0.82f, 0.32f), edge = new Color(1f, 0.95f, 0.65f), rays = 8, sparks = 44, zoom = 0.06f, flashSeconds = 0.08f, shake = 3f };
+                case Rarity.Rare: return new BurstLook { main = new Color(1f, 0.82f, 0.32f), edge = new Color(1f, 0.95f, 0.65f), rays = 10, sparks = 52, zoom = 0.07f, flashSeconds = 0.08f, shake = 3f };
                 default: return new BurstLook { main = new Color(1f, 0.95f, 0.78f), edge = new Color(1f, 0.88f, 0.55f), rays = 6, sparks = 28, zoom = 0.04f, flashSeconds = 0.08f, shake = 0f };
             }
         }
@@ -69,7 +70,7 @@ namespace MtgPaiGow.Client
         private Material _pieceMaterial;   // an own copy, so the rim colour can change per tear
         private Vector2 _stripRest;        // where the strip's pivot (on the tear line) sits while the pack is closed
         private RectTransform _seam;       // soft halo of light along the tear, built from a gradient
-        private Image _flash, _tip, _spot, _dim, _shadow;
+        private Image _flash, _tip, _spot, _dim, _shadow, _underGlow;
         private readonly List<Spark> _sparks = new List<Spark>();
         private readonly List<Ray> _rays = new List<Ray>();
         private BurstLook _look;
@@ -102,12 +103,12 @@ namespace MtgPaiGow.Client
                 float k = Mathf.SmoothStep(0f, 1f, t / 0.3f);
                 _root.localScale = Vector3.one * Mathf.Lerp(0.8f, 1f, k);
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * k);
-                _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * k);
+                _dim.color = WithAlpha(DimTint, DimAlpha * k);
                 yield return null;
             }
             _root.localScale = Vector3.one;
             _spot.color = WithAlpha(UiStyle.Glow, 0.55f);
-            _dim.color = new Color(0f, 0f, 0.05f, DimAlpha);
+            _dim.color = WithAlpha(DimTint, DimAlpha);
 
             // wait for the swipe: the progress falls back when the finger lets go too early
             while (!_finish)
@@ -222,8 +223,11 @@ namespace MtgPaiGow.Client
             _spot = Sprite("Spotlight", _root, theme.softGlow, new Vector2(1400, 1700), new Vector2(0.5f, 0.5f), Vector2.zero);
 
             // a soft shadow under the pack, so it does not float on the dark background
-            _shadow = Sprite("Shadow", _root, theme.softGlow, new Vector2(PackSize.x * 1.15f, 190f), new Vector2(0.5f, 0.5f), new Vector2(0f, -PackSize.y / 2f - 10f));
-            _shadow.color = WithAlpha(Color.black, 0.5f);
+            // dark on dark does not carry, so a faint violet glow sits under it as well
+            _underGlow = Sprite("UnderGlow", _root, theme.softGlow, new Vector2(PackSize.x * 1.3f, 260f), new Vector2(0.5f, 0.5f), new Vector2(0f, -PackSize.y / 2f));
+            _underGlow.color = WithAlpha(new Color(0.55f, 0.35f, 1f), 0.25f);
+            _shadow = Sprite("Shadow", _root, theme.softGlow, new Vector2(PackSize.x, 120f), new Vector2(0.5f, 0.5f), new Vector2(0f, -PackSize.y / 2f - 10f));
+            _shadow.color = WithAlpha(new Color(0.02f, 0f, 0.06f), 0.7f);
 
             // the cards wait behind the pack; they rise out of it in the burst
             var layer = new GameObject("Cards", typeof(RectTransform));
@@ -345,7 +349,7 @@ namespace MtgPaiGow.Client
         // Strip flies off, flash and a spray of sparks, the rest of the pack swells and fades while the cards come out.
         private IEnumerator Burst()
         {
-            const float flyAway = 0.7f, total = 0.95f;
+            const float flyAway = 0.7f, total = 1.1f;
             bool calm = GameSettings.ReduceMotion, soft = GameSettings.ReduceFlashing;
             var look = _look;
             _seam.gameObject.SetActive(false);
@@ -383,14 +387,16 @@ namespace MtgPaiGow.Client
                 }
 
                 // the empty pack sinks a little and fades while the cards come out of it
-                float sink = Mathf.Clamp01((t - 0.38f) / 0.22f);
-                _body.anchoredPosition = calm ? Vector2.zero : new Vector2(0f, -120f * (1f - (1f - sink) * (1f - sink)));
+                float sink = Mathf.Clamp01((t - 0.65f) / 0.35f); // the pack stays whole until the cards are out, then sinks and fades
+                _body.anchoredPosition = calm ? Vector2.zero : new Vector2(0f, -150f * (1f - (1f - sink) * (1f - sink)));
                 _bodyGroup.alpha = 1f - sink;
-                _shadow.color = WithAlpha(Color.black, 0.5f * _bodyGroup.alpha);
+                _shadow.color = WithAlpha(new Color(0.02f, 0f, 0.06f), 0.7f * _bodyGroup.alpha);
+                _underGlow.color = WithAlpha(new Color(0.55f, 0.35f, 1f), 0.25f * _bodyGroup.alpha);
                 _shadow.rectTransform.anchoredPosition = new Vector2(0f, -PackSize.y / 2f - 10f + _body.anchoredPosition.y);
+                _underGlow.rectTransform.anchoredPosition = new Vector2(0f, -PackSize.y / 2f + _body.anchoredPosition.y);
                 MoveCards(t, calm);
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * _bodyGroup.alpha);
-                _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * Mathf.Clamp01(1f - t / total)); // light comes back with the cards
+                _dim.color = WithAlpha(DimTint, DimAlpha * Mathf.Clamp01(1f - t / total)); // light comes back with the cards
 
                 UpdateRays(t);
                 UpdateSparks(Time.deltaTime);
@@ -438,7 +444,7 @@ namespace MtgPaiGow.Client
                 bool streak = i < count / 2; // all streaks first, then all stars: neighbours with the same sprite batch together
                 var image = Sprite("Spark", _root, streak ? theme.softGlow : theme.sparkles[UnityEngine.Random.Range(0, theme.sparkles.Length)],
                     Vector2.one, new Vector2(0f, TearY), Vector2.zero);
-                float size = UnityEngine.Random.Range(30f, 110f);
+                float size = i % 9 == 8 ? UnityEngine.Random.Range(150f, 210f) : UnityEngine.Random.Range(20f, 100f); // now and then a big glint
                 image.rectTransform.sizeDelta = streak ? new Vector2(size * 0.22f, size * 1.1f) : new Vector2(size, size);
                 image.rectTransform.anchoredPosition = new Vector2(UnityEngine.Random.value * PackSize.x, 0f);
                 image.color = Color.Lerp(Color.Lerp(_look.main, _look.edge, UnityEngine.Random.value), Color.white, UnityEngine.Random.Range(0f, 0.5f));

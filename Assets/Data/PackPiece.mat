@@ -31,6 +31,6 @@ Material:
     m_Floats: []
     m_Colors:
     - _Rim: {r: 1, g: 0.9, b: 0.78, a: 1}
-    - _Silver: {r: 0.86, g: 0.88, b: 0.96999997, a: 1}
+    - _Silver: {r: 0.6, g: 0.58, b: 0.76, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
