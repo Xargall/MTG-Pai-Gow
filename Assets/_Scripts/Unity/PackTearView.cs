@@ -129,11 +129,24 @@ namespace MtgPaiGow.Client
             SfxPlayer.Tear();
             yield return Burst();
             HandOverCards(restSpace);
-            Destroy(_root.gameObject);
-            Destroy(_pieceMaterial);
-            _picture.Release();
-            Destroy(_picture);
+            Cleanup();
         }
+
+        // Frees everything one tear made. Safe to call twice; also runs when the screen is switched off in the middle of a tear
+        // (a coroutine stops silently then, and the picture, the material and the pack would stay behind).
+        private void Cleanup()
+        {
+            if (_root != null) Destroy(_root.gameObject);
+            if (_pieceMaterial != null) Destroy(_pieceMaterial);
+            if (_picture != null)
+            {
+                _picture.Release();
+                Destroy(_picture);
+            }
+            _root = null; _pieceMaterial = null; _picture = null;
+        }
+
+        private void OnDisable() => Cleanup();
 
         private const float CardRise = 0.55f, CardStart = 0.15f, CardStagger = 0.06f, CardDrop = 100f, CardPop = 400f; // the drop keeps a card inside the pack (pack 1250 tall, card 836)
 
@@ -190,6 +203,10 @@ namespace MtgPaiGow.Client
             _root.SetParent(transform, false);
             _root.anchorMin = _root.anchorMax = new Vector2(0.5f, 0.5f);
             _root.sizeDelta = PackSize;
+
+            // an own canvas: while the strip bends, its mesh is rebuilt every frame, and that must not rebuild the whole screen's canvas
+            var ownCanvas = go.AddComponent<Canvas>();
+            ownCanvas.additionalShaderChannels = _canvas.additionalShaderChannels; // the pack shader reads TexCoord1
 
             // the surroundings go dark while the pack is torn, so the seam of light stands out
             var dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
@@ -365,7 +382,7 @@ namespace MtgPaiGow.Client
                 _bodyGroup.alpha = 1f - sink;
                 MoveCards(t, calm);
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * _bodyGroup.alpha);
-                _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * (1f - t / total)); // light comes back with the cards
+                _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * Mathf.Clamp01(1f - t / total)); // light comes back with the cards
 
                 UpdateRays(t);
                 UpdateSparks(Time.deltaTime);
@@ -410,7 +427,7 @@ namespace MtgPaiGow.Client
         {
             for (int i = 0; i < count; i++)
             {
-                bool streak = i % 2 == 0;
+                bool streak = i < count / 2; // all streaks first, then all stars: neighbours with the same sprite batch together
                 var image = Sprite("Spark", _root, streak ? theme.softGlow : theme.sparkles[UnityEngine.Random.Range(0, theme.sparkles.Length)],
                     Vector2.one, new Vector2(0f, TearY), Vector2.zero);
                 float size = UnityEngine.Random.Range(30f, 110f);

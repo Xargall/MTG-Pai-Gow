@@ -59,6 +59,11 @@ Shader "MtgPaiGow/PackPiece"
             fixed4 frag (v2f i) : SV_Target
             {
                 fixed4 t = tex2D(_MainTex, i.uv); // colours already multiplied by alpha
+                // the pack art is a little see-through (alpha 0.85 to 0.97), so the cards behind it would shine through:
+                // push everything that is mostly there to fully there, and keep only the soft rim of the silhouette
+                fixed solid = smoothstep(0.55, 0.8, t.a);
+                t.rgb = t.rgb / max(t.a, 0.001) * solid;
+                t.a = solid;
 
                 // the back of the foil: plain silver with a soft light, same outline as the front
                 float back = saturate(i.aux.x);
