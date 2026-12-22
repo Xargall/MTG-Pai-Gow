@@ -17,6 +17,7 @@ status.loadFailed = Karten konnten nicht geladen werden
 status.collection = Sammlung
 status.packs = Packs
 status.packsHint = Tippe zum Öffnen, wische zum Drehen
+packs.otherSets = Andere Sets
 status.sets = Set wählen
 status.setsHint = Tippe auf ein Set
 status.wonder = Wunderwahl

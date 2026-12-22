@@ -138,10 +138,11 @@ namespace MtgPaiGow.Client
                 _menu = MainMenu.Create(statusText.canvas.transform, _safeArea.transform, reveal.Theme, _pacing);
                 _screens.Register(AppScreen.Home, _menu.HomeRoot);
                 CreateSkipButton(reveal.Theme);
+                CreateOtherSetsButton(reveal.Theme);
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
-                _menu.OpenPacksPressed += ShowSetSelect;
+                _menu.SetPressed += OnHomeSetPressed;
                 ShowHome();
                 StartCoroutine(PacingTick());
             }
@@ -198,6 +199,26 @@ namespace MtgPaiGow.Client
             _skipButton.gameObject.SetActive(false);
         }
 
+        // "Other sets" under the carousel, like Pocket's "Andere Boosterpacks": back to the overview of all sets.
+        private void CreateOtherSetsButton(UiTheme theme)
+        {
+            var button = MainMenu.AddButton("OtherSets", (RectTransform)_safeArea.transform, theme, new Vector2(520, UiStyle.MinTouch), new Vector2(0.5f, 0f));
+            ((RectTransform)button.transform).anchoredPosition = new Vector2(0, MainMenu.BarHeight + 24f + UiStyle.MinTouch / 2f);
+            button.GetComponent<SmoothPanel>().Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f);
+            var label = MainMenu.AddText("Label", (RectTransform)button.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(480, 100), theme.titleFont);
+            LocalizedText.Bind(label, () => Loc.Get("packs.otherSets"));
+            button.onClick.AddListener(ShowSetSelect);
+            _screens.Register(AppScreen.PackCarousel, carousel.gameObject, button.gameObject);
+            button.gameObject.SetActive(false);
+        }
+
+        // A booster on Home was tapped: to that set's packs (or back to Home with the countdown when there is no pack to open).
+        private void OnHomeSetPressed(int index)
+        {
+            if (!_pacing.CanOpenPack(DateTime.UtcNow)) { ShowHome(); return; }
+            OnSetChosen(index);
+        }
+
         // Once per second: counts the timers down in the top bar and on the Home button (not per frame, the text would be rebuilt for nothing).
         private IEnumerator PacingTick()
         {
@@ -243,9 +264,9 @@ namespace MtgPaiGow.Client
             ClearGrid();
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
-            _menu.ShowHome(_collection.UniqueCount, _allCards.Count, parent => carousel.SpawnCopy(0, parent));
+            _menu.ShowHome(_collection.UniqueCount, _allCards.Count, SetCovers(), reveal.Theme);
             _menu.RefreshPacing(DateTime.UtcNow);
-            SetStatus(() => (_setName, "")); // Scryfall data, not translated
+            SetStatus("tab.home"); // all sets are on this screen, so no single set name as the title
         }
 
         private void ShowCollection()
@@ -265,10 +286,16 @@ namespace MtgPaiGow.Client
             _menu.SetTab(0);
             _menu.SetBarVisible(true);
             ClearGrid();
+            _setSelect.Show(SetCovers(), reveal.Theme);
+            SetStatus("status.sets", "status.setsHint");
+        }
+
+        // One cover per set (name, code, a card with good art): for the boosters on Home and on the set overview.
+        private List<(string code, string name, Card cover)> SetCovers()
+        {
             var list = new List<(string, string, Card)>();
             foreach (var set in _sets) list.Add((set.code, set.name, set.keyArt[0]));
-            _setSelect.Show(list, reveal.Theme);
-            SetStatus("status.sets", "status.setsHint");
+            return list;
         }
 
         private void OnSetChosen(int index)

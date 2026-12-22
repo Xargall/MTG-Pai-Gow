@@ -17,6 +17,7 @@ status.loadFailed = Could not load the cards
 status.collection = Collection
 status.packs = Packs
 status.packsHint = Tap to open, swipe to rotate
+packs.otherSets = Other sets
 status.sets = Choose a set
 status.setsHint = Tap a set
 status.wonder = Wonder Pick

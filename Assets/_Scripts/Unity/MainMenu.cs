@@ -10,19 +10,22 @@ namespace MtgPaiGow.Client
     public class MainMenu : MonoBehaviour
     {
         public const float BarHeight = 150f;
+        private const float BoosterWidth = 350f, BoosterHeight = 625f; // a booster on Home: the 560 x 1000 pack at 0.625
 
-        public event Action HomeSelected, CollectionSelected, WonderSelected, OpenPacksPressed;
+        public event Action HomeSelected, CollectionSelected, WonderSelected;
+        /// <summary>A booster on Home was tapped; the argument is the index of its set.</summary>
+        public event Action<int> SetPressed;
 
         private TMP_Text _homeLabel, _collectionLabel, _wonderLabel;
         private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
         private TMP_Text _progress;
         private RectTransform _progressFill;
-        private RectTransform _packHolder;
+        private RectTransform _boosterRow;
+        private readonly System.Collections.Generic.List<Button> _boosters = new System.Collections.Generic.List<Button>();
         private bool _packSpawned;
         private int _owned, _total;
-        private TMP_Text _openLabel, _closeLabel, _legalBody;
-        private Button _openButton;
+        private TMP_Text _closeLabel, _legalBody;
         private StateBadge _openState;
         private TopBar _topBar;
         private SettingsOverlay _settings;
@@ -37,7 +40,6 @@ namespace MtgPaiGow.Client
             _homeLabel.text = Loc.Get("tab.home");
             _collectionLabel.text = Loc.Get("tab.collection");
             _wonderLabel.text = Loc.Get("tab.wonder");
-            _openLabel.text = Loc.Get("home.openPacks");
             _closeLabel.text = Loc.Get("legal.close");
             if (_legalMissing) SetLegalBody(); // the Impressum file itself is not translated
             if (_packSpawned) _progress.text = Loc.Get("home.progress", _owned, _total);
@@ -88,7 +90,11 @@ namespace MtgPaiGow.Client
             if (_pacing == null) return;
             _topBar.Refresh(_pacing, now);
             bool canOpen = _pacing.CanOpenPack(now);
-            _openButton.interactable = canOpen;
+            foreach (var booster in _boosters)
+            {
+                booster.interactable = canOpen;
+                booster.GetComponent<CanvasGroup>().alpha = canOpen ? 1f : 0.45f; // no pack to open: the boosters wait, the countdown says why
+            }
             if (canOpen) _openState.Clear();
             else _openState.Set(StateKind.DisabledCountdown, Loc.Get("pack.empty", TopBar.Countdown(_pacing.Packs.UntilNext(now))));
         }
@@ -103,15 +109,30 @@ namespace MtgPaiGow.Client
             Mark(_wonderLabel, _wonderMark, _wonderIcon, tab == 2);
         }
 
-        // spawn creates the pack picture inside the holder; it is made once and then stays.
-        public void ShowHome(int owned, int total, Func<Transform, PackView> spawn)
+        // sets: the boosters shown on Home, one per set (cover art from the card). They are made once and then stay.
+        // shortcut: the boosters stand in one row, which fits three; with more sets the row needs to scroll sideways.
+        public void ShowHome(int owned, int total, System.Collections.Generic.IReadOnlyList<(string code, string name, MtgPaiGow.Core.Card cover)> sets, UiTheme theme)
         {
             if (!_packSpawned)
             {
                 _packSpawned = true;
-                var view = (RectTransform)spawn(_packHolder).transform;
-                view.anchorMin = Vector2.zero; view.anchorMax = Vector2.one;
-                view.offsetMin = view.offsetMax = Vector2.zero;
+                for (int i = 0; i < sets.Count; i++)
+                {
+                    int index = i;
+                    var cell = new GameObject("Booster " + sets[i].code, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(CanvasGroup));
+                    cell.transform.SetParent(_boosterRow, false);
+                    var cellRect = (RectTransform)cell.transform;
+                    cellRect.anchorMin = cellRect.anchorMax = new Vector2(0.5f, 0.5f);
+                    cellRect.sizeDelta = new Vector2(BoosterWidth, BoosterHeight);
+                    cellRect.anchoredPosition = new Vector2((i - (sets.Count - 1) * 0.5f) * (BoosterWidth + 30f), 0f);
+                    cell.GetComponent<Image>().color = Color.clear; // the whole booster takes the tap
+                    var button = cell.GetComponent<Button>();
+                    button.transition = Selectable.Transition.None;
+                    button.onClick.AddListener(() => SetPressed?.Invoke(index));
+                    SetSelectView.CreateBooster(cellRect, sets[i].code, sets[i].name, sets[i].cover, i, theme, BoosterWidth / 560f);
+                    _boosters.Add(button);
+                }
+                RefreshPacing(DateTime.UtcNow);
             }
             _owned = owned; _total = total;
             _progress.text = Loc.Get("home.progress", owned, total);
@@ -129,15 +150,16 @@ namespace MtgPaiGow.Client
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = new Vector2(0, BarHeight); rect.offsetMax = Vector2.zero;
 
-            // The pack itself is the hero of the screen, as in Pocket; tapping it opens the pack selection too.
-            var holder = new GameObject("Pack", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-            holder.transform.SetParent(rect, false);
-            _packHolder = (RectTransform)holder.transform;
-            _packHolder.anchorMin = _packHolder.anchorMax = new Vector2(0.5f, 0.57f);
-            _packHolder.sizeDelta = new Vector2(504, 900);
-            holder.GetComponent<Image>().color = Color.clear;
-            holder.GetComponent<Button>().transition = Selectable.Transition.None;
-            holder.GetComponent<Button>().onClick.AddListener(() => OpenPacksPressed?.Invoke());
+            // As on Pocket's home screen: all sets stand side by side as boosters on one glass panel; tapping one opens its packs.
+            var panelGo = new GameObject("Boosters", typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel));
+            panelGo.transform.SetParent(rect, false);
+            _boosterRow = (RectTransform)panelGo.transform;
+            _boosterRow.anchorMin = _boosterRow.anchorMax = new Vector2(0.5f, 0.57f);
+            _boosterRow.sizeDelta = new Vector2(1000, 760);
+            var panel = panelGo.GetComponent<SmoothPanel>();
+            panel.material = theme.smoothPanel;
+            panel.StyleGlass();
+            panel.raycastTarget = false;
 
             _progress = AddText("Progress", rect, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.275f), new Vector2(980, 70));
 
@@ -159,14 +181,7 @@ namespace MtgPaiGow.Client
             fillImage.color = UiStyle.Accent;
             fillImage.raycastTarget = false;
 
-            var button = AddButton("OpenPacks", rect, theme, new Vector2(700, 180), new Vector2(0.5f, 0.17f));
-            var label = AddText("Label", (RectTransform)button.transform, UiStyle.Display, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(660, 160), theme.titleFont);
-            label.text = Loc.Get("home.openPacks");
-            _openLabel = label;
-            _openButton = button;
-            _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.085f), new Vector2(980, 70));
-            label.fontStyle = FontStyles.Bold;
-            button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
+            _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.17f), new Vector2(980, 70)); // the countdown, when there is no pack to open
         }
 
         // The legal notice: a full-screen overlay (opened from the settings) with the text

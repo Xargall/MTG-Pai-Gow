@@ -56,18 +56,28 @@ namespace MtgPaiGow.Client
             button.transition = Selectable.Transition.None;
             button.onClick.AddListener(() => SetChosen?.Invoke(index));
 
+            CreateBooster(rect, set.code, set.name, set.cover, index, theme, PackScale);
+            return go;
+        }
+
+        /// <summary>
+        /// One booster of a set (cover art, set name, its own foil colour) at the given scale of the 560 x 1000 pack, centred in parent.
+        /// Used by this screen and by the Home screen.
+        /// </summary>
+        public static PackView CreateBooster(Transform parent, string code, string name, Card cover, int index, UiTheme theme, float scale)
+        {
             var packGo = new GameObject("Pack", typeof(RectTransform));
-            packGo.layer = gameObject.layer;
-            packGo.transform.SetParent(rect, false);
+            packGo.layer = parent.gameObject.layer;
+            packGo.transform.SetParent(parent, false);
             var packRect = (RectTransform)packGo.transform;
             packRect.sizeDelta = PackSize;
-            packRect.localScale = Vector3.one * PackScale;
+            packRect.localScale = Vector3.one * scale;
             var view = packGo.AddComponent<PackView>();
-            view.Setup(set.code, set.name, set.cover);
+            view.Setup(code, name, cover);
             float hue = Mathf.Repeat(0.75f + index * 0.28f, 1f); // every set gets its own foil colour
             view.SetFoilColors(Color.HSVToRGB(hue, 0.7f, 1f), Color.HSVToRGB(hue, 0.9f, 0.55f));
             view.SetGloss(theme.packGloss);
-            return go;
+            return view;
         }
     }
 }
