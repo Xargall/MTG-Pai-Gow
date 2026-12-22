@@ -7,4 +7,4 @@ White 128 px PNGs, tinted in code (see `UiTheme`). Rendered from the original SV
 - `mdi-cards-playing.png`: Material Design Icons by Pictogrammers (icon by Michael Irigoyen), Apache 2.0 (https://github.com/Templarian/MaterialDesign). Licence notice: `LICENSE-mdi.txt`.
 
 Credits for players: `Assets/Data/Resources/Impressum.txt`.
-The older Kenney icons in `../Kenney/Icons/` are no longer used by the theme.
+The older Kenney icons (gear, star, home, cards, shuffle) were removed once the theme switched to these.
