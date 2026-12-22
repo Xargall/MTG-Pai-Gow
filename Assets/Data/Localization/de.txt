@@ -45,7 +45,7 @@ overview.newPack = Neues Pack
 
 collection.all = Alle
 collection.closeHint = Tippen zum Schließen
-collection.header = {0} von {1} Karten · {2} insgesamt
+collection.header = {0} von {1} verschieden · {2} Karten gesamt
 collection.headerFiltered = {0} von {1} {2}
 
 rarity.common = Gewöhnlich
@@ -62,7 +62,7 @@ pack.empty = Keine Packs, nächstes in {0}
 settings.title = Einstellungen
 settings.language = Sprache
 settings.reduceMotion = Bewegung reduzieren
-settings.reduceFlashing = Blitze reduzieren
+settings.reduceFlashing = Flackern reduzieren
 settings.on = An
 settings.off = Aus
 lang.de = Deutsch

@@ -88,7 +88,7 @@ namespace MtgPaiGow.Client
                 _chipImages[i].color = i == _filter ? UiStyle.Accent : UiStyle.Secondary;
                 _chipTexts[i].color = i == _filter ? UiStyle.AccentText : UiStyle.Text;
                 if (_chipIcons[i] != null) // rarity colour on the dark pill; on the gold pill the dark text colour, gold on gold would vanish
-                    _chipIcons[i].color = i == _filter ? UiStyle.AccentText : Color.Lerp(UiStyle.RarityColor((Rarity)(i - 1)), Color.white, 0.35f);
+                    _chipIcons[i].color = i == _filter ? UiStyle.AccentText : Color.Lerp(UiStyle.RarityColor((Rarity)(i - 1)), Color.white, 0.55f); // 0.55: every shape reaches 3.8:1 or more on the pill (common alone was 2.8:1 at 0.35)
             }
             _scroll.verticalNormalizedPosition = 1f; // back to the top
         }
@@ -129,7 +129,7 @@ namespace MtgPaiGow.Client
 
             var header = Stretch("Header", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -60), Vector2.zero);
             _header = header.gameObject.AddComponent<TextMeshProUGUI>();
-            UiStyle.StyleText(_header, null, 36, UiStyle.TextDim);
+            UiStyle.StyleText(_header, null, 36, UiStyle.Text); // full cream: this line is information, not decoration
 
             // progress bar: a dark track with a coloured fill that grows to the right
             var track = Stretch("Progress", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(40, -80), new Vector2(-40, -64));
