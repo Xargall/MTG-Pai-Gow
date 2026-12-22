@@ -57,6 +57,7 @@ namespace MtgPaiGow.Client
         private MainMenu _menu;
         private TMP_Text _hint;
         private WonderPickView _wonder;
+        private SetSelectView _setSelect;
         private PacingStore _pacing;
         private readonly ScreenControl _screens = new ScreenControl();
         private SafeAreaRoot _safeArea;
@@ -127,6 +128,10 @@ namespace MtgPaiGow.Client
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
                 _wonder.transform.SetParent(statusText.canvas.transform, false);
                 _screens.Register(AppScreen.WonderPick, _wonder.gameObject);
+                _setSelect = new GameObject("SetSelect", typeof(RectTransform), typeof(SetSelectView)).GetComponent<SetSelectView>();
+                _setSelect.transform.SetParent(statusText.canvas.transform, false);
+                _screens.Register(AppScreen.SetSelect, _setSelect.gameObject);
+                _setSelect.SetChosen += OnSetChosen;
                 _safeArea = SafeAreaRoot.Create(statusText.canvas.transform).GetComponent<SafeAreaRoot>(); // the bars and all screens hang on it; the backdrop stays full screen
                 MoveIntoSafeArea(statusText.canvas.transform, _safeArea.transform);
                 LayoutTitle();
@@ -136,7 +141,7 @@ namespace MtgPaiGow.Client
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
-                _menu.OpenPacksPressed += ShowCarousel;
+                _menu.OpenPacksPressed += ShowSetSelect;
                 ShowHome();
                 StartCoroutine(PacingTick());
             }
@@ -250,6 +255,26 @@ namespace MtgPaiGow.Client
             _menu.SetTab(1);
             collectionView.Show(_allCards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
             SetStatus("status.collection");
+        }
+
+        // The set overview: one booster per set. Choosing one fills the carousel with that set's packs.
+        private void ShowSetSelect()
+        {
+            if (!_pacing.CanOpenPack(DateTime.UtcNow)) { ShowHome(); return; } // no pack to open: show why instead
+            _screens.Show(AppScreen.SetSelect);
+            _menu.SetTab(0);
+            _menu.SetBarVisible(true);
+            ClearGrid();
+            var list = new List<(string, string, Card)>();
+            foreach (var set in _sets) list.Add((set.code, set.name, set.keyArt[0]));
+            _setSelect.Show(list, reveal.Theme);
+            SetStatus("status.sets", "status.setsHint");
+        }
+
+        private void OnSetChosen(int index)
+        {
+            if (!ReferenceEquals(_current, _sets[index])) SelectSet(_sets[index]);
+            ShowCarousel();
         }
 
         private void ShowCarousel()
