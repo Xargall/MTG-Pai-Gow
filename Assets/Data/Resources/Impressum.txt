@@ -13,3 +13,4 @@ MTG Pack Battler ist inoffiziell. Es steht in keiner Verbindung zu Wizards of th
 Kartendaten und Kartenbilder: Scryfall (scryfall.com).
 Schrift: Cinzel, SIL Open Font License 1.1.
 Grafiken: Kenney (CC0). Klänge: Kenney, artisticdude und rubberduck (CC0).
+Symbole: Phosphor Icons (MIT, © Phosphor Icons) und Material Design Icons von Pictogrammers (Apache 2.0).

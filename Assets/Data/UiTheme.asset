@@ -17,11 +17,11 @@ MonoBehaviour:
   panelDouble: {fileID: 21300000, guid: 37f7ef3f76c5de4f0a57aa87de968b1e, type: 3}
   panelGlass: {fileID: 21300000, guid: e479db1ea71ed2f7a88950456a460d67, type: 3}
   borderDouble: {fileID: 21300000, guid: a58480ec17f312bad85335b5cae031fe, type: 3}
-  iconHome: {fileID: -5868491393682293730, guid: e33fcb4717096b9d38394d63090d683d, type: 3}
-  iconCards: {fileID: -1891849090505384118, guid: 0a93739121a5777119d1767db3a26e4d, type: 3}
-  iconShuffle: {fileID: 21300000, guid: 7ec40e6a166ef7508b5a34ce5410937e, type: 3}
-  iconGear: {fileID: 21300000, guid: ea45accea4f7884b787e1cc927e6ae20, type: 3}
-  iconEnergy: {fileID: 21300000, guid: 5a52b3cb74f6ebb48a044d8de7c3c198, type: 3}
+  iconHome: {fileID: 21300000, guid: ee2fcdb16bbb41b4faecc42e5eda2515, type: 3}
+  iconCards: {fileID: 21300000, guid: 12739c166f163e72da7df26394f69b77, type: 3}
+  iconShuffle: {fileID: 21300000, guid: 9e87095805ec9c3dc8b7e7de1dced3ad, type: 3}
+  iconGear: {fileID: 21300000, guid: 0607651c1fa5f4a26bd3e1851da5b796, type: 3}
+  iconEnergy: {fileID: 21300000, guid: 3ae65eda2a9b2c3438e3f77cc4e96830, type: 3}
   titleFont: {fileID: 11400000, guid: ee42c6dc3d07c6962b8cc2f5b11ab6f9, type: 2}
   textDe: {fileID: 4900000, guid: f1e9ac7183b780a978cc12ed74d23ecd, type: 3}
   textEn: {fileID: 4900000, guid: 2aa6a9f92d3129643baa70691e42b435, type: 3}

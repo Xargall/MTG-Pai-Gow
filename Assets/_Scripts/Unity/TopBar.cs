@@ -57,8 +57,8 @@ namespace MtgPaiGow.Client
             gearRect.anchoredPosition = new Vector2(-UiStyle.Space8, 0);
             gear.GetComponent<Image>().color = Color.clear; // the tap area; the icon is a child
             gear.GetComponent<Button>().onClick.AddListener(() => bar.SettingsPressed?.Invoke());
-            var icon = Icon("Icon", gearRect, theme.iconGear, 72f);
-            icon.color = UiStyle.Text;
+            var icon = Icon("Icon", gearRect, theme.iconGear, IconSize); // not bigger than the energy icons (art director)
+            icon.color = UiStyle.TextDim; // quieter than the energy icons: the gear is the least important thing in the bar
 
             var row = new GameObject("Energy", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             row.transform.SetParent(rect, false);
