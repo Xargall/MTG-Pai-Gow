@@ -32,6 +32,7 @@ MonoBehaviour:
   textEn: {fileID: 4900000, guid: 2aa6a9f92d3129643baa70691e42b435, type: 3}
   softGlow: {fileID: 21300000, guid: 85c324f26b53e09a384fff68a4c8bb49, type: 3}
   ring: {fileID: 21300000, guid: 08601beb120b1275c8953c05dd126e80, type: 3}
+  packPiece: {fileID: 2100000, guid: 8ff3eb7fed902a254a47d87d9c96ca5d, type: 2}
   packGloss: {fileID: 2100000, guid: 5437492a3b54ce39bb9fef64789f30c0, type: 2}
   cardInner: {fileID: 2100000, guid: 73fc37822f73193ce8b0cd7ed3d488f7, type: 2}
   badgePill: {fileID: 2100000, guid: ac9754567db534ab2a534cce226f1707, type: 2}
