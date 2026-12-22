@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using MtgPaiGow.Core;
 
@@ -35,6 +36,25 @@ namespace MtgPaiGow.Client
 
         public const float CornerRadius = 28f; // the one corner radius for panels
         public const float MinTouch = 120f;    // smallest tappable size
+
+        // The one place that sets up a TextMeshPro label, so size, colour and wrapping stay the same everywhere.
+        // font == null means TMP's default font (small text); pass the theme's Cinzel asset for titles and buttons.
+        // minSize > 0 turns on auto-fit between minSize and size ("Uncommon" must not wrap at full size).
+        public static TMP_Text StyleText(TMP_Text text, TMP_FontAsset font, float size, Color color,
+            TextAlignmentOptions align = TextAlignmentOptions.Center, bool bold = false, float minSize = 0f)
+        {
+            if (font != null) text.font = font;
+            text.fontSize = size;
+            text.color = color;
+            text.alignment = align;
+            text.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+            text.textWrappingMode = TextWrappingModes.Normal;
+            text.overflowMode = TextOverflowModes.Overflow;
+            text.enableAutoSizing = minSize > 0f;
+            if (minSize > 0f) { text.fontSizeMin = minSize; text.fontSizeMax = size; }
+            text.raycastTarget = false;
+            return text;
+        }
 
         public static Color RarityColor(Rarity rarity)
         {

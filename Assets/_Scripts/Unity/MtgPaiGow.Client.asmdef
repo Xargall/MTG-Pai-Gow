@@ -4,6 +4,7 @@
     "references": [
         "MtgPaiGow.Core",
         "UnityEngine.UI",
+        "Unity.TextMeshPro",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],
