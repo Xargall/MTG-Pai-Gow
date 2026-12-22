@@ -19,6 +19,7 @@ namespace MtgPaiGow.Client
         public Sprite iconHome, iconCards, iconShuffle;
         public Sprite iconGear;     // settings button in the top bar
         public Sprite iconEnergy;   // one point of Wonder Pick energy in the top bar
+        public Sprite[] iconRarity; // in Rarity order: circle, diamond, hexagon, star. Shape carries the rarity, colour only supports it
 
         [Header("Fonts")]
         public TMP_FontAsset titleFont;      // Cinzel (OFL): titles, buttons, tabs; small text stays in the plain default font

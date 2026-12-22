@@ -22,6 +22,11 @@ MonoBehaviour:
   iconShuffle: {fileID: 21300000, guid: 9e87095805ec9c3dc8b7e7de1dced3ad, type: 3}
   iconGear: {fileID: 21300000, guid: 0607651c1fa5f4a26bd3e1851da5b796, type: 3}
   iconEnergy: {fileID: 21300000, guid: 3ae65eda2a9b2c3438e3f77cc4e96830, type: 3}
+  iconRarity:
+  - {fileID: 21300000, guid: acfa9d9cecf08311d9b96543c5bc61f7, type: 3}
+  - {fileID: 21300000, guid: b8c95bb7c4aa22aa6a24c2a245029a3e, type: 3}
+  - {fileID: 21300000, guid: e69af243d6510eb85894793c3aa76996, type: 3}
+  - {fileID: 21300000, guid: 62acbb02128fb7baaa35dd2d0b864480, type: 3}
   titleFont: {fileID: 11400000, guid: ee42c6dc3d07c6962b8cc2f5b11ab6f9, type: 2}
   textDe: {fileID: 4900000, guid: f1e9ac7183b780a978cc12ed74d23ecd, type: 3}
   textEn: {fileID: 4900000, guid: 2aa6a9f92d3129643baa70691e42b435, type: 3}
