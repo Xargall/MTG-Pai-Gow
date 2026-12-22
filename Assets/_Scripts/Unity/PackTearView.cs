@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MtgPaiGow.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -29,6 +30,33 @@ namespace MtgPaiGow.Client
             public Image image;
             public Vector2 velocity;
             public float spin, life, age, size;
+            public bool streak; // a streak points the way it flies; a star spins
+        }
+
+        // How big the burst is, by the best card in the pack. The number and length of the rays and the size of the zoom
+        // grow with it too, so the rarity is not carried by the colour alone.
+        private struct BurstLook
+        {
+            public Color main, edge;
+            public int rays, sparks;
+            public float zoom, flashSeconds, shake;
+        }
+
+        private static BurstLook LookFor(Rarity best)
+        {
+            switch (best)
+            {
+                case Rarity.Mythic: return new BurstLook { main = new Color(0.86f, 0.45f, 1f), edge = new Color(1f, 0.82f, 0.35f), rays = 12, sparks = 64, zoom = 0.10f, flashSeconds = 0.12f, shake = 4f };
+                case Rarity.Rare: return new BurstLook { main = new Color(1f, 0.82f, 0.32f), edge = new Color(1f, 0.95f, 0.65f), rays = 8, sparks = 44, zoom = 0.06f, flashSeconds = 0.08f, shake = 3f };
+                default: return new BurstLook { main = new Color(1f, 0.95f, 0.78f), edge = new Color(1f, 0.88f, 0.55f), rays = 6, sparks = 28, zoom = 0.04f, flashSeconds = 0.08f, shake = 0f };
+            }
+        }
+
+        private class Ray
+        {
+            public RectTransform rect;
+            public Image image;
+            public float baseAlpha, length;
         }
 
         private RectTransform _root, _top, _body;
@@ -40,17 +68,22 @@ namespace MtgPaiGow.Client
         private RectTransform _seam;       // soft halo of light along the tear, built from a gradient
         private Image _flash, _tip, _spot, _dim;
         private readonly List<Spark> _sparks = new List<Spark>();
+        private readonly List<Ray> _rays = new List<Ray>();
+        private BurstLook _look;
+        private Image _screenFlash; // covers the whole screen for a moment
         private Canvas _canvas;
         private float _progress;           // 0 = closed, 1 = torn along the whole top edge
         private bool _dragging, _finish;
 
         // Runs the whole opening and ends when the pack is gone. spawn creates one full-size copy of the pack in a parent.
-        public IEnumerator Run(Func<Transform, PackView> spawn)
+        public IEnumerator Run(Func<Transform, PackView> spawn, Rarity best = Rarity.Common)
         {
+            _look = LookFor(best);
             _canvas = GetComponentInParent<Canvas>();
             _progress = 0f;
             _dragging = _finish = false;
             _sparks.Clear();
+            _rays.Clear();
 
             // first the picture of the pack (a frame or two), then everything else
             yield return PackSnapshot.Render(spawn, new Vector2Int((int)PackSize.x, (int)PackSize.y), t => _picture = t);
@@ -130,6 +163,15 @@ namespace MtgPaiGow.Client
             // the bright tip at the end of the tear, under the finger
             _tip = Sprite("Tip", _root, theme.sparkles[3], new Vector2(200, 200), new Vector2(0f, TearY), Vector2.zero);
             _tip.color = new Color(1f, 0.95f, 0.75f, 0f);
+
+            // a flash over the whole screen when it rips open (kept short and dim; softer with Reduce Flashing)
+            var screenFlash = new GameObject("ScreenFlash", typeof(RectTransform), typeof(Image));
+            screenFlash.layer = gameObject.layer;
+            screenFlash.transform.SetParent(_root, false);
+            ((RectTransform)screenFlash.transform).sizeDelta = new Vector2(4000, 4000);
+            _screenFlash = screenFlash.GetComponent<Image>();
+            _screenFlash.color = Color.clear;
+            _screenFlash.raycastTarget = false;
 
             // the flash when it rips open: a soft glow at the tear line
             _flash = Sprite("Flash", _root, theme.softGlow, new Vector2(900, 500), new Vector2(0.5f, TearY), Vector2.zero);
@@ -219,10 +261,14 @@ namespace MtgPaiGow.Client
         private IEnumerator Burst()
         {
             const float flyAway = 0.7f, total = 0.95f;
-            bool calm = GameSettings.ReduceMotion;
+            bool calm = GameSettings.ReduceMotion, soft = GameSettings.ReduceFlashing;
+            var look = _look;
             _seam.gameObject.SetActive(false);
             _tip.color = Color.clear;
-            SpawnSparks(calm ? 10 : 36);
+            SpawnSparks(calm ? 10 : look.sparks);
+            SpawnRays(look, soft);
+            var flashColor = Color.Lerp(Color.white, look.main, 0.15f); // nearly white: a coloured wash looks muddy
+            var glowColor = Color.Lerp(new Color(1f, 0.93f, 0.7f), look.main, 0.5f);
 
             for (float t = 0f; t < total; t += Time.deltaTime)
             {
@@ -233,9 +279,23 @@ namespace MtgPaiGow.Client
                 _top.localRotation = Quaternion.Euler(0f, 0f, -ease * 30f);
                 _topGroup.alpha = 1f - Mathf.Clamp01((k - 0.3f) / 0.7f);
 
-                float flash = Mathf.Sin(Mathf.Clamp01(k / 0.6f) * Mathf.PI); // up and down once
-                _flash.color = new Color(1f, 0.93f, 0.7f, GameSettings.ReduceFlashing ? flash * 0.25f : flash);
+                // flash over the whole screen: a quick spike, or a slow swell with Reduce Flashing (and then only a quarter as bright)
+                float rise = soft ? 0.3f : 0.04f, fall = look.flashSeconds + (soft ? 0.3f : 0f);
+                float spike = t < rise ? t / rise : Mathf.Clamp01(1f - (t - rise) / fall);
+                _screenFlash.color = WithAlpha(flashColor, spike * (soft ? 0.25f : 0.4f));
+
+                float flash = Mathf.Sin(Mathf.Clamp01(k / 0.6f) * Mathf.PI); // the glow at the tear line: up and down once
+                _flash.color = WithAlpha(glowColor, soft ? flash * 0.25f : flash);
                 _flash.rectTransform.localScale = Vector3.one * (1f + k);
+
+                // a little push toward the player, and for rare packs a short shake
+                if (!calm)
+                {
+                    float rising = Mathf.Clamp01(t / 0.15f), falling = Mathf.Clamp01((t - 0.15f) / 0.4f);
+                    _root.localScale = Vector3.one * (1f + look.zoom * Mathf.SmoothStep(0f, 1f, rising) * (1f - Mathf.SmoothStep(0f, 1f, falling)));
+                    float shake = look.shake * Mathf.Clamp01(1f - t / 0.2f);
+                    _root.anchoredPosition = new Vector2(UnityEngine.Random.Range(-shake, shake), UnityEngine.Random.Range(-shake, shake));
+                }
 
                 float body = 1f + (calm ? 0f : 0.08f) * Mathf.Clamp01(k / 0.4f);
                 _body.localScale = new Vector3(body, body, 1f);
@@ -243,22 +303,56 @@ namespace MtgPaiGow.Client
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * _bodyGroup.alpha);
                 _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * (1f - t / total)); // light comes back with the cards
 
+                UpdateRays(t);
                 UpdateSparks(Time.deltaTime);
                 yield return null;
             }
+            _root.anchoredPosition = Vector2.zero;
         }
 
-        // Sparks fly up and outwards from the tear line, fall under gravity, spin and fade.
+        // A fan of soft beams out of the opening, pointing up. More and longer for better packs; dimmer with Reduce Flashing.
+        private void SpawnRays(BurstLook look, bool soft)
+        {
+            for (int i = 0; i < look.rays; i++)
+            {
+                float spread = look.rays == 1 ? 0f : Mathf.Lerp(-86f, 86f, (float)i / (look.rays - 1));
+                var image = Sprite("Ray", _root, theme.softGlow, new Vector2(UnityEngine.Random.Range(60f, 110f), 1400f), new Vector2(0.5f, TearY), Vector2.zero);
+                image.rectTransform.pivot = new Vector2(0.5f, 0f); // grows out of the tear line
+                image.rectTransform.localRotation = Quaternion.Euler(0f, 0f, spread + UnityEngine.Random.Range(-4f, 4f));
+                float length = UnityEngine.Random.Range(0.75f, 1f) * (0.8f + 0.04f * look.rays); // more rays, longer beams
+                float alpha = soft ? 0.3f : 0.75f;
+                image.color = WithAlpha(i % 2 == 0 ? look.main : look.edge, 0f);
+                _rays.Add(new Ray { rect = image.rectTransform, image = image, baseAlpha = alpha, length = length });
+            }
+        }
+
+        // The beams shoot out fast (ease-out over 0.3 s) and fade away by about 0.65 s.
+        private void UpdateRays(float t)
+        {
+            float grow = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / 0.3f), 3f);
+            float fade = 1f - Mathf.Clamp01((t - 0.15f) / 0.5f);
+            foreach (var r in _rays)
+            {
+                r.rect.localScale = new Vector3(1f, grow * r.length, 1f);
+                var c = r.image.color;
+                c.a = r.baseAlpha * fade * Mathf.Clamp01(t / 0.04f);
+                r.image.color = c;
+            }
+        }
+
+        // Sparks fly up and outwards from the tear line and fall under gravity. Half are stars that spin and half are streaks
+        // that point the way they fly; their colours come from the burst.
         private void SpawnSparks(int count)
         {
             for (int i = 0; i < count; i++)
             {
-                var image = Sprite("Spark", _root, theme.sparkles[UnityEngine.Random.Range(0, theme.sparkles.Length)],
+                bool streak = i % 2 == 0;
+                var image = Sprite("Spark", _root, streak ? theme.softGlow : theme.sparkles[UnityEngine.Random.Range(0, theme.sparkles.Length)],
                     Vector2.one, new Vector2(0f, TearY), Vector2.zero);
                 float size = UnityEngine.Random.Range(30f, 110f);
-                image.rectTransform.sizeDelta = new Vector2(size, size);
+                image.rectTransform.sizeDelta = streak ? new Vector2(size * 0.22f, size * 1.1f) : new Vector2(size, size);
                 image.rectTransform.anchoredPosition = new Vector2(UnityEngine.Random.value * PackSize.x, 0f);
-                image.color = Color.Lerp(new Color(1f, 0.85f, 0.4f), Color.white, UnityEngine.Random.value);
+                image.color = Color.Lerp(Color.Lerp(_look.main, _look.edge, UnityEngine.Random.value), Color.white, UnityEngine.Random.Range(0f, 0.5f));
                 _sparks.Add(new Spark
                 {
                     rect = image.rectTransform,
@@ -266,7 +360,8 @@ namespace MtgPaiGow.Client
                     velocity = new Vector2(UnityEngine.Random.Range(-350f, 350f), UnityEngine.Random.Range(250f, 1000f)),
                     spin = UnityEngine.Random.Range(-200f, 200f),
                     life = UnityEngine.Random.Range(0.5f, 0.95f),
-                    size = size
+                    size = size,
+                    streak = streak
                 });
             }
         }
@@ -278,7 +373,8 @@ namespace MtgPaiGow.Client
                 s.age += dt;
                 s.velocity.y -= 1100f * dt; // gravity
                 s.rect.anchoredPosition += s.velocity * dt;
-                s.rect.localRotation = Quaternion.Euler(0f, 0f, s.age * s.spin);
+                float angle = s.streak ? Mathf.Atan2(s.velocity.y, s.velocity.x) * Mathf.Rad2Deg - 90f : s.age * s.spin;
+                s.rect.localRotation = Quaternion.Euler(0f, 0f, angle);
                 var c = s.image.color;
                 c.a = Mathf.Clamp01(1f - s.age / s.life);
                 s.image.color = c;

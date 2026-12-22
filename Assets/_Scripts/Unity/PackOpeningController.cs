@@ -292,7 +292,9 @@ namespace MtgPaiGow.Client
             _screens.Show(AppScreen.PackOpening); // hides the carousel and the "New pack" button
             SetStatus("open.title", "open.swipe");
 
-            yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent));
+            var best = Rarity.Common; // the burst of the tear matches the best card inside
+            foreach (var card in pack.Cards) if (card.Rarity > best) best = card.Rarity;
+            yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent), best);
 
             // The cards are yours from the moment the pack is open, even if the game is closed during the reveal.
             // Which cards of this pack you did not own before (a second copy inside the same pack is no longer new).
