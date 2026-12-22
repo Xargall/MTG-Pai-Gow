@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,7 +13,7 @@ namespace MtgPaiGow.Client
     /// </summary>
     public class StateBadge : MonoBehaviour
     {
-        private Text _text;
+        private TMP_Text _text;
 
         /// <summary>Creates the badge as a centred text under <paramref name="parent"/>, hidden at first.</summary>
         public static StateBadge Create(RectTransform parent, Vector2 anchor, Vector2 size)

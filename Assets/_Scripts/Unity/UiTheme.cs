@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace MtgPaiGow.Client
@@ -20,7 +21,7 @@ namespace MtgPaiGow.Client
         public Sprite iconEnergy;   // one point of Wonder Pick energy in the top bar
 
         [Header("Fonts")]
-        public Font titleFont;      // Cinzel (OFL): titles, buttons, tabs; small text stays in the plain default font
+        public TMP_FontAsset titleFont;      // Cinzel (OFL): titles, buttons, tabs; small text stays in the plain default font
 
         [Header("Texts")]
         public TextAsset textDe, textEn; // Data/Localization/de.txt and en.txt, read by Loc

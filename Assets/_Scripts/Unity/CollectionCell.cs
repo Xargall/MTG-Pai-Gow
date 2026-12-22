@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -34,7 +35,6 @@ namespace MtgPaiGow.Client
         // Not owned: the same rounded slot, dark, with "?".
         private void Build(GameObject root, Card card, int count, UiTheme theme, bool isNew)
         {
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             bool owned = count > 0;
             _card = card;
             _count = count;
@@ -52,7 +52,7 @@ namespace MtgPaiGow.Client
             image.enabled = false; // an empty RawImage would draw a white rectangle
             _image = image;
 
-            if (!owned) AddText(Child("Unknown", transform, 0, 0.2f, 1, 0.8f), font, "?", 120, new Color(1, 1, 1, 0.12f));
+            if (!owned) AddText(Child("Unknown", transform, 0, 0.2f, 1, 0.8f), "?", 120, new Color(1, 1, 1, 0.12f));
 
             if (count > 1) Badge.Count(transform, theme, count);
             if (isNew) Badge.New(transform, theme);
@@ -97,16 +97,11 @@ namespace MtgPaiGow.Client
             return rect;
         }
 
-        private static void AddText(RectTransform rect, Font font, string content, int size, Color color)
+        private static void AddText(RectTransform rect, string content, int size, Color color)
         {
-            var text = rect.gameObject.AddComponent<Text>();
-            text.font = font;
+            var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(text, null, size, color, bold: true);
             text.text = content;
-            text.fontSize = size;
-            text.fontStyle = FontStyle.Bold;
-            text.color = color;
-            text.alignment = TextAnchor.MiddleCenter;
-            text.raycastTarget = false;
         }
 
         private void OnDestroy()

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -19,7 +20,7 @@ namespace MtgPaiGow.Client
         private PackFoilGraphic _foil;
         private Image _dim, _gloss;
         private RawImage _art;
-        private Text _tagText, _titleText, _subtitleText, _brandText;
+        private TMP_Text _tagText, _titleText, _subtitleText, _brandText;
         private Texture2D _artTexture;
         private bool _ownsArt = true; // false when the texture is shared with another PackView (that one frees it)
         private float _clock;
@@ -189,7 +190,7 @@ namespace MtgPaiGow.Client
         private void Build()
         {
             _built = true;
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            TMP_FontAsset font = null; // TMP default font
 
             // Foil wrapper: fills the whole pack.
             _foil = Child("Foil", transform, 0, 0, 1, 1).gameObject.AddComponent<PackFoilGraphic>();
@@ -215,10 +216,10 @@ namespace MtgPaiGow.Client
             var header = Child("Header", transform, 0.012f, 0.845f, 0.988f, 0.925f);
             _frontOnly.Add(header.gameObject);
             Tint(header, new Color(0f, 0f, 0f, 0.45f));
-            _brandText = AddText(Child("Brand", header, 0.05f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAnchor.MiddleLeft);
+            _brandText = AddText(Child("Brand", header, 0.05f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAlignmentOptions.Left);
             var tag = Child("Tag", header, 0.72f, 0.18f, 0.96f, 0.82f);
             Tint(tag, new Color(0f, 0f, 0f, 0.85f));
-            _tagText = AddText(tag, font, "", 34, Color.white, TextAnchor.MiddleCenter);
+            _tagText = AddText(tag, font, "", 34, Color.white, TextAlignmentOptions.Center);
             var seam = Child("Seam", transform, 0.012f, 0.841f, 0.988f, 0.847f);
             Tint(seam, new Color(1f, 1f, 1f, 0.6f));
             _frontOnly.Add(seam.gameObject);
@@ -226,13 +227,13 @@ namespace MtgPaiGow.Client
             // Set name as the big title near the bottom, the featured card as a quiet line under it.
             var titleRect = Child("Title", transform, 0.06f, 0.13f, 0.94f, 0.33f);
             _frontOnly.Add(titleRect.gameObject);
-            _titleText = AddText(titleRect, font, "", 96, TitleColor, TextAnchor.MiddleCenter);
+            _titleText = AddText(titleRect, font, "", 96, TitleColor, TextAlignmentOptions.Center);
             var outline = _titleText.gameObject.AddComponent<Outline>();
             outline.effectColor = OutlineColor;
             outline.effectDistance = new Vector2(4f, -4f);
             var subtitleRect = Child("Subtitle", transform, 0.1f, 0.085f, 0.9f, 0.135f);
             _frontOnly.Add(subtitleRect.gameObject);
-            _subtitleText = AddText(subtitleRect, font, "", 32, new Color(1f, 0.95f, 0.78f, 0.85f), TextAnchor.MiddleCenter);
+            _subtitleText = AddText(subtitleRect, font, "", 32, new Color(1f, 0.95f, 0.78f, 0.85f), TextAlignmentOptions.Center);
 
             BuildBackStrip();
 
@@ -377,19 +378,12 @@ namespace MtgPaiGow.Client
         }
 
         // Text that shrinks to fit its box (best fit): long set names stay inside the pack.
-        // The Text lives on its own child: a GameObject may hold only one Graphic, and the box may already have an Image.
-        private Text AddText(RectTransform box, Font font, string content, int maxSize, Color color, TextAnchor anchor)
+        // The text lives on its own child: a GameObject may hold only one Graphic, and the box may already have an Image.
+        private TMP_Text AddText(RectTransform box, TMP_FontAsset font, string content, int maxSize, Color color, TextAlignmentOptions anchor)
         {
-            var text = Child("Label", box, 0, 0, 1, 1).gameObject.AddComponent<Text>();
-            text.font = font;
+            var text = Child("Label", box, 0, 0, 1, 1).gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(text, font, maxSize, color, anchor, bold: true, minSize: 12);
             text.text = content;
-            text.color = color;
-            text.fontStyle = FontStyle.Bold;
-            text.alignment = anchor;
-            text.resizeTextForBestFit = true;
-            text.resizeTextMinSize = 12;
-            text.resizeTextMaxSize = maxSize;
-            text.raycastTarget = false;
             return text;
         }
 

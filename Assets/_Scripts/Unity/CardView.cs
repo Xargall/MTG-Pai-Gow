@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
@@ -23,7 +24,7 @@ namespace MtgPaiGow.Client
         private static Sprite _glowSprite;
 
         [SerializeField] private RawImage image;
-        [SerializeField] private Text nameLabel;
+        [SerializeField] private TMP_Text nameLabel;
         [SerializeField] private GameObject back;
         [SerializeField] private Image glow; // sits behind the card and is larger than it
 

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,21 +24,16 @@ namespace MtgPaiGow.Client
             image.color = fill;
             image.raycastTarget = false;
 
-            var labelGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            var labelGo = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
             labelGo.layer = go.layer;
             var rect = (RectTransform)labelGo.transform;
             rect.SetParent(pill, false);
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
-            var label = labelGo.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var label = labelGo.GetComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(label, null, 34, textColor, bold: true);
             label.text = text;
-            label.fontSize = 34;
-            label.fontStyle = FontStyle.Bold;
-            label.color = textColor;
-            label.alignment = TextAnchor.MiddleCenter;
-            label.raycastTarget = false;
             return pill;
         }
 
@@ -54,7 +50,7 @@ namespace MtgPaiGow.Client
         public static RectTransform New(Transform parent, UiTheme theme, float scale = 1f)
         {
             var pill = Create(parent, theme, Loc.Get("badge.new"), UiStyle.Accent, UiStyle.AccentText, false, true, scale); // bottom left: top left would cover the card name
-            LocalizedText.Bind(pill.GetComponentInChildren<Text>(), () => Loc.Get("badge.new"));
+            LocalizedText.Bind(pill.GetComponentInChildren<TMP_Text>(), () => Loc.Get("badge.new"));
             return pill;
         }
     }

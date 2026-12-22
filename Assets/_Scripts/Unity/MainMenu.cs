@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,15 +13,15 @@ namespace MtgPaiGow.Client
 
         public event Action HomeSelected, CollectionSelected, WonderSelected, OpenPacksPressed;
 
-        private Text _homeLabel, _collectionLabel, _wonderLabel;
+        private TMP_Text _homeLabel, _collectionLabel, _wonderLabel;
         private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
-        private Text _progress;
+        private TMP_Text _progress;
         private RectTransform _progressFill;
         private RectTransform _packHolder;
         private bool _packSpawned;
         private int _owned, _total;
-        private Text _openLabel, _closeLabel, _legalBody;
+        private TMP_Text _openLabel, _closeLabel, _legalBody;
         private Button _openButton;
         private StateBadge _openState;
         private TopBar _topBar;
@@ -164,7 +165,7 @@ namespace MtgPaiGow.Client
             _openLabel = label;
             _openButton = button;
             _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.085f), new Vector2(980, 70));
-            label.fontStyle = FontStyle.Bold;
+            label.fontStyle = FontStyles.Bold;
             button.onClick.AddListener(() => OpenPacksPressed?.Invoke());
         }
 
@@ -189,7 +190,7 @@ namespace MtgPaiGow.Client
             panel.Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f); // opaque: the text behind must not shine through
 
             var body = AddText("Text", panelRect, 36, UiStyle.Text, new Vector2(0.5f, 0.55f), new Vector2(860, 1000));
-            body.alignment = TextAnchor.UpperLeft;
+            body.alignment = TextAlignmentOptions.TopLeft;
             _legalBody = body;
             SetLegalBody();
 
@@ -219,7 +220,7 @@ namespace MtgPaiGow.Client
             SetTab(0);
         }
 
-        private void BuildTab(RectTransform bar, UiTheme theme, string key, Sprite icon, int index, out Text label, out Image mark, out Image iconImage, Action onClick)
+        private void BuildTab(RectTransform bar, UiTheme theme, string key, Sprite icon, int index, out TMP_Text label, out Image mark, out Image iconImage, Action onClick)
         {
             var go = new GameObject(key, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             go.transform.SetParent(bar, false);
@@ -253,27 +254,20 @@ namespace MtgPaiGow.Client
         }
 
         // Active tab: cream text and a gold line on top, like Pocket's highlighted icon.
-        private static void Mark(Text label, Image mark, Image icon, bool active)
+        private static void Mark(TMP_Text label, Image mark, Image icon, bool active)
         {
             label.color = icon.color = active ? UiStyle.Accent : UiStyle.TextDim;
             mark.color = active ? UiStyle.Accent : Color.clear;
         }
 
-        internal static Text AddText(string name, RectTransform parent, int size, Color color, Vector2 anchor, Vector2 sizeDelta, Font font = null)
+        internal static TMP_Text AddText(string name, RectTransform parent, int size, Color color, Vector2 anchor, Vector2 sizeDelta, TMP_FontAsset font = null)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             go.transform.SetParent(parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = rect.anchorMax = anchor;
             rect.sizeDelta = sizeDelta;
-            var text = go.GetComponent<Text>();
-            text.font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.fontSize = size;
-            text.color = color;
-            text.alignment = TextAnchor.MiddleCenter;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.raycastTarget = false;
-            return text;
+            return UiStyle.StyleText(go.GetComponent<TextMeshProUGUI>(), font, size, color);
         }
 
         // A gold smooth button; the SmoothPanel is its target graphic, so the hover and press tints work.

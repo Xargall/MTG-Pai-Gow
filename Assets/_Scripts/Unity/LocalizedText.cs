@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,11 +11,11 @@ namespace MtgPaiGow.Client
     /// </summary>
     public class LocalizedText : MonoBehaviour
     {
-        private Text _text;
+        private TMP_Text _text;
         private Func<string> _source;
 
         /// <summary>Sets the text now and again after every language change.</summary>
-        public static void Bind(Text text, Func<string> source)
+        public static void Bind(TMP_Text text, Func<string> source)
         {
             var bound = text.GetComponent<LocalizedText>();
             if (bound == null) bound = text.gameObject.AddComponent<LocalizedText>();

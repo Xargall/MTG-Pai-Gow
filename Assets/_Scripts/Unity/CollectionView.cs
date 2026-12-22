@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
@@ -14,11 +15,11 @@ namespace MtgPaiGow.Client
         private static readonly string[] FilterNames = { "All", "Common", "Uncommon", "Rare", "Mythic" }; // object names; index 0 = all, else rarity + 1
         private static string FilterText(int filter) => filter == 0 ? Loc.Get("collection.all") : Loc.RarityName((Rarity)(filter - 1));
 
-        private Text _header;
+        private TMP_Text _header;
         private RectTransform _progressFill;
         private Image _progressFillImage;
         private readonly Image[] _chipImages = new Image[FilterNames.Length];
-        private readonly Text[] _chipTexts = new Text[FilterNames.Length];
+        private readonly TMP_Text[] _chipTexts = new TMP_Text[FilterNames.Length];
         private int _filter; // index into FilterNames
         private IReadOnlyList<Card> _allCards;
         private Collection _collection;
@@ -29,7 +30,7 @@ namespace MtgPaiGow.Client
         private GameObject _detail;
         private Func<Rarity, Material> _foilFor;
         private RawImage _detailImage;
-        private Text _detailLabel;
+        private TMP_Text _detailLabel;
 
         public void Show(IReadOnlyList<Card> allCards, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
         {
@@ -115,15 +116,10 @@ namespace MtgPaiGow.Client
 
         private void Build()
         {
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
             var header = Stretch("Header", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -60), Vector2.zero);
-            _header = header.gameObject.AddComponent<Text>();
-            _header.font = font;
-            _header.fontSize = 36;
-            _header.color = UiStyle.TextDim;
-            _header.alignment = TextAnchor.MiddleCenter;
-            _header.raycastTarget = false;
+            _header = header.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(_header, null, 36, UiStyle.TextDim);
 
             // progress bar: a dark track with a coloured fill that grows to the right
             var track = Stretch("Progress", transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(40, -80), new Vector2(-40, -64));
@@ -156,14 +152,8 @@ namespace MtgPaiGow.Client
                 _chipImages[i].material = _theme.badgePill;
                 _chipImages[i].raycastTarget = false;
                 var chipLabel = Stretch("Label", pill, Vector2.zero, Vector2.one, new Vector2(16, 0), new Vector2(-16, 0)); // room left and right of the text
-                _chipTexts[i] = chipLabel.gameObject.AddComponent<Text>();
-                _chipTexts[i].font = font;
-                _chipTexts[i].resizeTextForBestFit = true; // "Uncommon" would wrap at the full size
-                _chipTexts[i].resizeTextMinSize = 16;
-                _chipTexts[i].resizeTextMaxSize = 28;
-                _chipTexts[i].fontStyle = FontStyle.Bold;
-                _chipTexts[i].alignment = TextAnchor.MiddleCenter;
-                _chipTexts[i].raycastTarget = false;
+                _chipTexts[i] = chipLabel.gameObject.AddComponent<TextMeshProUGUI>();
+                UiStyle.StyleText(_chipTexts[i], null, 28, UiStyle.Text, bold: true, minSize: 16); // "Uncommon" would wrap at the full size
             }
 
             var scrollRect = Stretch("Scroll", transform, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0, -222));
@@ -204,13 +194,8 @@ namespace MtgPaiGow.Client
             var label = Stretch("Name", overlay, new Vector2(0f, 0f), new Vector2(1f, 0f), Vector2.zero, Vector2.zero);
             label.sizeDelta = new Vector2(0, 90);
             label.anchoredPosition = new Vector2(0, 35);
-            _detailLabel = label.gameObject.AddComponent<Text>();
-            _detailLabel.font = font;
-            _detailLabel.fontSize = 44;
-            _detailLabel.fontStyle = FontStyle.Bold;
-            _detailLabel.color = UiStyle.Text;
-            _detailLabel.alignment = TextAnchor.MiddleCenter;
-            _detailLabel.raycastTarget = false;
+            _detailLabel = label.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(_detailLabel, null, 44, UiStyle.Text, bold: true);
             _detail.SetActive(false);
         }
 

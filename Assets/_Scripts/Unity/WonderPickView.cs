@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
@@ -221,31 +222,24 @@ namespace MtgPaiGow.Client
             button.onClick.AddListener(() => onRowTapped(index));
             go.GetComponent<CanvasGroup>().alpha = canPick ? 1f : 0.55f;
 
-            var label = new GameObject("Count", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            var label = new GameObject("Count", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             label.transform.SetParent(rect, false);
             var labelRect = (RectTransform)label.transform;
             labelRect.anchorMin = new Vector2(0, 1); labelRect.anchorMax = new Vector2(1, 1); labelRect.pivot = new Vector2(0, 1);
             labelRect.offsetMin = new Vector2(24, -50); labelRect.offsetMax = new Vector2(-24, -4);
-            var text = label.GetComponent<Text>();
-            text.font = theme.titleFont != null ? theme.titleFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.fontSize = UiStyle.Caption;
-            text.alignment = TextAnchor.MiddleLeft;
-            text.raycastTarget = false;
+            var text = label.GetComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(text, theme.titleFont, UiStyle.Caption, UiStyle.Text, TextAlignmentOptions.Left);
             LocalizedText.Bind(text, () => newCount == 0 ? Loc.Get("wonder.noNew") : newCount == 1 ? Loc.Get("wonder.oneNew") : Loc.Get("wonder.manyNew", newCount));
             text.color = isBest ? UiStyle.Accent : newCount == 0 ? UiStyle.TextDim : UiStyle.Text;
 
             // what the pick costs, right-aligned in the same line as the header text
-            var cost = new GameObject("Cost", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            var cost = new GameObject("Cost", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             cost.transform.SetParent(rect, false);
             var costRect = (RectTransform)cost.transform;
             costRect.anchorMin = new Vector2(0, 1); costRect.anchorMax = new Vector2(1, 1); costRect.pivot = new Vector2(1, 1);
             costRect.offsetMin = new Vector2(24, -50); costRect.offsetMax = new Vector2(-24, -4);
-            var costText = cost.GetComponent<Text>();
-            costText.font = text.font;
-            costText.fontSize = UiStyle.Caption;
-            costText.color = UiStyle.TextDim;
-            costText.alignment = TextAnchor.MiddleRight;
-            costText.raycastTarget = false;
+            var costText = cost.GetComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(costText, theme.titleFont, UiStyle.Caption, UiStyle.TextDim, TextAlignmentOptions.Right);
             LocalizedText.Bind(costText, () => Loc.Get("wonder.cost"));
 
             // Row cards are children of the row, so a tap on a card also reaches the row's button.

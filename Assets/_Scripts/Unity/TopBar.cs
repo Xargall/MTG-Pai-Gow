@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
@@ -23,7 +24,7 @@ namespace MtgPaiGow.Client
         /// <summary>The bar's root object (for showing and hiding).</summary>
         public GameObject Root { get; private set; }
 
-        private Text _stock, _next;
+        private TMP_Text _stock, _next;
         private readonly Image[] _energy = new Image[Energy.Max];
 
         /// <summary>Builds the bar stretched along the top edge of <paramref name="parent"/>.</summary>
@@ -45,7 +46,7 @@ namespace MtgPaiGow.Client
             bar._next = MainMenu.AddText("Next", rect, UiStyle.Caption, UiStyle.TextDim, new Vector2(0, 1), new Vector2(520, 44));
             Place(bar._stock, UiStyle.Space24, -4f);
             Place(bar._next, UiStyle.Space24, -68f);
-            bar._stock.alignment = bar._next.alignment = TextAnchor.MiddleLeft;
+            bar._stock.alignment = bar._next.alignment = TextAlignmentOptions.Left;
 
             // right: gear at the far end, energy icons and a "+" to its left
             var gear = new GameObject("Settings", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -96,7 +97,7 @@ namespace MtgPaiGow.Client
             return string.Format("{0}:{1:00}:{2:00}", s / 3600, s % 3600 / 60, s % 60);
         }
 
-        private static void Place(Text text, float x, float y)
+        private static void Place(TMP_Text text, float x, float y)
         {
             var rect = text.rectTransform;
             rect.pivot = new Vector2(0, 1);

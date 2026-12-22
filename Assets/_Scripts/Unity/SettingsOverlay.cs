@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
@@ -12,7 +13,7 @@ namespace MtgPaiGow.Client
     public class SettingsOverlay : MonoBehaviour
     {
         private SmoothPanel _de, _en, _motion, _flashing;
-        private Text _deLabel, _enLabel, _motionLabel, _flashingLabel;
+        private TMP_Text _deLabel, _enLabel, _motionLabel, _flashingLabel;
 
         private void OnEnable() => Loc.LanguageChanged += Refresh;
         private void OnDisable() => Loc.LanguageChanged -= Refresh;
@@ -53,12 +54,12 @@ namespace MtgPaiGow.Client
 
             var motion = Label(panelRect, "MotionLabel", UiStyle.Body, top, -480f, new Vector2(520, 120), "settings.reduceMotion");
             motion.rectTransform.anchoredPosition = new Vector2(-170f, -480f);
-            motion.alignment = TextAnchor.MiddleLeft;
+            motion.alignment = TextAlignmentOptions.Left;
             overlay._motion = overlay.Choice(panelRect, theme, top, new Vector2(300f, -480f), null, out overlay._motionLabel, () => { GameSettings.ReduceMotion = !GameSettings.ReduceMotion; overlay.Refresh(); }, 240f);
 
             var flashing = Label(panelRect, "FlashingLabel", UiStyle.Body, top, -630f, new Vector2(520, 120), "settings.reduceFlashing");
             flashing.rectTransform.anchoredPosition = new Vector2(-170f, -630f);
-            flashing.alignment = TextAnchor.MiddleLeft;
+            flashing.alignment = TextAlignmentOptions.Left;
             overlay._flashing = overlay.Choice(panelRect, theme, top, new Vector2(300f, -630f), null, out overlay._flashingLabel, () => { GameSettings.ReduceFlashing = !GameSettings.ReduceFlashing; overlay.Refresh(); }, 240f);
 
             var impressum = MainMenu.AddButton("Impressum", panelRect, theme, new Vector2(600, UiStyle.MinTouch), top);
@@ -79,7 +80,7 @@ namespace MtgPaiGow.Client
         }
 
         // A button that is "on" (gold) or "off" (glass): the active language, a switched-on toggle. A null key means the label is set in Refresh.
-        private SmoothPanel Choice(RectTransform parent, UiTheme theme, Vector2 anchor, Vector2 position, string key, out Text label, Action onClick, float width = 380f)
+        private SmoothPanel Choice(RectTransform parent, UiTheme theme, Vector2 anchor, Vector2 position, string key, out TMP_Text label, Action onClick, float width = 380f)
         {
             var button = MainMenu.AddButton("Choice", parent, theme, new Vector2(width, UiStyle.MinTouch), anchor);
             ((RectTransform)button.transform).anchoredPosition = position;
@@ -89,7 +90,7 @@ namespace MtgPaiGow.Client
             return button.GetComponent<SmoothPanel>();
         }
 
-        private static Text Label(RectTransform parent, string name, int size, Vector2 anchor, float y, Vector2 sizeDelta, string key, Font font = null)
+        private static TMP_Text Label(RectTransform parent, string name, int size, Vector2 anchor, float y, Vector2 sizeDelta, string key, TMP_FontAsset font = null)
         {
             var text = MainMenu.AddText(name, parent, size, UiStyle.Text, anchor, sizeDelta, font);
             text.rectTransform.anchoredPosition = new Vector2(0, y);
@@ -103,7 +104,7 @@ namespace MtgPaiGow.Client
             else panel.Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f);
         }
 
-        private static void Show(SmoothPanel panel, Text label, bool active)
+        private static void Show(SmoothPanel panel, TMP_Text label, bool active)
         {
             Paint(panel, active);
             label.color = active ? UiStyle.AccentText : UiStyle.Text;

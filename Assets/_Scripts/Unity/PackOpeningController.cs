@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
@@ -14,7 +15,7 @@ namespace MtgPaiGow.Client
     {
         // Private fields marked [SerializeField] show up in the Inspector, where we drag the UI objects in.
         [SerializeField] private Button openPackButton;
-        [SerializeField] private Text statusText;
+        [SerializeField] private TMP_Text statusText;
         [SerializeField] private CardView cardPrefab;
         [SerializeField] private Transform cardGrid;
         [SerializeField] private Button cardStack; // the tappable area the cards are stacked in
@@ -40,7 +41,7 @@ namespace MtgPaiGow.Client
         private string _setName;
         private bool _tapped;
         private MainMenu _menu;
-        private Text _hint;
+        private TMP_Text _hint;
         private WonderPickView _wonder;
         private PacingStore _pacing;
         private readonly ScreenControl _screens = new ScreenControl();
@@ -135,7 +136,7 @@ namespace MtgPaiGow.Client
             rect.sizeDelta = new Vector2(-120f, TitleHeight);
             rect.anchoredPosition = new Vector2(0f, -(TopBar.Height + UiStyle.Space8));
             statusText.fontSize = UiStyle.H2;
-            statusText.resizeTextForBestFit = false;
+            statusText.enableAutoSizing = false;
         }
 
         // Once per second: counts the timers down in the top bar and on the Home button (not per frame, the text would be rebuilt for nothing).
@@ -261,7 +262,7 @@ namespace MtgPaiGow.Client
         private void SetButtonLabel(string key)
         {
             _buttonLabelKey = key;
-            openPackButton.GetComponentInChildren<Text>().text = Loc.Get(key);
+            openPackButton.GetComponentInChildren<TMP_Text>().text = Loc.Get(key);
         }
 
         private void OpenPack() => StartCoroutine(OpenRoutine());
@@ -395,23 +396,19 @@ namespace MtgPaiGow.Client
             statusText.text = title;
             if (_hint == null) _hint = CreateHint();
             _hint.text = hint;
-            if (_buttonLabelKey != null) openPackButton.GetComponentInChildren<Text>().text = Loc.Get(_buttonLabelKey);
+            if (_buttonLabelKey != null) openPackButton.GetComponentInChildren<TMP_Text>().text = Loc.Get(_buttonLabelKey);
         }
 
-        private Text CreateHint()
+        private TMP_Text CreateHint()
         {
-            var go = new GameObject("Hint", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            var go = new GameObject("Hint", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             go.transform.SetParent(statusText.transform.parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = new Vector2(0f, 1f); rect.anchorMax = new Vector2(1f, 1f);
             rect.anchoredPosition = new Vector2(0f, -(TopBar.Height + UiStyle.Space8 + TitleHeight + UiStyle.Space8 + 22f)); // just under the title
             rect.sizeDelta = new Vector2(-120f, 44f);
-            var text = go.GetComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); // the hint is small text: plain font
-            text.fontSize = UiStyle.Caption;
-            text.color = UiStyle.TextDim;
-            text.alignment = TextAnchor.MiddleCenter;
-            text.raycastTarget = false;
+            var text = go.GetComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(text, null, UiStyle.Caption, UiStyle.TextDim); // the hint is small text: TMP default font
             return text;
         }
     }
