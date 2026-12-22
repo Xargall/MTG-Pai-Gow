@@ -44,6 +44,7 @@ overview.count = {0} Karten
 overview.newPack = Neues Pack
 
 collection.all = Alle
+collection.closeHint = Tippen zum Schließen
 collection.header = {0} von {1} Karten · {2} insgesamt
 collection.headerFiltered = {0} von {1} {2}
 

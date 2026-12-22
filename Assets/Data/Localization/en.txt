@@ -44,6 +44,7 @@ overview.count = {0} cards
 overview.newPack = New pack
 
 collection.all = All
+collection.closeHint = Tap to close
 collection.header = {0} of {1} cards · {2} in total
 collection.headerFiltered = {0} of {1} {2}
 

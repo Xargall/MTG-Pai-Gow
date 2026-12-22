@@ -31,7 +31,7 @@ namespace MtgPaiGow.Client
         private GameObject _detail;
         private Func<Rarity, Material> _foilFor;
         private RawImage _detailImage;
-        private TMP_Text _detailLabel;
+        private TMP_Text _detailLabel, _detailInfo;
 
         public void Show(IReadOnlyList<Card> allCards, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
         {
@@ -49,7 +49,11 @@ namespace MtgPaiGow.Client
         }
 
         private void OnEnable() => Loc.LanguageChanged += OnLanguageChanged;
-        private void OnDisable() => Loc.LanguageChanged -= OnLanguageChanged;
+        private void OnDisable()
+        {
+            Loc.LanguageChanged -= OnLanguageChanged;
+            if (_detail != null) _detail.SetActive(false); // the overlay lives on the canvas, it must not outlive this screen
+        }
 
         // shortcut: the whole grid is rebuilt (scroll position resets), fine for a rare language switch; refresh only the texts if it ever annoys.
         private void OnLanguageChanged() { if (_content != null) Refresh(); }
@@ -101,7 +105,10 @@ namespace MtgPaiGow.Client
         {
             _detailImage.texture = texture;
             _detailImage.material = _foilFor(card.Rarity); // holographic for rare and mythic, rounded plain otherwise
-            _detailLabel.text = count > 1 ? $"{card.Name}  (x{count})" : card.Name;
+            _detailLabel.text = card.Name;
+            var rarity = Loc.RarityName(card.Rarity);
+            _detailInfo.text = count > 1 ? $"x{count} · {rarity}" : rarity;
+            _detail.transform.SetAsLastSibling(); // on top of the bars, whatever was added to the canvas since
             _detail.SetActive(true);
             StartCoroutine(PopIn(_detailImage.rectTransform));
         }
@@ -195,9 +202,10 @@ namespace MtgPaiGow.Client
             _scroll.viewport = viewport;
             _scroll.content = _content;
 
-            // detail overlay, last child so it is drawn on top of everything
-            var overlay = Stretch("Detail", transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            overlay.gameObject.AddComponent<Image>().color = UiStyle.Scrim; // dims and catches the closing tap
+            // detail overlay: a child of the root canvas (not of this view), so the scrim also covers the top bar and the tab bar
+            var canvasRoot = GetComponentInParent<Canvas>().rootCanvas.transform;
+            var overlay = Stretch("Detail", canvasRoot, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            overlay.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.97f); // darker than the usual scrim (colour space is linear, so 0.93 still looks half-bright): name and hint sit on it; also catches the closing tap
             overlay.gameObject.AddComponent<Button>().onClick.AddListener(() => _detail.SetActive(false));
             _detail = overlay.gameObject;
 
@@ -207,12 +215,29 @@ namespace MtgPaiGow.Client
             _detailImage = card.gameObject.AddComponent<RawImage>();
             _detailImage.raycastTarget = false;
 
-            var label = Stretch("Name", overlay, new Vector2(0f, 0f), new Vector2(1f, 0f), Vector2.zero, Vector2.zero);
-            label.sizeDelta = new Vector2(0, 90);
-            label.anchoredPosition = new Vector2(0, 35);
+            // name and info line right under the card, so the picture stays free; both centred on the canvas
+            var label = Stretch("Name", overlay, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, Vector2.zero);
+            label.sizeDelta = new Vector2(-80, 80);
+            label.anchoredPosition = new Vector2(0, 40 - 530 - 60);
             _detailLabel = label.gameObject.AddComponent<TextMeshProUGUI>();
-            UiStyle.StyleText(_detailLabel, null, 44, UiStyle.Text, bold: true);
+            UiStyle.StyleText(_detailLabel, null, UiStyle.H2, UiStyle.Text, bold: true);
+            var info = Stretch("Info", overlay, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, Vector2.zero);
+            info.sizeDelta = new Vector2(-80, 60);
+            info.anchoredPosition = new Vector2(0, 40 - 530 - 60 - 70);
+            _detailInfo = info.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(_detailInfo, null, UiStyle.Caption, UiStyle.TextDim);
+            var hint = Stretch("Hint", overlay, new Vector2(0f, 0f), new Vector2(1f, 0f), Vector2.zero, Vector2.zero);
+            hint.sizeDelta = new Vector2(-80, 60);
+            hint.anchoredPosition = new Vector2(0, 200);
+            var hintText = hint.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(hintText, null, UiStyle.Caption, UiStyle.TextDim);
+            LocalizedText.Bind(hintText, () => Loc.Get("collection.closeHint"));
             _detail.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (_detail != null) Destroy(_detail);
         }
 
         // A child that is stretched by anchors, with pixel offsets (min/max) added.
