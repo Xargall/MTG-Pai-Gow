@@ -13,6 +13,8 @@ Shader "MtgPaiGow/PackPiece"
         [PerRendererData] _MainTex ("Pack picture", 2D) = "white" {}
         _Silver ("Foil on the back", Color) = (0.86, 0.88, 0.97, 1)
         _Rim ("Torn edge (rgb) and strength (a)", Color) = (1, 0.9, 0.78, 1)
+        _SpecPos ("Highlight position along the pack diagonal (0 to 1)", Float) = 0.3
+        _Spec ("Highlight strength", Range(0, 1)) = 0.22
     }
     SubShader
     {
@@ -45,6 +47,8 @@ Shader "MtgPaiGow/PackPiece"
             sampler2D _MainTex;
             fixed4 _Silver;
             fixed4 _Rim;
+            float _SpecPos;
+            fixed _Spec;
 
             v2f vert (appdata v)
             {
@@ -74,6 +78,11 @@ Shader "MtgPaiGow/PackPiece"
                 float core = exp(-i.aux.y * 0.35);
                 float halo = exp(-i.aux.y * 0.05);
                 t.rgb += _Rim.rgb * (core + 0.25 * halo) * _Rim.a * t.a;
+
+                // a soft diagonal streak of light on the front, as on a shiny foil; the controller slides it with the swipe.
+                // d is the distance from the streak's centre line, measured along the pack's diagonal
+                float d = i.uv.x * 0.7 + i.uv.y * 0.3 - _SpecPos;
+                t.rgb += (exp(-d * d * 70.0) * _Spec * (1.0 - back)) * t.a;
 
                 // the Graphic's colour fades and tints the piece (premultiplied)
                 t.rgb *= i.color.rgb * i.color.a;

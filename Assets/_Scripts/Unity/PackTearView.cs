@@ -69,7 +69,7 @@ namespace MtgPaiGow.Client
         private Material _pieceMaterial;   // an own copy, so the rim colour can change per tear
         private Vector2 _stripRest;        // where the strip's pivot (on the tear line) sits while the pack is closed
         private RectTransform _seam;       // soft halo of light along the tear, built from a gradient
-        private Image _flash, _tip, _spot, _dim;
+        private Image _flash, _tip, _spot, _dim, _shadow;
         private readonly List<Spark> _sparks = new List<Spark>();
         private readonly List<Ray> _rays = new List<Ray>();
         private BurstLook _look;
@@ -148,6 +148,7 @@ namespace MtgPaiGow.Client
 
         private void OnDisable() => Cleanup();
 
+        private static readonly int SpecPos = Shader.PropertyToID("_SpecPos");
         private const float CardRise = 0.55f, CardStart = 0.15f, CardStagger = 0.06f, CardDrop = 100f, CardPop = 400f; // the drop keeps a card inside the pack (pack 1250 tall, card 836)
 
         private void SetUpCards(Func<Transform, IList<RectTransform>> spawnCards, Transform restSpace)
@@ -219,6 +220,10 @@ namespace MtgPaiGow.Client
 
             // light behind the pack, bigger than the pack itself
             _spot = Sprite("Spotlight", _root, theme.softGlow, new Vector2(1400, 1700), new Vector2(0.5f, 0.5f), Vector2.zero);
+
+            // a soft shadow under the pack, so it does not float on the dark background
+            _shadow = Sprite("Shadow", _root, theme.softGlow, new Vector2(PackSize.x * 1.15f, 190f), new Vector2(0.5f, 0.5f), new Vector2(0f, -PackSize.y / 2f - 10f));
+            _shadow.color = WithAlpha(Color.black, 0.5f);
 
             // the cards wait behind the pack; they rise out of it in the burst
             var layer = new GameObject("Cards", typeof(RectTransform));
@@ -322,6 +327,7 @@ namespace MtgPaiGow.Client
             float curl = GameSettings.ReduceMotion ? 0f : 1f;
             _bodyPiece.SetTear(_progress, curl);
             _stripPiece.SetTear(_progress, curl);
+            _pieceMaterial.SetFloat(SpecPos, Mathf.Lerp(0.1f, 0.9f, _progress)); // the streak of light follows the swipe
 
             bool torn = _progress > 0.01f;
             _seam.gameObject.SetActive(torn);
@@ -380,6 +386,8 @@ namespace MtgPaiGow.Client
                 float sink = Mathf.Clamp01((t - 0.38f) / 0.22f);
                 _body.anchoredPosition = calm ? Vector2.zero : new Vector2(0f, -120f * (1f - (1f - sink) * (1f - sink)));
                 _bodyGroup.alpha = 1f - sink;
+                _shadow.color = WithAlpha(Color.black, 0.5f * _bodyGroup.alpha);
+                _shadow.rectTransform.anchoredPosition = new Vector2(0f, -PackSize.y / 2f - 10f + _body.anchoredPosition.y);
                 MoveCards(t, calm);
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * _bodyGroup.alpha);
                 _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * Mathf.Clamp01(1f - t / total)); // light comes back with the cards
