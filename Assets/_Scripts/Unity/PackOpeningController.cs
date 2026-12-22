@@ -39,7 +39,8 @@ namespace MtgPaiGow.Client
         private CollectionStore _store;
         private IReadOnlyList<Card> _cards;
         private string _setName;
-        private bool _tapped;
+        private bool _tapped, _skip; // _skip: "reveal all" was pressed, the rest of the pack is shown without ceremony
+        private Button _skipButton;
         private MainMenu _menu;
         private TMP_Text _hint;
         private WonderPickView _wonder;
@@ -102,6 +103,7 @@ namespace MtgPaiGow.Client
                 LayoutTitle();
                 _menu = MainMenu.Create(statusText.canvas.transform, _safeArea.transform, reveal.Theme, _pacing);
                 _screens.Register(AppScreen.Home, _menu.HomeRoot);
+                CreateSkipButton(reveal.Theme);
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
@@ -137,6 +139,19 @@ namespace MtgPaiGow.Client
             rect.anchoredPosition = new Vector2(0f, -(TopBar.Height + UiStyle.Space8));
             statusText.fontSize = UiStyle.H2;
             statusText.enableAutoSizing = false;
+        }
+
+        // "Reveal all": a quiet button under the card stack; 14 taps in a row are a lot when you only want to see the result.
+        private void CreateSkipButton(UiTheme theme)
+        {
+            _skipButton = MainMenu.AddButton("RevealAll", (RectTransform)_safeArea.transform, theme, new Vector2(560, UiStyle.MinTouch), new Vector2(0.5f, 0f));
+            ((RectTransform)_skipButton.transform).anchoredPosition = new Vector2(0, 90f + UiStyle.MinTouch / 2f);
+            _skipButton.GetComponent<SmoothPanel>().Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f);
+            var label = MainMenu.AddText("Label", (RectTransform)_skipButton.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(520, 100), theme.titleFont);
+            LocalizedText.Bind(label, () => Loc.Get("reveal.skip"));
+            _skipButton.onClick.AddListener(() => _skip = true);
+            _screens.Register(AppScreen.Reveal, cardStack.gameObject, _skipButton.gameObject);
+            _skipButton.gameObject.SetActive(false);
         }
 
         // Once per second: counts the timers down in the top bar and on the Home button (not per frame, the text would be rebuilt for nothing).
@@ -326,7 +341,9 @@ namespace MtgPaiGow.Client
                 if (fromFront) view.ShowFace();
             }
 
-            for (int i = 0; i < views.Count; i++)
+            _skip = false;
+            int revealed = 0; // the cards before this index were shown one by one
+            for (int i = 0; i < views.Count && !_skip; i++)
             {
                 if (fromFront) views[i].BeginSpecial(); // its glow starts when it is the top card
                 else
@@ -334,19 +351,25 @@ namespace MtgPaiGow.Client
                     int n = i + 1, total = views.Count;
                     SetStatus(() => (Loc.Get("reveal.cardOf", n, total), Loc.Get("reveal.tapFlip")));
                     yield return WaitForTap();
+                    if (_skip) break;
                     SfxPlayer.Flip();
                     yield return views[i].Flip();
                 }
                 if (_packIsNew[i]) views[i].MarkNew(reveal.Theme);
+                revealed = i + 1;
                 reveal.Play((RectTransform)views[i].transform, views[i].Card.Rarity);
 
                 var rarity = views[i].Card.Rarity;
                 int cardNo = i + 1, cardTotal = views.Count;
                 SetStatus(() => (Loc.Get("reveal.cardOf", cardNo, cardTotal), rarity >= Rarity.Rare ? Loc.Get("reveal.rareNext", Loc.RarityName(rarity)) : Loc.Get("reveal.tapNext")));
                 yield return WaitForTap();
+                if (_skip) break;
                 SfxPlayer.Away();
                 yield return views[i].Dismiss();
             }
+            // After "reveal all" the rest of the pack goes straight to the overview, faces up (ResetForGrid turns them), with their NEW pills.
+            for (int j = revealed; j < views.Count; j++)
+                if (_packIsNew[j]) views[j].MarkNew(reveal.Theme);
             ShowOverview(views);
         }
 
@@ -354,7 +377,7 @@ namespace MtgPaiGow.Client
         private IEnumerator WaitForTap()
         {
             _tapped = false;
-            while (!_tapped) yield return null;
+            while (!_tapped && !_skip) yield return null;
         }
 
         private void OnStackTapped() => _tapped = true;
@@ -365,7 +388,7 @@ namespace MtgPaiGow.Client
             foreach (var view in views)
             {
                 view.transform.SetParent(cardGrid, false);
-                view.ResetForGrid();
+                view.ResetForGrid(reveal.Theme);
             }
             _screens.Show(AppScreen.Overview);
             int count = views.Count;

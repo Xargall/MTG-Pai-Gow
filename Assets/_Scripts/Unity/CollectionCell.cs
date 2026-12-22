@@ -54,6 +54,7 @@ namespace MtgPaiGow.Client
 
             if (!owned) AddText(Child("Unknown", transform, 0, 0.2f, 1, 0.8f), "?", 120, new Color(1, 1, 1, 0.12f));
 
+            if (owned) Badge.RarityMark(transform, theme, card.Rarity, CardView.RarityMarkScale);
             if (count > 1) Badge.Count(transform, theme, count);
             if (isNew) Badge.New(transform, theme);
 

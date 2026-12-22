@@ -39,6 +39,7 @@ reveal.tapFlip = Tap to reveal
 reveal.tapNext = Tap for the next
 reveal.rareNext = {0}! Tap for the next
 
+reveal.skip = Reveal all
 overview.title = Your haul
 overview.count = {0} cards
 overview.newPack = New pack

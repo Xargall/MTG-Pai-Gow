@@ -39,6 +39,7 @@ reveal.tapFlip = Tippen zum Aufdecken
 reveal.tapNext = Tippen für die nächste
 reveal.rareNext = {0}! Tippen für die nächste
 
+reveal.skip = Alle aufdecken
 overview.title = Dein Fund
 overview.count = {0} Karten
 overview.newPack = Neues Pack

@@ -1,3 +1,4 @@
+using MtgPaiGow.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -42,6 +43,38 @@ namespace MtgPaiGow.Client
         {
             pill.localScale = new Vector3(scale, scale, 1f);
             pill.anchoredPosition = new Vector2(pill.anchorMin.x > 0.5f ? -14 : 14, pill.anchorMin.y < 0.5f ? 14 : -14) * scale;
+        }
+
+        // The rarity as a shape (circle, diamond, hexagon, star) at the bottom centre: the frame colour alone is not enough, uncommon and rare frames look alike.
+        public static RectTransform RarityMark(Transform parent, UiTheme theme, Rarity rarity, float scale = 1f)
+        {
+            int index = (int)rarity;
+            if (theme.iconRarity == null || index >= theme.iconRarity.Length) return null;
+            var go = new GameObject("Badge " + rarity, typeof(RectTransform), typeof(Image));
+            go.layer = parent.gameObject.layer;
+            var pill = (RectTransform)go.transform;
+            pill.SetParent(parent, false);
+            pill.anchorMin = pill.anchorMax = pill.pivot = new Vector2(0.5f, 0f);
+            pill.sizeDelta = new Vector2(104, 52);
+            pill.localScale = new Vector3(scale, scale, 1f);
+            pill.anchoredPosition = new Vector2(0f, 14f * scale);
+            var image = go.GetComponent<Image>();
+            image.material = theme.badgePill;
+            image.color = new Color(0.05f, 0.05f, 0.09f, 0.9f);
+            image.raycastTarget = false;
+
+            var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+            iconGo.layer = go.layer;
+            var iconRect = (RectTransform)iconGo.transform;
+            iconRect.SetParent(pill, false);
+            iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
+            iconRect.sizeDelta = new Vector2(34, 34);
+            var icon = iconGo.GetComponent<Image>();
+            icon.sprite = theme.iconRarity[index];
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            icon.color = Color.Lerp(UiStyle.RarityColor(rarity), Color.white, 0.55f); // the same tint as the filter chips
+            return pill;
         }
 
         public static RectTransform Count(Transform parent, UiTheme theme, int count, float scale = 1f) =>

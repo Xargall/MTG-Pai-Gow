@@ -30,9 +30,10 @@ namespace MtgPaiGow.Client
 
         private const float NewBadgeScale = 1.15f;  // for a card as big as in the reveal stack
         private const float GridBadgeScale = 0.6f;
+        public const float RarityMarkScale = 0.8f; // the rarity shape at the bottom centre of a grid card
         private const float GridFramePx = 5f;
 
-        private RectTransform _newBadge;
+        private RectTransform _newBadge, _rarityMark;
         private Texture2D _texture;
         private Card _card;
         private float _glowTime = -1f; // < 0 means "glow off"
@@ -145,13 +146,14 @@ namespace MtgPaiGow.Client
 
         // Puts a card that went through flip/dismiss into a neutral, face-up state (for the overview grid).
         // In the grid every card gets a frame in its rarity colour (the Bg shows around the slightly inset picture).
-        public void ResetForGrid()
+        public void ResetForGrid(UiTheme theme)
         {
             var bg = transform.Find("Bg").GetComponent<Image>();
             bg.color = UiStyle.RarityColor(_card.Rarity);
             image.rectTransform.offsetMin = new Vector2(GridFramePx, GridFramePx);
             image.rectTransform.offsetMax = new Vector2(-GridFramePx, -GridFramePx);
             if (_newBadge != null) Badge.Rescale(_newBadge, GridBadgeScale);
+            if (_rarityMark == null) _rarityMark = Badge.RarityMark(transform, theme, _card.Rarity, RarityMarkScale);
 
             StopGlow();
             transform.localScale = Vector3.one;
