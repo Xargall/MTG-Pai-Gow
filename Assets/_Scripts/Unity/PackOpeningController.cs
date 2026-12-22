@@ -26,7 +26,8 @@ namespace MtgPaiGow.Client
         private readonly HashSet<string> _newIds = new HashSet<string>();
         private bool[] _packIsNew;
         [SerializeField] private RevealFx reveal; // sparks and light for rare and mythic cards
-        [SerializeField] private string setCode = "fra";
+        // shortcut: the sets are listed here in code; later a list that grows by itself (every set on Scryfall).
+        private static readonly string[] SetCodes = { "fra", "fin" };
 
         private static readonly Vector2 StackCardSize = new Vector2(600, 836); // card ratio 63:88
 
@@ -34,6 +35,18 @@ namespace MtgPaiGow.Client
         private const float TitleHeight = 64f;
         private const int WonderPicks = 4;  // rows on the Wonder Pick screen
 
+        // One loaded set: its cards, its own pack generator and the key art for its carousel.
+        private class SetData
+        {
+            public string code, name;
+            public IReadOnlyList<Card> cards;
+            public PackGenerator generator;
+            public List<Card> keyArt;
+        }
+
+        private readonly List<SetData> _sets = new List<SetData>();
+        private SetData _current;            // the set whose packs the carousel shows and the next pack is opened from
+        private IReadOnlyList<Card> _allCards; // the cards of all sets: the collection and its progress count them all
         private PackGenerator _generator;
         private Collection _collection;
         private CollectionStore _store;
@@ -82,18 +95,34 @@ namespace MtgPaiGow.Client
             _store = new CollectionStore(Application.persistentDataPath);
             _collection = _store.Load();
             _pacing = new PacingStore();
-            SetStatus(() => (Loc.Get("status.loadingSet", setCode), ""));
             try
             {
                 var source = new CachedCardSource(new ScryfallCardSource(), Application.persistentDataPath, TimeSpan.FromDays(7));
-                var cards = await source.GetSetCardsAsync(setCode);
-
-                if (this == null) return; // the scene was closed while we were loading
                 var random = new System.Random();
-                _generator = new PackGenerator(setCode, cards, random);
-                _cards = cards;
-                _setName = cards[0].SetName;
-                carousel.Setup(setCode, _setName, PickKeyArt(cards, random, PackChoices));
+                foreach (var code in SetCodes)
+                {
+                    SetStatus(() => (Loc.Get("status.loadingSet", code), ""));
+                    try
+                    {
+                        var cards = await source.GetSetCardsAsync(code);
+                        if (this == null) return; // the scene was closed while we were loading
+                        _sets.Add(new SetData
+                        {
+                            code = code, name = cards[0].SetName, cards = cards,
+                            generator = new PackGenerator(code, cards, random),
+                            keyArt = PickKeyArt(cards, random, PackChoices)
+                        });
+                    }
+                    catch (Exception e) when (_sets.Count > 0 || code != SetCodes[SetCodes.Length - 1])
+                    {
+                        Debug.LogException(e); // one set failing to load must not take the others down
+                    }
+                }
+                if (_sets.Count == 0) throw new InvalidOperationException("No set could be loaded.");
+                var all = new List<Card>();
+                foreach (var set in _sets) all.AddRange(set.cards);
+                _allCards = all;
+                SelectSet(_sets[0]);
                 // created before the menu, so the bottom bar is drawn above it
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
                 _wonder.transform.SetParent(statusText.canvas.transform, false);
@@ -116,6 +145,16 @@ namespace MtgPaiGow.Client
                 Debug.LogException(e);
                 if (this != null) SetStatus("status.loadFailed");
             }
+        }
+
+        // The packs of this set are the ones the carousel shows and the next pack comes from.
+        private void SelectSet(SetData set)
+        {
+            _current = set;
+            _generator = set.generator;
+            _cards = set.cards;
+            _setName = set.name;
+            carousel.Setup(set.code, set.name, set.keyArt);
         }
 
         // Everything the scene put on the canvas, except the backdrop, moves under the safe-area root. SetParent(.., false) keeps
@@ -199,7 +238,7 @@ namespace MtgPaiGow.Client
             ClearGrid();
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
-            _menu.ShowHome(_collection.UniqueCount, _cards.Count, parent => carousel.SpawnCopy(0, parent));
+            _menu.ShowHome(_collection.UniqueCount, _allCards.Count, parent => carousel.SpawnCopy(0, parent));
             _menu.RefreshPacing(DateTime.UtcNow);
             SetStatus(() => (_setName, "")); // Scryfall data, not translated
         }
@@ -209,7 +248,7 @@ namespace MtgPaiGow.Client
             _screens.Show(AppScreen.Collection);
             ClearGrid();
             _menu.SetTab(1);
-            collectionView.Show(_cards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
+            collectionView.Show(_allCards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
             SetStatus("status.collection");
         }
 
