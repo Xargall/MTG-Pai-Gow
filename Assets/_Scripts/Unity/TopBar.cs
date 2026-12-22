@@ -48,7 +48,7 @@ namespace MtgPaiGow.Client
             Place(bar._next, UiStyle.Space24, -68f);
             bar._stock.alignment = bar._next.alignment = TextAlignmentOptions.Left;
 
-            // right: gear at the far end, energy icons and a "+" to its left
+            // right: gear at the far end, energy icons to its left
             var gear = new GameObject("Settings", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             gear.transform.SetParent(rect, false);
             var gearRect = (RectTransform)gear.transform;
@@ -73,8 +73,6 @@ namespace MtgPaiGow.Client
             layout.childForceExpandWidth = layout.childForceExpandHeight = false;
             var star = theme.iconEnergy;
             for (int i = 0; i < Energy.Max; i++) bar._energy[i] = Icon("Energy " + (i + 1), rowRect, star, IconSize);
-            var plus = MainMenu.AddText("Plus", rowRect, UiStyle.Body, UiStyle.TextDim, new Vector2(0.5f, 0.5f), new Vector2(40, 64));
-            plus.text = "+";
             return bar;
         }
 

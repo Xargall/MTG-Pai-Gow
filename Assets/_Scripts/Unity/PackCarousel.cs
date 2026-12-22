@@ -238,7 +238,7 @@ namespace MtgPaiGow.Client
                 rect.localScale = new Vector3(scale * turn, scale, 1f);
                 rect.localRotation = Quaternion.Euler(0f, Mathf.Sin(angle) * MaxTurnDegrees, 0f);
 
-                pack.SetDim(Mathf.Min(Mathf.Clamp01((1f - depth) * 1.1f), 0.55f)); // never fully dark: the ones behind stay readable
+                pack.SetDim(Mathf.Min(Mathf.Abs(d) * 0.6f, 0.7f)); // by places from the front (depth barely changes for the first neighbours) // the neighbours step back so the front pack is the one to look at; never fully dark
                 pack.AnimateShine = i == front;
                 order.Add((depth, i));
 
@@ -254,7 +254,7 @@ namespace MtgPaiGow.Client
                     mirrorRect.localScale = new Vector3(scale * turn, -scale, 1f);
                     mirror.ShowBack(showBack);
                     mirrorRect.localRotation = rect.localRotation;
-                    mirror.SetDim(Mathf.Clamp01(0.3f + (1f - depth) * 0.8f));
+                    mirror.SetDim(Mathf.Clamp01(0.3f + Mathf.Abs(d) * 0.8f)); // only the front pack keeps a visible reflection
                 }
             }
 
