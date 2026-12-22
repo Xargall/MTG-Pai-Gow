@@ -21,6 +21,9 @@ namespace MtgPaiGow.Client
         private readonly Image[] _chipImages = new Image[FilterNames.Length];
         private readonly TMP_Text[] _chipTexts = new TMP_Text[FilterNames.Length];
         private readonly Image[] _chipIcons = new Image[FilterNames.Length]; // null for "All"
+        private readonly RectTransform[] _chipRects = new RectTransform[FilterNames.Length];  // the 120 px hit areas
+        private readonly RectTransform[] _pillRects = new RectTransform[FilterNames.Length];  // the visible pills
+        private const float ChipIcon = 36f;
         private int _filter; // index into FilterNames
         private IReadOnlyList<Card> _allCards;
         private Collection _collection;
@@ -84,12 +87,20 @@ namespace MtgPaiGow.Client
 
             for (int i = 0; i < FilterNames.Length; i++)
             {
+                // Only the chosen rarity shows its name; the others are just their shape, so all five chips fit at a readable text size.
+                bool open = i == 0 || i == _filter;
+                float width = i == 0 ? 130f : open ? 310f : 120f;
+                _chipRects[i].sizeDelta = new Vector2(width, UiStyle.MinTouch);
+                _pillRects[i].sizeDelta = new Vector2(width, 75);
+                _chipTexts[i].enabled = open;
+                if (_chipIcons[i] != null) ((RectTransform)_chipIcons[i].transform).anchoredPosition = new Vector2(open ? 20f : (width - ChipIcon) / 2f, 0f);
                 _chipTexts[i].text = FilterText(i);
                 _chipImages[i].color = i == _filter ? UiStyle.Accent : UiStyle.Secondary;
                 _chipTexts[i].color = i == _filter ? UiStyle.AccentText : UiStyle.Text;
                 if (_chipIcons[i] != null) // rarity colour on the dark pill; on the gold pill the dark text colour, gold on gold would vanish
                     _chipIcons[i].color = i == _filter ? UiStyle.AccentText : Color.Lerp(UiStyle.RarityColor((Rarity)(i - 1)), Color.white, 0.55f); // 0.55: every shape reaches 3.8:1 or more on the pill (common alone was 2.8:1 at 0.35)
             }
+            LayoutRebuilder.MarkLayoutForRebuild((RectTransform)_chipRects[0].parent); // the chips changed width
             _scroll.verticalNormalizedPosition = 1f; // back to the top
         }
 
@@ -153,22 +164,24 @@ namespace MtgPaiGow.Client
                 // the hit area is 120 px high, the visible pill stays 75 px
                 var chip = Stretch(FilterNames[i], row, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
                 chip.anchorMin = chip.anchorMax = new Vector2(0.5f, 0.5f);
-                float width = i == 0 ? 130f : 200f; // "All" is short; the others carry a rarity icon next to the text
+                float width = i == 0 ? 130f : 120f; // Refresh sets the real width: the chosen chip is wide, the others icon-only
+                _chipRects[i] = chip;
                 chip.sizeDelta = new Vector2(width, UiStyle.MinTouch);
                 chip.gameObject.AddComponent<Image>().color = Color.clear;
                 chip.gameObject.AddComponent<Button>().onClick.AddListener(() => SetFilter(index));
                 var pill = Stretch("Pill", chip, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
                 pill.sizeDelta = new Vector2(width, 75);
+                _pillRects[i] = pill;
                 _chipImages[i] = pill.gameObject.AddComponent<Image>();
                 _chipImages[i].material = _theme.badgePill;
                 _chipImages[i].raycastTarget = false;
                 bool hasIcon = i > 0 && _theme.iconRarity != null && _theme.iconRarity.Length >= i;
-                var chipLabel = Stretch("Label", pill, Vector2.zero, Vector2.one, new Vector2(hasIcon ? 56 : 16, 0), new Vector2(-16, 0)); // room left and right of the text, and for the icon
+                var chipLabel = Stretch("Label", pill, Vector2.zero, Vector2.one, new Vector2(hasIcon ? 64 : 16, 0), new Vector2(-16, 0)); // room left and right of the text, and for the icon
                 if (hasIcon)
                 {
                     var iconRect = Stretch("Icon", pill, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero);
                     iconRect.pivot = new Vector2(0, 0.5f);
-                    iconRect.sizeDelta = new Vector2(32, 32);
+                    iconRect.sizeDelta = new Vector2(ChipIcon, ChipIcon);
                     iconRect.anchoredPosition = new Vector2(20, 0);
                     _chipIcons[i] = iconRect.gameObject.AddComponent<Image>();
                     _chipIcons[i].sprite = _theme.iconRarity[i - 1];
@@ -176,7 +189,7 @@ namespace MtgPaiGow.Client
                     _chipIcons[i].raycastTarget = false;
                 }
                 _chipTexts[i] = chipLabel.gameObject.AddComponent<TextMeshProUGUI>();
-                UiStyle.StyleText(_chipTexts[i], null, 28, UiStyle.Text, bold: true, minSize: 16); // "Uncommon" would wrap at the full size
+                UiStyle.StyleText(_chipTexts[i], null, 34, UiStyle.Text, bold: true, minSize: 22); // 22 is the floor for readability; the chosen chip is wide enough for "Ungewöhnlich" at 34
             }
 
             var scrollRect = Stretch("Scroll", transform, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0, -222));
