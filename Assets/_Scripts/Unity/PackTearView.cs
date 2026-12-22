@@ -60,12 +60,17 @@ namespace MtgPaiGow.Client
             public float baseAlpha, length;
         }
 
-        private RectTransform _root, _top, _body, _cardLayer;
+        // Texts that sit under the curling strip (the title and its hint); they go quiet while the pack is torn.
+        [NonSerialized] public Graphic[] dimWhileTearing;
+
+        private RectTransform _root, _top, _body, _cardLayer, _topShadow;
+        private CanvasGroup _topShadowGroup;
+        private Material _stripMaterial;   // the strip is darker and shinier-less than the pack, so it looks like pack material and not like foil
         private readonly List<RectTransform> _cards = new List<RectTransform>();
         private readonly List<Vector2> _cardRest = new List<Vector2>(); // where each card ends up, in the card layer's space
         private readonly List<float> _cardTilt = new List<float>();     // the little turn each card starts with, degrees
         private CanvasGroup _topGroup, _bodyGroup;
-        private PackPieceGraphic _bodyPiece, _stripPiece;
+        private PackPieceGraphic _bodyPiece, _stripPiece, _stripShadowPiece;
         private RenderTexture _picture;    // the whole pack, drawn once
         private Material _pieceMaterial;   // an own copy, so the rim colour can change per tear
         private Vector2 _stripRest;        // where the strip's pivot (on the tear line) sits while the pack is closed
@@ -137,7 +142,9 @@ namespace MtgPaiGow.Client
         // (a coroutine stops silently then, and the picture, the material and the pack would stay behind).
         private void Cleanup()
         {
+            SetTitleAlpha(1f);
             if (_root != null) Destroy(_root.gameObject);
+            if (_stripMaterial != null) Destroy(_stripMaterial);
             if (_pieceMaterial != null) Destroy(_pieceMaterial);
             if (_picture != null)
             {
@@ -147,9 +154,16 @@ namespace MtgPaiGow.Client
             _root = null; _pieceMaterial = null; _picture = null;
         }
 
+        private void SetTitleAlpha(float alpha)
+        {
+            if (dimWhileTearing == null) return;
+            foreach (var g in dimWhileTearing) if (g != null) g.canvasRenderer.SetAlpha(alpha);
+        }
+
         private void OnDisable() => Cleanup();
 
         private static readonly int SpecPos = Shader.PropertyToID("_SpecPos");
+        private static readonly Vector2 ShadowOffset = new Vector2(8f, -8f);
         private const float CardRise = 0.55f, CardStart = 0.15f, CardStagger = 0.06f, CardDrop = 100f, CardPop = 400f; // the drop keeps a card inside the pack (pack 1250 tall, card 836)
 
         private void SetUpCards(Func<Transform, IList<RectTransform>> spawnCards, Transform restSpace)
@@ -226,8 +240,8 @@ namespace MtgPaiGow.Client
             // dark on dark does not carry, so a faint violet glow sits under it as well
             _underGlow = Sprite("UnderGlow", _root, theme.softGlow, new Vector2(PackSize.x * 1.3f, 260f), new Vector2(0.5f, 0.5f), new Vector2(0f, -PackSize.y / 2f));
             _underGlow.color = WithAlpha(new Color(0.55f, 0.35f, 1f), 0.25f);
-            _shadow = Sprite("Shadow", _root, theme.softGlow, new Vector2(PackSize.x, 120f), new Vector2(0.5f, 0.5f), new Vector2(0f, -PackSize.y / 2f - 10f));
-            _shadow.color = WithAlpha(new Color(0.02f, 0f, 0.06f), 0.7f);
+            _shadow = Sprite("Shadow", _root, theme.softGlow, new Vector2(PackSize.x, 80f), new Vector2(0.5f, 0.5f), new Vector2(0f, -PackSize.y / 2f - 10f));
+            _shadow.color = WithAlpha(new Color(0.02f, 0f, 0.06f), 0.9f);
 
             // the cards wait behind the pack; they rise out of it in the burst
             var layer = new GameObject("Cards", typeof(RectTransform));
@@ -239,14 +253,23 @@ namespace MtgPaiGow.Client
             _pieceMaterial = new Material(theme.packPiece);
             int seed = UnityEngine.Random.Range(0, 100000);
             _body = Piece("Body", PackPieceGraphic.Part.Body, seed, out _bodyPiece, out _bodyGroup);
-            var pink = new Color(1f, 0.62f, 0.85f, 0.38f);
+            var pink = new Color(0.72f, 0.42f, 1f, 0.38f); // violet like the pack, not pink-white
             var clear = new Color(pink.r, pink.g, pink.b, 0f);
             _seam = Bar("TearGlow", _root, pink, clear, true); // light spilling out of the gap, between the body and the strip
+            _stripMaterial = new Material(_pieceMaterial);
+            _stripMaterial.SetFloat("_Spec", 0.15f);
+            _stripMaterial.SetColor("_Silver", new Color(0.35f, 0.25f, 0.55f));
+            // a dark copy of the strip behind it, a little down and right: its shadow (hard-edged, no blur)
+            _topShadow = Piece("StripShadow", PackPieceGraphic.Part.Strip, seed, out _stripShadowPiece, out _topShadowGroup);
+            _stripShadowPiece.color = new Color(0.02f, 0f, 0.08f, 0.5f);
+            _stripShadowPiece.material = _pieceMaterial;
             _top = Piece("Strip", PackPieceGraphic.Part.Strip, seed, out _stripPiece, out _topGroup);
+            _stripPiece.material = _stripMaterial;
             // the strip turns around its middle on the tear line when it flies off
-            _top.pivot = new Vector2(0.5f, TearY);
+            _top.pivot = _topShadow.pivot = new Vector2(0.5f, TearY);
             _stripRest = new Vector2(0f, (TearY - 0.5f) * PackSize.y);
             _top.anchoredPosition = _stripRest;
+            _topShadow.anchoredPosition = _stripRest + ShadowOffset;
 
             // the bright tip at the end of the tear, under the finger
             _tip = Sprite("Tip", _root, theme.sparkles[3], new Vector2(200, 200), new Vector2(0f, TearY), Vector2.zero);
@@ -331,6 +354,8 @@ namespace MtgPaiGow.Client
             float curl = GameSettings.ReduceMotion ? 0f : 1f;
             _bodyPiece.SetTear(_progress, curl);
             _stripPiece.SetTear(_progress, curl);
+            _stripShadowPiece.SetTear(_progress, curl);
+            SetTitleAlpha(Mathf.Lerp(1f, 0.3f, Mathf.Clamp01(_progress * 3f)));
             _pieceMaterial.SetFloat(SpecPos, Mathf.Lerp(0.1f, 0.9f, _progress)); // the streak of light follows the swipe
 
             bool torn = _progress > 0.01f;
@@ -367,6 +392,9 @@ namespace MtgPaiGow.Client
                 _top.anchoredPosition = _stripRest + new Vector2(0f, ease * 1100f);
                 _top.localRotation = Quaternion.Euler(0f, 0f, -ease * 30f);
                 _topGroup.alpha = 1f - Mathf.Clamp01((k - 0.3f) / 0.7f);
+                _topShadow.anchoredPosition = _top.anchoredPosition + ShadowOffset;
+                _topShadow.localRotation = _top.localRotation;
+                _topShadowGroup.alpha = _topGroup.alpha;
 
                 // flash over the whole screen: a quick spike, or a slow swell with Reduce Flashing (and then only a quarter as bright)
                 float rise = soft ? 0.3f : 0.04f, fall = look.flashSeconds + (soft ? 0.3f : 0f);
@@ -390,7 +418,7 @@ namespace MtgPaiGow.Client
                 float sink = Mathf.Clamp01((t - 0.65f) / 0.35f); // the pack stays whole until the cards are out, then sinks and fades
                 _body.anchoredPosition = calm ? Vector2.zero : new Vector2(0f, -150f * (1f - (1f - sink) * (1f - sink)));
                 _bodyGroup.alpha = 1f - sink;
-                _shadow.color = WithAlpha(new Color(0.02f, 0f, 0.06f), 0.7f * _bodyGroup.alpha);
+                _shadow.color = WithAlpha(new Color(0.02f, 0f, 0.06f), 0.9f * _bodyGroup.alpha);
                 _underGlow.color = WithAlpha(new Color(0.55f, 0.35f, 1f), 0.25f * _bodyGroup.alpha);
                 _shadow.rectTransform.anchoredPosition = new Vector2(0f, -PackSize.y / 2f - 10f + _body.anchoredPosition.y);
                 _underGlow.rectTransform.anchoredPosition = new Vector2(0f, -PackSize.y / 2f + _body.anchoredPosition.y);

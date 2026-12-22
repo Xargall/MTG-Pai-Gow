@@ -200,8 +200,8 @@ namespace MtgPaiGow.Client
             AddCrimpPattern(0.943f, 0.99f, 11);
             AddCrimpPattern(0.01f, 0.057f, 29);
             // a thin dark line where each crimp meets the pack, like the pressed edge of the foil
-            Tint(Child("CrimpEdgeTop", transform, 0.012f, 0.925f, 0.988f, 0.929f), new Color(0f, 0f, 0.05f, 0.45f));
-            Tint(Child("CrimpEdgeBottom", transform, 0.012f, 0.071f, 0.988f, 0.075f), new Color(0f, 0f, 0.05f, 0.45f));
+            Tint(Child("CrimpEdgeTop", transform, 0.012f, 0.925f, 0.988f, 0.929f), new Color(0f, 0f, 0.05f, 0.75f));
+            Tint(Child("CrimpEdgeBottom", transform, 0.012f, 0.071f, 0.988f, 0.075f), new Color(0f, 0f, 0.05f, 0.75f));
 
             // Key art fills the whole body of the pack, edge to edge between the two crimps (no frame, no box).
             var artRect = _artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);

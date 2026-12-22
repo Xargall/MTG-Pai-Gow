@@ -302,6 +302,7 @@ namespace MtgPaiGow.Client
             // The cards are built while the pack is still closed and rise out of it during the burst;
             // at the end of the burst the tear view hands them over to cardStack, at the position they rest in.
             List<CardView> views = null;
+            tear.dimWhileTearing = new Graphic[] { statusText, _hint }; // the strip curls over the title: it gets quieter
             yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent), best,
                 parent => { views = BuildStack(pack, parent, fromFront); return views.ConvertAll(v => (RectTransform)v.transform); },
                 cardStack.transform);
