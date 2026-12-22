@@ -59,7 +59,10 @@ namespace MtgPaiGow.Client
             public float baseAlpha, length;
         }
 
-        private RectTransform _root, _top, _body;
+        private RectTransform _root, _top, _body, _cardLayer;
+        private readonly List<RectTransform> _cards = new List<RectTransform>();
+        private readonly List<Vector2> _cardRest = new List<Vector2>(); // where each card ends up, in the card layer's space
+        private readonly List<float> _cardTilt = new List<float>();     // the little turn each card starts with, degrees
         private CanvasGroup _topGroup, _bodyGroup;
         private PackPieceGraphic _bodyPiece, _stripPiece;
         private RenderTexture _picture;    // the whole pack, drawn once
@@ -76,7 +79,10 @@ namespace MtgPaiGow.Client
         private bool _dragging, _finish;
 
         // Runs the whole opening and ends when the pack is gone. spawn creates one full-size copy of the pack in a parent.
-        public IEnumerator Run(Func<Transform, PackView> spawn, Rarity best = Rarity.Common)
+        // spawnCards (optional) builds the cards of the pack inside the given parent and returns them, top card first; they sit where
+        // they rest in restSpace. They rise out of the pack in the burst and are handed over to restSpace when it ends.
+        public IEnumerator Run(Func<Transform, PackView> spawn, Rarity best = Rarity.Common,
+            Func<Transform, IList<RectTransform>> spawnCards = null, Transform restSpace = null)
         {
             _look = LookFor(best);
             _canvas = GetComponentInParent<Canvas>();
@@ -88,6 +94,7 @@ namespace MtgPaiGow.Client
             // first the picture of the pack (a frame or two), then everything else
             yield return PackSnapshot.Render(spawn, new Vector2Int((int)PackSize.x, (int)PackSize.y), t => _picture = t);
             Build();
+            SetUpCards(spawnCards, restSpace);
 
             // zoom in from the size it had in the carousel, while the light fades in behind it
             for (float t = 0f; t < 0.3f; t += Time.deltaTime)
@@ -121,10 +128,58 @@ namespace MtgPaiGow.Client
 
             SfxPlayer.Tear();
             yield return Burst();
+            HandOverCards(restSpace);
             Destroy(_root.gameObject);
             Destroy(_pieceMaterial);
             _picture.Release();
             Destroy(_picture);
+        }
+
+        private const float CardRise = 0.55f, CardStart = 0.15f, CardStagger = 0.06f, CardDrop = 100f, CardPop = 400f; // the drop keeps a card inside the pack (pack 1250 tall, card 836)
+
+        private void SetUpCards(Func<Transform, IList<RectTransform>> spawnCards, Transform restSpace)
+        {
+            _cards.Clear(); _cardRest.Clear(); _cardTilt.Clear();
+            if (spawnCards == null || restSpace == null) return;
+            foreach (var card in spawnCards(_cardLayer))
+            {
+                // the rest position as the card sits in restSpace, seen from the card layer (both live on the same canvas)
+                var world = restSpace.TransformPoint(card.anchoredPosition);
+                var rest = (Vector2)_cardLayer.InverseTransformPoint(world);
+                _cards.Add(card);
+                _cardRest.Add(rest);
+                _cardTilt.Add(UnityEngine.Random.Range(-3f, 3f));
+                card.anchoredPosition = rest + Vector2.down * CardDrop; // hidden behind the pack
+            }
+        }
+
+        // The first four cards rise one after the other (the rest lie exactly under the fourth, so they share its timing):
+        // they shoot up out of the opening, a bit past where they finally rest, and settle.
+        private void MoveCards(float t, bool calm)
+        {
+            for (int i = 0; i < _cards.Count; i++)
+            {
+                float u = calm ? 1f : Mathf.Clamp01((t - CardStart - CardStagger * Mathf.Min(i, 3)) / CardRise);
+                float ease = 1f - Mathf.Pow(1f - u, 3f);
+                float offset = Mathf.Lerp(-CardDrop, 0f, ease) + CardPop * Mathf.Sin(u * Mathf.PI);
+                _cards[i].anchoredPosition = _cardRest[i] + Vector2.up * offset;
+                _cards[i].localRotation = Quaternion.Euler(0f, 0f, _cardTilt[i] * (1f - ease));
+            }
+        }
+
+        // The last step of the burst: the cards move over to restSpace at the very spot they rest in, in the same frame the pack goes.
+        private void HandOverCards(Transform restSpace)
+        {
+            for (int i = _cards.Count - 1; i >= 0; i--) // last card first: a later sibling is drawn on top, and the first card must end up on top
+            {
+                var rest = _cards[i];
+                var world = _cardLayer.TransformPoint(_cardRest[i]);
+                rest.SetParent(restSpace, false);
+                rest.anchoredPosition = restSpace.InverseTransformPoint(world);
+                rest.localRotation = Quaternion.identity;
+                rest.localScale = Vector3.one;
+            }
+            _cards.Clear();
         }
 
         private void Build()
@@ -147,6 +202,13 @@ namespace MtgPaiGow.Client
 
             // light behind the pack, bigger than the pack itself
             _spot = Sprite("Spotlight", _root, theme.softGlow, new Vector2(1400, 1700), new Vector2(0.5f, 0.5f), Vector2.zero);
+
+            // the cards wait behind the pack; they rise out of it in the burst
+            var layer = new GameObject("Cards", typeof(RectTransform));
+            layer.layer = gameObject.layer;
+            _cardLayer = (RectTransform)layer.transform;
+            _cardLayer.SetParent(_root, false);
+            _cardLayer.anchorMin = _cardLayer.anchorMax = new Vector2(0.5f, 0.5f);
 
             _pieceMaterial = new Material(theme.packPiece);
             int seed = UnityEngine.Random.Range(0, 100000);
@@ -297,9 +359,11 @@ namespace MtgPaiGow.Client
                     _root.anchoredPosition = new Vector2(UnityEngine.Random.Range(-shake, shake), UnityEngine.Random.Range(-shake, shake));
                 }
 
-                float body = 1f + (calm ? 0f : 0.08f) * Mathf.Clamp01(k / 0.4f);
-                _body.localScale = new Vector3(body, body, 1f);
-                _bodyGroup.alpha = 1f - Mathf.Clamp01((k - 0.35f) / 0.65f);
+                // the empty pack sinks a little and fades while the cards come out of it
+                float sink = Mathf.Clamp01((t - 0.38f) / 0.22f);
+                _body.anchoredPosition = calm ? Vector2.zero : new Vector2(0f, -120f * (1f - (1f - sink) * (1f - sink)));
+                _bodyGroup.alpha = 1f - sink;
+                MoveCards(t, calm);
                 _spot.color = WithAlpha(UiStyle.Glow, 0.55f * _bodyGroup.alpha);
                 _dim.color = new Color(0f, 0f, 0.05f, DimAlpha * (1f - t / total)); // light comes back with the cards
 

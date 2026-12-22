@@ -294,7 +294,17 @@ namespace MtgPaiGow.Client
 
             var best = Rarity.Common; // the burst of the tear matches the best card inside
             foreach (var card in pack.Cards) if (card.Rarity > best) best = card.Rarity;
-            yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent), best);
+
+            // Remove the previous pack first; each CardView frees its own texture in OnDestroy.
+            foreach (Transform child in cardStack.transform) Destroy(child.gameObject);
+            ClearGrid();
+
+            // The cards are built while the pack is still closed and rise out of it during the burst;
+            // at the end of the burst the tear view hands them over to cardStack, at the position they rest in.
+            List<CardView> views = null;
+            yield return tear.Run(parent => carousel.SpawnCopy(chosen, parent), best,
+                parent => { views = BuildStack(pack, parent, fromFront); return views.ConvertAll(v => (RectTransform)v.transform); },
+                cardStack.transform);
 
             // The cards are yours from the moment the pack is open, even if the game is closed during the reveal.
             // Which cards of this pack you did not own before (a second copy inside the same pack is no longer new).
@@ -306,43 +316,35 @@ namespace MtgPaiGow.Client
             try { _store.Save(_collection); }
             catch (Exception e) { Debug.LogException(e); }
 
-            ShowStack(pack, fromFront);
+            _screens.Show(AppScreen.Reveal);
+            StartCoroutine(RevealRoutine(views, fromFront));
         }
 
-        private void ShowStack(Pack pack, bool fromFront)
+        // Builds the cards of one pack as a stack inside parent (positions are those of cardStack).
+        // Opened from the front, every card of the pack lies face up; from the back they are all hidden until flipped.
+        private List<CardView> BuildStack(Pack pack, Transform parent, bool fromFront)
         {
-            // Remove the previous pack first; each CardView frees its own texture in OnDestroy.
-            foreach (Transform child in cardStack.transform) Destroy(child.gameObject);
-            ClearGrid();
-            _screens.Show(AppScreen.Reveal);
-
             // Created from the last card to the first: a later sibling is drawn on top,
             // so the first card of the pack ends up on top of the stack.
             var views = new List<CardView>();
             for (int i = pack.Cards.Count - 1; i >= 0; i--)
             {
-                var view = Instantiate(cardPrefab, cardStack.transform);
+                var view = Instantiate(cardPrefab, parent);
                 var rect = (RectTransform)view.transform;
                 rect.sizeDelta = StackCardSize;
                 int depth = Mathf.Min(i, 3); // the first cards peek out below the top one, so it looks like a stack
                 rect.anchoredPosition = new Vector2(depth * 6, -depth * 6);
                 view.Show(pack.Cards[i]);
+                view.SetFoil(reveal.FoilFor(view.Card.Rarity)); // before showing the face, so it never shows square corners
+                if (fromFront) view.ShowFace();
                 views.Insert(0, view); // keep pack order: views[0] is the top card
             }
-
-            StartCoroutine(RevealRoutine(views, fromFront));
+            return views;
         }
 
         // One coroutine runs the whole reveal as a simple script: wait for a tap, flip, wait, send away, repeat.
         private IEnumerator RevealRoutine(List<CardView> views, bool fromFront)
         {
-            // Opened from the front, every card of the pack lies face up; from the back they are all hidden until flipped.
-            foreach (var view in views)
-            {
-                view.SetFoil(reveal.FoilFor(view.Card.Rarity)); // before showing the face, so it never shows square corners
-                if (fromFront) view.ShowFace();
-            }
-
             _skip = false;
             int revealed = 0; // the cards before this index were shown one by one
             for (int i = 0; i < views.Count && !_skip; i++)
