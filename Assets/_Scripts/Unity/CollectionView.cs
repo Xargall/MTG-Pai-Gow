@@ -25,6 +25,8 @@ namespace MtgPaiGow.Client
         private readonly RectTransform[] _pillRects = new RectTransform[FilterNames.Length];  // the visible pills
         private const float ChipIcon = 36f;
         private int _filter; // index into FilterNames
+        private const float SectionHeaderHeight = 150f;
+        private readonly HashSet<string> _expanded = new HashSet<string>(); // the sets that are folded open (kept while the screen is closed)
         private IReadOnlyList<Card> _allCards;
         private Collection _collection;
         private UiTheme _theme;
@@ -66,18 +68,26 @@ namespace MtgPaiGow.Client
         {
             foreach (Transform child in _content) Destroy(child.gameObject); // frees the textures of the last view
 
-            var shown = new List<Card>();
-            foreach (var card in _allCards) if (_filter == 0 || (int)card.Rarity == _filter - 1) shown.Add(card);
-            int owned = 0;
-            foreach (var card in shown) if (_collection.CountOf(card.Id) > 0) owned++;
-
-            // owned cards first (in set order), then the ones still missing
-            foreach (var card in shown)
+            // One section per set, in the order the sets come in; each can be folded open and shut like in Pokémon TCG Pocket.
+            var sections = new List<(string code, string name, List<Card> cards)>();
+            foreach (var card in _allCards)
             {
-                int count = _collection.CountOf(card.Id);
-                if (count > 0) CollectionCell.Create(_content, card, count, _theme, _newIds.Contains(card.Id)).Tapped += ShowDetail;
+                int at = sections.FindIndex(x => x.code == card.SetCode);
+                if (at < 0) { sections.Add((card.SetCode, card.SetName, new List<Card>())); at = sections.Count - 1; }
+                if (_filter == 0 || (int)card.Rarity == _filter - 1) sections[at].cards.Add(card);
             }
-            foreach (var card in shown) if (_collection.CountOf(card.Id) == 0) CollectionCell.Create(_content, card, 0, _theme, false);
+            if (_expanded.Count == 0 && sections.Count > 0) _expanded.Add(sections[0].code); // the first set starts open
+
+            var shown = new List<Card>();
+            int owned = 0;
+            foreach (var section in sections)
+            {
+                int ownedHere = 0;
+                foreach (var card in section.cards) if (_collection.CountOf(card.Id) > 0) ownedHere++;
+                owned += ownedHere;
+                shown.AddRange(section.cards);
+                BuildSection(section.code, section.name, section.cards, ownedHere);
+            }
 
             _header.text = _filter == 0
                 ? Loc.Get("collection.header", owned, shown.Count, _collection.TotalCount)
@@ -102,6 +112,92 @@ namespace MtgPaiGow.Client
             }
             LayoutRebuilder.MarkLayoutForRebuild((RectTransform)_chipRects[0].parent); // the chips changed width
             _scroll.verticalNormalizedPosition = 1f; // back to the top
+        }
+
+        // The header of one set (name, progress, "Complete!") and under it the grid of its cards. The cards of a closed set are not
+        // even created, so a long collection stays cheap; opening the set builds them.
+        private void BuildSection(string code, string name, List<Card> cards, int owned)
+        {
+            var section = Stretch("Set " + code, _content, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            var sectionLayout = section.gameObject.AddComponent<VerticalLayoutGroup>();
+            sectionLayout.childControlWidth = sectionLayout.childControlHeight = true;
+            sectionLayout.childForceExpandWidth = true;
+            sectionLayout.childForceExpandHeight = false;
+
+            var header = Stretch("Header", section, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            header.gameObject.AddComponent<LayoutElement>().preferredHeight = SectionHeaderHeight;
+            header.gameObject.AddComponent<Image>().color = Color.clear; // the whole band takes the tap
+            var button = header.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+
+            var panelRect = Stretch("Panel", header, Vector2.zero, Vector2.one, new Vector2(30, 8), new Vector2(-30, -8));
+            var panel = panelRect.gameObject.AddComponent<SmoothPanel>();
+            panel.material = _theme.smoothPanel;
+            panel.StyleGlass();
+            panel.raycastTarget = false;
+
+            var title = Stretch("Name", panelRect, new Vector2(0, 0.45f), new Vector2(1, 1), new Vector2(28, 0), new Vector2(-230, -10));
+            var titleText = title.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(titleText, _theme.titleFont, 40, UiStyle.Text, TextAlignmentOptions.Left, bold: true);
+            titleText.raycastTarget = false;
+            titleText.text = name;
+
+            bool complete = cards.Count > 0 && owned == cards.Count;
+            var count = Stretch("Count", panelRect, new Vector2(0, 0.45f), new Vector2(1, 1), new Vector2(28, 0), new Vector2(-80, -10));
+            var countText = count.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(countText, null, 36, complete ? UiStyle.Accent : UiStyle.Text, TextAlignmentOptions.Right, bold: true);
+            countText.raycastTarget = false;
+            countText.text = complete ? Loc.Get("collection.complete") : owned + "/" + cards.Count;
+
+            var fold = Stretch("Fold", panelRect, new Vector2(1, 0.45f), new Vector2(1, 1), new Vector2(-70, 0), new Vector2(-14, -10));
+            var foldText = fold.gameObject.AddComponent<TextMeshProUGUI>();
+            UiStyle.StyleText(foldText, null, 48, UiStyle.TextDim, TextAlignmentOptions.Center, bold: true);
+            foldText.raycastTarget = false;
+
+            var track = Stretch("Progress", panelRect, new Vector2(0, 0), new Vector2(1, 0), new Vector2(28, 22), new Vector2(-28, 34));
+            var trackImage = track.gameObject.AddComponent<Image>();
+            trackImage.color = UiStyle.Track;
+            trackImage.raycastTarget = false;
+            var fill = Stretch("Fill", track, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            fill.anchorMax = new Vector2(cards.Count == 0 ? 0f : (float)owned / cards.Count, 1f);
+            var fillImage = fill.gameObject.AddComponent<Image>();
+            fillImage.color = complete ? UiStyle.Accent : _filter == 0 ? UiStyle.Glow : UiStyle.RarityColor((Rarity)(_filter - 1));
+            fillImage.raycastTarget = false;
+
+            var grid = Stretch("Cards", section, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
+            layout.cellSize = new Vector2(320, 447); // card ratio 63:88
+            layout.spacing = new Vector2(15, 15);
+            layout.padding = new RectOffset(20, 20, 10, 20);
+            layout.childAlignment = TextAnchor.UpperCenter; // centred, the rows are a bit narrower than the screen
+            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            layout.constraintCount = 3;
+
+            bool built = false;
+            void Apply()
+            {
+                bool open = _expanded.Contains(code);
+                foldText.text = open ? "−" : "+";
+                grid.gameObject.SetActive(open);
+                if (open && !built)
+                {
+                    built = true;
+                    // owned cards first (in set order), then the ones still missing
+                    foreach (var card in cards)
+                    {
+                        int n = _collection.CountOf(card.Id);
+                        if (n > 0) CollectionCell.Create(grid, card, n, _theme, _newIds.Contains(card.Id)).Tapped += ShowDetail;
+                    }
+                    foreach (var card in cards) if (_collection.CountOf(card.Id) == 0) CollectionCell.Create(grid, card, 0, _theme, false);
+                }
+            }
+            button.onClick.AddListener(() =>
+            {
+                if (!_expanded.Remove(code)) _expanded.Add(code);
+                Apply();
+                LayoutRebuilder.MarkLayoutForRebuild(_content);
+            });
+            Apply();
         }
 
         private void SetFilter(int filter)
@@ -203,13 +299,11 @@ namespace MtgPaiGow.Client
 
             _content = Stretch("Content", viewport, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, Vector2.zero);
             _content.pivot = new Vector2(0.5f, 1f); // grows downwards from the top edge
-            var grid = _content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(320, 447); // card ratio 63:88
-            grid.spacing = new Vector2(15, 15);
-            grid.padding = new RectOffset(20, 20, 10, 20);
-            grid.childAlignment = TextAnchor.UpperCenter; // centred, the rows are a bit narrower than the screen
-            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            grid.constraintCount = 3;
+            var sections = _content.gameObject.AddComponent<VerticalLayoutGroup>(); // one section per set (see BuildSection)
+            sections.childControlWidth = sections.childControlHeight = true;
+            sections.childForceExpandWidth = true;
+            sections.childForceExpandHeight = false;
+            sections.spacing = 6f;
             _content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             _scroll.viewport = viewport;
