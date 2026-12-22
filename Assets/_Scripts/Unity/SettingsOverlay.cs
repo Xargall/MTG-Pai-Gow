@@ -65,7 +65,7 @@ namespace MtgPaiGow.Client
             var impressum = MainMenu.AddButton("Impressum", panelRect, theme, new Vector2(600, UiStyle.MinTouch), top);
             ((RectTransform)impressum.transform).anchoredPosition = new Vector2(0, -800f);
             Paint(impressum.GetComponent<SmoothPanel>(), false);
-            var impressumLabel = MainMenu.AddText("Label", (RectTransform)impressum.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(560, 100));
+            var impressumLabel = MainMenu.AddText("Label", (RectTransform)impressum.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(560, 100), theme.titleFont);
             LocalizedText.Bind(impressumLabel, () => Loc.Get("legal.link"));
             impressum.onClick.AddListener(() => openImpressum());
 
@@ -84,7 +84,7 @@ namespace MtgPaiGow.Client
         {
             var button = MainMenu.AddButton("Choice", parent, theme, new Vector2(width, UiStyle.MinTouch), anchor);
             ((RectTransform)button.transform).anchoredPosition = position;
-            label = MainMenu.AddText("Label", (RectTransform)button.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(width - 20f, 100));
+            label = MainMenu.AddText("Label", (RectTransform)button.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(width - 20f, 100), theme.titleFont); // everything tappable is Cinzel
             if (key != null) label.text = Loc.Get(key); // endonyms: Refresh keeps them current
             button.onClick.AddListener(() => onClick());
             return button.GetComponent<SmoothPanel>();

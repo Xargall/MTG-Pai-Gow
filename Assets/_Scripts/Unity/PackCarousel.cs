@@ -188,9 +188,10 @@ namespace MtgPaiGow.Client
         private void Update()
         {
             if (_packs.Count == 0) return;
+            bool calm = GameSettings.ReduceMotion; // no gliding and no turning animation: a tap or swipe lands at once (a finger still moves the ring itself)
             if (_flipIndex >= 0 && !_flipHeld)
             {
-                _flipClock = Mathf.MoveTowards(_flipClock, _flipTarget, Time.deltaTime / FlipSeconds);
+                _flipClock = calm ? _flipTarget : Mathf.MoveTowards(_flipClock, _flipTarget, Time.deltaTime / FlipSeconds);
                 if (Mathf.Approximately(_flipClock, _flipTarget))
                 {
                     if (_flipTarget > 0.5f) _flipped[_flipIndex] = !_flipped[_flipIndex]; // the new face stays when the turn is over
@@ -198,7 +199,7 @@ namespace MtgPaiGow.Client
                 }
             }
             if (_dragging) _target = _position;
-            else _position = Mathf.Lerp(_position, _target, 1f - Mathf.Exp(-12f * Time.deltaTime)); // eases out, frame-rate independent
+            else _position = calm ? _target : Mathf.Lerp(_position, _target, 1f - Mathf.Exp(-12f * Time.deltaTime)); // eases out, frame-rate independent
             Layout();
         }
 
