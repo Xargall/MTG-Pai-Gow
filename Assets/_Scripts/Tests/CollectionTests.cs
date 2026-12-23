@@ -24,6 +24,19 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void CountByRarity_CountsCopiesOnce()
+        {
+            var rare = new Card("r", "r", "fra", "Reality Fracture", Rarity.Rare, "Creature", "", null, null);
+            var collection = new Collection();
+            collection.Add(new List<Card> { MakeCard("a"), MakeCard("a"), MakeCard("a") });
+
+            var (owned, total) = collection.CountByRarity(new List<Card> { MakeCard("a"), MakeCard("b"), rare });
+
+            CollectionAssert.AreEqual(new[] { 1, 0, 0, 0 }, owned);
+            CollectionAssert.AreEqual(new[] { 2, 0, 1, 0 }, total);
+        }
+
+        [Test]
         public void Snapshot_RoundTrips()
         {
             var collection = new Collection();

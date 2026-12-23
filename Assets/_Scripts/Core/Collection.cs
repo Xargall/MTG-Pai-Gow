@@ -22,6 +22,20 @@ namespace MtgPaiGow.Core
 
         public int CountOf(string cardId) => _counts.TryGetValue(cardId, out var count) ? count : 0;
 
+        /// <summary>Different cards owned and in existence per rarity (index = (int)Rarity); copies of a card count once.</summary>
+        public (int[] owned, int[] total) CountByRarity(IEnumerable<Card> cards)
+        {
+            int rarities = Enum.GetValues(typeof(Rarity)).Length;
+            var owned = new int[rarities];
+            var total = new int[rarities];
+            foreach (var card in cards)
+            {
+                total[(int)card.Rarity]++;
+                if (CountOf(card.Id) > 0) owned[(int)card.Rarity]++;
+            }
+            return (owned, total);
+        }
+
         public void Add(IEnumerable<Card> cards)
         {
             foreach (var card in cards) _counts[card.Id] = CountOf(card.Id) + 1;

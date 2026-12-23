@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,7 +26,7 @@ namespace MtgPaiGow.Client
         private readonly RectTransform[] _pillRects = new RectTransform[FilterNames.Length];  // the visible pills
         private const float ChipIcon = 36f;
         private int _filter; // index into FilterNames
-        private const float SectionHeaderHeight = 150f;
+        private const float SectionHeaderHeight = 230f;
         private readonly HashSet<string> _expanded = new HashSet<string>(); // the sets that are folded open (kept while the screen is closed)
         private IReadOnlyList<Card> _allCards;
         private Collection _collection;
@@ -86,7 +87,9 @@ namespace MtgPaiGow.Client
                 foreach (var card in section.cards) if (_collection.CountOf(card.Id) > 0) ownedHere++;
                 owned += ownedHere;
                 shown.AddRange(section.cards);
-                BuildSection(section.code, section.name, section.cards, ownedHere);
+                // the rarity row counts the whole set, whatever the filter hides
+                var (ownedBy, totalBy) = _collection.CountByRarity(_allCards.Where(c => c.SetCode == section.code));
+                BuildSection(section.code, section.name, section.cards, ownedHere, ownedBy, totalBy);
             }
 
             _header.text = _filter == 0
@@ -116,7 +119,7 @@ namespace MtgPaiGow.Client
 
         // The header of one set (name, progress, "Complete!") and under it the grid of its cards. The cards of a closed set are not
         // even created, so a long collection stays cheap; opening the set builds them.
-        private void BuildSection(string code, string name, List<Card> cards, int owned)
+        private void BuildSection(string code, string name, List<Card> cards, int owned, int[] ownedBy, int[] totalBy)
         {
             var section = Stretch("Set " + code, _content, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var sectionLayout = section.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -136,23 +139,52 @@ namespace MtgPaiGow.Client
             panel.StyleGlass();
             panel.raycastTarget = false;
 
-            var title = Stretch("Name", panelRect, new Vector2(0, 0.45f), new Vector2(1, 1), new Vector2(28, 0), new Vector2(-230, -10));
+            var title = Stretch("Name", panelRect, new Vector2(0, 0.6f), new Vector2(1, 1), new Vector2(230, 0), new Vector2(-230, -10));
             var titleText = title.gameObject.AddComponent<TextMeshProUGUI>();
-            UiStyle.StyleText(titleText, _theme.titleFont, 40, UiStyle.Text, TextAlignmentOptions.Left, bold: true);
+            UiStyle.StyleText(titleText, _theme.titleFont, 40, UiStyle.Text, TextAlignmentOptions.Center, bold: true);
             titleText.raycastTarget = false;
             titleText.text = name;
 
             bool complete = cards.Count > 0 && owned == cards.Count;
-            var count = Stretch("Count", panelRect, new Vector2(0, 0.45f), new Vector2(1, 1), new Vector2(28, 0), new Vector2(-80, -10));
+            var count = Stretch("Count", panelRect, new Vector2(0, 0.6f), new Vector2(1, 1), new Vector2(34, 0), new Vector2(-230, -10));
             var countText = count.gameObject.AddComponent<TextMeshProUGUI>();
-            UiStyle.StyleText(countText, null, 36, complete ? UiStyle.Accent : UiStyle.Text, TextAlignmentOptions.Right, bold: true);
+            UiStyle.StyleText(countText, null, 36, complete ? UiStyle.Accent : UiStyle.Text, TextAlignmentOptions.Left, bold: true);
             countText.raycastTarget = false;
             countText.text = complete ? Loc.Get("collection.complete") : owned + "/" + cards.Count;
 
-            var fold = Stretch("Fold", panelRect, new Vector2(1, 0.45f), new Vector2(1, 1), new Vector2(-70, 0), new Vector2(-14, -10));
+            var fold = Stretch("Fold", panelRect, new Vector2(1, 0.6f), new Vector2(1, 1), new Vector2(-70, 0), new Vector2(-14, -10));
             var foldText = fold.gameObject.AddComponent<TextMeshProUGUI>();
             UiStyle.StyleText(foldText, null, 48, UiStyle.TextDim, TextAlignmentOptions.Center, bold: true);
             foldText.raycastTarget = false;
+
+            // one pill per rarity: its shape (as on the filter chips) and how many different cards of it are owned; gold when complete
+            for (int i = 0; i < totalBy.Length; i++)
+            {
+                float left = i / (float)totalBy.Length, right = (i + 1) / (float)totalBy.Length;
+                var slot = Stretch("Rarity " + FilterNames[i + 1], panelRect, new Vector2(left, 0.25f), new Vector2(right, 0.6f),
+                    new Vector2(i == 0 ? 24 : 8, 0), new Vector2(i == totalBy.Length - 1 ? -24 : -8, 0));
+                var pill = slot.gameObject.AddComponent<SmoothPanel>();
+                pill.material = _theme.smoothPanel;
+                pill.StyleGlass();
+                pill.raycastTarget = false;
+                bool all = totalBy[i] > 0 && ownedBy[i] == totalBy[i];
+                if (_theme.iconRarity != null && _theme.iconRarity.Length > i)
+                {
+                    var iconRect = Stretch("Icon", slot, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero);
+                    iconRect.sizeDelta = new Vector2(ChipIcon, ChipIcon);
+                    iconRect.anchoredPosition = new Vector2(40, 0);
+                    var icon = iconRect.gameObject.AddComponent<Image>();
+                    icon.sprite = _theme.iconRarity[i];
+                    icon.color = Color.Lerp(UiStyle.RarityColor((Rarity)i), Color.white, 0.55f); // same tint as on the chips
+                    icon.preserveAspect = true;
+                    icon.raycastTarget = false;
+                }
+                var number = Stretch("Number", slot, Vector2.zero, Vector2.one, new Vector2(64, 0), new Vector2(-16, 0));
+                var numberText = number.gameObject.AddComponent<TextMeshProUGUI>();
+                UiStyle.StyleText(numberText, null, 34, all ? UiStyle.Accent : UiStyle.Text, TextAlignmentOptions.Center, bold: true, minSize: 22);
+                numberText.raycastTarget = false;
+                numberText.text = ownedBy[i] + "/" + totalBy[i];
+            }
 
             var track = Stretch("Progress", panelRect, new Vector2(0, 0), new Vector2(1, 0), new Vector2(28, 22), new Vector2(-28, 34));
             var trackImage = track.gameObject.AddComponent<Image>();
