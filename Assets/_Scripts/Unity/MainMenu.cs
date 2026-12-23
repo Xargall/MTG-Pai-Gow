@@ -20,7 +20,6 @@ namespace MtgPaiGow.Client
         private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
         private TMP_Text _progress;
-        private RectTransform _progressFill;
         private RectTransform _boosterRow;
         private readonly System.Collections.Generic.List<Button> _boosters = new System.Collections.Generic.List<Button>();
         private bool _packSpawned;
@@ -136,7 +135,6 @@ namespace MtgPaiGow.Client
             }
             _owned = owned; _total = total;
             _progress.text = Loc.Get("home.progress", owned, total);
-            _progressFill.anchorMax = new Vector2(total == 0 ? 0f : (float)owned / total, 1f);
             _home.SetActive(true);
         }
 
@@ -162,24 +160,6 @@ namespace MtgPaiGow.Client
             panel.raycastTarget = false;
 
             _progress = AddText("Progress", rect, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.275f), new Vector2(980, 70));
-
-            // thin collection bar under the text: dark track, gold fill that grows to the right
-            var track = new GameObject("Track", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            track.transform.SetParent(rect, false);
-            var trackRect = (RectTransform)track.transform;
-            trackRect.anchorMin = trackRect.anchorMax = new Vector2(0.5f, 0.245f);
-            trackRect.sizeDelta = new Vector2(600, 16);
-            var trackImage = track.GetComponent<Image>();
-            trackImage.color = UiStyle.Track;
-            trackImage.raycastTarget = false;
-            var fill = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            fill.transform.SetParent(track.transform, false);
-            _progressFill = (RectTransform)fill.transform;
-            _progressFill.anchorMin = Vector2.zero; _progressFill.anchorMax = Vector2.one;
-            _progressFill.offsetMin = _progressFill.offsetMax = Vector2.zero;
-            var fillImage = fill.GetComponent<Image>();
-            fillImage.color = UiStyle.Accent;
-            fillImage.raycastTarget = false;
 
             _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.17f), new Vector2(980, 70)); // the countdown, when there is no pack to open
         }
