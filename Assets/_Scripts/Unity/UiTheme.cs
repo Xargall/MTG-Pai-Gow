@@ -16,7 +16,7 @@ namespace MtgPaiGow.Client
         public Sprite borderDouble;
 
         [Header("Icons (white, tinted in code)")]
-        public Sprite iconHome, iconCards, iconShuffle;
+        public Sprite iconHome, iconCards, iconShuffle, iconBattle;
         public Sprite iconGear;     // settings button in the top bar
         public Sprite iconEnergy;   // one point of Wonder Pick energy in the top bar
         public Sprite[] iconRarity; // in Rarity order: circle, diamond, hexagon, star. Shape carries the rarity, colour only supports it

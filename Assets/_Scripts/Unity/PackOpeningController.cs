@@ -142,7 +142,7 @@ namespace MtgPaiGow.Client
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
-                var battle = BattleView.Create(_safeArea.transform, reveal.Theme, SetCovers(), BattlePacks);
+                var battle = BattleView.Create(_safeArea.transform, reveal.Theme, SetCovers(), BattlePacks, AwardCards);
                 _screens.Register(AppScreen.Battle, battle.gameObject);
                 _menu.BattleSelected += ShowBattle;
                 _menu.SetPressed += OnHomeSetPressed;
@@ -341,10 +341,21 @@ namespace MtgPaiGow.Client
             SetStatus("status.battle");
         }
 
+        // A battle costs the player one pack (Kai's is free). Null when the stock is empty.
         private Pack[] BattlePacks(string setCode)
         {
+            var now = DateTime.UtcNow;
+            if (!_pacing.TrySpendPack(now)) return null;
+            _menu.RefreshPacing(now);
             var generator = _sets.Find(s => s.code == setCode).generator;
             return new[] { generator.Open(), generator.Open() }; // the player's and Kai's
+        }
+
+        private void AwardCards(IReadOnlyList<Card> cards)
+        {
+            _collection.Add(cards);
+            try { _store.Save(_collection); }
+            catch (Exception e) { Debug.LogException(e); }
         }
 
         // Frees the cards of the last overview; whether the grid is shown is up to _screens.

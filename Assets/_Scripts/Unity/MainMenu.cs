@@ -237,8 +237,7 @@ namespace MtgPaiGow.Client
             BuildTab(rect, theme, "tab.home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
             BuildTab(rect, theme, "tab.collection", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
             BuildTab(rect, theme, "tab.wonder", theme.iconShuffle, 2, out _wonderLabel, out _wonderMark, out _wonderIcon, () => WonderSelected?.Invoke());
-            // shortcut: the star stands in for a sword icon until we have one
-            BuildTab(rect, theme, "tab.battle", theme.iconRarity[3], 3, out _battleLabel, out _battleMark, out _battleIcon, () => BattleSelected?.Invoke());
+            BuildTab(rect, theme, "tab.battle", theme.iconBattle, 3, out _battleLabel, out _battleMark, out _battleIcon, () => BattleSelected?.Invoke());
             SetTab(0);
         }
 

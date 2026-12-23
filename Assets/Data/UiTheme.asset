@@ -20,6 +20,7 @@ MonoBehaviour:
   iconHome: {fileID: 21300000, guid: ee2fcdb16bbb41b4faecc42e5eda2515, type: 3}
   iconCards: {fileID: 21300000, guid: 12739c166f163e72da7df26394f69b77, type: 3}
   iconShuffle: {fileID: 21300000, guid: 9e87095805ec9c3dc8b7e7de1dced3ad, type: 3}
+  iconBattle: {fileID: 21300000, guid: e412601bef2146a9bdd5f154eeecba5d, type: 3}
   iconGear: {fileID: 21300000, guid: 0607651c1fa5f4a26bd3e1851da5b796, type: 3}
   iconEnergy: {fileID: 21300000, guid: 3ae65eda2a9b2c3438e3f77cc4e96830, type: 3}
   iconRarity:
