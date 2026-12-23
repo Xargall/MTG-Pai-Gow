@@ -2,7 +2,6 @@
 # Every key must also exist in de.txt.
 
 home.openPacks = Open packs
-home.progress = {0} of {1} cards collected
 
 legal.link = Legal notice
 legal.close = Close

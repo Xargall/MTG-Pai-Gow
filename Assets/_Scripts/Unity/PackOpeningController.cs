@@ -264,7 +264,7 @@ namespace MtgPaiGow.Client
             ClearGrid();
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
-            _menu.ShowHome(_collection.UniqueCount, _allCards.Count, SetCovers(), reveal.Theme);
+            _menu.ShowHome(SetCovers(), reveal.Theme);
             _menu.RefreshPacing(DateTime.UtcNow);
             SetStatus("tab.home"); // all sets are on this screen, so no single set name as the title
         }

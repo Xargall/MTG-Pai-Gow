@@ -2,7 +2,6 @@
 # Jeder Schluessel muss auch in en.txt stehen.
 
 home.openPacks = Packs öffnen
-home.progress = {0} von {1} Karten gesammelt
 
 legal.link = Impressum
 legal.close = Schließen

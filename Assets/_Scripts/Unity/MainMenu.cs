@@ -19,11 +19,9 @@ namespace MtgPaiGow.Client
         private TMP_Text _homeLabel, _collectionLabel, _wonderLabel;
         private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
-        private TMP_Text _progress;
         private RectTransform _boosterRow;
         private readonly System.Collections.Generic.List<Button> _boosters = new System.Collections.Generic.List<Button>();
         private bool _packSpawned;
-        private int _owned, _total;
         private TMP_Text _closeLabel, _legalBody;
         private StateBadge _openState;
         private TopBar _topBar;
@@ -33,7 +31,7 @@ namespace MtgPaiGow.Client
         private void OnEnable() => Loc.LanguageChanged += ApplyTexts;
         private void OnDisable() => Loc.LanguageChanged -= ApplyTexts;
 
-        // Re-applies every static label and the progress line.
+        // Re-applies every static label.
         private void ApplyTexts()
         {
             _homeLabel.text = Loc.Get("tab.home");
@@ -41,7 +39,6 @@ namespace MtgPaiGow.Client
             _wonderLabel.text = Loc.Get("tab.wonder");
             _closeLabel.text = Loc.Get("legal.close");
             if (_legalMissing) SetLegalBody(); // the Impressum file itself is not translated
-            if (_packSpawned) _progress.text = Loc.Get("home.progress", _owned, _total);
             RefreshPacing(DateTime.UtcNow);
         }
 
@@ -110,7 +107,7 @@ namespace MtgPaiGow.Client
 
         // sets: the boosters shown on Home, one per set (cover art from the card). They are made once and then stay.
         // shortcut: the boosters stand in one row, which fits three; with more sets the row needs to scroll sideways.
-        public void ShowHome(int owned, int total, System.Collections.Generic.IReadOnlyList<(string code, string name, MtgPaiGow.Core.Card cover)> sets, UiTheme theme)
+        public void ShowHome(System.Collections.Generic.IReadOnlyList<(string code, string name, MtgPaiGow.Core.Card cover)> sets, UiTheme theme)
         {
             if (!_packSpawned)
             {
@@ -133,8 +130,6 @@ namespace MtgPaiGow.Client
                 }
                 RefreshPacing(DateTime.UtcNow);
             }
-            _owned = owned; _total = total;
-            _progress.text = Loc.Get("home.progress", owned, total);
             _home.SetActive(true);
         }
 
@@ -158,8 +153,6 @@ namespace MtgPaiGow.Client
             panel.material = theme.smoothPanel;
             panel.StyleGlass();
             panel.raycastTarget = false;
-
-            _progress = AddText("Progress", rect, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.275f), new Vector2(980, 70));
 
             _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.17f), new Vector2(980, 70)); // the countdown, when there is no pack to open
         }
