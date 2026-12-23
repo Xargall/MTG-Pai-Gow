@@ -40,9 +40,12 @@
 - [ ] All battle texts come from the localisation tables (German and English, story 004).
 - [ ] The battle is entered through a 4th tab in the bottom bar, next to Wonder Pick (author's decision, 2026-12-21); the bar stays readable with 4 tabs (270 px each, "WUNDERWAHL" label re-fitted).
 
-**Open questions (INTENT UNKNOWN), decide with the author before implementing:**
-- How lands and spells score in a round (author's earlier proposal, NOT confirmed: only creatures fight, lands count nothing, each spell gives +1/+1 to its mini-deck).
-- How Kai builds decks (random, by power, ...).
+**Rules decided by the author (2026-12-23):**
+- A mini-deck's attack is the sum of its creatures' power, its defense the sum of their toughness. Each non-creature spell adds +1 attack, lands add nothing. Later extension: recognise common effects in the card text.
+- A round is an exchange of blows: both deal `attack - enemy defense` (not below 0) at the same time, repeated until a side has no life left. If nobody gets through, or both fall together, the round is a draw.
+- The match goes to the side with more round wins; with equal wins the higher remaining life over all rounds decides; still equal is a draw (each keeps their own pack).
+- Kai builds his mini-decks at random and picks them in random order.
+- A battle costs the player 1 pack from the stock.
 
 ---
 
