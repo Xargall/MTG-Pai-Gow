@@ -23,7 +23,9 @@ namespace MtgPaiGow.Core.Scryfall
                 Pick(dto.type_line, front?.type_line) ?? "",
                 Pick(dto.image_uris?.normal, front?.image_uris?.normal),
                 ParseStat(Pick(dto.power, front?.power)),
-                ParseStat(Pick(dto.toughness, front?.toughness)));
+                ParseStat(Pick(dto.toughness, front?.toughness)),
+                string.Join("", dto.colors != null && dto.colors.Length > 0 ? dto.colors : front?.colors ?? new string[0]),
+                string.Join(",", dto.keywords ?? new string[0]));
             return true;
         }
 

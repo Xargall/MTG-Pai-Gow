@@ -81,5 +81,16 @@ namespace MtgPaiGow.Core.Tests
             Assert.IsFalse(ScryfallMapper.TryToCard(Parse(json), out var card));
             Assert.IsNull(card);
         }
+
+        [Test]
+        public void TryToCard_JoinsColoursAndKeywords()
+        {
+            var dto = new ScryfallCardDto { rarity = "common", colors = new[] { "W", "U" }, keywords = new[] { "Flying", "First strike" } };
+
+            Assert.IsTrue(ScryfallMapper.TryToCard(dto, out var card));
+            Assert.AreEqual("WU", card.Colors);
+            Assert.IsTrue(card.Has("First strike"));
+            Assert.IsFalse(card.Has("First"));
+        }
     }
 }

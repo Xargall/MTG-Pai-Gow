@@ -93,3 +93,12 @@ Keep `Core` free of Unity references (asmdef `noEngineReferences`). Card data: `
 
 - Depends on: story 001 (screen control and safe-area bar; planned after it by the brief's Build order), story 004 (localisation keys)
 - Unlocks: None
+
+## Rules added in the polish round (2026-12-23)
+
+- Before the player picks a deck, Kai's next deck shows one card.
+- Keywords of fighting cards count: Flying (its power ignores the defense unless the other deck has Flying or
+  Reach), First strike / Double strike (hits first, a felled side does not hit back), Lifelink (heals 1 per blow
+  that hurts, up to 5), Deathtouch (at least 1 damage).
+- A round stops after 10 blows; then more remaining life wins it.
+- The author approved "Kai shows a card, then keywords"; the exact effect of each keyword is a first proposal.

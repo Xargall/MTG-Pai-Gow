@@ -20,6 +20,7 @@ namespace MtgPaiGow.Core.Scryfall
         public string type_line;
         public string power;
         public string toughness;
+        public string[] colors;
         public ScryfallImageUris image_uris;
     }
 
@@ -34,6 +35,8 @@ namespace MtgPaiGow.Core.Scryfall
         public string type_line;
         public string power;
         public string toughness;
+        public string[] colors;
+        public string[] keywords;
         public ScryfallImageUris image_uris;
         public ScryfallFace[] card_faces;
     }

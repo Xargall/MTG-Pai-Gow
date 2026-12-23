@@ -16,10 +16,15 @@ namespace MtgPaiGow.Core
         public int? Power { get; }
         public int? Toughness { get; }
 
+        public string Colors { get; }   // Scryfall's colour letters, e.g. "R" or "WU"; "" = colourless
+        public string Keywords { get; } // Scryfall's keyword abilities, comma separated
+
         public bool IsLand => TypeLine.Contains("Land");
+        public bool Has(string keyword) => ("," + Keywords + ",").Contains("," + keyword + ",");
 
         public Card(string id, string name, string setCode, string setName, Rarity rarity,
-                    string typeLine, string imageUrl, int? power = null, int? toughness = null)
+                    string typeLine, string imageUrl, int? power = null, int? toughness = null,
+                    string colors = "", string keywords = "")
         {
             Id = id;
             Name = name;
@@ -30,6 +35,8 @@ namespace MtgPaiGow.Core
             ImageUrl = imageUrl;
             Power = power;
             Toughness = toughness;
+            Colors = colors ?? "";
+            Keywords = keywords ?? "";
         }
     }
 }

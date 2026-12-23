@@ -54,6 +54,44 @@ namespace MtgPaiGow.Core.Tests
             Assert.AreEqual(0, trade.PlayerLife);
         }
 
+        private static Card With(string keywords, int power, int toughness) =>
+            new Card(keywords, keywords, "fra", "Reality Fracture", Rarity.Common, "Creature", "", power, toughness, "", keywords);
+
+        [Test]
+        public void Damage_FlyingPassesTheWall_UnlessReachOrFlying()
+        {
+            var flyer = new[] { With("Flying", 2, 2) };
+
+            Assert.AreEqual(2, Battle.Damage(flyer, new[] { Creature(1, 5) }));
+            Assert.AreEqual(0, Battle.Damage(flyer, new[] { With("Reach", 1, 5) }));
+            Assert.AreEqual(0, Battle.Damage(flyer, new[] { With("Flying", 1, 5) }));
+        }
+
+        [Test]
+        public void Damage_DeathtouchAlwaysGetsOneThrough()
+        {
+            Assert.AreEqual(1, Battle.Damage(new[] { With("Deathtouch", 1, 1) }, new[] { Creature(1, 9) }));
+        }
+
+        [Test]
+        public void Fight_FirstStrikeFellsBeforeTheOtherHitsBack()
+        {
+            var round = Battle.Fight(new[] { With("First strike", 5, 0) }, new[] { Creature(9, 0) });
+
+            Assert.AreEqual(Outcome.Win, round.Outcome);
+            Assert.AreEqual(Battle.Life, round.PlayerLife);
+        }
+
+        [Test]
+        public void Blows_LifelinkHeals_AndAnEndlessFightStopsAtTheCap()
+        {
+            var healer = new[] { With("Lifelink", 1, 0) };
+            var blows = Battle.Blows(healer, new[] { With("Lifelink", 1, 0) });
+
+            Assert.AreEqual(Battle.MaxBlows, blows.Count);
+            Assert.AreEqual((5, 5), blows[blows.Count - 1]);
+        }
+
         [Test]
         public void Judge_CountsRoundWins_ThenRemainingLife()
         {

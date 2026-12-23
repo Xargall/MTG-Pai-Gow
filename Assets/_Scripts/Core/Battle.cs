@@ -17,7 +17,7 @@ namespace MtgPaiGow.Core
     // The rules of the Pai Gow battle (story 002). Pure functions: the screen keeps the state and asks here.
     public static class Battle
     {
-        public const int Decks = 4, CardsPerDeck = 3, Life = 5;
+        public const int Decks = 4, CardsPerDeck = 3, Life = 5, MaxBlows = 10;
 
         /// <summary>Attack and defense of a mini-deck.</summary>
         // shortcut: every spell is a flat +1 attack; read common effects from the card text once the battle is playable.
@@ -27,7 +27,7 @@ namespace MtgPaiGow.Core
             foreach (var card in deck)
             {
                 // anything with printed values fights (creatures, vehicles); a creature with "*" has none and counts as 0/0
-                if (card.Power != null || card.TypeLine.Contains("Creature"))
+                if (Fights(card))
                 {
                     attack += card.Power ?? 0;
                     defense += card.Toughness ?? 0;
@@ -37,33 +37,57 @@ namespace MtgPaiGow.Core
             return (attack, defense);
         }
 
-        /// <summary>Both sides strike at once, again and again, until one of them is out of life.
-        /// Returns the life of both after every blow; empty when nobody gets through.</summary>
-        public static List<(int playerLife, int kaiLife)> Blows(IEnumerable<Card> player, IEnumerable<Card> kai)
+        /// <summary>The abilities that count in a fight. Only cards that fight bring theirs.</summary>
+        public static readonly IReadOnlyList<string> Abilities = new[] { "Flying", "Reach", "First strike", "Lifelink", "Deathtouch" };
+
+        public static bool Fights(Card card) => card.Power != null || card.TypeLine.Contains("Creature");
+
+        public static bool Has(IEnumerable<Card> deck, string ability) =>
+            deck.Any(c => Fights(c) && (c.Has(ability) || ability == "First strike" && c.Has("Double strike")));
+
+        /// <summary>What one strike of the attacking deck does. Flyers go past the defense unless the other side has
+        /// Flying or Reach; deathtouch always gets at least 1 through.</summary>
+        public static int Damage(IReadOnlyCollection<Card> attacker, IReadOnlyCollection<Card> defender)
         {
-            var mine = Strength(player);
-            var his = Strength(kai);
-            int toKai = Math.Max(0, mine.attack - his.defense);
-            int toPlayer = Math.Max(0, his.attack - mine.defense);
+            int attack = Strength(attacker).attack;
+            bool blocked = Has(defender, "Flying") || Has(defender, "Reach");
+            int flying = blocked ? 0 : attacker.Where(c => Fights(c) && c.Has("Flying")).Sum(c => c.Power ?? 0);
+            int damage = Math.Max(0, attack - flying - Strength(defender).defense) + flying;
+            return damage == 0 && Has(attacker, "Deathtouch") ? 1 : damage;
+        }
+
+        /// <summary>Both sides strike, again and again, until one is out of life or MaxBlows is reached (lifelink can
+        /// keep two decks alive for ever). A side with first strike hits first, and a felled side does not hit back.
+        /// Returns the life of both after every blow; empty when nobody gets through.</summary>
+        public static List<(int playerLife, int kaiLife)> Blows(IReadOnlyCollection<Card> player, IReadOnlyCollection<Card> kai)
+        {
+            int toKai = Damage(player, kai), toPlayer = Damage(kai, player);
+            bool playerFirst = Has(player, "First strike") && !Has(kai, "First strike");
+            bool kaiFirst = Has(kai, "First strike") && !Has(player, "First strike");
 
             var blows = new List<(int playerLife, int kaiLife)>();
             int playerLife = Life, kaiLife = Life;
-            while ((toKai > 0 || toPlayer > 0) && playerLife > 0 && kaiLife > 0)
+            while ((toKai > 0 || toPlayer > 0) && playerLife > 0 && kaiLife > 0 && blows.Count < MaxBlows)
             {
-                playerLife = Math.Max(0, playerLife - toPlayer);
-                kaiLife = Math.Max(0, kaiLife - toKai);
+                bool kaiHits = !(playerFirst && kaiLife <= toKai);
+                bool playerHits = !(kaiFirst && playerLife <= toPlayer);
+                playerLife = Math.Max(0, playerLife - (kaiHits ? toPlayer : 0));
+                kaiLife = Math.Max(0, kaiLife - (playerHits ? toKai : 0));
+
+                // lifelink: 1 life back for a blow that hurt, never above the start and never for the fallen
+                if (playerHits && toKai > 0 && playerLife > 0 && Has(player, "Lifelink")) playerLife = Math.Min(Life, playerLife + 1);
+                if (kaiHits && toPlayer > 0 && kaiLife > 0 && Has(kai, "Lifelink")) kaiLife = Math.Min(Life, kaiLife + 1);
                 blows.Add((playerLife, kaiLife));
             }
             return blows;
         }
 
-        /// <summary>One round: whoever is still standing after the last blow wins it.</summary>
-        public static Round Fight(IEnumerable<Card> player, IEnumerable<Card> kai)
+        /// <summary>One round: whoever has more life left after the last blow wins it.</summary>
+        public static Round Fight(IReadOnlyCollection<Card> player, IReadOnlyCollection<Card> kai)
         {
             var blows = Blows(player, kai);
             var (playerLife, kaiLife) = blows.Count > 0 ? blows[blows.Count - 1] : (Life, Life);
-            var outcome = kaiLife == 0 && playerLife > 0 ? Outcome.Win
-                        : playerLife == 0 && kaiLife > 0 ? Outcome.Loss : Outcome.Draw;
+            var outcome = playerLife > kaiLife ? Outcome.Win : playerLife < kaiLife ? Outcome.Loss : Outcome.Draw;
             return new Round(outcome, playerLife, kaiLife);
         }
 
