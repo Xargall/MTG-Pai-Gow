@@ -1862,7 +1862,6 @@ MonoBehaviour:
   tear: {fileID: 841660065}
   collectionView: {fileID: 1736406599}
   reveal: {fileID: 412935975}
-  setCode: fra
 --- !u!4 &1418501548
 Transform:
   m_ObjectHideFlags: 0
@@ -2478,6 +2477,14 @@ MonoBehaviour:
   away: {fileID: 8300000, guid: 51d3138a3aa3df9898205066ca6291ea, type: 3}
   rare: {fileID: 8300000, guid: 594ed55aafe0b35cba277fea7f3e43e4, type: 3}
   mythic: {fileID: 8300000, guid: 2f001995f4787dd9ba6642cc95436797, type: 3}
+  hit: {fileID: 8300000, guid: 6ade9395e119f2a409ff8591b1045ac6, type: 3}
+  hitHeavy: {fileID: 8300000, guid: 13eac2d2dea12d38883083394949c211, type: 3}
+  stoneBreak: {fileID: 8300000, guid: d75db9d79988b8ee49b98d121dc3728f, type: 3}
+  win: {fileID: 8300000, guid: 59e24bb5a3aa9c9ecac8c2c0cc8fc2dc, type: 3}
+  loss: {fileID: 8300000, guid: 4f4c76af7cd16fcc6bfdc821460ef645, type: 3}
+  draw: {fileID: 8300000, guid: c54e6c2f8912c5f4ca3956c38635d08e, type: 3}
+  battleMusic: {fileID: 8300000, guid: 97ecbe09681ef8cee82ea889b7d5dc3b, type: 3}
+  musicVolume: 0.35
 --- !u!82 &2057250612
 AudioSource:
   m_ObjectHideFlags: 0

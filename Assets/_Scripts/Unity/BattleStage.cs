@@ -139,6 +139,10 @@ namespace MtgPaiGow.Client
             }
         }
 
+        // The board is only active while a battle runs, so the music follows it.
+        private void OnEnable() => SfxPlayer.BattleMusic(true);
+        private void OnDisable() => SfxPlayer.BattleMusic(false);
+
         public void OnPointerClick(PointerEventData e)
         {
             if (_playing != null) _skip = true;
@@ -297,10 +301,13 @@ namespace MtgPaiGow.Client
 
             // the banner of the round, and after the last one the end of the battle
             _banner.text = show.Banner();
-            Sound(show.Round == Outcome.Loss ? (Action)SfxPlayer.Away : SfxPlayer.Rare);
+            // one single sound, so it also plays after a skip
+            if (show.Match.HasValue) SfxPlayer.Jingle(show.Match.Value);
+            else if (show.Round == Outcome.Loss) SfxPlayer.Away();
+            else SfxPlayer.Rare();
             var banner = _banner.transform;
             yield return Tween(0.25f, k => banner.localScale = Vector3.one * Mathf.Lerp(2.2f, 1f, k * k));
-            if (show.Match == Outcome.Win) { _fx.Rain(90); Sound(SfxPlayer.Mythic); }
+            if (show.Match == Outcome.Win) _fx.Rain(90);
             else if (show.Round == Outcome.Win) _fx.Burst(Point(_banner.rectTransform), BattleFx.For("WU"), 18);
             yield return Wait(0.35f);
 
@@ -357,7 +364,8 @@ namespace MtgPaiGow.Client
             _fx.Float(at, "-" + damage, row == _kaiRow ? Color.white : new Color(1f, 0.5f, 0.45f), 90 + Mathf.Min(damage, 8) * 8);
             _fx.Shake(0.45f + damage * 0.06f + (final ? 0.3f : 0f));
             if (!GameSettings.ReduceFlashing) StartCoroutine(Flash(row));
-            Sound(SfxPlayer.Away);
+            bool heavy = final || damage >= 3;
+            Sound(() => SfxPlayer.Hit(heavy));
         }
 
         // The struck cards light up white for a moment.
@@ -391,6 +399,7 @@ namespace MtgPaiGow.Client
         {
             Stones(_mineStones, mine, mineBefore, MineColor);
             Stones(_kaiStones, kai, kaiBefore, KaiColor);
+            if (mine < mineBefore || kai < kaiBefore) Sound(SfxPlayer.StoneBreak);
         }
 
         private void Stones(Image[] stones, int life, int before, Color color)
