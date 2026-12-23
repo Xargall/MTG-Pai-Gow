@@ -34,6 +34,15 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Blows_ListsTheLifeAfterEveryExchange()
+        {
+            var blows = Battle.Blows(new[] { Creature(4, 2) }, new[] { Creature(3, 2) });
+
+            CollectionAssert.AreEqual(new[] { (4, 3), (3, 1), (2, 0) }, blows);
+            Assert.IsEmpty(Battle.Blows(new[] { Creature(1, 5) }, new[] { Creature(1, 5) }));
+        }
+
+        [Test]
         public void Fight_IsADraw_WhenNobodyGetsThroughOrBothFallTogether()
         {
             var wall = Battle.Fight(new[] { Creature(1, 5) }, new[] { Creature(1, 5) });

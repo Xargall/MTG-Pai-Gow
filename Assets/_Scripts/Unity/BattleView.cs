@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -45,6 +46,12 @@ namespace MtgPaiGow.Client
         private Func<string> _say, _kaiSay; // kept so that a language switch can write the texts again
         private Action<IReadOnlyList<Card>> _award;
         private bool _fighting;
+        private bool _busy; // a round is being played out; the rules already have its result
+        private TMP_Text _myLife, _kaiLife;
+        private readonly GameObject[] _covers = new GameObject[Battle.CardsPerDeck]; // Kai's cards lie face down under these
+        private readonly Transform[,] _kaiCells = new Transform[Battle.Decks, Battle.CardsPerDeck];
+
+        private const float FlipHalf = 0.12f, Beat = 0.6f; // seconds
 
         /// <summary>Creates the hidden view on the safe area, between the title and the bottom bar.</summary>
         /// <param name="openPacks">Given a set code, spends a pack and returns the player's and Kai's; null when there is none left.</param>
@@ -71,8 +78,18 @@ namespace MtgPaiGow.Client
             return view;
         }
 
-        private void OnEnable() => Loc.LanguageChanged += Refresh;
-        private void OnDisable() => Loc.LanguageChanged -= Refresh;
+        // Leaving the tab stops a running round (Unity ends its coroutine); coming back shows the result.
+        private void OnEnable()
+        {
+            Loc.LanguageChanged += Refresh;
+            Refresh();
+        }
+
+        private void OnDisable()
+        {
+            Loc.LanguageChanged -= Refresh;
+            _busy = false;
+        }
 
         private void BuildChoice(IReadOnlyList<(string code, string name, Card cover)> sets)
         {
@@ -167,10 +184,22 @@ namespace MtgPaiGow.Client
                 image.color = UiStyle.Track;
                 image.raycastTarget = false;
                 _kaiSlots[s] = slot;
+
+                var cover = Child("Cover", slot, Vector2.zero, Vector2.one);
+                var coverImage = cover.gameObject.AddComponent<Image>();
+                coverImage.color = new Color(0.12f, 0.10f, 0.24f);
+                coverImage.raycastTarget = false;
+                Text(cover, "Mark", 90, new Vector2(0.5f, 0.5f), slot.sizeDelta).text = "?";
+                _covers[s] = cover.gameObject;
             }
 
-            _message = Text(_fightRoot, "Message", UiStyle.Body, new Vector2(0.5f, 1), new Vector2(980, 330));
-            _message.rectTransform.anchoredPosition = new Vector2(0, -640);
+            _myLife = Text(_fightRoot, "MyLife", UiStyle.H1, new Vector2(0.5f, 1), new Vector2(460, 80));
+            _myLife.rectTransform.anchoredPosition = new Vector2(-240, -520);
+            _kaiLife = Text(_fightRoot, "KaiLife", UiStyle.H1, new Vector2(0.5f, 1), new Vector2(460, 80));
+            _kaiLife.rectTransform.anchoredPosition = new Vector2(240, -520);
+
+            _message = Text(_fightRoot, "Message", UiStyle.Body, new Vector2(0.5f, 1), new Vector2(980, 300));
+            _message.rectTransform.anchoredPosition = new Vector2(0, -720);
 
             _again = MainMenu.AddButton("Again", _fightRoot, _theme, new Vector2(560, UiStyle.MinTouch), new Vector2(0.5f, 0));
             ((RectTransform)_again.transform).anchoredPosition = new Vector2(0, 300);
@@ -209,7 +238,7 @@ namespace MtgPaiGow.Client
             _fighting = true;
             _rounds.Clear();
             Array.Clear(_fought, 0, _fought.Length);
-            ClearKai();
+            DealKai();
             _kaiSay = () => Loc.Get("battle.kaiHidden");
             _say = () => Loc.Get("battle.pick");
             _build.gameObject.SetActive(false);
@@ -219,51 +248,113 @@ namespace MtgPaiGow.Client
             Refresh();
         }
 
-        private void ClearKai()
+        // Creates all of Kai's cards at once, invisible, so that their pictures are loaded before they are turned.
+        private void DealKai()
         {
-            foreach (var slot in _kaiSlots)
-                foreach (Transform child in slot) Destroy(child.gameObject);
+            for (int d = 0; d < Battle.Decks; d++)
+                for (int c = 0; c < Battle.CardsPerDeck; c++)
+                {
+                    if (_kaiCells[d, c] != null) Destroy(_kaiCells[d, c].gameObject);
+                    var cell = CollectionCell.Create(_kaiSlots[c], _kaiDecks[d][c], 1, _theme, false);
+                    Fill((RectTransform)cell.transform);
+                    AddValue(cell.transform, _kaiDecks[d][c]);
+                    cell.transform.localScale = new Vector3(0, 1, 1);
+                    _kaiCells[d, c] = cell.transform;
+                }
         }
 
-        // One round: the chosen deck against Kai's next one.
+        // One round: the chosen deck against Kai's next one. The result is settled (and a reward saved) right away,
+        // the animation only tells it.
         private void Play(int deck)
         {
-            if (_fought[deck] || _rounds.Count == Battle.Decks) return;
+            if (_busy || _fought[deck] || _rounds.Count == Battle.Decks) return;
             _fought[deck] = true;
             var mine = _decks[deck].Select(i => _own.Cards[i]).ToList();
             var his = _kaiDecks[_rounds.Count];
             var round = Battle.Fight(mine, his);
             _rounds.Add(round);
+            _panels[deck].GetComponent<CanvasGroup>().alpha = 0.35f; // used up, visible from the start
 
-            ClearKai();
-            for (int s = 0; s < his.Count; s++)
-            {
-                var cell = CollectionCell.Create(_kaiSlots[s], his[s], 1, _theme, false);
-                Fill((RectTransform)cell.transform);
-                AddValue(cell.transform, his[s]);
-            }
             var a = Battle.Strength(mine);
             var b = Battle.Strength(his);
+            int toKai = Math.Max(0, a.attack - b.defense), toMe = Math.Max(0, b.attack - a.defense);
+            int number = _rounds.Count;
             _kaiSay = () => "Kai   " + Loc.Get("battle.stats", b.attack, b.defense);
+            Func<string> result = () => Loc.Get("battle.round" + round.Outcome, number) + "\n" + Loc.Get("battle.blows", toKai, toMe);
+            _say = result;
 
-            _panels[deck].GetComponent<CanvasGroup>().alpha = 0.35f; // used up
-            string Result() => Loc.Get("battle.round" + round.Outcome, _rounds.Count);
-            string Blows() => Loc.Get("battle.blows", Math.Max(0, a.attack - b.defense), Math.Max(0, b.attack - a.defense));
-            string Lives() => Loc.Get("battle.life", round.PlayerLife, round.KaiLife);
-            _say = () => Result() + "\n" + Blows() + "\n" + Lives();
+            if (number == Battle.Decks)
+            {
+                var outcome = Battle.Judge(_rounds);
+                var won = Battle.Reward(outcome, _own.Cards, _kai.Cards);
+                if (won.Count > 0) _award(won); // saved at once, like the cards of an opened pack
+                _say = () => result() + "\n\n<b>" + Loc.Get("battle.match" + outcome) + "</b>\n" + Loc.Get("battle.cards", won.Count);
+            }
+            StartCoroutine(PlayRound(number - 1, Battle.Blows(mine, his), toKai, toMe));
+        }
 
-            if (_rounds.Count == Battle.Decks) Finish(Result, Blows, Lives);
+        // Turns Kai's cards one by one, then lets the blows fall.
+        private IEnumerator PlayRound(int index, List<(int playerLife, int kaiLife)> blows, int toKai, int toMe)
+        {
+            _busy = true;
+            foreach (var cover in _covers) cover.SetActive(true);
+            foreach (Transform cell in _kaiCells) cell.localScale = new Vector3(0, 1, 1);
+            _kaiText.text = "Kai";
+            _message.text = "";
+            ShowLife(Battle.Life, Battle.Life);
+
+            for (int c = 0; c < Battle.CardsPerDeck; c++)
+            {
+                SfxPlayer.Flip();
+                yield return Turn(_covers[c].transform, 1, 0);
+                _covers[c].SetActive(false);
+                _covers[c].transform.localScale = Vector3.one;
+                yield return Turn(_kaiCells[index, c], 0, 1);
+            }
+            _kaiText.text = _kaiSay();
+            _message.text = Loc.Get("battle.blows", toKai, toMe);
+            yield return new WaitForSeconds(Beat);
+
+            int mine = Battle.Life, his = Battle.Life;
+            foreach (var (playerLife, kaiLife) in blows)
+            {
+                SfxPlayer.Away();
+                var hitMe = playerLife < mine ? _myLife.transform : null;
+                var hitHim = kaiLife < his ? _kaiLife.transform : null;
+                ShowLife(mine = playerLife, his = kaiLife);
+                for (float t = 0; t < Beat; t += Time.deltaTime)
+                {
+                    var punch = Vector3.one * (1f + 0.35f * Mathf.Max(0, 1f - t / (Beat * 0.5f)));
+                    if (hitMe != null) hitMe.localScale = punch;
+                    if (hitHim != null) hitHim.localScale = punch;
+                    yield return null;
+                }
+            }
+            if (blows.Count == 0)
+            {
+                _message.text = Loc.Get("battle.noDamage");
+                yield return new WaitForSeconds(Beat * 2);
+            }
+            _busy = false;
             Refresh();
         }
 
-        private void Finish(Func<string> result, Func<string> blows, Func<string> lives)
+        // Squeezes or widens something horizontally, which reads as half a card flip.
+        private static IEnumerator Turn(Transform what, float from, float to)
         {
-            var outcome = Battle.Judge(_rounds);
-            var won = Battle.Reward(outcome, _own.Cards, _kai.Cards);
-            if (won.Count > 0) _award(won); // saved at once, like the cards of an opened pack
-            _say = () => result() + "\n" + blows() + "\n" + lives() + "\n\n<b>" + Loc.Get("battle.match" + outcome) + "</b>\n" + Loc.Get("battle.cards", won.Count);
-            foreach (var panel in _panels) panel.gameObject.SetActive(false); // make room for the result
-            _again.gameObject.SetActive(true);
+            for (float t = 0; t < FlipHalf; t += Time.deltaTime)
+            {
+                what.localScale = new Vector3(Mathf.Lerp(from, to, t / FlipHalf), 1, 1);
+                yield return null;
+            }
+            what.localScale = new Vector3(to, 1, 1);
+        }
+
+        private void ShowLife(int mine, int his)
+        {
+            _myLife.text = Loc.Get("battle.lifeYou", mine);
+            _kaiLife.text = Loc.Get("battle.lifeKai", his);
+            _myLife.transform.localScale = _kaiLife.transform.localScale = Vector3.one;
         }
 
         private void Begin(string setCode)
@@ -351,10 +442,30 @@ namespace MtgPaiGow.Client
             }
             _fight.interactable = _decks.All(d => d.Count == Battle.CardsPerDeck);
             _fight.GetComponent<SmoothPanel>().color = _fight.interactable ? Color.white : new Color(1f, 1f, 1f, 0.4f);
-            if (!_fighting) return;
+            if (_fighting && !_busy) RefreshRounds();
+        }
+
+        // The state between two rounds (and after the last one).
+        private void RefreshRounds()
+        {
+            int last = _rounds.Count - 1;
             _score.text = Loc.Get("battle.score", _rounds.Count(r => r.Outcome == Outcome.Win), _rounds.Count(r => r.Outcome == Outcome.Loss));
             _kaiText.text = _kaiSay();
             _message.text = _say();
+            ShowLife(last < 0 ? Battle.Life : _rounds[last].PlayerLife, last < 0 ? Battle.Life : _rounds[last].KaiLife);
+            for (int c = 0; c < Battle.CardsPerDeck; c++)
+            {
+                _covers[c].SetActive(last < 0);
+                _covers[c].transform.localScale = Vector3.one;
+                for (int d = 0; d < Battle.Decks; d++) _kaiCells[d, c].localScale = new Vector3(d == last ? 1 : 0, 1, 1);
+            }
+            bool over = _rounds.Count == Battle.Decks;
+            for (int d = 0; d < Battle.Decks; d++)
+            {
+                _panels[d].gameObject.SetActive(!over); // make room for the result
+                _panels[d].GetComponent<CanvasGroup>().alpha = _fought[d] ? 0.35f : 1f; // used up
+            }
+            _again.gameObject.SetActive(over);
         }
 
         private static void Place(CollectionCell cell, RectTransform parent)

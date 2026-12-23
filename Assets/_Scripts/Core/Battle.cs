@@ -37,24 +37,33 @@ namespace MtgPaiGow.Core
             return (attack, defense);
         }
 
-        /// <summary>Both sides strike at once, again and again, until one of them is out of life.</summary>
-        public static Round Fight(IEnumerable<Card> player, IEnumerable<Card> kai)
+        /// <summary>Both sides strike at once, again and again, until one of them is out of life.
+        /// Returns the life of both after every blow; empty when nobody gets through.</summary>
+        public static List<(int playerLife, int kaiLife)> Blows(IEnumerable<Card> player, IEnumerable<Card> kai)
         {
             var mine = Strength(player);
             var his = Strength(kai);
             int toKai = Math.Max(0, mine.attack - his.defense);
             int toPlayer = Math.Max(0, his.attack - mine.defense);
-            if (toKai == 0 && toPlayer == 0) return new Round(Outcome.Draw, Life, Life);
 
+            var blows = new List<(int playerLife, int kaiLife)>();
             int playerLife = Life, kaiLife = Life;
-            while (playerLife > 0 && kaiLife > 0)
+            while ((toKai > 0 || toPlayer > 0) && playerLife > 0 && kaiLife > 0)
             {
-                playerLife -= toPlayer;
-                kaiLife -= toKai;
+                playerLife = Math.Max(0, playerLife - toPlayer);
+                kaiLife = Math.Max(0, kaiLife - toKai);
+                blows.Add((playerLife, kaiLife));
             }
-            playerLife = Math.Max(0, playerLife);
-            kaiLife = Math.Max(0, kaiLife);
-            var outcome = playerLife > 0 ? Outcome.Win : kaiLife > 0 ? Outcome.Loss : Outcome.Draw;
+            return blows;
+        }
+
+        /// <summary>One round: whoever is still standing after the last blow wins it.</summary>
+        public static Round Fight(IEnumerable<Card> player, IEnumerable<Card> kai)
+        {
+            var blows = Blows(player, kai);
+            var (playerLife, kaiLife) = blows.Count > 0 ? blows[blows.Count - 1] : (Life, Life);
+            var outcome = kaiLife == 0 && playerLife > 0 ? Outcome.Win
+                        : playerLife == 0 && kaiLife > 0 ? Outcome.Loss : Outcome.Draw;
             return new Round(outcome, playerLife, kaiLife);
         }
 
