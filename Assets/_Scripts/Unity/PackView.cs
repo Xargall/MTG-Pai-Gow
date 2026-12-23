@@ -79,6 +79,9 @@ namespace MtgPaiGow.Client
         {
             if (!_built) Build();
 
+            int fold = FoldFor(featured.Name);
+            _cut.sprite = Silhouette(false, fold);
+            _volume.sprite = Silhouette(true, fold);
             _tagText.text = setCode.ToUpperInvariant();
             _titleText.text = setName.ToUpperInvariant();
             _subtitleText.text = featured.Name.Split(new[] { " // " }, StringSplitOptions.None)[0]; // front side only
@@ -192,6 +195,13 @@ namespace MtgPaiGow.Client
             _built = true;
             TMP_FontAsset font = null; // TMP default font
 
+            // The pack is not a rectangle (see Silhouette). A stencil mask cuts everything to its shape; the Volume overlay
+            // (below) adds the shading that makes it look round.
+            _cut = gameObject.AddComponent<Image>();
+            _cut.sprite = Silhouette(false, -1);
+            _cut.raycastTarget = false;
+            gameObject.AddComponent<Mask>().showMaskGraphic = false;
+
             // Foil wrapper: fills the whole pack.
             _foil = Child("Foil", transform, 0, 0, 1, 1).gameObject.AddComponent<PackFoilGraphic>();
             _foil.raycastTarget = false;
@@ -200,35 +210,35 @@ namespace MtgPaiGow.Client
             AddCrimpPattern(0.943f, 0.99f, 11);
             AddCrimpPattern(0.01f, 0.057f, 29);
             // a thin dark line where each crimp meets the pack, like the pressed edge of the foil
-            Tint(Child("CrimpEdgeTop", transform, 0.012f, 0.925f, 0.988f, 0.929f), new Color(0f, 0f, 0.05f, 0.75f));
-            Tint(Child("CrimpEdgeBottom", transform, 0.012f, 0.071f, 0.988f, 0.075f), new Color(0f, 0f, 0.05f, 0.75f));
+            Tint(Child("CrimpEdgeTop", transform, 0f, 0.925f, 1f, 0.929f), new Color(0f, 0f, 0.05f, 0.75f));
+            Tint(Child("CrimpEdgeBottom", transform, 0f, 0.071f, 1f, 0.075f), new Color(0f, 0f, 0.05f, 0.75f));
 
             // Key art fills the whole body of the pack, edge to edge between the two crimps (no frame, no box).
-            var artRect = _artRect = Child("Art", transform, 0.012f, 0.07f, 0.988f, 0.845f);
+            var artRect = _artRect = Child("Art", transform, 0f, 0.07f, 1f, 0.845f);
             _art = artRect.gameObject.AddComponent<RawImage>();
             _art.color = new Color(0.05f, 0.05f, 0.12f); // placeholder until the art has loaded
             _art.raycastTarget = false;
 
             // The lower part of the art fades to dark so the title stays readable on any picture.
-            var fade = Child("Fade", transform, 0.012f, 0.07f, 0.988f, 0.5f).gameObject.AddComponent<GradientGraphic>();
+            var fade = Child("Fade", transform, 0f, 0.07f, 1f, 0.5f).gameObject.AddComponent<GradientGraphic>();
             _frontOnly.Add(fade.gameObject);
             fade.SetColors(new Color(0f, 0f, 0f, 0f), new Color(0.02f, 0.01f, 0.08f, 0.85f));
             fade.raycastTarget = false;
 
             // Slim header band under the top crimp (the tear line, 0.925, runs just above it): brand on the left, set tag on the right (like "A1" on Pokémon TCG Pocket packs).
-            var header = Child("Header", transform, 0.012f, 0.845f, 0.988f, 0.925f);
+            var header = Child("Header", transform, 0f, 0.845f, 1f, 0.925f);
             _frontOnly.Add(header.gameObject);
             Tint(header, new Color(0f, 0f, 0f, 0.45f));
-            _brandText = AddText(Child("Brand", header, 0.05f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAlignmentOptions.Left);
-            var tag = Child("Tag", header, 0.72f, 0.18f, 0.96f, 0.82f);
+            _brandText = AddText(Child("Brand", header, 0.09f, 0.1f, 0.66f, 0.9f), font, "PACK BATTLER", 40, Color.white, TextAlignmentOptions.Left);
+            var tag = Child("Tag", header, 0.70f, 0.18f, 0.93f, 0.82f);
             Tint(tag, new Color(0f, 0f, 0f, 0.85f));
             _tagText = AddText(tag, font, "", 34, Color.white, TextAlignmentOptions.Center);
-            var seam = Child("Seam", transform, 0.012f, 0.841f, 0.988f, 0.847f);
+            var seam = Child("Seam", transform, 0f, 0.841f, 1f, 0.847f);
             Tint(seam, new Color(1f, 1f, 1f, 0.6f));
             _frontOnly.Add(seam.gameObject);
 
             // Set name as the big title near the bottom, the featured card as a quiet line under it.
-            var titleRect = Child("Title", transform, 0.06f, 0.13f, 0.94f, 0.33f);
+            var titleRect = Child("Title", transform, 0.1f, 0.13f, 0.9f, 0.33f);
             _frontOnly.Add(titleRect.gameObject);
             _titleText = AddText(titleRect, font, "", 96, TitleColor, TextAlignmentOptions.Center);
             var outline = _titleText.gameObject.AddComponent<Outline>();
@@ -239,6 +249,10 @@ namespace MtgPaiGow.Client
             _subtitleText = AddText(subtitleRect, font, "", 32, new Color(1f, 0.95f, 0.78f, 0.85f), TextAlignmentOptions.Center);
 
             BuildBackStrip();
+
+            _volume = Child("Volume", transform, 0, 0, 1, 1).gameObject.AddComponent<Image>();
+            _volume.sprite = Silhouette(true, -1);
+            _volume.raycastTarget = false;
 
             // Drawn last, so it darkens everything on the pack.
             var dim = Child("Dim", transform, 0, 0, 1, 1);
@@ -273,6 +287,97 @@ namespace MtgPaiGow.Client
             }
             _backStrip.SetActive(false);
         }
+
+        private static readonly Sprite[,] _silhouettes = new Sprite[2, 5]; // [mask or shading, no fold + 4 corners]
+        private Image _cut, _volume;
+
+        // Shaped like a real booster: each sealed end (crimp) is widest at its zigzag edge and runs in at a slant to the body,
+        // which is filled with cards and therefore narrower. The body lies between BodyBottom and BodyTop.
+        private const float BodyBottom = 0.073f, BodyTop = 0.927f;
+        private const float Waist = 0.038f;      // how far each side is pulled in, as a fraction of the width
+        private const float Taper = 0.09f;       // height of the slant, measured from the outer end; ends just inside the body
+        private const float CornerRadius = 6f;   // pixels of the generated sprite
+
+        // 0 at the outer ends (full width), rising in a straight line to 1 (body width).
+        private static float BodyAmount(float v) => Mathf.Clamp01(Mathf.Min(v, 1f - v) / Taper);
+
+        private const float FoldSize = 16f;      // legs of a dog-ear, in pixels of the generated sprite
+
+        // 4 in 10 packs have a dog-ear (0 bottom left, 1 bottom right, 2 top left, 3 top right), -1 = none.
+        // Derived from the cover card, so every copy of a pack (carousel, reflection, tearing) bends the same corner.
+        private static int FoldFor(string cover)
+        {
+            int roll = (cover.GetHashCode() & 0x7fffffff) % 10;
+            return roll < 4 ? roll : -1;
+        }
+
+        // The shape of the pack as a sprite. shading = false: solid white inside (for the mask). true: the light, shadow and
+        // creases that make the body look filled with air.
+        private static Sprite Silhouette(bool shading, int fold)
+        {
+            var cached = _silhouettes[shading ? 1 : 0, fold + 1];
+            if (cached != null) return cached;
+            const int w = 280, h = 500;
+            var pixels = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float v = (y + 0.5f) / h;
+                float body = BodyAmount(v);
+                float px = Mathf.Min(x + 0.5f, w - x - 0.5f);   // distance to the left or right border of the sprite
+                float py = Mathf.Min(y + 0.5f, h - y - 0.5f);   // distance to the top or bottom border
+                float dx = px - Waist * w * body;               // distance to the side edge of the pack
+                bool roundedOff = px < CornerRadius && py < CornerRadius &&
+                                  new Vector2(CornerRadius - px, CornerRadius - py).magnitude > CornerRadius;
+                float coverage = roundedOff ? 0f : Mathf.Clamp01(dx + 0.5f); // soft edge over one pixel
+                bool foldCorner = fold >= 0 && (x >= w / 2) == (fold % 2 == 1) && (y >= h / 2) == (fold >= 2);
+                if (foldCorner) coverage *= Mathf.Clamp01(px + py - FoldSize + 0.5f); // the tip is gone: it has been bent over
+                if (!shading || coverage <= 0f) { pixels[y * w + x] = new Color32(255, 255, 255, (byte)(coverage * 255f)); continue; }
+
+                bool left = x < w / 2;
+                if (foldCorner && px < FoldSize && py < FoldSize) // the bent tip lies on the pack, the silver inside half see-through
+                {
+                    float fromFold = (px + py - FoldSize) / FoldSize;
+                    byte silver = (byte)Mathf.Lerp(215f, 150f, fromFold);
+                    pixels[y * w + x] = new Color32(silver, silver, (byte)Mathf.Min(255, silver + 8), (byte)(coverage * 170f));
+                    continue;
+                }
+                // Alphas are high because the project renders in linear space, where half-transparent black looks faint.
+                // the body falls away towards its sides; the sealed ends stay flat
+                float dark = 0.75f * body * (1f - Mathf.SmoothStep(0f, 1f, dx / (0.13f * w)));
+                dark = Mathf.Max(dark, 0.8f * (1f - Mathf.Clamp01(dx / 2.5f)));              // thin dark edge all the way
+                float light = body * Line(dx - 9f, 4f) * (left ? 0.45f : 0.2f);              // gloss streak, light from the left
+
+                // creases in the four corners of the body, where the foil is pulled towards the seal
+                float fromSeal = Mathf.Min(v - BodyBottom, BodyTop - v) * h;                 // pixels into the body
+                if (fromSeal > 0f)
+                {
+                    float fade = 1f - Mathf.Clamp01(px / (0.18f * w));
+                    float crease = fromSeal - (6f + px * px * 0.012f);        // curved, rising towards the middle
+                    light = Mathf.Max(light, 0.16f * fade * Line(crease, 5f));
+                    dark = Mathf.Max(dark, 0.45f * fade * Line(crease + 7f, 7f));
+                }
+
+                if (foldCorner) // soft shadow of the bent tip
+                {
+                    float away = new Vector2(Mathf.Max(0f, px - FoldSize), Mathf.Max(0f, py - FoldSize)).magnitude;
+                    dark = Mathf.Max(dark, 0.4f * (1f - Mathf.Clamp01(away / 4f)));
+                }
+
+                float alpha = light + dark * (1f - light);       // light lies over dark
+                byte white = (byte)(alpha <= 0f ? 0f : light / alpha * 255f);
+                pixels[y * w + x] = new Color32(white, white, white, (byte)(alpha * coverage * 255f));
+            }
+            var texture = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            var sprite = Sprite.Create(texture, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+            _silhouettes[shading ? 1 : 0, fold + 1] = sprite;
+            return sprite;
+        }
+
+        // A soft line: 1 where distance is 0, fading to 0 at +-width.
+        private static float Line(float distance, float width) => Mathf.Clamp01(1f - Mathf.Abs(distance) / width);
 
         private static Sprite _symbolSprite;
 
