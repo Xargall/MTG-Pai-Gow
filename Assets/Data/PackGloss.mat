@@ -30,8 +30,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _ColorMask: 15
-    - _Intensity: 0.3
-    - _Shine: 45
+    - _Intensity: 0.1
+    - _Shine: 90
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
