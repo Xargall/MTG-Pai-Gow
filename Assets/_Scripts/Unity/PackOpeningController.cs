@@ -202,14 +202,29 @@ namespace MtgPaiGow.Client
         // "Other sets" under the carousel, like Pocket's "Andere Boosterpacks": back to the overview of all sets.
         private void CreateOtherSetsButton(UiTheme theme)
         {
-            var button = MainMenu.AddButton("OtherSets", (RectTransform)_safeArea.transform, theme, new Vector2(520, UiStyle.MinTouch), new Vector2(0.5f, 0f));
-            ((RectTransform)button.transform).anchoredPosition = new Vector2(0, MainMenu.BarHeight + 24f + UiStyle.MinTouch / 2f);
+            var button = MainMenu.AddButton("OtherSets", (RectTransform)_safeArea.transform, theme, new Vector2(490, UiStyle.MinTouch), new Vector2(0.5f, 0f));
+            ((RectTransform)button.transform).anchoredPosition = new Vector2(255, MainMenu.BarHeight + 24f + UiStyle.MinTouch / 2f);
             button.GetComponent<SmoothPanel>().Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f);
-            var label = MainMenu.AddText("Label", (RectTransform)button.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(480, 100), theme.titleFont);
+            var label = MainMenu.AddText("Label", (RectTransform)button.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(450, 100), theme.titleFont);
             LocalizedText.Bind(label, () => Loc.Get("packs.otherSets"));
             button.onClick.AddListener(ShowSetSelect);
-            _screens.Register(AppScreen.PackCarousel, carousel.gameObject, button.gameObject);
+
+            // left of it, as on Pocket: the drop rates
+            var rates = RatesOverlay.Create(statusText.canvas.transform, theme);
+            var ratesButton = MainMenu.AddButton("Rates", (RectTransform)_safeArea.transform, theme, new Vector2(490, UiStyle.MinTouch), new Vector2(0.5f, 0f));
+            ((RectTransform)ratesButton.transform).anchoredPosition = new Vector2(-255, MainMenu.BarHeight + 24f + UiStyle.MinTouch / 2f);
+            ratesButton.GetComponent<SmoothPanel>().Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f);
+            var ratesLabel = MainMenu.AddText("Label", (RectTransform)ratesButton.transform, UiStyle.Body, UiStyle.Text, new Vector2(0.5f, 0.5f), new Vector2(450, 100), theme.titleFont);
+            ratesLabel.textWrappingMode = TMPro.TextWrappingModes.NoWrap; // one long word in German: shrink it instead of breaking it
+            ratesLabel.enableAutoSizing = true;
+            ratesLabel.fontSizeMax = UiStyle.Body;
+            ratesLabel.fontSizeMin = 24;
+            LocalizedText.Bind(ratesLabel, () => Loc.Get("rates.button"));
+            ratesButton.onClick.AddListener(rates.Open);
+
+            _screens.Register(AppScreen.PackCarousel, carousel.gameObject, button.gameObject, ratesButton.gameObject);
             button.gameObject.SetActive(false);
+            ratesButton.gameObject.SetActive(false);
         }
 
         // A booster on Home was tapped: to that set's packs (or back to Home with the countdown when there is no pack to open).

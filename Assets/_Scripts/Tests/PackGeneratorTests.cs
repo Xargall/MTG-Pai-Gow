@@ -44,6 +44,18 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void MythicChance_MatchesOpenedPacks()
+        {
+            var generator = new PackGenerator("fra", FakeSet(), new Random(7));
+            const int packs = 20000;
+            int withMythic = 0;
+            for (int i = 0; i < packs; i++)
+                if (generator.Open().Cards.Any(c => c.Rarity == Rarity.Mythic)) withMythic++;
+
+            Assert.AreEqual(PackGenerator.MythicChance(), withMythic / (double)packs, 0.01);
+        }
+
+        [Test]
         public void Wildcards_FavorCommonsOverRaresAndMythics()
         {
             // 20 cards per rarity: a uniform wildcard would add ~0.65 commons per pack, a weighted one ~1.1.

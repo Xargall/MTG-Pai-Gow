@@ -13,6 +13,16 @@ namespace MtgPaiGow.Core
         // are an estimate. Tune them after playtesting.
         private static readonly int[] WildcardWeights = { 60, 28, 10, 2 };
 
+        // The pack layout, also shown to the player as the drop rates.
+        public const int CommonSlots = 7, UncommonSlots = 3, WildcardSlots = 2, MythicOneIn = 7;
+
+        /// <summary>Chance in percent that a wildcard has this rarity.</summary>
+        public static int WildcardPercent(Rarity rarity) => WildcardWeights[(int)rarity];
+
+        /// <summary>Chance (0..1) that a pack holds at least one mythic, from the rare slot or a wildcard.</summary>
+        public static double MythicChance() =>
+            1.0 - (1.0 - 1.0 / MythicOneIn) * Math.Pow(1.0 - WildcardPercent(Rarity.Mythic) / 100.0, WildcardSlots);
+
         private readonly string _setCode;
         private readonly List<Card> _commons;
         private readonly List<Card> _uncommons;
@@ -41,12 +51,11 @@ namespace MtgPaiGow.Core
         {
             var cards = new List<Card>();
 
-            Draw(_commons, cards, 7);
-            Draw(_uncommons, cards, 3);
-            Draw(_random.Next(7) == 0 ? _mythics : _rares, cards, 1);
+            Draw(_commons, cards, CommonSlots);
+            Draw(_uncommons, cards, UncommonSlots);
+            Draw(_random.Next(MythicOneIn) == 0 ? _mythics : _rares, cards, 1);
             Draw(_lands, cards, 1);
-            DrawWildcard(cards);
-            DrawWildcard(cards);
+            for (int i = 0; i < WildcardSlots; i++) DrawWildcard(cards);
 
             return new Pack(_setCode, cards);
         }
