@@ -19,7 +19,7 @@ namespace MtgPaiGow.Client
         private TMP_Text _homeLabel, _collectionLabel, _wonderLabel;
         private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
-        private RectTransform _boosterRow;
+        private RectTransform _boosterPanel, _boosterGrid;
         private readonly System.Collections.Generic.List<Button> _boosters = new System.Collections.Generic.List<Button>();
         private bool _packSpawned;
         private TMP_Text _closeLabel, _legalBody;
@@ -106,7 +106,7 @@ namespace MtgPaiGow.Client
         }
 
         // sets: the boosters shown on Home, one per set (cover art from the card). They are made once and then stay.
-        // shortcut: the boosters stand in one row, which fits three; with more sets the row needs to scroll sideways.
+        // Two stand side by side, further ones below; the glass panel then grows and scrolls.
         public void ShowHome(System.Collections.Generic.IReadOnlyList<(string code, string name, MtgPaiGow.Core.Card cover)> sets, UiTheme theme)
         {
             if (!_packSpawned)
@@ -116,11 +116,8 @@ namespace MtgPaiGow.Client
                 {
                     int index = i;
                     var cell = new GameObject("Booster " + sets[i].code, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(CanvasGroup));
-                    cell.transform.SetParent(_boosterRow, false);
+                    cell.transform.SetParent(_boosterGrid, false); // the grid places and sizes it
                     var cellRect = (RectTransform)cell.transform;
-                    cellRect.anchorMin = cellRect.anchorMax = new Vector2(0.5f, 0.5f);
-                    cellRect.sizeDelta = new Vector2(BoosterWidth, BoosterHeight);
-                    cellRect.anchoredPosition = new Vector2((i - (sets.Count - 1) * 0.5f) * (BoosterWidth + 30f), 0f);
                     cell.GetComponent<Image>().color = Color.clear; // the whole booster takes the tap
                     var button = cell.GetComponent<Button>();
                     button.transition = Selectable.Transition.None;
@@ -128,6 +125,10 @@ namespace MtgPaiGow.Client
                     SetSelectView.CreateBooster(cellRect, sets[i].code, sets[i].name, sets[i].cover, i, theme, BoosterWidth / 560f);
                     _boosters.Add(button);
                 }
+                // taller as soon as there is a second row, but cutting it off, so that it is visible that there is more
+                _boosterPanel.sizeDelta = new Vector2(1000, sets.Count > 2 ? 1100 : 760);
+                // the taller panel sits lower, to stay clear of the title above and the countdown below
+                _boosterPanel.anchorMin = _boosterPanel.anchorMax = new Vector2(0.5f, sets.Count > 2 ? 0.51f : 0.57f);
                 RefreshPacing(DateTime.UtcNow);
             }
             _home.SetActive(true);
@@ -143,16 +144,43 @@ namespace MtgPaiGow.Client
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = new Vector2(0, BarHeight); rect.offsetMax = Vector2.zero;
 
-            // As on Pocket's home screen: all sets stand side by side as boosters on one glass panel; tapping one opens its packs.
+            // As on Pocket's home screen: all sets stand as boosters on one glass panel; tapping one opens its packs.
             var panelGo = new GameObject("Boosters", typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel));
             panelGo.transform.SetParent(rect, false);
-            _boosterRow = (RectTransform)panelGo.transform;
-            _boosterRow.anchorMin = _boosterRow.anchorMax = new Vector2(0.5f, 0.57f);
-            _boosterRow.sizeDelta = new Vector2(1000, 760);
+            _boosterPanel = (RectTransform)panelGo.transform;
             var panel = panelGo.GetComponent<SmoothPanel>();
             panel.material = theme.smoothPanel;
             panel.StyleGlass();
             panel.raycastTarget = false;
+
+            // ScrollRect (does the dragging) > viewport (RectMask2D clips) > grid, as on the collection screen
+            var viewGo = new GameObject("Viewport", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+            viewGo.transform.SetParent(_boosterPanel, false);
+            var view = (RectTransform)viewGo.transform;
+            view.anchorMin = Vector2.zero; view.anchorMax = Vector2.one;
+            view.offsetMin = new Vector2(0, 12); view.offsetMax = new Vector2(0, -12); // inside the rounded border
+            viewGo.GetComponent<Image>().color = Color.clear; // something to hit, so drags between the boosters count too
+
+            var gridGo = new GameObject("Grid", typeof(RectTransform), typeof(GridLayoutGroup), typeof(ContentSizeFitter));
+            gridGo.transform.SetParent(view, false);
+            _boosterGrid = (RectTransform)gridGo.transform;
+            _boosterGrid.anchorMin = new Vector2(0, 1); _boosterGrid.anchorMax = Vector2.one;
+            _boosterGrid.pivot = new Vector2(0.5f, 1f); // grows downwards from the top edge
+            _boosterGrid.offsetMin = _boosterGrid.offsetMax = Vector2.zero;
+            var grid = gridGo.GetComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(BoosterWidth, BoosterHeight);
+            grid.spacing = new Vector2(30, 30);
+            grid.padding = new RectOffset(0, 0, 55, 55);
+            grid.childAlignment = TextAnchor.UpperCenter;
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 2;
+            gridGo.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var scroll = viewGo.GetComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.scrollSensitivity = 40f;
+            scroll.viewport = view;
+            scroll.content = _boosterGrid;
 
             _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.17f), new Vector2(980, 70)); // the countdown, when there is no pack to open
         }
