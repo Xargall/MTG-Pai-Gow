@@ -142,6 +142,9 @@ namespace MtgPaiGow.Client
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
+                var battle = BattleView.Create(_safeArea.transform, reveal.Theme, SetCovers(), BattlePacks);
+                _screens.Register(AppScreen.Battle, battle.gameObject);
+                _menu.BattleSelected += ShowBattle;
                 _menu.SetPressed += OnHomeSetPressed;
                 ShowHome();
                 StartCoroutine(PacingTick());
@@ -326,6 +329,22 @@ namespace MtgPaiGow.Client
             _menu.SetTab(0);
             ClearGrid();
             SetStatus("status.packs", "status.packsHint");
+        }
+
+        // The battle tab keeps its state while you look elsewhere.
+        private void ShowBattle()
+        {
+            _screens.Show(AppScreen.Battle);
+            ClearGrid();
+            _menu.SetBarVisible(true);
+            _menu.SetTab(3);
+            SetStatus("status.battle");
+        }
+
+        private Pack[] BattlePacks(string setCode)
+        {
+            var generator = _sets.Find(s => s.code == setCode).generator;
+            return new[] { generator.Open(), generator.Open() }; // the player's and Kai's
         }
 
         // Frees the cards of the last overview; whether the grid is shown is up to _screens.

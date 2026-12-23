@@ -4,7 +4,7 @@ using UnityEngine;
 namespace MtgPaiGow.Client
 {
     /// <summary>The screens of the app. (Named AppScreen because UnityEngine.Screen would be shadowed by a type called Screen.)</summary>
-    public enum AppScreen { Loading, Home, Collection, WonderPick, SetSelect, PackCarousel, PackOpening, Reveal, Overview }
+    public enum AppScreen { Loading, Home, Collection, WonderPick, SetSelect, PackCarousel, PackOpening, Reveal, Overview, Battle }
 
     /// <summary>
     /// Keeps exactly one screen active. Each screen is one or more root objects; <see cref="Show"/> switches all others off.

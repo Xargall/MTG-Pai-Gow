@@ -12,10 +12,12 @@ namespace MtgPaiGow.Client
         public const float BarHeight = 150f;
         private const float BoosterWidth = 350f, BoosterHeight = 625f; // a booster on Home: the 560 x 1000 pack at 0.625
 
-        public event Action HomeSelected, CollectionSelected, WonderSelected;
+        public event Action HomeSelected, CollectionSelected, WonderSelected, BattleSelected;
         /// <summary>A booster on Home was tapped; the argument is the index of its set.</summary>
         public event Action<int> SetPressed;
 
+        private TMP_Text _battleLabel;
+        private Image _battleMark, _battleIcon;
         private TMP_Text _homeLabel, _collectionLabel, _wonderLabel;
         private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
@@ -37,6 +39,7 @@ namespace MtgPaiGow.Client
             _homeLabel.text = Loc.Get("tab.home");
             _collectionLabel.text = Loc.Get("tab.collection");
             _wonderLabel.text = Loc.Get("tab.wonder");
+            _battleLabel.text = Loc.Get("tab.battle");
             _closeLabel.text = Loc.Get("legal.close");
             if (_legalMissing) SetLegalBody(); // the Impressum file itself is not translated
             RefreshPacing(DateTime.UtcNow);
@@ -103,6 +106,7 @@ namespace MtgPaiGow.Client
             Mark(_homeLabel, _homeMark, _homeIcon, tab == 0);
             Mark(_collectionLabel, _collectionMark, _collectionIcon, tab == 1);
             Mark(_wonderLabel, _wonderMark, _wonderIcon, tab == 2);
+            Mark(_battleLabel, _battleMark, _battleIcon, tab == 3);
         }
 
         // sets: the boosters shown on Home, one per set (cover art from the card). They are made once and then stay.
@@ -233,6 +237,8 @@ namespace MtgPaiGow.Client
             BuildTab(rect, theme, "tab.home", theme.iconHome, 0, out _homeLabel, out _homeMark, out _homeIcon, () => HomeSelected?.Invoke());
             BuildTab(rect, theme, "tab.collection", theme.iconCards, 1, out _collectionLabel, out _collectionMark, out _collectionIcon, () => CollectionSelected?.Invoke());
             BuildTab(rect, theme, "tab.wonder", theme.iconShuffle, 2, out _wonderLabel, out _wonderMark, out _wonderIcon, () => WonderSelected?.Invoke());
+            // shortcut: the star stands in for a sword icon until we have one
+            BuildTab(rect, theme, "tab.battle", theme.iconRarity[3], 3, out _battleLabel, out _battleMark, out _battleIcon, () => BattleSelected?.Invoke());
             SetTab(0);
         }
 
@@ -241,12 +247,16 @@ namespace MtgPaiGow.Client
             var go = new GameObject(key, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             go.transform.SetParent(bar, false);
             var rect = (RectTransform)go.transform;
-            rect.anchorMin = new Vector2(index / 3f, 0); rect.anchorMax = new Vector2((index + 1) / 3f, 1);
+            rect.anchorMin = new Vector2(index / 4f, 0); rect.anchorMax = new Vector2((index + 1) / 4f, 1);
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             go.GetComponent<Image>().color = Color.clear; // invisible, only there to catch taps
             go.GetComponent<Button>().onClick.AddListener(() => onClick());
 
-            label = AddText("Label", rect, 38, UiStyle.TextDim, new Vector2(0.5f, 0.28f), new Vector2(320, 60), theme.titleFont);
+            label = AddText("Label", rect, 38, UiStyle.TextDim, new Vector2(0.5f, 0.28f), new Vector2(260, 60), theme.titleFont);
+            label.textWrappingMode = TextWrappingModes.NoWrap; // four tabs: "Wunderwahl" shrinks to fit its 270 px
+            label.enableAutoSizing = true;
+            label.fontSizeMax = 38;
+            label.fontSizeMin = 24;
             label.text = Loc.Get(key);
 
             var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
