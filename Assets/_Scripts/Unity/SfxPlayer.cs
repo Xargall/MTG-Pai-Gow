@@ -43,13 +43,20 @@ namespace MtgPaiGow.Client
             if (_instance == null || _instance.battleMusic == null || _instance._music == null) return;
             _instance._music.clip = _instance.battleMusic;
             _instance._music.volume = _instance.musicVolume;
+            _instance._music.mute = !GameSettings.Music; // muted, not stopped: switching it on again is heard at once
             if (on) _instance._music.Play(); else _instance._music.Stop();
+        }
+
+        /// <summary>Call after the music setting changed.</summary>
+        public static void ApplySettings()
+        {
+            if (_instance != null && _instance._music != null) _instance._music.mute = !GameSettings.Music;
         }
 
         // PlayOneShot lets sounds overlap instead of cutting each other off.
         private static void Play(AudioClip clip)
         {
-            if (_instance != null && clip != null) _instance._source.PlayOneShot(clip);
+            if (_instance != null && clip != null && GameSettings.Sounds) _instance._source.PlayOneShot(clip);
         }
     }
 }

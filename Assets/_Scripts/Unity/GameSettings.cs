@@ -3,10 +3,24 @@ using UnityEngine;
 namespace MtgPaiGow.Client
 {
     // Comfort options, saved with PlayerPrefs. Effects read them each time they start, so a change applies at once.
-    // There is no settings screen yet: until then they can be set in code or in the editor.
+    // The settings screen (SettingsOverlay) switches them.
     public static class GameSettings
     {
         private const string ReduceMotionKey = "reduceMotion", ReduceFlashingKey = "reduceFlashing";
+        private const string MusicKey = "music", SoundsKey = "sounds";
+
+        public static bool Music
+        {
+            get => PlayerPrefs.GetInt(MusicKey, 1) == 1;
+            set { PlayerPrefs.SetInt(MusicKey, value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
+        // Every sound that is not music.
+        public static bool Sounds
+        {
+            get => PlayerPrefs.GetInt(SoundsKey, 1) == 1;
+            set { PlayerPrefs.SetInt(SoundsKey, value ? 1 : 0); PlayerPrefs.Save(); }
+        }
 
         // No screen shake. (More motion effects can follow this switch later.)
         public static bool ReduceMotion

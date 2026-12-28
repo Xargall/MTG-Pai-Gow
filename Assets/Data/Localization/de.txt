@@ -65,6 +65,8 @@ pack.empty = Keine Packs, nächstes in {0}
 
 settings.title = Einstellungen
 settings.language = Sprache
+settings.music = Musik
+settings.sounds = Soundeffekte
 settings.reduceMotion = Bewegung reduzieren
 settings.reduceFlashing = Flackern reduzieren
 settings.on = An
