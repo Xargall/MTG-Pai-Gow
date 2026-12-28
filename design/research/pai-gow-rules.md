@@ -52,3 +52,19 @@ A creature attacks when it hurts the opponent or fells its blocker, otherwise it
 | assetsmithy.itch.io (sampler) | frames, one card back | no sharing of the files, AI-generated | no |
 | harning.itch.io/dark-parchment-playing-cards | 4 playmats, wood | pixel art, does not fit; no redistribution | no |
 No page listed a dedicated life counter.
+
+## Card texts: existing templates (2026-12-28, postponed)
+
+The user decided to leave card texts out for now. For later, there are templates for almost every card we use:
+
+| Source | Covers fra (280) | Covers fin (306) | Form | Licence |
+|---|---|---|---|---|
+| Forge (`forge-gui/res/cardsfolder/`) | 280 | 304 | one small text script per card | GPL-3.0 |
+| XMage (`Mage.Sets/src/mage/cards/`) | 276 | 306 | one Java class per card | MIT |
+
+Matched by file name, basic lands left out. The 584 Forge scripts use 67 different effects. With 16 common ones (damage, destroy,
+draw, pump, counters, tokens, gain/lose life, move between zones, ...) 200 cards need nothing else; 167 cards have static or
+replacement effects. This counts effect names only: costs, targets, triggers and conditions are extra work.
+
+The templates describe what a card does; the engine that carries it out would still be ours. Forge is GPL: copying its scripts into the game
+would put the game under the GPL terms when it is passed on, so read there, and take code only from XMage (with its MIT notice).
