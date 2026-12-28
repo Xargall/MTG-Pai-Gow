@@ -44,7 +44,7 @@ namespace MtgPaiGow.Core
             new[] { "Flying", "Reach", "First strike", "Double strike", "Trample", "Deathtouch", "Lifelink", "Defender" };
 
         /// <summary>Creatures and everything else with printed values (vehicles).</summary>
-        public static bool Fights(Card card) => card.Power != null || card.TypeLine.Contains("Creature");
+        public static bool Fights(Card card) => card.Power != null || card.FrontType.Contains("Creature");
 
         /// <summary>The attack a card has in this deck: every spell beside it gives +1.</summary>
         public static int Attack(Card card, IEnumerable<Card> deck) =>

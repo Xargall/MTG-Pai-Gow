@@ -20,6 +20,13 @@ namespace MtgPaiGow.Core.Tests
         private static readonly Card Land = Other("Basic Land");
 
         [Test]
+        public void OnlyTheFrontFaceDecidesWhetherACardFights()
+        {
+            Assert.IsFalse(Battle.Fights(new Card("q", "q", "fin", "Final Fantasy", Rarity.Rare, "Enchantment // Creature — Bird", "")));
+            Assert.IsTrue(Battle.Fights(new Card("w", "w", "fin", "Final Fantasy", Rarity.Rare, "Creature — Bird // Land", "")));
+        }
+
+        [Test]
         public void Fight_AnEmptyLaneLetsTheAttackerThrough()
         {
             var round = Battle.Fight(Deck(Creature(3, 3)), Deck(Land), true);

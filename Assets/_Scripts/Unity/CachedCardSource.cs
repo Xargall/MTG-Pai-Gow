@@ -16,7 +16,7 @@ namespace MtgPaiGow.Client
     // (it fails to parse and is refetched).
     public class CachedCardSource : ICardSource
     {
-        private const int CacheVersion = 2;
+        private const int CacheVersion = 3;
         private readonly ICardSource _inner;
         private readonly string _directory;
         private readonly TimeSpan _maxAge;
@@ -80,7 +80,8 @@ namespace MtgPaiGow.Client
                     rarity = c.Rarity.ToString(), typeLine = c.TypeLine, imageUrl = c.ImageUrl,
                     // JsonUtility has no nullable numbers: "" stands for "no value".
                     power = c.Power?.ToString() ?? "", toughness = c.Toughness?.ToString() ?? "",
-                    colors = c.Colors, keywords = c.Keywords
+                    colors = c.Colors, keywords = c.Keywords,
+                    text = c.OracleText ?? "", manaValue = c.ManaValue
                 }).ToArray()
             };
             File.WriteAllText(path, JsonUtility.ToJson(file));
@@ -89,14 +90,16 @@ namespace MtgPaiGow.Client
         private static IReadOnlyList<Card> ToCards(CacheFile file) =>
             file.cards.Select(r => new Card(
                 r.id, r.name, r.setCode, r.setName, (Rarity)Enum.Parse(typeof(Rarity), r.rarity),
-                r.typeLine, r.imageUrl, ParseStat(r.power), ParseStat(r.toughness), r.colors, r.keywords)).ToList();
+                r.typeLine, r.imageUrl, ParseStat(r.power), ParseStat(r.toughness), r.colors, r.keywords,
+                file.version >= 3 ? r.text : null, r.manaValue)).ToList(); // version 3 brought the text
 
         private static int? ParseStat(string value) => int.TryParse(value, out var n) ? n : (int?)null;
 
         [Serializable]
         private class CardRecord
         {
-            public string id, name, setCode, setName, rarity, typeLine, imageUrl, power, toughness, colors, keywords;
+            public string id, name, setCode, setName, rarity, typeLine, imageUrl, power, toughness, colors, keywords, text;
+            public int manaValue;
         }
 
         [Serializable]

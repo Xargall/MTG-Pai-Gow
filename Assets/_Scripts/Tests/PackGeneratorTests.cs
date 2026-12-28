@@ -44,6 +44,22 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void OldSet_WithoutMythicsAndLands_StillFillsAPack()
+        {
+            var old = FakeSet().Where(c => c.Rarity != Rarity.Mythic && !c.IsLand).ToList();
+            var generator = new PackGenerator("lea", old, new Random(3));
+
+            Assert.IsFalse(generator.HasMythics);
+            for (int i = 0; i < 500; i++)
+            {
+                var cards = generator.Open().Cards;
+                Assert.AreEqual(14, cards.Select(c => c.Id).Distinct().Count());
+                Assert.GreaterOrEqual(cards.Count(c => c.Rarity == Rarity.Common), 8);
+                Assert.GreaterOrEqual(cards.Count(c => c.Rarity == Rarity.Rare), 1);
+            }
+        }
+
+        [Test]
         public void MythicChance_MatchesOpenedPacks()
         {
             var generator = new PackGenerator("fra", FakeSet(), new Random(7));

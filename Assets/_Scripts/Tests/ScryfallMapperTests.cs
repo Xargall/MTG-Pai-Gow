@@ -62,6 +62,22 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void OracleTextAndManaValue_AreKept_ForOneAndForTwoFaces()
+        {
+            var one = "{'id':'a','rarity':'common','type_line':'Instant','oracle_text':'Draw a card.','cmc':2.0}";
+            var two = "{'id':'b','rarity':'common','type_line':'Enchantment // Land','cmc':3.0," +
+                      "'card_faces':[{'oracle_text':'Front text.'},{'oracle_text':'Back text.'}]}";
+
+            Assert.IsTrue(ScryfallMapper.TryToCard(Parse(one), out var single));
+            Assert.IsTrue(ScryfallMapper.TryToCard(Parse(two), out var faces));
+
+            Assert.AreEqual("Draw a card.", single.OracleText);
+            Assert.AreEqual(2, single.ManaValue);
+            Assert.AreEqual("Front text.\n//\nBack text.", faces.OracleText);
+            Assert.IsFalse(faces.IsLand, "only the front face counts");
+        }
+
+        [Test]
         public void StarPower_BecomesNull()
         {
             var json = "{'id':'y','name':'Tarmogoyf','set':'fra','set_name':'Reality Fracture','rarity':'mythic'," +

@@ -16,7 +16,8 @@ namespace MtgPaiGow.Client
         private TMP_Text _body;
 
         /// <summary>Shows the rates in the current language (the overlay covers the gear, so it cannot change while open).</summary>
-        public void Open()
+        /// <param name="mythics">False for old sets without mythics: their share goes to the rares.</param>
+        public void Open(bool mythics)
         {
             var text = new StringBuilder();
             text.AppendLine(Loc.Get("rates.intro")).AppendLine();
@@ -25,16 +26,20 @@ namespace MtgPaiGow.Client
             text.Append(PackGenerator.UncommonSlots).Append("x ").AppendLine(Loc.RarityName(Rarity.Uncommon));
             text.AppendLine(Loc.Get("rates.land")).AppendLine();
 
-            int mythic = (int)Math.Round(100.0 / PackGenerator.MythicOneIn);
+            int mythic = mythics ? (int)Math.Round(100.0 / PackGenerator.MythicOneIn) : 0;
             text.Append("<b>").Append(Loc.Get("rates.rareSlot")).AppendLine("</b>");
-            text.AppendLine($"{Loc.RarityName(Rarity.Rare)} {100 - mythic} %  ·  {Loc.RarityName(Rarity.Mythic)} {mythic} %").AppendLine();
+            text.AppendLine($"{Loc.RarityName(Rarity.Rare)} {100 - mythic} %" + (mythics ? $"  ·  {Loc.RarityName(Rarity.Mythic)} {mythic} %" : "")).AppendLine();
 
             text.Append("<b>").Append(Loc.Get("rates.wildcards", PackGenerator.WildcardSlots)).AppendLine("</b>");
             foreach (Rarity rarity in Enum.GetValues(typeof(Rarity)))
-                text.AppendLine($"{Loc.RarityName(rarity)} {PackGenerator.WildcardPercent(rarity)} %");
+            {
+                if (rarity == Rarity.Mythic && !mythics) continue;
+                int extra = rarity == Rarity.Rare && !mythics ? PackGenerator.WildcardPercent(Rarity.Mythic) : 0;
+                text.AppendLine($"{Loc.RarityName(rarity)} {PackGenerator.WildcardPercent(rarity) + extra} %");
+            }
             text.AppendLine();
 
-            text.AppendLine(Loc.Get("rates.mythic", (int)Math.Round(100 * PackGenerator.MythicChance()))).AppendLine();
+            if (mythics) text.AppendLine(Loc.Get("rates.mythic", (int)Math.Round(100 * PackGenerator.MythicChance()))).AppendLine();
             text.Append("<size=80%>").Append(Loc.Get("rates.note")).Append("</size>");
             _body.text = text.ToString();
             transform.SetAsLastSibling(); // on top of the bars

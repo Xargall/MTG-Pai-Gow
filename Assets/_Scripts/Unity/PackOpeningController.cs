@@ -223,7 +223,7 @@ namespace MtgPaiGow.Client
             ratesLabel.fontSizeMax = UiStyle.Body;
             ratesLabel.fontSizeMin = 24;
             LocalizedText.Bind(ratesLabel, () => Loc.Get("rates.button"));
-            ratesButton.onClick.AddListener(rates.Open);
+            ratesButton.onClick.AddListener(() => rates.Open(_generator.HasMythics));
 
             _screens.Register(AppScreen.PackCarousel, carousel.gameObject, button.gameObject, ratesButton.gameObject);
             button.gameObject.SetActive(false);

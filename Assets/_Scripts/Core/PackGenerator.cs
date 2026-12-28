@@ -32,6 +32,9 @@ namespace MtgPaiGow.Core
         private readonly List<Card> _all;
         private readonly Random _random;
 
+        /// <summary>False for sets from before 2008: rares take the place of the mythics.</summary>
+        public bool HasMythics => _mythics.Count > 0;
+
         // The Random is passed in so tests can use a fixed seed and get the same pack every time.
         public PackGenerator(string setCode, IEnumerable<Card> setCards, Random random)
         {
@@ -53,8 +56,9 @@ namespace MtgPaiGow.Core
 
             Draw(_commons, cards, CommonSlots);
             Draw(_uncommons, cards, UncommonSlots);
-            Draw(_random.Next(MythicOneIn) == 0 ? _mythics : _rares, cards, 1);
-            Draw(_lands, cards, 1);
+            // older sets: no mythics before 2008, and small sets print no basic lands
+            Draw(_random.Next(MythicOneIn) == 0 && HasMythics ? _mythics : _rares, cards, 1);
+            Draw(_lands.Count > 0 ? _lands : _commons, cards, 1);
             for (int i = 0; i < WildcardSlots; i++) DrawWildcard(cards);
 
             return new Pack(_setCode, cards);
@@ -78,6 +82,7 @@ namespace MtgPaiGow.Core
                 roll -= WildcardWeights[rarity];
                 rarity++;
             }
+            if (rarity == (int)Rarity.Mythic && !HasMythics) rarity = (int)Rarity.Rare;
 
             var pool = _all.Where(c => (int)c.Rarity == rarity).ToList();
             // A set without that rarity (or with all of them already in the pack) falls back to any card.

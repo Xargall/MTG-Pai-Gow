@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace MtgPaiGow.Core.Scryfall
 {
     public static class ScryfallMapper
@@ -25,7 +27,9 @@ namespace MtgPaiGow.Core.Scryfall
                 ParseStat(Pick(dto.power, front?.power)),
                 ParseStat(Pick(dto.toughness, front?.toughness)),
                 string.Join("", dto.colors != null && dto.colors.Length > 0 ? dto.colors : front?.colors ?? new string[0]),
-                string.Join(",", dto.keywords ?? new string[0]));
+                string.Join(",", dto.keywords ?? new string[0]),
+                front != null ? string.Join("\n//\n", dto.card_faces.Select(f => f.oracle_text ?? "")) : dto.oracle_text ?? "",
+                (int)dto.cmc);
             return true;
         }
 

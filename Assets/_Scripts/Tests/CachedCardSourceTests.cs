@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
 using MtgPaiGow.Client;
 
 namespace MtgPaiGow.Core.Tests
@@ -33,7 +36,7 @@ namespace MtgPaiGow.Core.Tests
                 if (Offline) return Task.FromException<IReadOnlyList<Card>>(new Exception("offline"));
                 IReadOnlyList<Card> cards = new List<Card>
                 {
-                    new Card("1", "Campus Crier", "fra", "Reality Fracture", Rarity.Rare, "Creature — Human", "http://x/1.jpg", 3, 1),
+                    new Card("1", "Campus Crier", "fra", "Reality Fracture", Rarity.Rare, "Creature — Human", "http://x/1.jpg", 3, 1, "W", "", "When this enters, gain 1 life.", 2),
                     new Card("2", "Forest", "fra", "Reality Fracture", Rarity.Common, "Basic Land — Forest", "http://x/2.jpg")
                 };
                 return Task.FromResult(cards);
@@ -60,6 +63,23 @@ namespace MtgPaiGow.Core.Tests
             Assert.IsNull(second[1].Power);
             Assert.IsTrue(second[1].IsLand);
             Assert.AreEqual("http://x/1.jpg", second[0].ImageUrl);
+            Assert.AreEqual("When this enters, gain 1 life.", second[0].OracleText);
+            Assert.AreEqual(2, second[0].ManaValue);
+        }
+
+        [Test]
+        public void OldCacheFile_IsRefreshed_AndItsTextIsUnknownWhenOffline()
+        {
+            Directory.CreateDirectory(_dir);
+            File.WriteAllText(Path.Combine(_dir, "cards_fra.json"), "{\"version\":2,\"savedUtcTicks\":" + DateTime.UtcNow.Ticks +
+                ",\"cards\":[{\"id\":\"1\",\"name\":\"Campus Crier\",\"rarity\":\"Rare\",\"typeLine\":\"Creature\"}]}");
+            var fake = new FakeSource { Offline = true };
+            var source = new CachedCardSource(fake, _dir, TimeSpan.FromDays(1));
+
+            LogAssert.Expect(LogType.Warning, new Regex("using the cached copy"));
+            Assert.IsNull(Load(source)[0].OracleText);
+            fake.Offline = false;
+            Assert.IsNotNull(Load(source)[0].OracleText);
         }
 
         [Test]

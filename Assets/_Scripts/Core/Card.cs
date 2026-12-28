@@ -19,12 +19,19 @@ namespace MtgPaiGow.Core
         public string Colors { get; }   // Scryfall's colour letters, e.g. "R" or "WU"; "" = colourless
         public string Keywords { get; } // Scryfall's keyword abilities, comma separated
 
-        public bool IsLand => TypeLine.Contains("Land");
+        /// <summary>The rules text as printed (Scryfall's Oracle text), the faces separated by a line "//".
+        /// "" = no text; null = unknown, the card comes from an older cache file.</summary>
+        public string OracleText { get; }
+        public int ManaValue { get; }
+
+        /// <summary>The type of the front face; "Enchantment // Land" is an enchantment until it turns over.</summary>
+        public string FrontType => TypeLine.Split(" // ")[0];
+        public bool IsLand => FrontType.Contains("Land");
         public bool Has(string keyword) => ("," + Keywords + ",").Contains("," + keyword + ",");
 
         public Card(string id, string name, string setCode, string setName, Rarity rarity,
                     string typeLine, string imageUrl, int? power = null, int? toughness = null,
-                    string colors = "", string keywords = "")
+                    string colors = "", string keywords = "", string oracleText = null, int manaValue = 0)
         {
             Id = id;
             Name = name;
@@ -37,6 +44,8 @@ namespace MtgPaiGow.Core
             Toughness = toughness;
             Colors = colors ?? "";
             Keywords = keywords ?? "";
+            OracleText = oracleText;
+            ManaValue = manaValue;
         }
     }
 }
