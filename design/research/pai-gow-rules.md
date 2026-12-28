@@ -53,9 +53,9 @@ A creature attacks when it hurts the opponent or fells its blocker, otherwise it
 | harning.itch.io/dark-parchment-playing-cards | 4 playmats, wood | pixel art, does not fit; no redistribution | no |
 No page listed a dedicated life counter.
 
-## Card texts: existing templates (2026-12-28, postponed)
+## Card texts: existing templates (2026-12-28)
 
-The user decided to leave card texts out for now. For later, there are templates for almost every card we use:
+The plan is in `design/card-text-plan.md`. There are templates for almost every card we use:
 
 | Source | Covers fra (280) | Covers fin (306) | Form | Licence |
 |---|---|---|---|---|

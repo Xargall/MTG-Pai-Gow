@@ -1,0 +1,116 @@
+# Plan: card texts in the Pai Gow battle
+
+> **Status:** proposal, 2026-12-28. Decided by the author: Claude translates the cards; every mechanic must be known. Open: the decisions in section 8.
+> **Made with:** systems-designer (rules), lead-programmer (technique), ux-designer (screen). Catalogue: `design/research/mechanics-catalogue.md`.
+
+## 1. Goal
+
+A card does in the battle what its text says, as far as that makes sense with three cards, no library and no hand.
+We **know** every mechanic of Magic from the start, **build** them by frequency, and the game **shows** honestly what does not count yet.
+
+## 2. From text to effect
+
+Every card gets one hand-checkable entry in our own short notation, written by Claude from Scryfall's Oracle text:
+
+```
+etb: damage 3 @any
+spell: destroy @creature.opp ; gain 2 @you
+attacks if life<=2: draw 1 @you
+static: pt +1/+1 @creature.you.other
+```
+
+Why not a program that reads the text? Measured with throwaway patterns: a strict one understood 8 to 29 of 584 cards completely; a loose one
+112, of which 100 were wrong or incomplete (it read "{6}{G}{G}: +4/+4" as a free bonus). XMage's classes (MIT) need XMage's whole engine.
+
+- The **whole** text is translated, also parts that are not built yet, so a card is translated once.
+- A checker refuses every word that is not in the catalogue. Each part is `built`, `not built yet` or `no effect here`.
+- An entry is tied to a hash of the text; if Scryfall changes the text, the entry counts as unchecked.
+- A checker finds unknown words, not wrong meanings. Against those: a second look at every card with a removal or damage effect, random samples,
+  and a comparison with Forge's list of effect types per card (reading only, nothing copied: Forge is GPL).
+
+## 3. A round
+
+1. **Reveal.** All permanents enter at once, no summoning sickness.
+2. **Opening.** The starting side resolves its lanes 1, 2, 3, then the other side: "enters" effects, instants, sorceries.
+   "Until end of turn" lasts through the first turn of both sides.
+3. **Turns as today:** "beginning of" triggers, (stage 3: activated abilities), attack, combat, deaths, end-step triggers.
+
+No stack, no responses. Triggers wait in a queue and resolve one by one. A spell without a sensible target waits for the owner's next turn with one.
+Each ability triggers at most 3 times per turn, and a hard limit ends any loop.
+
+| Text | Ruling |
+|---|---|
+| Mana, costs, untap lands | nothing: mana is unlimited, mana costs always count as paid |
+| Draw, scry, surveil, mill, search, discard, Empower Jace | nothing: no library, no hand |
+| Token | first lane without an own creature; no lane free: +1/+1 counter on the last token made, otherwise the best own creature |
+| Return to hand | gone for the next two turns, then back with its "enters" effect |
+| Put into the library | like exile |
+| Tap, stun | misses the next block, stun also the next attack |
+| Equipment | on the best own creature, moves on when that falls; auras fall with it |
+| X | 3 |
+| Other costs | life only if 3 or more remain; sacrifice only tokens or the source; discard cannot be paid |
+| Kicker, modes | paid; first mode that removes an enemy, makes a token, strengthens, gives life |
+| "May" | yes, unless it only harms the own side |
+| Text without any effect here | spell keeps today's +1 attack, creature fights with its values, land may stay blank |
+
+As soon as part of a spell's text works, its +1 attack goes, otherwise removal would count twice.
+
+**Targets, same rule for player and Kai.** `Value = attack + defense left + 2 x keywords` (flying, menace, trample, first/double strike, deathtouch,
+lifelink, indestructible). Example: 6/4 with menace = 12.
+Damage: the player if lethal, otherwise the most valuable enemy it fells, otherwise the player. Removal: the most valuable enemy.
+Help: the most valuable own creature that can attack. Ties: same lane, then left. Hexproof and similar are respected.
+
+## 4. Stages
+
+| Stage | Content | Our 584 cards fully handled | All of Magic |
+|---|---|---|---|
+| today | eight combat keywords, vehicles | 1% | 2% |
+| **1 Opening** | "enters" effects, instants, sorceries; damage, removal, life, bonuses, counters; hexproof, menace, indestructible ... | 19% | 20% |
+| **2 Living table** | tokens, equipment, auras, permanent bonuses, attack/dies/turn triggers, return to hand, tapping, flashback | 65% | 60% |
+| **3 Specials** | activated abilities, planeswalkers, sagas, counterspells, copies, control, prevention | 97% | 94% |
+
+"Fully handled" = every part is built or ruled as "no effect here". Computed from effect types per card (front faces), so conditions and special targets
+are not in it: an upper estimate. In a hand-read sample of 97 cards, 22% had no text that means anything here, and 37 / 73 / 78% had at
+least one working part after stage 1 / 2 / 3.
+
+**Never:** stack and responses, library and hand, extra turns, winning by text, voting, dungeons, monarch, the Ring, day/night, planes, attractions, stickers.
+
+## 5. Screen
+
+- **Reading a card:** hold it 0.4 s, also while building decks (today impossible). Below the large card a panel "Im Kampf" says what it does here:
+  "Beim Auslegen: 2 Schaden an der stärksten Kreatur." / "Der übrige Kartentext zählt hier nicht."
+- **On the small card** one icon only when text is lost: "≈" simplified, crossed-out lines = does not count.
+- **During the fight** one effect at a time: source outlined, arrow to the target, the number changes; caption between the rows.
+  1.4 s, at 2x 0.7 s. A tap still skips the round. Reduce Motion: no moving arrow.
+- Attack and defense on the tile change live; tokens are tiles without art.
+
+## 6. Work steps
+
+Each step is one commit with tests; the game stays playable after each.
+
+1. Load Oracle text and mana value from Scryfall (card, front and back; new cache version, the collection is not touched). Also fixes today's bug: five fin cards
+   count as a creature or land because of their back face.
+2. Notation, catalogue as data file, checker. Claude translates 30 mixed cards; the author reads them. Then the notation is fixed.
+3. Rebuild the inside of `Battle.Fight` (changing values, event queue) with exactly the same results as today.
+4. Stage 1 effects with automatic targets, shown in the fight.
+5. The "Im Kampf" panel and the icons.
+6. Claude translates the remaining cards of both sets; coverage report.
+7. Simulation and playtest. Then decide on stage 2, later on stage 3.
+
+**New set later:** add the set code, run the report (unknown words, new keywords), extend the catalogue, translate, check samples.
+An untranslated card stays playable as today and is marked.
+
+## 7. Tests and risks
+
+- One test per effect and trigger; 10,000 random rounds without crash or endless loop; report over all real cards.
+- **Balance:** one removal spell takes a third of a deck; damage on cards is meant for 20 life, we have 5; the starter already wins about 60% of
+  decided rounds. Simulate 5,000 matches per set: opening order, X = 2/3/4, a cap on damage to the player. Goals (guesses): starter at most 55%,
+  draws at most 10% of rounds, under 10% of rounds decided in the opening.
+- **Wrong translations** are the largest risk, see section 2.
+- **Permanent effects that change each other** (rules section 613) grow complicated in stage 2; keep one simple order.
+
+## 8. Decisions for the author
+
+1. **Targets:** automatic (recommended; two of Kai's cards are hidden before the attack) or chosen by the player after the reveal (closer to Magic, but
+   the fight must pause and needs more screens).
+2. **"Draw a card":** nothing, a pure draw spell keeps +1 attack (recommended), or draw from the unused cards of the pack (livelier, but needs a hand).
