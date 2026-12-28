@@ -18,7 +18,7 @@ status.packs = Packs
 status.packsHint = Tippe zum Öffnen, wische zum Drehen
 packs.otherSets = Andere Sets
 status.sets = Set wählen
-status.setsHint = Tippe auf ein Set
+status.setsHint = Gold: hast du schon. Neue Sets werden beim Antippen geladen.
 status.wonder = Wunderwahl
 
 wonder.pickRow = Wähle eine Reihe

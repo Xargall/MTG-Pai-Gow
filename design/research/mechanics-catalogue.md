@@ -13,6 +13,10 @@ counts come from reading Forge's 34,493 card scripts. Names and counts only, no 
 **Known limits:** complete only up to the date above. XMage lists 304 events; most are before/after pairs, batches or turn steps of the triggers below.
 Read by eye, these have no trigger of their own here: kicked, turned face down, regenerated, colour changed, suspected, embalmed/eternalized, ring-bearer chosen.
 
+**Counter-check (2026-12-28):** the keywords Scryfall lists on all 35,654 distinct cards were compared with this catalogue. Missing were three that
+appear on three or more cards: Jump (16), Rulebreaker (13), Mono Eminence (5; the last two on "Unknown Event" cards), and 584 names on one or two
+cards each, mostly flavour names like "Firaga" that label an ability and are translated like ability words. The three are not ruled yet.
+
 ## Keyword abilities (195)
 
 - **Works today** (9): **Crew** 702.122 (8), **Deathtouch** 702.2 (10), **Defender** 702.3 (2), **Double Strike** 702.4 (2), **First Strike** 702.7 (3), **Flying** 702.9 (58), **Lifelink** 702.15 (16), **Reach** 702.17 (15), **Trample** 702.19 (22)

@@ -23,7 +23,6 @@ namespace MtgPaiGow.Client
         private GameObject _bar, _home, _legal;
         private RectTransform _boosterPanel, _boosterGrid;
         private readonly System.Collections.Generic.List<Button> _boosters = new System.Collections.Generic.List<Button>();
-        private bool _packSpawned;
         private TMP_Text _closeLabel, _legalBody;
         private StateBadge _openState;
         private TopBar _topBar;
@@ -109,13 +108,14 @@ namespace MtgPaiGow.Client
             Mark(_battleLabel, _battleMark, _battleIcon, tab == 3);
         }
 
-        // sets: the boosters shown on Home, one per set (cover art from the card). They are made once and then stay.
+        // sets: the boosters shown on Home, one per set (cover art from the card). They are only rebuilt when a set was added.
         // Two stand side by side, further ones below; the glass panel then grows and scrolls.
         public void ShowHome(System.Collections.Generic.IReadOnlyList<(string code, string name, MtgPaiGow.Core.Card cover)> sets, UiTheme theme)
         {
-            if (!_packSpawned)
+            if (_boosters.Count != sets.Count)
             {
-                _packSpawned = true;
+                foreach (var booster in _boosters) Destroy(booster.gameObject);
+                _boosters.Clear();
                 for (int i = 0; i < sets.Count; i++)
                 {
                     int index = i;

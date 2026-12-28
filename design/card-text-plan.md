@@ -88,7 +88,7 @@ least one working part after stage 1 / 2 / 3.
 
 Each step is one commit with tests; the game stays playable after each.
 
-1. Load Oracle text and mana value from Scryfall (card, front and back; new cache version, the collection is not touched). Also fixes today's bug: five fin cards
+1. **Done (2026-12-28).** Load Oracle text and mana value from Scryfall (card, front and back; new cache version, the collection is not touched). Also fixes today's bug: five fin cards
    count as a creature or land because of their back face.
 2. Notation, catalogue as data file, checker. Claude translates 30 mixed cards; the author reads them. Then the notation is fixed.
 3. Rebuild the inside of `Battle.Fight` (changing values, event queue) with exactly the same results as today.
@@ -97,7 +97,8 @@ Each step is one commit with tests; the game stays playable after each.
 6. Claude translates the remaining cards of both sets; coverage report.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.
 
-**New set later:** add the set code, run the report (unknown words, new keywords), extend the catalogue, translate, check samples.
+**All sets (author, 2026-12-28):** 170 sets with 49,648 cards (reprints counted per set) can already be opened; their texts are loaded with them. Translate set by set,
+fra and fin first. **New set later:** add a line to `Assets/Data/sets.txt`, run the report (unknown words, new keywords), extend the catalogue, translate, check samples.
 An untranslated card stays playable as today and is marked.
 
 ## 7. Tests and risks

@@ -27,6 +27,8 @@ namespace MtgPaiGow.Client
         [Header("Texts")]
         public TextAsset textDe, textEn; // Data/Localization/de.txt and en.txt, read by Loc
 
+        public TextAsset setList;        // Data/sets.txt, read by SetList
+
         [Header("Light and particles")]
         public Sprite softGlow;     // soft round blob
         public Sprite ring;         // faint rune circle

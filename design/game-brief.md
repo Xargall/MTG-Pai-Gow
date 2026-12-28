@@ -41,6 +41,7 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 - [x] Pack opening: 14-card Play Booster layout, carousel, tear gesture, stacked reveal with rarity effects
 - [x] Collection with owned counts, detail view, "?" slots
 - [x] Wonder Pick: several picks, NEU badges, shuffle, 1 energy (max 5, +1 per 6 h)
+- [x] Sets: 170 to choose from (Alpha 1993 to Star Trek 2026, `Assets/Data/sets.txt`); a set is loaded from Scryfall when first tapped
 - [x] Release pacing: 1 pack per 6 h, max 4 stored, unlimited in the editor and dev builds (story 001)
 - [ ] Pai Gow battle vs Kai (open; low priority; scoring of lands/spells undecided)
 - [ ] Android APK build
@@ -56,7 +57,6 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 - Public release (private, MTG rights)
 - Multiplayer / online
 - Real money / shop
-- More sets for now (only `fra`; later sets follow the same pattern)
 - Translating card names and rules text: they stay as Scryfall delivers them *(inferred)*
 
 ## Build order

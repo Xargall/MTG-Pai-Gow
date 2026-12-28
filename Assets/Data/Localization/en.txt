@@ -18,7 +18,7 @@ status.packs = Packs
 status.packsHint = Tap to open, swipe to rotate
 packs.otherSets = Other sets
 status.sets = Choose a set
-status.setsHint = Tap a set
+status.setsHint = Gold: already yours. New sets load when you tap them.
 status.wonder = Wonder Pick
 
 wonder.pickRow = Pick a row

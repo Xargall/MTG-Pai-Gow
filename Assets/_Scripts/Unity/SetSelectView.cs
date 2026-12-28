@@ -1,68 +1,87 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using MtgPaiGow.Core;
 
 namespace MtgPaiGow.Client
 {
-    // The set overview, like in Pokémon TCG Pocket: one booster with cover art per set, two to a row. Tapping one raises SetChosen.
-    // shortcut: no scrolling (it fits about four sets on the screen); add a ScrollRect like the Wonder Pick when there are more.
+    // The list of all sets (Assets/Data/sets.txt), newest first; sets the player already has are gold. Tapping one raises SetChosen.
+    // shortcut: no search field, 170 rows are scrolled; add one if finding a set gets tedious.
     public class SetSelectView : MonoBehaviour
     {
         private static readonly Vector2 PackSize = new Vector2(560f, 1000f); // the size a PackView lays itself out for
-        private const float PackScale = 0.72f;                               // shown at 403 x 720
-        private const float CellWidth = 500f, CellHeight = 780f;
 
-        private readonly List<GameObject> _cells = new List<GameObject>();
+        private readonly List<(string code, TMP_Text name)> _rows = new List<(string, TMP_Text)>();
 
-        /// <summary>Raised with the index (in the list given to Show) of the tapped set.</summary>
-        public event Action<int> SetChosen;
+        /// <summary>Raised with the code of the tapped set.</summary>
+        public event Action<string> SetChosen;
 
-        /// <summary>Builds one booster per set. Safe to call again; the old boosters are removed first.</summary>
-        public void Show(IReadOnlyList<(string code, string name, Card cover)> sets, UiTheme theme)
+        /// <summary>Shows the list; the rows are built once, later calls only refresh which sets are marked as owned.</summary>
+        public void Show(IReadOnlyList<(string code, string year, string name)> sets, ICollection<string> owned, UiTheme theme)
+        {
+            if (_rows.Count == 0) Build(sets, theme);
+            foreach (var (code, label) in _rows) label.color = owned.Contains(code) ? UiStyle.Accent : UiStyle.Text;
+        }
+
+        private void Build(IReadOnlyList<(string code, string year, string name)> sets, UiTheme theme)
         {
             var rect = (RectTransform)transform;
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = new Vector2(0, MainMenu.BarHeight);
             rect.offsetMax = new Vector2(0, -330); // below the header band, like the Wonder Pick
+            var content = ScrollArea(rect);
+            var layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(50, 50, 10, 30);
+            layout.spacing = 12;
+            layout.childControlWidth = layout.childForceExpandWidth = true;
+            layout.childControlHeight = layout.childForceExpandHeight = false;
 
-            foreach (var cell in _cells) Destroy(cell);
-            _cells.Clear();
-
-            int rows = (sets.Count + 1) / 2;
-            float free = Mathf.Max(0f, rect.rect.height - rows * CellHeight); // few sets sit in the middle of the screen, not at the top
-            for (int i = 0; i < sets.Count; i++)
+            foreach (var (code, year, name) in sets)
             {
-                int column = i % 2, row = i / 2;
-                int inThisRow = Mathf.Min(2, sets.Count - row * 2); // a last row with one set is centred
-                float x = (column - (inThisRow - 1) * 0.5f) * CellWidth;
-                float y = -(free * 0.5f + (row + 0.5f) * CellHeight);
-                _cells.Add(BuildCell(i, sets[i], theme, new Vector2(x, y)));
+                var row = new GameObject("Set " + code, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                row.transform.SetParent(content, false);
+                var rowRect = (RectTransform)row.transform;
+                rowRect.sizeDelta = new Vector2(0, UiStyle.MinTouch);
+                row.GetComponent<Image>().color = UiStyle.SurfaceRaised;
+                row.GetComponent<Button>().onClick.AddListener(() => SetChosen?.Invoke(code));
+
+                var label = MainMenu.AddText("Name", rowRect, UiStyle.Body, UiStyle.Text, new Vector2(0.43f, 0.5f), new Vector2(780, 100));
+                label.alignment = TextAlignmentOptions.Left;
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+                label.enableAutoSizing = true; // long names shrink instead of breaking
+                label.fontSizeMax = UiStyle.Body;
+                label.fontSizeMin = 28;
+                label.text = name;
+                var when = MainMenu.AddText("Year", rowRect, UiStyle.Caption, UiStyle.TextDim, new Vector2(0.92f, 0.5f), new Vector2(120, 100));
+                when.text = year;
+                _rows.Add((code, label));
             }
         }
 
-        private GameObject BuildCell(int index, (string code, string name, Card cover) set, UiTheme theme, Vector2 position)
+        /// <summary>Makes the area scroll vertically and returns its content, which grows downwards with its layout group.</summary>
+        public static RectTransform ScrollArea(RectTransform area)
         {
-            var go = new GameObject("Set " + set.code, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-            go.layer = gameObject.layer;
-            go.transform.SetParent(transform, false);
-            var rect = (RectTransform)go.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
-            rect.sizeDelta = new Vector2(CellWidth, CellHeight);
-            rect.anchoredPosition = position;
-            go.GetComponent<Image>().color = Color.clear; // the whole cell takes the tap
-            var button = go.GetComponent<Button>();
-            button.transition = Selectable.Transition.None;
-            button.onClick.AddListener(() => SetChosen?.Invoke(index));
-
-            CreateBooster(rect, set.code, set.name, set.cover, index, theme, PackScale);
-            return go;
+            area.gameObject.AddComponent<Image>().color = Color.clear; // something to hit, so drags between the entries count too
+            area.gameObject.AddComponent<RectMask2D>();
+            var content = (RectTransform)new GameObject("Content", typeof(RectTransform), typeof(ContentSizeFitter)).transform;
+            content.SetParent(area, false);
+            content.anchorMin = new Vector2(0, 1); content.anchorMax = Vector2.one;
+            content.pivot = new Vector2(0.5f, 1f);
+            content.offsetMin = content.offsetMax = Vector2.zero;
+            content.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var scroll = area.gameObject.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.scrollSensitivity = 40f;
+            scroll.viewport = area;
+            scroll.content = content;
+            return content;
         }
 
         /// <summary>
         /// One booster of a set (cover art, set name, its own foil colour) at the given scale of the 560 x 1000 pack, centred in parent.
-        /// Used by this screen and by the Home screen.
+        /// Used by the Home screen and the battle.
         /// </summary>
         public static PackView CreateBooster(Transform parent, string code, string name, Card cover, int index, UiTheme theme, float scale)
         {

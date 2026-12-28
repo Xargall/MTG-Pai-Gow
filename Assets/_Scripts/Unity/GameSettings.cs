@@ -15,6 +15,13 @@ namespace MtgPaiGow.Client
             set { PlayerPrefs.SetInt(MusicKey, value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
+        /// <summary>The codes of the sets the player has chosen so far; they are loaded at the start.</summary>
+        public static string[] Sets
+        {
+            get => PlayerPrefs.GetString("sets", "fra,fin").Split(',');
+            set { PlayerPrefs.SetString("sets", string.Join(",", value)); PlayerPrefs.Save(); }
+        }
+
         // Every sound that is not music.
         public static bool Sounds
         {

@@ -19,7 +19,7 @@ namespace MtgPaiGow.Client
         private static readonly Vector2 CardSize = new Vector2(160, 223); // card ratio 63:88
         private const float SlotCardGap = 172f, DeckHeight = 300f, DeckWidth = 525f;
 
-        private RectTransform _choose, _build;
+        private RectTransform _choose, _choices, _build;
         private Func<string, Pack[]> _openPacks;
         private UiTheme _theme;
         private Pack _own, _kai;
@@ -52,7 +52,7 @@ namespace MtgPaiGow.Client
         /// <summary>Creates the hidden view on the safe area, between the title and the bottom bar.</summary>
         /// <param name="openPacks">Given a set code, spends a pack and returns the player's and Kai's; null when there is none left.</param>
         /// <param name="award">Adds the cards the player won to the collection.</param>
-        public static BattleView Create(Transform safeArea, UiTheme theme, IReadOnlyList<(string code, string name, Card cover)> sets,
+        public static BattleView Create(Transform safeArea, UiTheme theme,
                                         Func<string, Pack[]> openPacks, Action<IReadOnlyList<Card>> award)
         {
             var go = new GameObject("Battle", typeof(RectTransform), typeof(BattleView));
@@ -67,7 +67,7 @@ namespace MtgPaiGow.Client
             view._theme = theme;
             view._openPacks = openPacks;
             view._award = award;
-            view.BuildChoice(sets);
+            view.BuildChoice();
             view.BuildDeckBuilder();
             view._stage = BattleStage.Create(rect, theme);
             view._stage.Next += view.Continue;
@@ -91,7 +91,7 @@ namespace MtgPaiGow.Client
             _busy = false;
         }
 
-        private void BuildChoice(IReadOnlyList<(string code, string name, Card cover)> sets)
+        private void BuildChoice()
         {
             _choose = Child("Choose", transform, Vector2.zero, Vector2.one);
             var hint = Text(_choose, "Hint", UiStyle.Body, new Vector2(0.5f, 0.93f), new Vector2(960, 140));
@@ -102,13 +102,24 @@ namespace MtgPaiGow.Client
             help.color = UiStyle.TextDim;
             LocalizedText.Bind(help, () => Loc.Get("battle.help"));
 
-            // shortcut: two boosters per row without scrolling, like Home; add the ScrollRect with the fifth set.
+            _choices = SetSelectView.ScrollArea(Child("Sets", _choose, new Vector2(0, 0.24f), new Vector2(1, 0.87f)));
+            var grid = _choices.gameObject.AddComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(350, 625);
+            grid.spacing = new Vector2(30, 35);
+            grid.padding = new RectOffset(0, 0, 30, 30);
+            grid.childAlignment = TextAnchor.UpperCenter;
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 2;
+        }
+
+        /// <summary>Shows one booster per set to fight with; call it again when the player got a new set.</summary>
+        public void SetSets(IReadOnlyList<(string code, string name, Card cover)> sets)
+        {
+            foreach (Transform child in _choices) Destroy(child.gameObject);
             for (int i = 0; i < sets.Count; i++)
             {
                 var (code, name, cover) = sets[i];
-                var cell = Child("Battle " + code, _choose, new Vector2(0.5f, 1), new Vector2(0.5f, 1));
-                cell.sizeDelta = new Vector2(350, 625);
-                cell.anchoredPosition = new Vector2(i % 2 == 0 ? -190 : 190, -510 - 660 * (i / 2));
+                var cell = Child("Battle " + code, _choices, new Vector2(0.5f, 1), new Vector2(0.5f, 1));
                 cell.gameObject.AddComponent<Image>().color = Color.clear; // the whole booster takes the tap
                 cell.gameObject.AddComponent<Button>().onClick.AddListener(() => Begin(code));
                 SetSelectView.CreateBooster(cell, code, name, cover, i, _theme, 0.625f);

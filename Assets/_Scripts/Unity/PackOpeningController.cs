@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,8 +28,6 @@ namespace MtgPaiGow.Client
         private readonly HashSet<string> _newIds = new HashSet<string>();
         private bool[] _packIsNew;
         [SerializeField] private RevealFx reveal; // sparks and light for rare and mythic cards
-        // shortcut: the sets are listed here in code; later a list that grows by itself (every set on Scryfall).
-        private static readonly string[] SetCodes = { "fra", "fin" };
 
         private static readonly Vector2 StackCardSize = new Vector2(600, 836); // card ratio 63:88
 
@@ -45,6 +45,10 @@ namespace MtgPaiGow.Client
         }
 
         private readonly List<SetData> _sets = new List<SetData>();
+        private CachedCardSource _source;
+        private readonly System.Random _random = new System.Random();
+        private BattleView _battle;
+        private bool _addingSet;
         private SetData _current;            // the set whose packs the carousel shows and the next pack is opened from
         private IReadOnlyList<Card> _allCards; // the cards of all sets: the collection and its progress count them all
         private PackGenerator _generator;
@@ -98,31 +102,25 @@ namespace MtgPaiGow.Client
             _pacing = new PacingStore();
             try
             {
-                var source = new CachedCardSource(new ScryfallCardSource(), Application.persistentDataPath, TimeSpan.FromDays(7));
-                var random = new System.Random();
-                foreach (var code in SetCodes)
+                // 30 days: printed sets hardly change, and every expired set is a download at the start
+                _source = new CachedCardSource(new ScryfallCardSource(), Application.persistentDataPath, TimeSpan.FromDays(30));
+                var codes = GameSettings.Sets;
+                foreach (var code in codes)
                 {
                     SetStatus(() => (Loc.Get("status.loadingSet", code), ""));
                     try
                     {
-                        var cards = await source.GetSetCardsAsync(code);
+                        var set = await LoadSet(code);
                         if (this == null) return; // the scene was closed while we were loading
-                        _sets.Add(new SetData
-                        {
-                            code = code, name = cards[0].SetName, cards = cards,
-                            generator = new PackGenerator(code, cards, random),
-                            keyArt = PickKeyArt(cards, random, PackChoices)
-                        });
+                        _sets.Add(set);
                     }
-                    catch (Exception e) when (_sets.Count > 0 || code != SetCodes[SetCodes.Length - 1])
+                    catch (Exception e) when (_sets.Count > 0 || code != codes[codes.Length - 1])
                     {
                         Debug.LogException(e); // one set failing to load must not take the others down
                     }
                 }
                 if (_sets.Count == 0) throw new InvalidOperationException("No set could be loaded.");
-                var all = new List<Card>();
-                foreach (var set in _sets) all.AddRange(set.cards);
-                _allCards = all;
+                _allCards = _sets.SelectMany(s => s.cards).ToList();
                 SelectSet(_sets[0]);
                 // created before the menu, so the bottom bar is drawn above it
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
@@ -131,7 +129,7 @@ namespace MtgPaiGow.Client
                 _setSelect = new GameObject("SetSelect", typeof(RectTransform), typeof(SetSelectView)).GetComponent<SetSelectView>();
                 _setSelect.transform.SetParent(statusText.canvas.transform, false);
                 _screens.Register(AppScreen.SetSelect, _setSelect.gameObject);
-                _setSelect.SetChosen += OnSetChosen;
+                _setSelect.SetChosen += OnListedSetChosen;
                 _safeArea = SafeAreaRoot.Create(statusText.canvas.transform).GetComponent<SafeAreaRoot>(); // the bars and all screens hang on it; the backdrop stays full screen
                 MoveIntoSafeArea(statusText.canvas.transform, _safeArea.transform);
                 LayoutTitle();
@@ -142,8 +140,9 @@ namespace MtgPaiGow.Client
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
-                var battle = BattleView.Create(_safeArea.transform, reveal.Theme, SetCovers(), BattlePacks, AwardCards);
-                _screens.Register(AppScreen.Battle, battle.gameObject);
+                _battle = BattleView.Create(_safeArea.transform, reveal.Theme, BattlePacks, AwardCards);
+                _battle.SetSets(SetCovers());
+                _screens.Register(AppScreen.Battle, _battle.gameObject);
                 _menu.BattleSelected += ShowBattle;
                 _menu.SetPressed += OnHomeSetPressed;
                 ShowHome();
@@ -154,6 +153,17 @@ namespace MtgPaiGow.Client
                 Debug.LogException(e);
                 if (this != null) SetStatus("status.loadFailed");
             }
+        }
+
+        private async Task<SetData> LoadSet(string code)
+        {
+            var cards = await _source.GetSetCardsAsync(code);
+            return new SetData
+            {
+                code = code, name = cards[0].SetName, cards = cards,
+                generator = new PackGenerator(code, cards, _random),
+                keyArt = PickKeyArt(cards, _random, PackChoices)
+            };
         }
 
         // The packs of this set are the ones the carousel shows and the next pack comes from.
@@ -296,7 +306,7 @@ namespace MtgPaiGow.Client
             SetStatus("status.collection");
         }
 
-        // The set overview: one booster per set. Choosing one fills the carousel with that set's packs.
+        // The list of all sets. Choosing one fills the carousel with that set's packs.
         private void ShowSetSelect()
         {
             if (!_pacing.CanOpenPack(DateTime.UtcNow)) { ShowHome(); return; } // no pack to open: show why instead
@@ -304,16 +314,48 @@ namespace MtgPaiGow.Client
             _menu.SetTab(0);
             _menu.SetBarVisible(true);
             ClearGrid();
-            _setSelect.Show(SetCovers(), reveal.Theme);
+            _setSelect.Show(SetList.Parse(reveal.Theme.setList.text), _sets.Select(s => s.code).ToList(), reveal.Theme);
             SetStatus("status.sets", "status.setsHint");
         }
 
-        // One cover per set (name, code, a card with good art): for the boosters on Home and on the set overview.
+        // One cover per set (name, code, a card with good art): for the boosters on Home and in the battle.
         private List<(string code, string name, Card cover)> SetCovers()
         {
             var list = new List<(string, string, Card)>();
             foreach (var set in _sets) list.Add((set.code, set.name, set.keyArt[0]));
             return list;
+        }
+
+        // A set from the list of all sets. A new one is loaded first (a few seconds) and from then on belongs to the player's sets.
+        // shortcut: a set cannot be removed again; add that when Home gets crowded.
+        private async void OnListedSetChosen(string code)
+        {
+            if (_addingSet) return;
+            int index = _sets.FindIndex(s => s.code == code);
+            if (index < 0)
+            {
+                _addingSet = true;
+                SetStatus(() => (Loc.Get("status.loadingSet", code.ToUpperInvariant()), ""));
+                try
+                {
+                    var set = await LoadSet(code);
+                    if (this == null) return; // the scene was closed while we were loading
+                    _sets.Add(set);
+                    GameSettings.Sets = GameSettings.Sets.Append(code).ToArray(); // not from _sets: one that failed to load today must stay
+                    _allCards = _sets.SelectMany(s => s.cards).ToList();
+                    _battle.SetSets(SetCovers());
+                    index = _sets.Count - 1;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    if (this != null && _setSelect.gameObject.activeSelf) SetStatus("status.loadFailed");
+                    return;
+                }
+                finally { _addingSet = false; }
+                if (!_setSelect.gameObject.activeSelf) return; // the player went elsewhere meanwhile; the set waits on Home
+            }
+            OnSetChosen(index);
         }
 
         private void OnSetChosen(int index)

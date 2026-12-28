@@ -1,0 +1,172 @@
+# Sets the player can choose: code|year|name, newest first. Paper sets with boosters from Scryfall, 2026-12-28,
+# that can fill a pack (10 commons, 5 uncommons, 1 rare). Add a line for a new set.
+trk|2026|Star Trek
+fra|2026|Reality Fracture
+hob|2026|The Hobbit
+msh|2026|Marvel Super Heroes
+sos|2026|Secrets of Strixhaven
+tmt|2026|Teenage Mutant Ninja Turtles
+ecl|2026|Lorwyn Eclipsed
+tla|2025|Avatar: The Last Airbender
+spm|2025|Marvel's Spider-Man
+eoe|2025|Edge of Eternities
+fin|2025|Final Fantasy
+tdm|2025|Tarkir: Dragonstorm
+dft|2025|Aetherdrift
+inr|2025|Innistrad Remastered
+j25|2024|Foundations Jumpstart
+fdn|2024|Foundations
+dsk|2024|Duskmourn: House of Horror
+mb2|2024|Mystery Booster 2
+blb|2024|Bloomburrow
+acr|2024|Assassin's Creed
+mh3|2024|Modern Horizons 3
+otj|2024|Outlaws of Thunder Junction
+clu|2024|Ravnica: Clue Edition
+mkm|2024|Murders at Karlov Manor
+rvr|2024|Ravnica Remastered
+lci|2023|The Lost Caverns of Ixalan
+woe|2023|Wilds of Eldraine
+cmm|2023|Commander Masters
+ltr|2023|The Lord of the Rings: Tales of Middle-earth
+mom|2023|March of the Machine
+one|2023|Phyrexia: All Will Be One
+dmr|2023|Dominaria Remastered
+j22|2022|Jumpstart 2022
+bro|2022|The Brothers' War
+dmu|2022|Dominaria United
+2x2|2022|Double Masters 2022
+clb|2022|Commander Legends: Battle for Baldur's Gate
+snc|2022|Streets of New Capenna
+neo|2022|Kamigawa: Neon Dynasty
+dbl|2022|Innistrad: Double Feature
+vow|2021|Innistrad: Crimson Vow
+mid|2021|Innistrad: Midnight Hunt
+afr|2021|Adventures in the Forgotten Realms
+mh2|2021|Modern Horizons 2
+stx|2021|Strixhaven: School of Mages
+tsr|2021|Time Spiral Remastered
+khm|2021|Kaldheim
+cmr|2020|Commander Legends
+plst|2020|The List
+znr|2020|Zendikar Rising
+2xm|2020|Double Masters
+jmp|2020|Jumpstart
+m21|2020|Core Set 2021
+iko|2020|Ikoria: Lair of Behemoths
+thb|2020|Theros Beyond Death
+eld|2019|Throne of Eldraine
+m20|2019|Core Set 2020
+mh1|2019|Modern Horizons
+war|2019|War of the Spark
+rna|2019|Ravnica Allegiance
+uma|2018|Ultimate Masters
+grn|2018|Guilds of Ravnica
+m19|2018|Core Set 2019
+bbd|2018|Battlebond
+dom|2018|Dominaria
+a25|2018|Masters 25
+rix|2018|Rivals of Ixalan
+ima|2017|Iconic Masters
+xln|2017|Ixalan
+hou|2017|Hour of Devastation
+akh|2017|Amonkhet
+mm3|2017|Modern Masters 2017
+aer|2017|Aether Revolt
+kld|2016|Kaladesh
+cn2|2016|Conspiracy: Take the Crown
+emn|2016|Eldritch Moon
+ema|2016|Eternal Masters
+soi|2016|Shadows over Innistrad
+ogw|2016|Oath of the Gatewatch
+bfz|2015|Battle for Zendikar
+ori|2015|Magic Origins
+mm2|2015|Modern Masters 2015
+dtk|2015|Dragons of Tarkir
+frf|2015|Fate Reforged
+ktk|2014|Khans of Tarkir
+m15|2014|Magic 2015
+cns|2014|Conspiracy
+jou|2014|Journey into Nyx
+bng|2014|Born of the Gods
+ths|2013|Theros
+m14|2013|Magic 2014
+mma|2013|Modern Masters
+dgm|2013|Dragon's Maze
+gtc|2013|Gatecrash
+rtr|2012|Return to Ravnica
+m13|2012|Magic 2013
+avr|2012|Avacyn Restored
+dka|2012|Dark Ascension
+isd|2011|Innistrad
+m12|2011|Magic 2012
+nph|2011|New Phyrexia
+mbs|2011|Mirrodin Besieged
+som|2010|Scars of Mirrodin
+m11|2010|Magic 2011
+roe|2010|Rise of the Eldrazi
+wwk|2010|Worldwake
+zen|2009|Zendikar
+m10|2009|Magic 2010
+arb|2009|Alara Reborn
+con|2009|Conflux
+ala|2008|Shards of Alara
+eve|2008|Eventide
+shm|2008|Shadowmoor
+mor|2008|Morningtide
+lrw|2007|Lorwyn
+10e|2007|Tenth Edition
+fut|2007|Future Sight
+plc|2007|Planar Chaos
+tsp|2006|Time Spiral
+csp|2006|Coldsnap
+dis|2006|Dissension
+gpt|2006|Guildpact
+rav|2005|Ravnica: City of Guilds
+9ed|2005|Ninth Edition
+sok|2005|Saviors of Kamigawa
+bok|2005|Betrayers of Kamigawa
+chk|2004|Champions of Kamigawa
+5dn|2004|Fifth Dawn
+dst|2004|Darksteel
+mrd|2003|Mirrodin
+8ed|2003|Eighth Edition
+scg|2003|Scourge
+lgn|2003|Legions
+ons|2002|Onslaught
+jud|2002|Judgment
+tor|2002|Torment
+ody|2001|Odyssey
+apc|2001|Apocalypse
+7ed|2001|Seventh Edition
+pls|2001|Planeshift
+inv|2000|Invasion
+pcy|2000|Prophecy
+nem|2000|Nemesis
+mmq|1999|Mercadian Masques
+uds|1999|Urza's Destiny
+6ed|1999|Classic Sixth Edition
+ulg|1999|Urza's Legacy
+usg|1998|Urza's Saga
+exo|1998|Exodus
+sth|1998|Stronghold
+tmp|1997|Tempest
+wth|1997|Weatherlight
+5ed|1997|Fifth Edition
+vis|1997|Visions
+mir|1996|Mirage
+all|1996|Alliances
+hml|1995|Homelands
+chr|1995|Chronicles
+ice|1995|Ice Age
+4ed|1995|Fourth Edition
+fem|1994|Fallen Empires
+drk|1994|The Dark
+sum|1994|Summer Magic / Edgar
+leg|1994|Legends
+3ed|1994|Revised Edition
+atq|1994|Antiquities
+arn|1993|Arabian Nights
+2ed|1993|Unlimited Edition
+leb|1993|Limited Edition Beta
+lea|1993|Limited Edition Alpha
