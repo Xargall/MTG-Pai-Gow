@@ -49,7 +49,7 @@ namespace MtgPaiGow.Client
         private TMP_Text _score, _message, _banner, _speedLabel, _nextLabel, _fightLabel, _myName;
         private Button _next, _fight;
         private GameObject _detail;
-        private RawImage _detailImage;
+        private RawImage _detailImage, _surface;
         private BattleFx _fx;
         private bool _skip;
         private Show _playing;
@@ -86,6 +86,14 @@ namespace MtgPaiGow.Client
             _table = At(Child("Table", _board, Top, Top), 0, 0, 1050, 0);
             // Kai's red light falls on the table from above, the player's blue from below
             Panel(_table, new Color(0.30f, 0.10f, 0.20f, 0.96f), new Color(0.07f, 0.17f, 0.33f, 0.96f), new Color(0.96f, 0.76f, 0.28f, 0.55f), 44f, 4f);
+            var surface = Child("Surface", _table, Vector2.zero, Vector2.one).gameObject.AddComponent<RawImage>();
+            surface.rectTransform.offsetMin = new Vector2(4, 4); // inside the gold border
+            surface.rectTransform.offsetMax = new Vector2(-4, -4);
+            surface.material = new Material(_theme.cardPlain); // own copy: Arrange sets the corners to the table's shape
+            surface.texture = _theme.tableSurface;
+            surface.color = new Color(1f, 1f, 1f, 0.5f); // the red and blue light shines through
+            surface.raycastTarget = false;
+            _surface = surface;
             _line = At(Child("CentreLine", _board, Top, Top), 0, 0, 980, 3);
             var line = _line.gameObject.AddComponent<Image>();
             line.color = new Color(0.96f, 0.76f, 0.28f, 0.35f);
@@ -207,6 +215,7 @@ namespace MtgPaiGow.Client
 
         private void OnDestroy()
         {
+            if (_surface != null) Destroy(_surface.material);
             if (_detailImage != null && _detailImage.texture != null) Destroy(_detailImage.texture);
         }
 
@@ -217,6 +226,9 @@ namespace MtgPaiGow.Client
             float bandTop = kaiTop + height, mineTop = bandTop + band, bottom = mineTop + height;
             _table.sizeDelta = new Vector2(1050, bottom - kaiTop + 24);
             _table.anchoredPosition = new Vector2(0, -(kaiTop + bottom) / 2f);
+            Vector2 stone = _table.sizeDelta - new Vector2(8, 8);
+            _surface.material.SetFloat("_Aspect", stone.x / stone.y);
+            _surface.material.SetFloat("_Radius", 40f / stone.x); // table corner radius 44 minus the border of 4
             _line.anchoredPosition = _band.anchoredPosition = new Vector2(0, -(bandTop + band / 2f));
             _band.sizeDelta = new Vector2(1000, band);
             _kai.Header.anchoredPosition = new Vector2(0, -50);
