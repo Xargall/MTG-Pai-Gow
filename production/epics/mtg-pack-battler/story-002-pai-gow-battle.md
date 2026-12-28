@@ -102,3 +102,14 @@ Keep `Core` free of Unity references (asmdef `noEngineReferences`). Card data: `
   that hurts, up to 5), Deathtouch (at least 1 damage).
 - A round stops after 10 blows; then more remaining life wins it.
 - The author approved "Kai shows a card, then keywords"; the exact effect of each keyword is a first proposal.
+
+## Rules changed after the comparison with the real format (2026-12-28)
+
+This replaces the exchange of blows, the summed attack/defense and the life tie-break above.
+Sources and numbers: `design/research/pai-gow-rules.md`.
+
+- Three lanes: card i of a mini-deck faces card i of the other; the player may reorder the laid cards before the fight.
+- The sides attack in turns, the player starts rounds 1 and 3. The creature opposite blocks; an unblocked one hits the life.
+- Fallen creatures stay down, damage heals at the end of a turn, a stalemate (or 20 turns) is a draw.
+- Equal round wins are a draw, each keeps the own pack.
+- Every non-creature spell gives the own creatures +1 attack.

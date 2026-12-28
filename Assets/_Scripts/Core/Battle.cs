@@ -6,96 +6,164 @@ namespace MtgPaiGow.Core
 {
     public enum Outcome { Win, Draw, Loss } // always seen from the player
 
-    /// <summary>One fought round: the outcome and the life each side has left.</summary>
-    public readonly struct Round
+    /// <summary>What one creature did in a combat step: damage to the creature opposite and to the opponent's life.</summary>
+    public readonly struct Hit
     {
-        public readonly Outcome Outcome;
-        public readonly int PlayerLife, KaiLife;
-        public Round(Outcome outcome, int playerLife, int kaiLife) { Outcome = outcome; PlayerLife = playerLife; KaiLife = kaiLife; }
+        public readonly int Lane, ToCreature, ToLife;
+        public readonly bool ByPlayer;
+        public Hit(int lane, bool byPlayer, int toCreature, int toLife) { Lane = lane; ByPlayer = byPlayer; ToCreature = toCreature; ToLife = toLife; }
     }
 
-    // The rules of the Pai Gow battle (story 002). Pure functions: the screen keeps the state and asks here.
+    /// <summary>One combat step of a turn: all hits at once, then who fell and the life of both.</summary>
+    public class CombatStep
+    {
+        public bool PlayerAttacks;
+        public readonly List<Hit> Hits = new List<Hit>();
+        public readonly List<(bool mine, int lane)> Fallen = new List<(bool mine, int lane)>();
+        public int PlayerLife, KaiLife;
+    }
+
+    /// <summary>One fought round: a small game of Magic, step by step.</summary>
+    public class Round
+    {
+        public Outcome Outcome;
+        public int PlayerLife = Battle.Life, KaiLife = Battle.Life;
+        public readonly List<CombatStep> Steps = new List<CombatStep>();
+    }
+
+    // The rules of the Pai Gow battle (story 002, design/research/pai-gow-rules.md). Pure functions: the screen keeps
+    // the state and asks here. A mini-deck is an ordered list: card i lies in lane i.
+    // shortcut: card text is not read (only keywords and power/toughness), a creature always blocks its own lane, and
+    // haste, vigilance and menace do nothing; needs a real rules engine or per-card effects.
     public static class Battle
     {
-        public const int Decks = 4, CardsPerDeck = 3, Life = 5, MaxBlows = 10;
+        public const int Decks = 4, CardsPerDeck = 3, Life = 5, MaxTurns = 20;
 
-        /// <summary>Attack and defense of a mini-deck.</summary>
-        // shortcut: every spell is a flat +1 attack; read common effects from the card text once the battle is playable.
-        public static (int attack, int defense) Strength(IEnumerable<Card> deck)
-        {
-            int attack = 0, defense = 0;
-            foreach (var card in deck)
-            {
-                // anything with printed values fights (creatures, vehicles); a creature with "*" has none and counts as 0/0
-                if (Fights(card))
-                {
-                    attack += card.Power ?? 0;
-                    defense += card.Toughness ?? 0;
-                }
-                else if (!card.IsLand) attack += 1;
-            }
-            return (attack, defense);
-        }
+        /// <summary>The keywords that count in a fight.</summary>
+        public static readonly IReadOnlyList<string> Abilities =
+            new[] { "Flying", "Reach", "First strike", "Double strike", "Trample", "Deathtouch", "Lifelink", "Defender" };
 
-        /// <summary>The abilities that count in a fight. Only cards that fight bring theirs.</summary>
-        public static readonly IReadOnlyList<string> Abilities = new[] { "Flying", "Reach", "First strike", "Lifelink", "Deathtouch" };
-
+        /// <summary>Creatures and everything else with printed values (vehicles).</summary>
         public static bool Fights(Card card) => card.Power != null || card.TypeLine.Contains("Creature");
 
-        public static bool Has(IEnumerable<Card> deck, string ability) =>
-            deck.Any(c => Fights(c) && (c.Has(ability) || ability == "First strike" && c.Has("Double strike")));
+        /// <summary>The attack a card has in this deck: every spell beside it gives +1.</summary>
+        public static int Attack(Card card, IEnumerable<Card> deck) =>
+            (card.Power ?? 0) + deck.Count(c => !Fights(c) && !c.IsLand);
 
-        /// <summary>What one strike of the attacking deck does. Flyers go past the defense unless the other side has
-        /// Flying or Reach; deathtouch always gets at least 1 through.</summary>
-        public static int Damage(IReadOnlyCollection<Card> attacker, IReadOnlyCollection<Card> defender)
+        // Scryfall's "*" is unknown to us and counts as 1, otherwise the creature would be dead on arrival.
+        public static int Defense(Card card) => card.Toughness ?? 1;
+
+        private class Creature
         {
-            int attack = Strength(attacker).attack;
-            bool blocked = Has(defender, "Flying") || Has(defender, "Reach");
-            int flying = blocked ? 0 : attacker.Where(c => Fights(c) && c.Has("Flying")).Sum(c => c.Power ?? 0);
-            int damage = Math.Max(0, attack - flying - Strength(defender).defense) + flying;
-            return damage == 0 && Has(attacker, "Deathtouch") ? 1 : damage;
+            public Card Card;
+            public int Attack, Defense, Damage;
+            public bool Poisoned; // deathtouch: any damage is lethal
+            public bool Falls => Poisoned || Damage >= Defense;
+            public bool Has(string ability) => Card.Has(ability);
+            public Creature Fresh() => new Creature { Card = Card, Attack = Attack, Defense = Defense };
+            // first strikers hit in the first step, the others in the second, double strikers in both
+            public bool Strikes(bool first) => Has("Double strike") || Has("First strike") == first;
         }
 
-        /// <summary>Both sides strike, again and again, until one is out of life or MaxBlows is reached (lifelink can
-        /// keep two decks alive for ever). A side with first strike hits first, and a felled side does not hit back.
-        /// Returns the life of both after every blow; empty when nobody gets through.</summary>
-        public static List<(int playerLife, int kaiLife)> Blows(IReadOnlyCollection<Card> player, IReadOnlyCollection<Card> kai)
-        {
-            int toKai = Damage(player, kai), toPlayer = Damage(kai, player);
-            bool playerFirst = Has(player, "First strike") && !Has(kai, "First strike");
-            bool kaiFirst = Has(kai, "First strike") && !Has(player, "First strike");
+        private static Creature[] Lay(IReadOnlyList<Card> deck) =>
+            deck.Select(c => Fights(c) ? new Creature { Card = c, Attack = Math.Max(0, Attack(c, deck)), Defense = Defense(c) } : null)
+                .Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
 
-            var blows = new List<(int playerLife, int kaiLife)>();
-            int playerLife = Life, kaiLife = Life;
-            while ((toKai > 0 || toPlayer > 0) && playerLife > 0 && kaiLife > 0 && blows.Count < MaxBlows)
+        /// <summary>Plays one round. The sides take turns; on its turn every creature that achieves something attacks,
+        /// and the creature opposite blocks. Whoever drives the other to 0 life wins; when nobody can achieve anything
+        /// any more (or after MaxTurns) it is a draw.</summary>
+        public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> kai, bool playerStarts)
+        {
+            var round = new Round { Outcome = Outcome.Draw };
+            Creature[] mine = Lay(player), his = Lay(kai);
+            for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
             {
-                bool kaiHits = !(playerFirst && kaiLife <= toKai);
-                bool playerHits = !(kaiFirst && playerLife <= toPlayer);
-                playerLife = Math.Max(0, playerLife - (kaiHits ? toPlayer : 0));
-                kaiLife = Math.Max(0, kaiLife - (playerHits ? toKai : 0));
+                bool playerAttacks = turn % 2 == 0 == playerStarts;
+                var attackers = playerAttacks ? mine : his;
+                var blockers = playerAttacks ? his : mine;
+                var lanes = Enumerable.Range(0, attackers.Length).Where(i => Attacks(attackers[i], i < blockers.Length ? blockers[i] : null)).ToList();
+                idle = lanes.Count == 0 ? idle + 1 : 0;
 
-                // lifelink: 1 life back for a blow that hurt, never above the start and never for the fallen
-                if (playerHits && toKai > 0 && playerLife > 0 && Has(player, "Lifelink")) playerLife = Math.Min(Life, playerLife + 1);
-                if (kaiHits && toPlayer > 0 && kaiLife > 0 && Has(kai, "Lifelink")) kaiLife = Math.Min(Life, kaiLife + 1);
-                blows.Add((playerLife, kaiLife));
+                var blocked = lanes.Where(i => Blocks(i < blockers.Length ? blockers[i] : null, attackers[i])).ToList();
+                foreach (bool first in new[] { true, false })
+                {
+                    var step = new CombatStep { PlayerAttacks = playerAttacks };
+                    foreach (int i in lanes)
+                        Clash(attackers[i], blocked.Contains(i), blocked.Contains(i) ? blockers[i] : null, first, i, playerAttacks, step.Hits);
+                    if (step.Hits.Count == 0) continue;
+
+                    foreach (var hit in step.Hits)
+                    {
+                        int healed = (hit.ByPlayer ? mine : his)[hit.Lane].Has("Lifelink") ? hit.ToCreature + hit.ToLife : 0;
+                        round.PlayerLife += hit.ByPlayer ? healed : -hit.ToLife;
+                        round.KaiLife += hit.ByPlayer ? -hit.ToLife : healed;
+                    }
+                    Bury(mine, true, step);
+                    Bury(his, false, step);
+                    step.PlayerLife = round.PlayerLife = Math.Max(0, round.PlayerLife);
+                    step.KaiLife = round.KaiLife = Math.Max(0, round.KaiLife);
+                    round.Steps.Add(step);
+                    if (round.PlayerLife > 0 && round.KaiLife > 0) continue;
+                    round.Outcome = round.PlayerLife > 0 ? Outcome.Win : Outcome.Loss;
+                    return round;
+                }
+                foreach (var creature in mine.Concat(his)) if (creature != null) creature.Damage = 0; // the turn ends, wounds heal
             }
-            return blows;
+            return round;
         }
 
-        /// <summary>One round: whoever has more life left after the last blow wins it.</summary>
-        public static Round Fight(IReadOnlyCollection<Card> player, IReadOnlyCollection<Card> kai)
+        private static bool Blocks(Creature blocker, Creature attacker) =>
+            blocker != null && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
+
+        // A creature attacks when it hurts the opponent or fells its blocker; otherwise it stays back and guards its lane.
+        private static bool Attacks(Creature attacker, Creature opposite)
         {
-            var blows = Blows(player, kai);
-            var (playerLife, kaiLife) = blows.Count > 0 ? blows[blows.Count - 1] : (Life, Life);
-            var outcome = playerLife > kaiLife ? Outcome.Win : playerLife < kaiLife ? Outcome.Loss : Outcome.Draw;
-            return new Round(outcome, playerLife, kaiLife);
+            if (attacker == null || attacker.Has("Defender")) return false;
+            if (!Blocks(opposite, attacker)) return attacker.Attack > 0;
+            Creature a = attacker.Fresh(), b = opposite.Fresh();
+            var hits = new List<Hit>();
+            foreach (bool first in new[] { true, false })
+            {
+                Clash(a, true, b, first, 0, true, hits);
+                if (b.Falls || hits.Any(h => h.ToLife > 0)) return true;
+                if (a.Falls) return false;
+            }
+            return false;
         }
 
-        /// <summary>More round wins take the match; with equal wins the remaining life decides.</summary>
+        // One lane in one combat step; both sides hit at the same time.
+        private static void Clash(Creature attacker, bool blocked, Creature blocker, bool first, int lane, bool playerAttacks, List<Hit> hits)
+        {
+            if (attacker == null) return; // fell in the first step
+            int damage = attacker.Strikes(first) ? attacker.Attack : 0;
+            int back = blocker != null && blocker.Strikes(first) ? blocker.Attack : 0;
+            int toCreature = 0, toLife = 0;
+            if (!blocked) toLife = damage;
+            else
+            {
+                // trample: only what is needed to fell the blocker stays with it (1 with deathtouch), the rest goes through
+                int lethal = blocker == null ? 0 : Math.Max(0, blocker.Defense - blocker.Damage);
+                if (attacker.Has("Deathtouch")) lethal = Math.Min(1, lethal);
+                if (attacker.Has("Trample")) toCreature = Math.Min(damage, lethal);
+                else if (blocker != null) toCreature = damage; // stays blocked even if the blocker is already gone
+                if (attacker.Has("Trample")) toLife = damage - toCreature;
+            }
+            if (toCreature + toLife > 0) hits.Add(new Hit(lane, playerAttacks, toCreature, toLife));
+            if (back > 0) hits.Add(new Hit(lane, !playerAttacks, back, 0));
+            if (toCreature > 0) { blocker.Damage += toCreature; blocker.Poisoned |= attacker.Has("Deathtouch"); }
+            if (back > 0) { attacker.Damage += back; attacker.Poisoned |= blocker.Has("Deathtouch"); }
+        }
+
+        private static void Bury(Creature[] side, bool mine, CombatStep step)
+        {
+            for (int i = 0; i < side.Length; i++)
+                if (side[i] != null && side[i].Falls) { side[i] = null; step.Fallen.Add((mine, i)); }
+        }
+
+        /// <summary>More round wins take the match, equal wins are a draw.</summary>
         public static Outcome Judge(IReadOnlyCollection<Round> rounds)
         {
             int score = rounds.Count(r => r.Outcome == Outcome.Win) - rounds.Count(r => r.Outcome == Outcome.Loss);
-            if (score == 0) score = rounds.Sum(r => r.PlayerLife - r.KaiLife);
             return score > 0 ? Outcome.Win : score < 0 ? Outcome.Loss : Outcome.Draw;
         }
 

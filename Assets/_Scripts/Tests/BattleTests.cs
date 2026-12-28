@@ -13,96 +13,137 @@ namespace MtgPaiGow.Core.Tests
         private static Card Other(string type, string id = "o") =>
             new Card(id, id, "fra", "Reality Fracture", Rarity.Common, type, "");
 
-        [Test]
-        public void Strength_SpellsAddAttack_LandsAddNothing()
-        {
-            var (attack, defense) = Battle.Strength(new[] { Creature(2, 3), Other("Instant"), Other("Basic Land") });
-
-            Assert.AreEqual(3, attack);
-            Assert.AreEqual(3, defense);
-        }
-
-        [Test]
-        public void Fight_RepeatsBlowsUntilOneSideFalls()
-        {
-            // 2 damage against 1 damage: Kai falls on the third blow, the player still has 2 life
-            var round = Battle.Fight(new[] { Creature(4, 2) }, new[] { Creature(3, 2) });
-
-            Assert.AreEqual(Outcome.Win, round.Outcome);
-            Assert.AreEqual(2, round.PlayerLife);
-            Assert.AreEqual(0, round.KaiLife);
-        }
-
-        [Test]
-        public void Blows_ListsTheLifeAfterEveryExchange()
-        {
-            var blows = Battle.Blows(new[] { Creature(4, 2) }, new[] { Creature(3, 2) });
-
-            CollectionAssert.AreEqual(new[] { (4, 3), (3, 1), (2, 0) }, blows);
-            Assert.IsEmpty(Battle.Blows(new[] { Creature(1, 5) }, new[] { Creature(1, 5) }));
-        }
-
-        [Test]
-        public void Fight_IsADraw_WhenNobodyGetsThroughOrBothFallTogether()
-        {
-            var wall = Battle.Fight(new[] { Creature(1, 5) }, new[] { Creature(1, 5) });
-            var trade = Battle.Fight(new[] { Creature(6, 1) }, new[] { Creature(6, 1) });
-
-            Assert.AreEqual(Outcome.Draw, wall.Outcome);
-            Assert.AreEqual(Battle.Life, wall.PlayerLife);
-            Assert.AreEqual(Outcome.Draw, trade.Outcome);
-            Assert.AreEqual(0, trade.PlayerLife);
-        }
-
         private static Card With(string keywords, int power, int toughness) =>
             new Card(keywords, keywords, "fra", "Reality Fracture", Rarity.Common, "Creature", "", power, toughness, "", keywords);
 
-        [Test]
-        public void Damage_FlyingPassesTheWall_UnlessReachOrFlying()
-        {
-            var flyer = new[] { With("Flying", 2, 2) };
+        private static Card[] Deck(params Card[] cards) => cards;
+        private static readonly Card Land = Other("Basic Land");
 
-            Assert.AreEqual(2, Battle.Damage(flyer, new[] { Creature(1, 5) }));
-            Assert.AreEqual(0, Battle.Damage(flyer, new[] { With("Reach", 1, 5) }));
-            Assert.AreEqual(0, Battle.Damage(flyer, new[] { With("Flying", 1, 5) }));
+        [Test]
+        public void Fight_AnEmptyLaneLetsTheAttackerThrough()
+        {
+            var round = Battle.Fight(Deck(Creature(3, 3)), Deck(Land), true);
+
+            Assert.AreEqual(Outcome.Win, round.Outcome);
+            CollectionAssert.AreEqual(new[] { 2, 0 }, round.Steps.Select(s => s.KaiLife));
         }
 
         [Test]
-        public void Damage_DeathtouchAlwaysGetsOneThrough()
+        public void Fight_TheOneWhoStartsWinsARace()
         {
-            Assert.AreEqual(1, Battle.Damage(new[] { With("Deathtouch", 1, 1) }, new[] { Creature(1, 9) }));
+            // both hit an empty lane for 3: whoever attacks first is first at 0
+            Card[] left = Deck(Creature(3, 3), Land), right = Deck(Land, Creature(3, 3));
+
+            Assert.AreEqual(Outcome.Win, Battle.Fight(left, right, true).Outcome);
+            Assert.AreEqual(Outcome.Loss, Battle.Fight(left, right, false).Outcome);
+        }
+
+        [Test]
+        public void Fight_AFelledBlockerOpensTheLane()
+        {
+            var round = Battle.Fight(Deck(Creature(5, 5)), Deck(Creature(1, 1)), true);
+
+            CollectionAssert.AreEqual(new[] { (false, 0) }, round.Steps[0].Fallen);
+            Assert.AreEqual(Battle.Life, round.Steps[0].KaiLife);
+            Assert.AreEqual(Outcome.Win, round.Outcome);
+        }
+
+        [Test]
+        public void Fight_IsADraw_WhenNobodyCanAchieveAnything()
+        {
+            var round = Battle.Fight(Deck(Creature(1, 5)), Deck(Creature(1, 5)), true);
+
+            Assert.AreEqual(Outcome.Draw, round.Outcome);
+            Assert.IsEmpty(round.Steps);
+            Assert.AreEqual(Outcome.Draw, Battle.Fight(Deck(Land), Deck(Land), true).Outcome);
+        }
+
+        [Test]
+        public void Attack_EverySpellGivesOne_LandsNothing()
+        {
+            var creature = Creature(2, 3);
+
+            Assert.AreEqual(4, Battle.Attack(creature, Deck(creature, Other("Instant"), Other("Artifact"))));
+            Assert.AreEqual(2, Battle.Attack(creature, Deck(creature, Land)));
+        }
+
+        [Test]
+        public void Fight_FlyingPassesTheBlocker_UnlessReachOrFlying()
+        {
+            var flyer = Deck(With("Flying", 2, 2));
+
+            Assert.AreEqual(Outcome.Win, Battle.Fight(flyer, Deck(Creature(1, 5)), true).Outcome);
+            Assert.AreEqual(Outcome.Draw, Battle.Fight(flyer, Deck(With("Reach", 1, 5)), true).Outcome);
+            Assert.AreEqual(Outcome.Draw, Battle.Fight(flyer, Deck(With("Flying", 1, 5)), true).Outcome);
         }
 
         [Test]
         public void Fight_FirstStrikeFellsBeforeTheOtherHitsBack()
         {
-            var round = Battle.Fight(new[] { With("First strike", 5, 0) }, new[] { Creature(9, 0) });
+            var step = Battle.Fight(Deck(With("First strike", 3, 1)), Deck(Creature(9, 3)), true).Steps[0];
 
-            Assert.AreEqual(Outcome.Win, round.Outcome);
-            Assert.AreEqual(Battle.Life, round.PlayerLife);
+            CollectionAssert.AreEqual(new[] { (false, 0) }, step.Fallen);
+            Assert.AreEqual(1, step.Hits.Count);
         }
 
         [Test]
-        public void Blows_LifelinkHeals_AndAnEndlessFightStopsAtTheCap()
+        public void Fight_DoubleStrikeHitsInBothSteps()
         {
-            var healer = new[] { With("Lifelink", 1, 0) };
-            var blows = Battle.Blows(healer, new[] { With("Lifelink", 1, 0) });
+            var round = Battle.Fight(Deck(With("Double strike", 3, 3)), Deck(Land), true);
 
-            Assert.AreEqual(Battle.MaxBlows, blows.Count);
-            Assert.AreEqual((5, 5), blows[blows.Count - 1]);
+            CollectionAssert.AreEqual(new[] { 2, 0 }, round.Steps.Select(s => s.KaiLife));
+            Assert.IsTrue(round.Steps.All(s => s.PlayerAttacks));
         }
 
         [Test]
-        public void Judge_CountsRoundWins_ThenRemainingLife()
+        public void Fight_DoubleStrikeDoesNotPassABlockerItJustFelled()
         {
-            var bigWin = new Round(Outcome.Win, 5, 0);
-            var smallWin = new Round(Outcome.Win, 1, 0);
-            var smallLoss = new Round(Outcome.Loss, 0, 1);
-            var draw = new Round(Outcome.Draw, 5, 5);
+            var round = Battle.Fight(Deck(With("Double strike", 3, 3)), Deck(Creature(1, 1)), true);
 
-            Assert.AreEqual(Outcome.Win, Battle.Judge(new[] { smallWin, smallWin, smallLoss, draw }));
-            Assert.AreEqual(Outcome.Win, Battle.Judge(new[] { bigWin, smallLoss, draw, draw }));
-            Assert.AreEqual(Outcome.Draw, Battle.Judge(new[] { smallWin, smallLoss, draw, draw }));
+            Assert.AreEqual(Battle.Life, round.Steps[0].KaiLife);
+            Assert.AreEqual(2, round.Steps[1].KaiLife); // the next turn, the lane is empty now
+        }
+
+        [Test]
+        public void Fight_TrampleSendsTheRestThrough_WithDeathtouchAllButOne()
+        {
+            Assert.AreEqual(3, Battle.Fight(Deck(With("Trample", 4, 9)), Deck(Creature(1, 2)), true).Steps[0].KaiLife);
+            Assert.AreEqual(2, Battle.Fight(Deck(With("Trample,Deathtouch", 4, 9)), Deck(Creature(1, 8)), true).Steps[0].KaiLife);
+        }
+
+        [Test]
+        public void Fight_DeathtouchFellsTheBiggerCreature()
+        {
+            var step = Battle.Fight(Deck(With("Deathtouch", 1, 1)), Deck(Creature(9, 9)), true).Steps[0];
+
+            CollectionAssert.AreEquivalent(new[] { (true, 0), (false, 0) }, step.Fallen);
+        }
+
+        [Test]
+        public void Fight_LifelinkGainsTheDamage_AndAnEndlessFightIsADraw()
+        {
+            var healer = With("Lifelink", 1, 1);
+            Assert.AreEqual(Battle.Life + 1, Battle.Fight(Deck(healer), Deck(Land), true).Steps[0].PlayerLife);
+
+            var round = Battle.Fight(Deck(healer, Land), Deck(Land, healer), true);
+            Assert.AreEqual(Outcome.Draw, round.Outcome);
+            Assert.AreEqual(Battle.MaxTurns, round.Steps.Count);
+        }
+
+        [Test]
+        public void Fight_ADefenderNeverAttacks()
+        {
+            Assert.AreEqual(Outcome.Draw, Battle.Fight(Deck(With("Defender", 5, 5)), Deck(Land), true).Outcome);
+        }
+
+        [Test]
+        public void Judge_CountsRoundWins()
+        {
+            Round win = new Round { Outcome = Outcome.Win }, loss = new Round { Outcome = Outcome.Loss }, draw = new Round { Outcome = Outcome.Draw };
+
+            Assert.AreEqual(Outcome.Win, Battle.Judge(new[] { win, win, loss, draw }));
+            Assert.AreEqual(Outcome.Loss, Battle.Judge(new[] { loss, draw, draw, draw }));
+            Assert.AreEqual(Outcome.Draw, Battle.Judge(new[] { win, loss, win, loss }));
         }
 
         [Test]

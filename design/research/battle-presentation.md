@@ -66,7 +66,7 @@ Notes, not a decision. "Read" = page opened; "search" = search summary only; "ow
 
 ## Rules
 - Pai Gow Magic (read, draftsim.com/pai-gow-mtg): 5 life, infinite mana, whole pile in the opening hand, play/draw
-  alternates, stalemate is a draw, winner may keep both packs. Our match frame already follows this.
+  alternates, stalemate is a draw, winner may keep both packs. Full comparison: `pai-gow-rules.md`.
 - Pack Wars (read, draftsim.com): variant "Type 4": infinite mana, but one spell per turn.
 - Idea "three lanes": card 1 fights card 1 and so on; an empty lane hits the player; spells give +1/+1 to own creatures.
 - Rough simulation (5000 random matches per set, Python copy of the rules, no player choice; lane rules are a sketch):
@@ -83,7 +83,8 @@ Notes, not a decision. "Read" = page opened; "search" = search summary only; "ow
 - ycarowr/UiCard: MIT, C#/Unity. Curved hand, hover, drag, drop zones. Copied code must keep the licence text.
 - magefree/mage (XMage): MIT, Java. Reference for keywords; can be translated to C# with the licence text.
 - Card-Forge/forge (GPL-3.0, Java), benprew/mage-go (GPL-2.0, Go): read only, do not copy code.
-- Nothing here was downloaded or tried; our uGUI board is built in code, so whole packages would not drop in.
+- Compared in code on 2026-12-28: UiCard drags through the EventSystem, like our uGUI; CardHouse uses `OnMouseDown` and
+  world positions, which miss UI objects. `CardDrag.cs` adapts UiCard; grab offset and swelling follow CardHouse.
 
 ## Graphics (search only, check the licence before downloading)
 - kenney.nl Fantasy UI Borders and Boardgame Pack, listed as CC0. No ready CC0 wood or stone playmat found.

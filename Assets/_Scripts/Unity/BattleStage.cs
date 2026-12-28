@@ -11,34 +11,45 @@ using MtgPaiGow.Core;
 namespace MtgPaiGow.Client
 {
     /// <summary>
-    /// The board of the rounds: Kai on top, the player below, life stones, the clash in between. It only shows what the
-    /// rules already decided. A tap on the board skips the animation; the deck panels live in <see cref="Tray"/>.
+    /// The table of the rounds: Kai on top, the player below, three lanes in which card faces card. It only shows what
+    /// the rules already decided. A tap skips the animation; the deck panels live in <see cref="Tray"/>.
     /// </summary>
     public class BattleStage : MonoBehaviour, IPointerClickHandler
     {
-        /// <summary>Everything about one fought round that the board needs.</summary>
+        /// <summary>Everything about one fought round that the table needs.</summary>
         public class Show
         {
             public IReadOnlyList<Card> Mine, Kai;
-            public IReadOnlyList<(int playerLife, int kaiLife)> Blows;
-            public int ToKai, ToMe;
-            public Outcome Round;
+            public Round Round;
             public Outcome? Match;          // set after the last round
-            public Func<string> Banner, Detail, MineStats, KaiStats, Next;
+            public Func<string> Banner, Detail, Next;
         }
 
-        private const float CardWidth = 200f, CardHeight = 279f, CardGap = 218f, KaiY = -290f, MineY = -890f, ClashY = -590f;
+        // One side of the table: its three places, what lies on them and the header with the life.
+        private class Side
+        {
+            public RectTransform Header;
+            public readonly RectTransform[] Places = new RectTransform[Battle.CardsPerDeck];
+            public readonly BattleTile[] Tiles = new BattleTile[Battle.CardsPerDeck];
+            public readonly Image[] Stones = new Image[Battle.Life];
+            public TMP_Text Life, Initial;
+            public Color Color;
+            public int Toward; // the direction of the other side: 1 up, -1 down
+        }
+
+        private const float LaneGap = 336f, TileWidth = 306f;
         private const string FastKey = "battleFast";
-        private static readonly Color MineColor = new Color(0.35f, 0.7f, 1f), KaiColor = new Color(1f, 0.4f, 0.55f);
 
         private UiTheme _theme;
-        private RectTransform _board, _mineSide, _kaiRow, _mineRow;
-        private readonly RectTransform[] _kaiSlots = new RectTransform[Battle.CardsPerDeck], _mineSlots = new RectTransform[Battle.CardsPerDeck];
+        private RectTransform _board, _table, _line, _band;
+        private readonly Side _mine = new Side { Color = new Color(0.35f, 0.7f, 1f), Toward = 1 };
+        private readonly Side _kai = new Side { Color = new Color(1f, 0.4f, 0.55f), Toward = -1 };
         private readonly GameObject[] _covers = new GameObject[Battle.CardsPerDeck];
-        private readonly List<GameObject> _cards = new List<GameObject>();
-        private readonly Image[] _kaiStones = new Image[Battle.Life], _mineStones = new Image[Battle.Life];
-        private TMP_Text _score, _kaiStats, _mineStats, _message, _banner, _speedLabel, _nextLabel;
-        private Button _next;
+        private readonly CanvasGroup[] _kaiPiles = new CanvasGroup[Battle.Decks];
+        private TMP_Text _score, _message, _banner, _speedLabel, _nextLabel, _fightLabel, _myName;
+        private Button _next, _fight;
+        private GameObject _detail;
+        private RawImage _detailImage;
         private BattleFx _fx;
         private bool _skip;
         private Show _playing;
@@ -48,6 +59,12 @@ namespace MtgPaiGow.Client
 
         /// <summary>The button under a finished round (next round or new battle) was tapped.</summary>
         public event Action Next;
+
+        /// <summary>The button on the table was tapped: the laid deck fights.</summary>
+        public event Action Fight;
+
+        /// <summary>The player moved a card into another lane; the two cards change places.</summary>
+        public event Action<int, int> Swapped;
 
         private static float Speed => PlayerPrefs.GetInt(FastKey, 0) == 1 ? 2f : 1f;
 
@@ -62,27 +79,40 @@ namespace MtgPaiGow.Client
 
         private void Build(RectTransform root)
         {
-            var catcher = root.gameObject.AddComponent<Image>(); // a tap anywhere on the board skips
+            var catcher = root.gameObject.AddComponent<Image>(); // a tap anywhere on the table skips
             catcher.color = Color.clear;
 
             _board = Child("Board", root, Vector2.zero, Vector2.one);
-            var kaiSide = Child("KaiSide", _board, Vector2.zero, Vector2.one);
-            _mineSide = Child("MineSide", _board, Vector2.zero, Vector2.one);
-            BuildSide(kaiSide, KaiY, KaiColor, _kaiSlots, out _kaiRow, _kaiStones, -100f);
-            BuildSide(_mineSide, MineY, MineColor, _mineSlots, out _mineRow, _mineStones, -1085f);
-            _kaiStats = Label(kaiSide, "KaiStats", 34, -485f, 900);
-            _mineStats = Label(_mineSide, "MineStats", 34, -695f, 900);
+            _table = At(Child("Table", _board, Top, Top), 0, 0, 1050, 0);
+            // Kai's red light falls on the table from above, the player's blue from below
+            Panel(_table, new Color(0.30f, 0.10f, 0.20f, 0.96f), new Color(0.07f, 0.17f, 0.33f, 0.96f), new Color(0.96f, 0.76f, 0.28f, 0.55f), 44f, 4f);
+            _line = At(Child("CentreLine", _board, Top, Top), 0, 0, 980, 3);
+            var line = _line.gameObject.AddComponent<Image>();
+            line.color = new Color(0.96f, 0.76f, 0.28f, 0.35f);
+            line.raycastTarget = false;
 
+            BuildSide(_kai, "Kai");
+            BuildSide(_mine, "Mine");
             for (int s = 0; s < Battle.CardsPerDeck; s++)
             {
-                var cover = Child("Cover", _kaiSlots[s], Vector2.zero, Vector2.one);
-                var back = cover.gameObject.AddComponent<SmoothPanel>();
-                back.material = _theme.smoothPanel;
-                back.Style(new Color(0.45f, 0.16f, 0.38f), new Color(0.16f, 0.07f, 0.22f), new Color(1f, 0.6f, 0.75f, 0.7f), 16f, 4f, 16f, 0.5f);
-                back.raycastTarget = false;
-                Label(cover, "Mark", 90, 0, CardWidth, new Vector2(0.5f, 0.5f)).text = "?";
+                var cover = Child("Cover", _kai.Places[s], Vector2.zero, Vector2.one);
+                CardBack(cover, 22f);
+                Label(cover, "Mark", 90, 0, 200, Middle).text = "?";
                 _covers[s] = cover.gameObject;
             }
+            for (int i = 0; i < _kaiPiles.Length; i++) // his four mini-decks; a fought one turns pale
+            {
+                var pile = At(Child("Pile", _kai.Header, Middle, Middle), 215 + i * 44, 0, 38, 54);
+                CardBack(pile, 6f);
+                _kaiPiles[i] = pile.gameObject.AddComponent<CanvasGroup>();
+            }
+            Label(_kai.Header, "Name", 38, 0, 110, Middle).rectTransform.anchoredPosition = new Vector2(-375, 0);
+            _kai.Header.Find("Name").GetComponent<TMP_Text>().text = "Kai";
+            _kai.Initial.text = "K";
+            _myName = Label(_mine.Header, "Name", 38, 0, 110, Middle);
+            _myName.rectTransform.anchoredPosition = new Vector2(-375, 0);
+            _score = Label(_mine.Header, "Score", 38, 0, 320, Middle);
+            _score.rectTransform.anchoredPosition = new Vector2(330, 0);
 
             Tray = Child("Tray", root, Vector2.zero, Vector2.one);
 
@@ -90,19 +120,22 @@ namespace MtgPaiGow.Client
             _fx = fx.gameObject.AddComponent<BattleFx>();
             _fx.Init(_theme, _board);
 
-            _score = Label(root, "Score", UiStyle.H2, -28f, 620);
-            _message = Label(root, "Message", 38, ClashY - 35f, 1000);
-            _banner = Label(root, "Banner", UiStyle.Display, ClashY + 40f, 1040);
+            _band = At(Child("Band", root, Top, Top), 0, 0, 1000, 0);
+            _message = Label(_band, "Message", 36, 0, 960, Middle);
+            _banner = Label(_band, "Banner", UiStyle.Display, 34, 980, Middle);
             _banner.font = _theme.titleFont;
             _banner.textWrappingMode = TextWrappingModes.NoWrap; // one line: longer texts shrink
             _banner.enableAutoSizing = true;
             _banner.fontSizeMax = UiStyle.Display;
             _banner.fontSizeMin = 36;
+            _fight = MainMenu.AddButton("Attack", _band, _theme, new Vector2(520, UiStyle.MinTouch), Middle);
+            _fightLabel = MainMenu.AddText("Label", (RectTransform)_fight.transform, UiStyle.H1, UiStyle.AccentText, Middle, new Vector2(480, 100), _theme.titleFont);
+            _fight.onClick.AddListener(() => Fight?.Invoke());
 
-            var speed = MainMenu.AddButton("Speed", root, _theme, new Vector2(130, 90), new Vector2(1, 1));
-            ((RectTransform)speed.transform).anchoredPosition = new Vector2(-90, -40);
-            _speedLabel = Label((RectTransform)speed.transform, "Label", UiStyle.Caption, 0, 120, new Vector2(0.5f, 0.5f));
-            _speedLabel.color = UiStyle.AccentText;
+            var speed = MainMenu.AddButton("Speed", root, _theme, new Vector2(110, 84), new Vector2(1, 1));
+            ((RectTransform)speed.transform).anchoredPosition = new Vector2(-75, -50);
+            speed.GetComponent<SmoothPanel>().StyleGlass(); // quiet: gold up there pulled the eye off the table
+            _speedLabel = Label((RectTransform)speed.transform, "Label", UiStyle.Caption, 0, 110, Middle);
             speed.onClick.AddListener(() =>
             {
                 PlayerPrefs.SetInt(FastKey, Speed > 1f ? 0 : 1);
@@ -111,37 +144,98 @@ namespace MtgPaiGow.Client
             _speedLabel.text = Speed > 1f ? "2x" : "1x";
 
             _next = MainMenu.AddButton("Next", root, _theme, new Vector2(560, UiStyle.MinTouch), new Vector2(0.5f, 0));
-            ((RectTransform)_next.transform).anchoredPosition = new Vector2(0, 150);
-            _nextLabel = MainMenu.AddText("Label", (RectTransform)_next.transform, UiStyle.H1, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(520, 100), _theme.titleFont);
+            ((RectTransform)_next.transform).anchoredPosition = new Vector2(0, 110);
+            _nextLabel = MainMenu.AddText("Label", (RectTransform)_next.transform, UiStyle.H1, UiStyle.AccentText, Middle, new Vector2(520, 100), _theme.titleFont);
             _next.onClick.AddListener(() => Next?.Invoke());
+
+            BuildDetail(root);
+            Arrange(0);
         }
 
-        // A platform with three card places and the five life stones of its owner.
-        private void BuildSide(RectTransform side, float y, Color color, RectTransform[] slots, out RectTransform row, Image[] stones, float stonesY)
+        private void BuildSide(Side side, string name)
         {
-            var platform = At(Child("Platform", side, new Vector2(0.5f, 1), new Vector2(0.5f, 1)), 0, y, 780, CardHeight + 40);
-            var panel = platform.gameObject.AddComponent<SmoothPanel>();
-            panel.material = _theme.smoothPanel;
-            var faint = new Color(color.r, color.g, color.b, 0.16f);
-            panel.Style(faint, new Color(color.r * 0.3f, color.g * 0.3f, color.b * 0.3f, 0.55f), new Color(color.r, color.g, color.b, 0.75f), 40f, 3f, 40f, 0.6f);
-            panel.raycastTarget = false;
-
-            row = Child("Row", side, Vector2.zero, Vector2.one);
-            for (int s = 0; s < slots.Length; s++)
-                slots[s] = At(Child("Slot", row, new Vector2(0.5f, 1), new Vector2(0.5f, 1)), (s - 1) * CardGap, y, CardWidth, CardHeight);
-
-            for (int i = 0; i < stones.Length; i++)
+            side.Header = At(Child(name + "Header", _board, Top, Top), 0, 0, 1000, 90);
+            var portrait = At(Child("Portrait", side.Header, Middle, Middle), -465, 0, 84, 84);
+            Panel(portrait, side.Color, side.Color * 0.45f + new Color(0, 0, 0, 0.55f), Color.white, 42f, 3f);
+            side.Initial = Label(portrait, "Initial", 50, 0, 84, Middle);
+            side.Initial.font = _theme.titleFont;
+            for (int i = 0; i < side.Stones.Length; i++)
             {
-                var stone = At(Child("Stone", side, new Vector2(0.5f, 1), new Vector2(0.5f, 1)), (i - 2) * 82f, stonesY, 66, 66);
-                stones[i] = stone.gameObject.AddComponent<Image>();
-                stones[i].sprite = _theme.iconRarity[1]; // the diamond
-                stones[i].raycastTarget = false;
+                var stone = At(Child("Stone", side.Header, Middle, Middle), -280 + i * 58, 0, 52, 52);
+                side.Stones[i] = stone.gameObject.AddComponent<Image>();
+                side.Stones[i].sprite = _theme.iconRarity[1]; // the diamond
+                side.Stones[i].raycastTarget = false;
+            }
+            side.Life = Label(side.Header, "Life", 48, 0, 90, Middle);
+            side.Life.fontStyle = FontStyles.Bold;
+            side.Life.rectTransform.anchoredPosition = new Vector2(35, 0);
+
+            for (int s = 0; s < side.Places.Length; s++)
+            {
+                side.Places[s] = At(Child(name + " lane " + (s + 1), _board, Top, Top), (s - 1) * LaneGap, 0, TileWidth, 0);
+                var outline = Child("Outline", side.Places[s], Vector2.zero, Vector2.one);
+                Panel(outline, new Color(0, 0, 0, 0.28f), new Color(0, 0, 0, 0.28f), new Color(side.Color.r, side.Color.g, side.Color.b, 0.4f), 22f, 3f);
             }
         }
 
-        // The board is only active while a battle runs, so the music follows it.
+        // The whole card over a dimmed screen; a tap closes it.
+        private void BuildDetail(RectTransform root)
+        {
+            var overlay = Child("Detail", root, Vector2.zero, Vector2.one);
+            overlay.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.95f);
+            overlay.gameObject.AddComponent<Button>().onClick.AddListener(() => _detail.SetActive(false));
+            _detailImage = At(Child("Card", overlay, Middle, Middle), 0, 0, 860, 1200).gameObject.AddComponent<RawImage>();
+            _detailImage.material = _theme.cardPlain;
+            _detailImage.raycastTarget = false;
+            _detail = overlay.gameObject;
+            _detail.SetActive(false);
+        }
+
+        private async void ShowDetail(Card card)
+        {
+            if (_playing != null) { _skip = true; return; }
+            try
+            {
+                var texture = await ImageLoader.LoadAsync(card.ImageUrl);
+                if (this == null || !isActiveAndEnabled || _playing != null) { Destroy(texture); return; } // came too late
+                if (_detailImage.texture != null) Destroy(_detailImage.texture);
+                _detailImage.texture = texture;
+                _detail.SetActive(true);
+            }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        private void OnDestroy()
+        {
+            if (_detailImage != null && _detailImage.texture != null) Destroy(_detailImage.texture);
+        }
+
+        // 0: the table is small, the deck panels have room below. 1: it fills the screen for the fight.
+        private void Arrange(float k)
+        {
+            float height = Mathf.Lerp(280, 430, k), band = Mathf.Lerp(136, 200, k), kaiTop = 110;
+            float bandTop = kaiTop + height, mineTop = bandTop + band, bottom = mineTop + height;
+            _table.sizeDelta = new Vector2(1050, bottom - kaiTop + 24);
+            _table.anchoredPosition = new Vector2(0, -(kaiTop + bottom) / 2f);
+            _line.anchoredPosition = _band.anchoredPosition = new Vector2(0, -(bandTop + band / 2f));
+            _band.sizeDelta = new Vector2(1000, band);
+            _kai.Header.anchoredPosition = new Vector2(0, -50);
+            _mine.Header.anchoredPosition = new Vector2(0, -(bottom + 58));
+            foreach (var (side, y) in new[] { (_kai, kaiTop + height / 2f), (_mine, mineTop + height / 2f) })
+                for (int s = 0; s < side.Places.Length; s++)
+                {
+                    side.Places[s].sizeDelta = new Vector2(TileWidth, height);
+                    side.Places[s].anchoredPosition = new Vector2((s - 1) * LaneGap, -y);
+                }
+        }
+
+        // The table is only active while a battle runs, so the music follows it.
         private void OnEnable() => SfxPlayer.BattleMusic(true);
-        private void OnDisable() => SfxPlayer.BattleMusic(false);
+        private void OnDisable()
+        {
+            SfxPlayer.BattleMusic(false);
+            _detail.SetActive(false);
+        }
 
         public void OnPointerClick(PointerEventData e)
         {
@@ -150,152 +244,171 @@ namespace MtgPaiGow.Client
 
         public void SetScore(string text) => _score.text = text;
 
-        /// <summary>Between rounds: the deck panels are up and Kai's next deck lies there, one card face up.</summary>
-        public void ShowChoice(Card peek, string message, string kaiName)
+        /// <summary>True when this point of the screen lies on the table; a deck dropped there is played.</summary>
+        public bool IsOnTable(Vector2 screen, Camera camera) => RectTransformUtility.RectangleContainsScreenPoint(_table, screen, camera);
+
+        /// <summary>Between rounds: the deck panels are up and Kai's next deck lies there, one card face up.
+        /// <paramref name="laid"/> is the deck the player put on the table, null when there is none yet.</summary>
+        public void ShowChoice(IReadOnlyList<Card> kai, int round, IReadOnlyList<Card> laid, string message, string fight)
         {
-            Reset();
+            Reset(round);
+            Arrange(0);
             Tray.anchoredPosition = Vector2.zero;
-            _mineSide.gameObject.SetActive(false);
-            Place(_kaiSlots[0], peek);
+            Lay(_kai, 0, kai);
             _covers[0].SetActive(false);
-            _kaiStats.text = kaiName;
-            _message.text = message;
             SetLife(Battle.Life, Battle.Life);
+            _message.text = laid == null ? message : "";
+            _line.gameObject.SetActive(laid != null); // it would run through the two lines of text
+            _fightLabel.text = fight;
+            _fight.gameObject.SetActive(laid != null);
+            if (laid == null) return;
+            for (int s = 0; s < laid.Count; s++)
+            {
+                var tile = Lay(_mine, s, laid);
+                var drag = CardDrag.Add(tile.gameObject, _board);
+                drag.Allowed = () => _playing == null;
+                drag.Dropped += (screen, camera) => Move(tile, screen, camera);
+            }
+        }
+
+        // A card was dropped: on another own lane it changes places with the card there.
+        private void Move(BattleTile tile, Vector2 screen, Camera camera)
+        {
+            int from = Array.IndexOf(_mine.Tiles, tile);
+            int to = Array.FindIndex(_mine.Places, p => RectTransformUtility.RectangleContainsScreenPoint(p, screen, camera));
+            if (from < 0 || to < 0 || from == to) return;
+            var other = _mine.Tiles[to];
+            _mine.Tiles[to] = tile;
+            _mine.Tiles[from] = other;
+            tile.GetComponent<CardDrag>().GlideInto(_mine.Places[to]);
+            other.GetComponent<CardDrag>().GlideInto(_mine.Places[from]);
+            SfxPlayer.Flip();
+            Swapped?.Invoke(from, to);
         }
 
         /// <summary>A round that is over, without any movement.</summary>
-        public void ShowResult(Show show)
+        public void ShowResult(Show show, int round)
         {
-            Reset();
+            Reset(round);
+            Arrange(1);
             Tray.anchoredPosition = new Vector2(0, -900);
-            for (int s = 0; s < Battle.CardsPerDeck; s++)
-            {
-                Place(_kaiSlots[s], show.Kai[s]);
-                Place(_mineSlots[s], show.Mine[s]);
-                _covers[s].SetActive(false);
-            }
-            var last = show.Blows.Count > 0 ? show.Blows[show.Blows.Count - 1] : (Battle.Life, Battle.Life);
-            SetLife(last.Item1, last.Item2);
-            _kaiStats.text = show.KaiStats();
-            _mineStats.text = show.MineStats();
+            LayBoth(show);
+            foreach (var cover in _covers) cover.SetActive(false);
+            foreach (var (mine, lane) in show.Round.Steps.SelectMany(s => s.Fallen)) (mine ? _mine : _kai).Tiles[lane].Fade(0.3f);
+            SetLife(show.Round.PlayerLife, show.Round.KaiLife);
+            ShowEnd(show);
+        }
+
+        private void ShowEnd(Show show)
+        {
             _banner.text = show.Banner();
             _message.text = show.Detail();
+            _message.rectTransform.anchoredPosition = new Vector2(0, -50);
             _nextLabel.text = show.Next();
             _next.gameObject.SetActive(true);
         }
 
-        /// <summary>Plays one round from the empty board to the result; <paramref name="done"/> follows.</summary>
-        public void Play(Show show, Action done)
+        /// <summary>Plays one round from the laid cards to the result; <paramref name="done"/> follows.</summary>
+        public void Play(Show show, int round, Action done)
         {
-            Reset(); // before the start: it stops all coroutines, also one that would be running it
+            Reset(round); // before the start: it stops all coroutines, also one that would be running it
             StartCoroutine(Run(show, done));
         }
 
         // Stops a running round and clears everything that moves.
-        private void Reset()
+        private void Reset(int round)
         {
             StopAllCoroutines();
+            _line.gameObject.SetActive(true);
             _playing = null;
             _skip = false;
             _fx.Clear();
-            foreach (var card in _cards) Destroy(card);
-            _cards.Clear();
-            _mineSide.gameObject.SetActive(true);
-            _kaiRow.anchoredPosition = _mineRow.anchoredPosition = Vector2.zero;
+            foreach (var side in new[] { _mine, _kai })
+                for (int s = 0; s < side.Tiles.Length; s++)
+                {
+                    if (side.Tiles[s] != null) Destroy(side.Tiles[s].gameObject);
+                    side.Tiles[s] = null;
+                }
             foreach (var cover in _covers) { cover.SetActive(true); cover.transform.localScale = Vector3.one; }
-            foreach (var stone in _kaiStones.Concat(_mineStones)) stone.transform.localScale = Vector3.one;
-            _banner.text = _message.text = _mineStats.text = "";
+            for (int i = 0; i < _kaiPiles.Length; i++) _kaiPiles[i].alpha = i < round ? 0.2f : 1f;
+            _myName.text = Loc.Get("battle.you");
+            _mine.Initial.text = _myName.text.Substring(0, 1);
+            _message.color = UiStyle.Text;
+            _banner.text = _message.text = "";
             _banner.transform.localScale = Vector3.one;
+            _message.rectTransform.anchoredPosition = Vector2.zero;
             _next.gameObject.SetActive(false);
+            _fight.gameObject.SetActive(false);
+        }
+
+        private BattleTile Lay(Side side, int lane, IReadOnlyList<Card> deck)
+        {
+            var tile = BattleTile.Create(side.Places[lane], deck[lane], deck, _theme);
+            tile.transform.SetSiblingIndex(1); // above the outline, below the card back
+            tile.Tapped += ShowDetail;
+            return side.Tiles[lane] = tile;
+        }
+
+        private void LayBoth(Show show)
+        {
+            for (int s = 0; s < Battle.CardsPerDeck; s++) { Lay(_mine, s, show.Mine); Lay(_kai, s, show.Kai); }
         }
 
         private IEnumerator Run(Show show, Action done)
         {
             _playing = show;
             SetLife(Battle.Life, Battle.Life);
-            _kaiStats.text = "Kai";
+            LayBoth(show);
+            _covers[0].SetActive(false); // was already face up
+            for (int s = 1; s < Battle.CardsPerDeck; s++) _kai.Tiles[s].transform.localScale = new Vector3(0, 1, 1);
 
-            // the panels leave, the cards come in: own cards fly up, Kai's drop face down
-            var mine = new List<Transform>();
-            var kai = new List<Transform>();
-            for (int s = 0; s < Battle.CardsPerDeck; s++)
-            {
-                mine.Add(Place(_mineSlots[s], show.Mine[s]));
-                kai.Add(Place(_kaiSlots[s], show.Kai[s]));
-                mine[s].localScale = new Vector3(0, 1, 1);
-                kai[s].localScale = new Vector3(0, 1, 1);
-            }
+            // the panels leave and the table grows into their room
             Sound(SfxPlayer.Away);
-            yield return Tween(0.3f, k => Tray.anchoredPosition = new Vector2(0, -900 * k * k));
-            for (int s = 0; s < Battle.CardsPerDeck; s++)
+            yield return Tween(0.35f, k =>
             {
-                var card = mine[s];
-                card.localScale = Vector3.one;
-                Sound(SfxPlayer.Flip);
-                yield return Tween(0.16f, k => ((RectTransform)card).anchoredPosition = new Vector2(0, -500 * (1 - k) * (1 - k)));
-            }
-            _mineStats.text = show.MineStats();
-            yield return Wait(0.35f);
+                Tray.anchoredPosition = new Vector2(0, -900 * k * k);
+                Arrange(Mathf.SmoothStep(0, 1, k));
+            });
 
             // Kai turns his cards one by one
             for (int s = 0; s < Battle.CardsPerDeck; s++)
             {
                 var cover = _covers[s].transform;
-                if (_covers[s].activeSelf) // the card that was already face up stays
+                var card = _kai.Tiles[s].transform;
+                if (cover.gameObject.activeSelf)
                 {
                     Sound(SfxPlayer.Flip);
                     yield return Tween(0.11f, k => cover.localScale = new Vector3(1 - k, 1, 1));
                     cover.gameObject.SetActive(false);
+                    yield return Tween(0.11f, k => card.localScale = new Vector3(k, 1, 1));
                 }
-                var card = kai[s];
-                yield return Tween(0.11f, k => card.localScale = new Vector3(k, 1, 1));
-                if (show.Kai[s].Rarity >= Rarity.Rare) Entrance(_kaiSlots[s], show.Kai[s]);
-                yield return Wait(0.2f);
+                if (show.Kai[s].Rarity >= Rarity.Rare) Entrance(_kai.Places[s], show.Kai[s]);
+                yield return Wait(0.25f);
             }
             for (int s = 0; s < Battle.CardsPerDeck; s++)
-                if (show.Mine[s].Rarity >= Rarity.Rare) Entrance(_mineSlots[s], show.Mine[s]);
+                if (show.Mine[s].Rarity >= Rarity.Rare) Entrance(_mine.Places[s], show.Mine[s]);
+            yield return Wait(0.6f);
 
-            _kaiStats.text = show.KaiStats();
-            _message.text = show.Detail();
-            yield return Wait(0.7f);
-
-            var myStyle = BattleFx.For(Colour(show.Mine));
-            var kaiStyle = BattleFx.For(Colour(show.Kai));
-            bool myFirst = Battle.Has(show.Mine, "First strike") && !Battle.Has(show.Kai, "First strike");
-            bool kaiFirst = Battle.Has(show.Kai, "First strike") && !Battle.Has(show.Mine, "First strike");
-            _message.text = _mineStats.text = _kaiStats.text = ""; // the lunging cards need the room
+            _message.rectTransform.anchoredPosition = new Vector2(0, -760); // whose turn it is, below the table: the cards fly through the middle
             int me = Battle.Life, him = Battle.Life;
-            for (int i = 0; i < show.Blows.Count; i++)
+            for (int i = 0; i < show.Round.Steps.Count; i++)
             {
-                var (nextMe, nextHim) = show.Blows[i];
-                float pace = Mathf.Max(0.6f, 1f - 0.08f * i); // every exchange a little quicker
-                bool final = i == show.Blows.Count - 1;
-
-                if (myFirst || kaiFirst)
+                var step = show.Round.Steps[i];
+                float pace = Mathf.Max(0.5f, 1f - 0.07f * i); // every attack a little quicker
+                if (i == 0 || show.Round.Steps[i - 1].PlayerAttacks != step.PlayerAttacks)
                 {
-                    // first strike: one after the other, and a felled side does not strike back
-                    bool secondStrikes = myFirst ? nextHim > 0 : nextMe > 0;
-                    yield return Strike(myFirst, pace, final && !secondStrikes, myFirst ? myStyle : kaiStyle, myFirst ? show.ToKai : show.ToMe);
-                    int meBetween = myFirst ? me : nextMe, himBetween = myFirst ? nextHim : him;
-                    SetLife(meBetween, himBetween, me, him);
-                    if (secondStrikes)
-                        yield return Strike(!myFirst, pace, final, myFirst ? kaiStyle : myStyle, myFirst ? show.ToMe : show.ToKai);
-                    SetLife(nextMe, nextHim, meBetween, himBetween);
+                    _message.text = Loc.Get(step.PlayerAttacks ? "battle.myTurn" : "battle.kaiTurn");
+                    _message.color = (step.PlayerAttacks ? _mine : _kai).Color;
+                    yield return Wait(0.35f * pace);
                 }
-                else
-                {
-                    yield return Lunge(true, true, pace);
-                    if (show.ToKai > 0) Hit(_kaiRow, myStyle, show.ToKai, final);
-                    if (show.ToMe > 0) Hit(_mineRow, kaiStyle, show.ToMe, final);
-                    SetLife(nextMe, nextHim, me, him);
-                    yield return Recoil(pace, final);
-                }
-                me = nextMe; him = nextHim;
+                yield return Attack(step, pace, i == show.Round.Steps.Count - 1, me, him);
+                me = step.PlayerLife; him = step.KaiLife;
             }
-            if (show.Blows.Count == 0)
+            _message.text = "";
+            _message.color = UiStyle.Text;
+            if (show.Round.Steps.Count == 0)
             {
-                _fx.Ring(Point(_message.rectTransform), Color.white, 2.5f);
-                _fx.Float(Point(_banner.rectTransform), "0", UiStyle.TextDim, 120);
+                _fx.Ring(Point(_band), Color.white, 2.5f);
                 yield return Wait(0.6f);
             }
 
@@ -303,83 +416,76 @@ namespace MtgPaiGow.Client
             _banner.text = show.Banner();
             // one single sound, so it also plays after a skip
             if (show.Match.HasValue) SfxPlayer.Jingle(show.Match.Value);
-            else if (show.Round == Outcome.Loss) SfxPlayer.Away();
+            else if (show.Round.Outcome == Outcome.Loss) SfxPlayer.Away();
             else SfxPlayer.Rare();
             var banner = _banner.transform;
             yield return Tween(0.25f, k => banner.localScale = Vector3.one * Mathf.Lerp(2.2f, 1f, k * k));
             if (show.Match == Outcome.Win) _fx.Rain(90);
-            else if (show.Round == Outcome.Win) _fx.Burst(Point(_banner.rectTransform), BattleFx.For("WU"), 18);
+            else if (show.Round.Outcome == Outcome.Win) _fx.Burst(Point(_band), BattleFx.For("WU"), 18);
             yield return Wait(0.35f);
 
             _playing = null;
             _skip = false;
-            _mineStats.text = show.MineStats();
-            _kaiStats.text = show.KaiStats();
-            _message.text = show.Detail();
-            _nextLabel.text = show.Next();
-            _next.gameObject.SetActive(true);
+            ShowEnd(show);
             done();
         }
 
-        // One side strikes alone (first strike): lunge, hit, back.
-        private IEnumerator Strike(bool mineStrikes, float pace, bool final, BattleFx.Style style, int damage)
+        // One combat step: the attackers lunge in their lanes, everybody hits, the fallen turn pale.
+        private IEnumerator Attack(CombatStep step, float pace, bool final, int me, int him)
         {
-            yield return Lunge(mineStrikes, !mineStrikes, pace);
-            if (damage > 0) Hit(mineStrikes ? _kaiRow : _mineRow, style, damage, final);
-            yield return Recoil(pace, final);
-        }
-
-        private IEnumerator Lunge(bool mine, bool kai, float pace)
-        {
-            yield return Tween(0.12f * pace, k => Move(mine, kai, -30f * k));
-            yield return Tween(0.1f * pace, k => Move(mine, kai, Mathf.Lerp(-30f, 110f, k * k)));
-        }
-
-        // Hit-stop (a short freeze), then back to the places.
-        private IEnumerator Recoil(float pace, bool final)
-        {
-            float fromMine = _mineRow.anchoredPosition.y, fromKai = -_kaiRow.anchoredPosition.y;
-            yield return Wait(final ? 0.14f : 0.06f);
-            yield return Tween(0.2f * pace, k =>
+            var side = step.PlayerAttacks ? _mine : _kai;
+            var lanes = step.Hits.Select(h => h.Lane).Distinct().ToList();
+            void Move(float distance)
             {
-                _mineRow.anchoredPosition = new Vector2(0, fromMine * (1 - k));
-                _kaiRow.anchoredPosition = new Vector2(0, -fromKai * (1 - k));
-            });
-            yield return Wait(0.18f * pace);
-        }
-
-        // Positive distance is towards the other side.
-        private void Move(bool mine, bool kai, float distance)
-        {
-            if (mine) _mineRow.anchoredPosition = new Vector2(0, distance);
-            if (kai) _kaiRow.anchoredPosition = new Vector2(0, -distance);
-        }
-
-        private void Hit(RectTransform row, BattleFx.Style style, int damage, bool final)
-        {
-            var slot = (RectTransform)row.GetChild(1);
-            var at = Point(slot) + new Vector2(0, row == _kaiRow ? -90 : 90);
-            _fx.Burst(at, style, Mathf.Min(10 + damage * 4, 40));
-            _fx.Ring(at, style.Color, final ? 3f : 1.8f);
-            _fx.Float(at, "-" + damage, row == _kaiRow ? Color.white : new Color(1f, 0.5f, 0.45f), 90 + Mathf.Min(damage, 8) * 8);
-            _fx.Shake(0.45f + damage * 0.06f + (final ? 0.3f : 0f));
-            if (!GameSettings.ReduceFlashing) StartCoroutine(Flash(row));
-            bool heavy = final || damage >= 3;
-            Sound(() => SfxPlayer.Hit(heavy));
-        }
-
-        // The struck cards light up white for a moment.
-        private IEnumerator Flash(RectTransform row)
-        {
-            var veils = new List<Image>();
-            foreach (RectTransform slot in row)
-            {
-                var veil = Child("Flash", slot, Vector2.zero, Vector2.one).gameObject.AddComponent<Image>();
-                veil.raycastTarget = false;
-                veils.Add(veil);
-                _cards.Add(veil.gameObject);
+                foreach (int lane in lanes) ((RectTransform)side.Tiles[lane].transform).anchoredPosition = new Vector2(0, side.Toward * distance);
             }
-            yield return Tween(0.18f, k => { foreach (var v in veils) if (v != null) v.color = new Color(1, 1, 1, 0.75f * (1 - k)); });
+            foreach (int lane in lanes) side.Places[lane].SetAsLastSibling(); // the attacker flies over its blocker
+            yield return Tween(0.14f * pace, k => Move(-34f * k));
+            yield return Tween(0.11f * pace, k => Move(Mathf.Lerp(-34f, 190f, k * k)));
+
+            int total = 0;
+            foreach (var hit in step.Hits)
+            {
+                var from = hit.ByPlayer ? _mine : _kai;
+                var to = hit.ByPlayer ? _kai : _mine;
+                var style = BattleFx.For(from.Tiles[hit.Lane].Card.Colors);
+                if (hit.ToCreature > 0)
+                {
+                    var at = Point(to.Places[hit.Lane]);
+                    _fx.Burst(at, style, Mathf.Min(8 + hit.ToCreature * 3, 26));
+                    _fx.Float(at, "-" + hit.ToCreature, Color.white, 80);
+                    if (!GameSettings.ReduceFlashing) StartCoroutine(Flash(to.Tiles[hit.Lane]));
+                }
+                if (hit.ToLife > 0)
+                {
+                    var at = Point(to.Life.rectTransform);
+                    _fx.Burst(at, style, Mathf.Min(10 + hit.ToLife * 4, 34));
+                    _fx.Ring(at, style.Color, final ? 3f : 1.8f);
+                    _fx.Float(at, "-" + hit.ToLife, new Color(1f, 0.5f, 0.45f), 110);
+                }
+                total += hit.ToCreature + hit.ToLife;
+            }
+            _fx.Shake(0.35f + Mathf.Min(total, 10) * 0.05f + (final ? 0.25f : 0f));
+            bool heavy = final || total >= 5;
+            Sound(() => SfxPlayer.Hit(heavy));
+            SetLife(step.PlayerLife, step.KaiLife, me, him);
+
+            yield return Wait(final ? 0.14f : 0.07f); // hit-stop
+            yield return Tween(0.22f * pace, k =>
+            {
+                Move(190f * (1 - k));
+                foreach (var (mine, lane) in step.Fallen) (mine ? _mine : _kai).Tiles[lane].Fade(1f - 0.7f * k);
+            });
+            yield return Wait(0.28f * pace);
+        }
+
+        // The struck card lights up white for a moment.
+        private IEnumerator Flash(BattleTile tile)
+        {
+            var veil = Child("Flash", tile.transform, Vector2.zero, Vector2.one).gameObject.AddComponent<Image>();
+            veil.raycastTarget = false;
+            yield return Tween(0.18f, k => { if (veil != null) veil.color = new Color(1, 1, 1, 0.75f * (1 - k)); });
+            if (veil != null) Destroy(veil.gameObject);
         }
 
         // A rare or mythic arrives with a ring and sparks of its colour.
@@ -394,30 +500,24 @@ namespace MtgPaiGow.Client
 
         private void SetLife(int mine, int kai) => SetLife(mine, kai, mine, kai);
 
-        // Lights the stones; a lost one bursts, a healed one shows a ring.
+        // Lights the stones; a lost one bursts, a healed one shows a ring. The number also covers life above the start.
         private void SetLife(int mine, int kai, int mineBefore, int kaiBefore)
         {
-            Stones(_mineStones, mine, mineBefore, MineColor);
-            Stones(_kaiStones, kai, kaiBefore, KaiColor);
+            Stones(_mine, mine, mineBefore);
+            Stones(_kai, kai, kaiBefore);
             if (mine < mineBefore || kai < kaiBefore) Sound(SfxPlayer.StoneBreak);
         }
 
-        private void Stones(Image[] stones, int life, int before, Color color)
+        private void Stones(Side side, int life, int before)
         {
-            for (int i = 0; i < stones.Length; i++)
+            side.Life.text = life.ToString();
+            for (int i = 0; i < side.Stones.Length; i++)
             {
-                stones[i].color = i < life ? color : new Color(1f, 1f, 1f, 0.12f);
-                if (i < before && i >= life) _fx.Burst(Point(stones[i].rectTransform), new BattleFx.Style(color, 1400f, 600f, 500f, 45f), 7);
-                if (i >= before && i < life) _fx.Ring(Point(stones[i].rectTransform), new Color(0.5f, 1f, 0.6f), 0.8f);
+                var stone = side.Stones[i];
+                stone.color = i < life ? side.Color : new Color(1f, 1f, 1f, 0.12f);
+                if (i < before && i >= life) _fx.Burst(Point(stone.rectTransform), new BattleFx.Style(side.Color, 1400f, 600f, 500f, 45f), 7);
+                if (i >= before && i < life) _fx.Ring(Point(stone.rectTransform), new Color(0.5f, 1f, 0.6f), 0.8f);
             }
-        }
-
-        // The colour most of the deck's cards share; several colours give gold.
-        private static string Colour(IReadOnlyList<Card> deck)
-        {
-            var letters = deck.SelectMany(c => c.Colors).GroupBy(c => c).OrderByDescending(g => g.Count()).ToList();
-            if (letters.Count == 0) return "";
-            return letters.Count > 1 && letters[0].Count() == letters[1].Count() ? "WU" : letters[0].Key.ToString();
         }
 
         private void Sound(Action play)
@@ -440,23 +540,10 @@ namespace MtgPaiGow.Client
 
         private Vector2 Point(RectTransform target) => _fx.transform.InverseTransformPoint(target.TransformPoint(target.rect.center));
 
-        private Transform Place(RectTransform slot, Card card)
-        {
-            var cell = CollectionCell.Create(slot, card, 1, _theme, false);
-            var rect = (RectTransform)cell.transform;
-            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-            AddValue(cell.transform, card);
-            cell.GetComponent<Image>().raycastTarget = false; // a tap on a card skips too
-            _cards.Add(cell.gameObject);
-            return rect;
-        }
-
-        /// <summary>What the card does in a fight, readable without reading the card.</summary>
+        /// <summary>What the card does in a fight, readable without reading the card (deck builder).</summary>
         public static void AddValue(Transform cell, Card card)
         {
-            var (attack, defense) = Battle.Strength(new[] { card });
-            var words = Battle.Fights(card) ? Battle.Abilities.Where(a => Battle.Has(new[] { card }, a)).Select(AbilityName).ToList() : new List<string>();
+            var words = Battle.Fights(card) ? Battle.Abilities.Where(card.Has).ToList() : new List<string>();
 
             var chip = Child("Value", cell, new Vector2(0.5f, 1), new Vector2(0.5f, 1));
             chip.sizeDelta = new Vector2(150, 44 + 30 * words.Count);
@@ -466,8 +553,8 @@ namespace MtgPaiGow.Client
             back.raycastTarget = false;
             var value = MainMenu.AddText("Text", chip, 32, UiStyle.Text, new Vector2(0.5f, 0.5f), chip.sizeDelta);
             value.raycastTarget = false;
-            string numbers = Battle.Fights(card) ? attack + "/" + defense : card.IsLand ? "–" : "+" + attack;
-            value.text = words.Count == 0 ? numbers : numbers + "\n<size=60%>" + string.Join("\n", words) + "</size>";
+            string numbers = Battle.Fights(card) ? (card.Power ?? 0) + "/" + Battle.Defense(card) : card.IsLand ? "–" : "+1";
+            LocalizedText.Bind(value, () => words.Count == 0 ? numbers : numbers + "\n<size=60%>" + string.Join("\n", words.Select(AbilityName)) + "</size>");
         }
 
         public static string AbilityName(string ability) => Loc.Get("battle.kw." + ability.Replace(" ", ""));
@@ -479,6 +566,20 @@ namespace MtgPaiGow.Client
             text.raycastTarget = false;
             return text;
         }
+
+        private static readonly Vector2 Top = new Vector2(0.5f, 1), Middle = new Vector2(0.5f, 0.5f);
+
+        private SmoothPanel Panel(RectTransform rect, Color top, Color bottom, Color border, float radius, float borderPx)
+        {
+            var panel = rect.gameObject.AddComponent<SmoothPanel>();
+            panel.material = _theme.smoothPanel;
+            panel.Style(top, bottom, border, radius, borderPx, 20f, 0.5f);
+            panel.raycastTarget = false;
+            return panel;
+        }
+
+        private void CardBack(RectTransform rect, float radius) =>
+            Panel(rect, new Color(0.45f, 0.16f, 0.38f), new Color(0.16f, 0.07f, 0.22f), new Color(1f, 0.6f, 0.75f, 0.7f), radius, radius > 10f ? 4f : 2f);
 
         private static RectTransform At(RectTransform rect, float x, float y, float width, float height)
         {

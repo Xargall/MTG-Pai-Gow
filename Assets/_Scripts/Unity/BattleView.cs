@@ -10,7 +10,7 @@ namespace MtgPaiGow.Client
 {
     /// <summary>
     /// The battle tab, built in code. First the choice of a set, then the deck builder: four mini-decks of three cards
-    /// from the own pack (a tap puts a card into the marked deck or takes it back), then four rounds against Kai,
+    /// from the own pack (drag a card into a deck, or tap it for the marked one), then four rounds against Kai,
     /// shown on the <see cref="BattleStage"/>.
     /// </summary>
     // shortcut: a running battle lives in memory only, closing the app loses it (and the pack it cost); save it if that happens.
@@ -37,12 +37,15 @@ namespace MtgPaiGow.Client
         // the rounds
         private BattleStage _stage;
         private readonly RectTransform[] _panels = new RectTransform[Battle.Decks]; // move from the builder to the rounds
+        private readonly CardDrag[] _panelDrags = new CardDrag[Battle.Decks];
         private TMP_Text _chooseNote;
         private List<List<Card>> _kaiDecks;
         private readonly List<Round> _rounds = new List<Round>();
         private readonly bool[] _fought = new bool[Battle.Decks];
         private BattleStage.Show _shown; // the fought round on the board; null while a deck is being chosen
         private Action<IReadOnlyList<Card>> _award;
+        private List<Card> _laid; // the deck on the table, in lane order; null while none is chosen
+        private int _laidDeck;
         private bool _fighting;
         private bool _busy; // a round is being played out; the rules already have its result
 
@@ -68,6 +71,8 @@ namespace MtgPaiGow.Client
             view.BuildDeckBuilder();
             view._stage = BattleStage.Create(rect, theme);
             view._stage.Next += view.Continue;
+            view._stage.Fight += view.Play;
+            view._stage.Swapped += (a, c) => (view._laid[a], view._laid[c]) = (view._laid[c], view._laid[a]);
             view._stage.gameObject.SetActive(false);
             go.SetActive(false);
             return view;
@@ -120,9 +125,11 @@ namespace MtgPaiGow.Client
                 var panel = Child("Deck " + (d + 1), _build, new Vector2(0.5f, 1), new Vector2(0.5f, 1));
                 panel.sizeDelta = new Vector2(DeckWidth, DeckHeight);
                 _deckImages[d] = panel.gameObject.AddComponent<Image>();
-                panel.gameObject.AddComponent<CanvasGroup>();
-                panel.gameObject.AddComponent<Button>().onClick.AddListener(() => { if (_fighting) Play(deck); else { _active = deck; Refresh(); } });
+                panel.gameObject.AddComponent<Button>().onClick.AddListener(() => { if (_fighting) Lay(deck); else { _active = deck; Refresh(); } });
                 _panels[d] = panel;
+                _panelDrags[d] = CardDrag.Add(panel.gameObject, null); // the layer follows in MovePanels
+                _panelDrags[d].Allowed = () => CanLay(deck);
+                _panelDrags[d].Dropped += (screen, camera) => { if (_stage.IsOnTable(screen, camera)) Lay(deck); };
                 _deckTexts[d] = Text(panel, "Stats", 30, new Vector2(0.5f, 1), new Vector2(DeckWidth - 20, 70));
                 _deckTexts[d].rectTransform.anchoredPosition = new Vector2(0, -32);
                 for (int s = 0; s < Battle.CardsPerDeck; s++)
@@ -165,7 +172,10 @@ namespace MtgPaiGow.Client
             for (int d = 0; d < Battle.Decks; d++)
             {
                 var panel = _panels[d];
+                _panelDrags[d].enabled = false; // ends a glide before the panel gets its new place
                 panel.SetParent(rounds ? _stage.Tray : _build, false);
+                _panelDrags[d].Layer = panel.parent;
+                _panelDrags[d].enabled = rounds;
                 panel.anchorMin = panel.anchorMax = new Vector2(0.5f, rounds ? 0 : 1);
                 float row = DeckHeight + 10f, y = DeckHeight / 2f;
                 panel.anchoredPosition = new Vector2(d % 2 == 0 ? -268 : 268,
@@ -178,44 +188,58 @@ namespace MtgPaiGow.Client
         {
             if (!Battle.AreValid(_decks.Select(d => (IReadOnlyList<Card>)d.Select(i => _own.Cards[i]).ToList()).ToList(), _own.Cards)) return;
             _kaiDecks = Battle.KaiDecks(_kai.Cards, new System.Random());
-            foreach (var card in _kaiDecks.SelectMany(d => d)) Preload(card.ImageUrl);
+            foreach (var card in _kaiDecks.Concat(_decks.Select(d => d.Select(i => _own.Cards[i]).ToList())).SelectMany(d => d)) Preload(BattleTile.ArtUrl(card));
             _fighting = true;
             _rounds.Clear();
             _shown = null;
             Array.Clear(_fought, 0, _fought.Length);
             _build.gameObject.SetActive(false);
             _stage.gameObject.SetActive(true);
+            _laid = null;
+            foreach (var cell in _cells) cell.GetComponent<CardDrag>().enabled = false; // from now on the whole deck is dragged
             MovePanels(true);
             Refresh();
         }
 
-        // Puts Kai's pictures into the disk cache, so that turning a card does not show an empty frame.
+        // Puts the art into the disk cache, so that a card on the table does not show an empty frame.
         private static async void Preload(string url)
         {
             try { Destroy(await ImageLoader.LoadAsync(url)); }
             catch (Exception e) { Debug.LogException(e); }
         }
 
-        // One round: the chosen deck against Kai's next one. The result is settled (and a reward saved) right away,
-        // the animation only tells it.
-        private void Play(int deck)
-        {
-            if (_busy || _shown != null || _fought[deck] || _rounds.Count == Battle.Decks) return;
-            _fought[deck] = true;
-            var mine = _decks[deck].Select(i => _own.Cards[i]).ToList();
-            var his = _kaiDecks[_rounds.Count];
-            var round = Battle.Fight(mine, his);
-            _rounds.Add(round);
-            _panels[deck].GetComponent<CanvasGroup>().alpha = 0.35f; // used up
+        private bool CanLay(int deck) => _fighting && !_busy && _shown == null && !_fought[deck];
 
-            int toKai = Battle.Damage(mine, his), toMe = Battle.Damage(his, mine), number = _rounds.Count;
+        // The deck goes onto the table (and the one that lay there comes back). Its cards can then change lanes.
+        private void Lay(int deck)
+        {
+            if (!CanLay(deck) || _laid != null && deck == _laidDeck) return; // laying it again would undo the lane order
+            _laidDeck = deck;
+            _laid = _decks[deck].Select(i => _own.Cards[i]).ToList();
+            SfxPlayer.Flip();
+            Refresh();
+        }
+
+        // The player starts the first round, then it alternates.
+        private bool PlayerStarts => _rounds.Count % 2 == 0;
+
+        // One round: the deck on the table against Kai's next one. The result is settled (and a reward saved) right away,
+        // the animation only tells it.
+        private void Play()
+        {
+            if (_busy || _shown != null || _laid == null) return;
+            var mine = _laid;
+            var his = _kaiDecks[_rounds.Count];
+            var round = Battle.Fight(mine, his, PlayerStarts);
+            _laid = null;
+            _fought[_laidDeck] = true;
+            _rounds.Add(round);
+            int number = _rounds.Count;
             var show = new BattleStage.Show
             {
-                Mine = mine, Kai = his, Blows = Battle.Blows(mine, his), ToKai = toKai, ToMe = toMe, Round = round.Outcome,
-                MineStats = () => Stats(mine, " · "),
-                KaiStats = () => "Kai   " + Stats(his, " · "),
+                Mine = mine, Kai = his, Round = round,
                 Banner = () => Loc.Get("battle.round" + round.Outcome, number),
-                Detail = () => toKai == 0 && toMe == 0 ? Loc.Get("battle.noDamage") : Loc.Get("battle.blows", toKai, toMe),
+                Detail = () => round.Outcome == Outcome.Draw ? Loc.Get("battle.stall") : Loc.Get("battle.life", round.PlayerLife, round.KaiLife),
                 Next = () => Loc.Get("battle.next")
             };
 
@@ -232,7 +256,7 @@ namespace MtgPaiGow.Client
 
             _shown = show;
             _busy = true;
-            _stage.Play(show, () => { _busy = false; Refresh(); });
+            _stage.Play(show, number, () => { _busy = false; ShowScore(); }); // no Refresh: it would rebuild the table and end the effects
         }
 
         // The button under a finished round: on to the next one, or back to the choice of a set.
@@ -251,18 +275,10 @@ namespace MtgPaiGow.Client
             Refresh();
         }
 
-        private static string Stats(IReadOnlyList<Card> deck, string before = "\n")
-        {
-            var (attack, defense) = Battle.Strength(deck);
-            var words = Battle.Abilities.Where(a => Battle.Has(deck, a)).Select(BattleStage.AbilityName).ToList();
-            var text = Loc.Get("battle.stats", attack, defense);
-            return words.Count == 0 ? text : text + before + "<size=75%>" + string.Join(", ", words) + "</size>";
-        }
-
         private void Begin(string setCode)
         {
             var packs = _openPacks(setCode);
-            _chooseNote.text = packs == null ? Loc.Get("battle.noPack") : "";
+            LocalizedText.Bind(_chooseNote, () => packs == null ? Loc.Get("battle.noPack") : "");
             if (packs == null) return;
             MovePanels(false);
             _own = packs[0];
@@ -282,6 +298,9 @@ namespace MtgPaiGow.Client
                 Fill((RectTransform)cell.transform);
                 cell.Tapped += (_, __, ___) => Tap(index);
 
+                var drag = CardDrag.Add(cell.gameObject, _build);
+                drag.Dropped += (screen, camera) => Drop(index, screen, camera);
+
                 BattleStage.AddValue(cell.transform, card);
                 _cells.Add(cell);
             }
@@ -296,7 +315,7 @@ namespace MtgPaiGow.Client
             var holder = _decks.FirstOrDefault(d => d.Contains(index));
             if (_fighting) // in the rounds a tap on a card chooses its deck
             {
-                if (holder != null) Play(Array.IndexOf(_decks, holder));
+                if (holder != null) Lay(Array.IndexOf(_decks, holder));
                 return;
             }
             if (holder != null)
@@ -316,6 +335,16 @@ namespace MtgPaiGow.Client
             Refresh();
         }
 
+        // A dragged card goes into the deck under the pointer if that has room, and home when dropped outside all decks.
+        private void Drop(int index, Vector2 screen, Camera camera)
+        {
+            int target = Array.FindIndex(_panels, p => RectTransformUtility.RectangleContainsScreenPoint(p, screen, camera));
+            if (target >= 0 && (_decks[target].Contains(index) || _decks[target].Count == Battle.CardsPerDeck)) return; // glides back
+            foreach (var deck in _decks) deck.Remove(index);
+            if (target >= 0) _decks[target].Add(index);
+            Refresh();
+        }
+
         // Puts every card where it belongs and updates the deck values, the marked deck and the button.
         private void Refresh()
         {
@@ -324,7 +353,7 @@ namespace MtgPaiGow.Client
             for (int d = 0; d < Battle.Decks; d++)
             {
                 for (int s = 0; s < _decks[d].Count; s++) Place(_cells[_decks[d][s]], _slots[d, s]);
-                _deckTexts[d].text = Loc.Get("battle.deck", d + 1) + "   " + Stats(_decks[d].Select(i => _own.Cards[i]).ToList());
+                _deckTexts[d].text = Loc.Get("battle.deck", d + 1);
                 _deckImages[d].color = !_fighting && d == _active ? new Color(UiStyle.Accent.r, UiStyle.Accent.g, UiStyle.Accent.b, 0.35f) : UiStyle.Secondary;
             }
             _fight.interactable = _decks.All(d => d.Count == Battle.CardsPerDeck);
@@ -332,21 +361,26 @@ namespace MtgPaiGow.Client
             if (_fighting && !_busy) RefreshRounds();
         }
 
+        private void ShowScore() =>
+            _stage.SetScore(Loc.Get("battle.score", _rounds.Count(r => r.Outcome == Outcome.Win), _rounds.Count(r => r.Outcome == Outcome.Loss)));
+
         // The board as it is between two animations.
         private void RefreshRounds()
         {
             // a round whose animation was cut short counts as shown; its score appears with it
-            _stage.SetScore(Loc.Get("battle.score", _rounds.Count(r => r.Outcome == Outcome.Win), _rounds.Count(r => r.Outcome == Outcome.Loss)));
-            if (_shown != null) _stage.ShowResult(_shown);
-            else _stage.ShowChoice(_kaiDecks[_rounds.Count][0], Loc.Get("battle.pick"), "Kai");
-            for (int d = 0; d < Battle.Decks; d++) _panels[d].GetComponent<CanvasGroup>().alpha = _fought[d] ? 0.35f : 1f;
+            ShowScore();
+            if (_shown != null) _stage.ShowResult(_shown, _rounds.Count);
+            else
+                _stage.ShowChoice(_kaiDecks[_rounds.Count], _rounds.Count, _laid,
+                    Loc.Get(PlayerStarts ? "battle.youStart" : "battle.kaiStarts") + "\n" + Loc.Get("battle.pick"),
+                    Loc.Get(PlayerStarts ? "battle.attack" : "battle.defend"));
+            for (int d = 0; d < Battle.Decks; d++)
+                _panels[d].GetComponent<CanvasGroup>().alpha = _fought[d] ? 0.25f : _laid != null && d == _laidDeck ? 0.5f : 1f;
         }
 
         private static void Place(CollectionCell cell, RectTransform parent)
         {
-            if (cell.transform.parent == parent) return;
-            cell.transform.SetParent(parent, false);
-            Fill((RectTransform)cell.transform);
+            if (cell.transform.parent != parent) cell.GetComponent<CardDrag>().GlideInto(parent);
         }
 
         private static void Fill(RectTransform rect)
