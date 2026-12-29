@@ -99,7 +99,9 @@ Each step is one commit with tests; the game stays playable after each.
 2. Notation, catalogue as data file, checker. Claude translates 30 mixed cards; the author reads them. Then the notation is fixed.
 3. **Done (2026-12-29).** `Battle.Fight` works on one table state with one `Settle` step; a fingerprint test over 5,000 rounds keeps the results.
    The event queue and temporary bonuses come with step 4, where the first effects use them.
-4. Stage 1 effects with automatic targets, shown in the fight.
+4. Stage 1 effects; the player picks their targets, shown in the fight. **4a, rules (2026-12-29), first part done:** damage, destroy, exile, life,
+   bonuses, counters, granted keywords, hexproof, indestructible. Open in 4a: modes, conditions, costs, counts, fight, menace.
+   **4b:** screen.
 5. The "Im Kampf" panel and the icons.
 6. Claude translates the remaining cards of both sets; coverage report.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

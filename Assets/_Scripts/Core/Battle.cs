@@ -21,6 +21,7 @@ namespace MtgPaiGow.Core
         public readonly List<Hit> Hits = new List<Hit>();
         public readonly List<(bool mine, int lane)> Fallen = new List<(bool mine, int lane)>();
         public int PlayerLife, AiLife;
+        public Effect Effect; // set when this step is a card text instead of combat
     }
 
     /// <summary>One fought round: a small game of Magic, step by step.</summary>
@@ -29,13 +30,14 @@ namespace MtgPaiGow.Core
         public Outcome Outcome;
         public int PlayerLife = Battle.Life, AiLife = Battle.Life;
         public readonly List<CombatStep> Steps = new List<CombatStep>();
+        public Choice Pending; // the player has to pick a target; the round stops here
     }
 
     // The rules of the Pai Gow battle (story 002, design/research/pai-gow-rules.md). Pure functions: the screen keeps
     // the state and asks here. A mini-deck is an ordered list: card i lies in lane i.
     // shortcut: card text is not read (only keywords and power/toughness), a creature always blocks its own lane, and
     // haste, vigilance and menace do nothing; needs a real rules engine or per-card effects.
-    public static class Battle
+    public static partial class Battle
     {
         public const int Decks = 4, CardsPerDeck = 3, Life = 5, MaxTurns = 20;
 
@@ -46,9 +48,9 @@ namespace MtgPaiGow.Core
         /// <summary>Creatures and everything else with printed values (vehicles).</summary>
         public static bool Fights(Card card) => card.Power != null || card.FrontType.Contains("Creature");
 
-        /// <summary>The attack a card has in this deck: every spell beside it gives +1.</summary>
-        public static int Attack(Card card, IEnumerable<Card> deck) =>
-            (card.Power ?? 0) + deck.Count(c => !Fights(c) && !c.IsLand);
+        /// <summary>The attack a card has in this deck: every spell beside it gives +1, unless its text works here.</summary>
+        public static int Attack(Card card, IEnumerable<Card> deck, Func<Card, IReadOnlyList<Ability>> notes = null) =>
+            (card.Power ?? 0) + deck.Count(c => !Fights(c) && !c.IsLand && !Works(c, notes));
 
         // Scryfall's "*" is unknown to us and counts as 1, otherwise the creature would be dead on arrival.
         public static int Defense(Card card) => card.Toughness ?? 1;
@@ -56,26 +58,34 @@ namespace MtgPaiGow.Core
         private class Creature
         {
             public Card Card;
-            public int Attack, Defense, Damage;
+            public int BaseAttack, BaseDefense, Damage;
+            public int TempAttack, TempDefense; // until end of turn
+            public readonly HashSet<string> Granted = new HashSet<string>(), TempGranted = new HashSet<string>();
+            public int Attack => Math.Max(0, BaseAttack + TempAttack);
+            public int Defense => BaseDefense + TempDefense;
             public bool Poisoned; // deathtouch: any damage is lethal
-            public bool Falls => Poisoned || Damage >= Defense;
-            public bool Has(string ability) => Card.Has(ability);
-            public Creature Fresh() => new Creature { Card = Card, Attack = Attack, Defense = Defense };
+            public bool Falls => Defense <= 0 || (!Has("Indestructible") && (Poisoned || Damage >= Defense));
+            public bool Has(string ability) => Card.Has(ability) || Granted.Contains(ability) || TempGranted.Contains(ability);
+            public Creature Copy() => (Creature)MemberwiseClone();
             // first strikers hit in the first step, the others in the second, double strikers in both
             public bool Strikes(bool first) => Has("Double strike") || Has("First strike") == first;
         }
 
-        private static Creature[] Lay(IReadOnlyList<Card> deck) =>
-            deck.Select(c => Fights(c) ? new Creature { Card = c, Attack = Math.Max(0, Attack(c, deck)), Defense = Defense(c) } : null)
+        private static Creature[] Lay(IReadOnlyList<Card> deck, Func<Card, IReadOnlyList<Ability>> notes) =>
+            deck.Select(c => Fights(c) ? new Creature { Card = c, BaseAttack = Math.Max(0, Attack(c, deck, notes)), BaseDefense = Defense(c) } : null)
                 .Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
 
         // Everything a round changes. Card effects will act on this and then call Settle, like combat does.
-        private class Table
+        private partial class Table
         {
             public readonly Creature[] Mine, His;
             public readonly Round Round = new Round { Outcome = Outcome.Draw };
 
-            public Table(IReadOnlyList<Card> player, IReadOnlyList<Card> ai) { Mine = Lay(player); His = Lay(ai); }
+            public Table(IReadOnlyList<Card> player, IReadOnlyList<Card> ai, Func<Card, IReadOnlyList<Ability>> notes)
+            {
+                Mine = Lay(player, notes);
+                His = Lay(ai, notes);
+            }
 
             public Creature[] Side(bool mine) => mine ? Mine : His;
 
@@ -125,14 +135,22 @@ namespace MtgPaiGow.Core
         /// <summary>Plays one round. The sides take turns; on its turn every creature that achieves something attacks,
         /// and the creature opposite blocks. Whoever drives the other to 0 life wins; when nobody can achieve anything
         /// any more (or after MaxTurns) it is a draw.</summary>
-        public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> ai, bool playerStarts)
+        /// <param name="notes">The abilities of a card; null = card texts do not count.</param>
+        /// <param name="choose">Asked for every target of the player's effects; null as answer stops the round with
+        /// Round.Pending, so call again once the answer is known. Without it the AI's rule picks for both.</param>
+        public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> ai, bool playerStarts,
+                                  Func<Card, IReadOnlyList<Ability>> notes = null, Func<Choice, Target?> choose = null)
         {
-            var table = new Table(player, ai);
+            var table = new Table(player, ai, notes) { Choose = choose };
+            if (notes != null && table.Open(player, ai, playerStarts, notes)) return table.Round;
             for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
             {
-                idle = table.Combat(turn % 2 == 0 == playerStarts) ? 0 : idle + 1;
+                bool playerTurn = turn % 2 == 0 == playerStarts;
+                if (table.Retry(playerTurn)) break;
+                idle = table.Combat(playerTurn) ? 0 : idle + 1;
                 if (table.Round.PlayerLife == 0 || table.Round.AiLife == 0) break;
                 table.EndTurn();
+                if (turn == 1) table.EndOpening();
             }
             return table.Round;
         }
@@ -145,7 +163,7 @@ namespace MtgPaiGow.Core
         {
             if (attacker == null || attacker.Has("Defender")) return false;
             if (!Blocks(opposite, attacker)) return attacker.Attack > 0;
-            Creature a = attacker.Fresh(), b = opposite.Fresh();
+            Creature a = attacker.Copy(), b = opposite.Copy();
             var hits = new List<Hit>();
             foreach (bool first in new[] { true, false })
             {

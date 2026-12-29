@@ -6,6 +6,21 @@ using System.Text.RegularExpressions;
 
 namespace MtgPaiGow.Core
 {
+    /// <summary>One step of an ability, e.g. "damage 3 @any".</summary>
+    public class NoteStep
+    {
+        public string Verb, Duration;
+        public string[] Args;
+        public bool Conditional; // has an if(...) or "instead", or follows ">"
+    }
+
+    /// <summary>One line of a card: when it happens ("spell", "etb", ...) and what it does.</summary>
+    public class Ability
+    {
+        public string Head;
+        public readonly List<NoteStep> Steps = new List<NoteStep>();
+    }
+
     /// <summary>Checks card note files against the word list (grammar: design/card-notation.md).
     /// It finds unknown words and wrong arguments, not wrong meanings.</summary>
     // shortcut: the stages in the word list are not turned into built / not built markers yet, add with the coverage report.
@@ -32,8 +47,19 @@ namespace MtgPaiGow.Core
         }
 
         /// <summary>One message per bad line, "line N: ..."; empty when the file is fine.</summary>
-        public List<string> Check(string file)
+        public List<string> Check(string file) => Check(file, null);
+
+        /// <summary>The abilities of the front face of every card, by "set|name". Bad lines are left out.</summary>
+        public Dictionary<string, List<Ability>> Parse(string file)
         {
+            var cards = new Dictionary<string, List<Ability>>();
+            Check(file, cards);
+            return cards;
+        }
+
+        private List<string> Check(string file, Dictionary<string, List<Ability>> cards)
+        {
+            List<Ability> card = null; // null on a back face
             var errors = new List<string>();
             var lines = file.Split('\n');
             bool choosing = false;
@@ -42,8 +68,16 @@ namespace MtgPaiGow.Core
                 var line = lines[i].Trim();
                 try
                 {
+                    if (line == "//") card = null;
                     if (line == "" || line.StartsWith("#") || line == "//" || line == "vanilla") continue;
-                    if (line.StartsWith("[")) { Require(Regex.IsMatch(line, @"^\[\w+\] \S"), "title"); choosing = false; }
+                    if (line.StartsWith("["))
+                    {
+                        var title = Regex.Match(line, @"^\[(\w+)\] (\S.*)$");
+                        Require(title.Success, "title");
+                        choosing = false;
+                        card = new List<Ability>();
+                        if (cards != null) cards[title.Groups[1].Value + "|" + title.Groups[2].Value] = card;
+                    }
                     else if (line.StartsWith("hash: ")) Require(Regex.IsMatch(line.Substring(6), @"^([0-9a-f]{8}|\?)$"), "hash");
                     else if (line.StartsWith("kw: ")) foreach (var k in line.Substring(4).Split(new[] { ", " }, StringSplitOptions.None)) Keyword(k);
                     else if (line.StartsWith("cost: ")) Costs(line.Substring(6), '|');
@@ -51,8 +85,8 @@ namespace MtgPaiGow.Core
                     {
                         bool mode = line.StartsWith("mode");
                         if (mode) Require(choosing, "mode without choose");
-                        var verbs = Ability(line);
-                        if (!mode) choosing = verbs.Contains("choose");
+                        var ability = Ability(line);
+                        if (!mode) { choosing = ability.Steps.Any(s => s.Verb == "choose"); card?.Add(ability); }
                     }
                 }
                 catch (FormatException e) { errors.Add($"line {i + 1}: {e.Message}"); }
@@ -91,8 +125,8 @@ namespace MtgPaiGow.Core
             return tokens;
         }
 
-        // "head modifiers: step ; step"; returns the verbs used.
-        private List<string> Ability(string text)
+        // "head modifiers: step ; step"
+        private Ability Ability(string text)
         {
             var tokens = Tokens(text);
             int colon = tokens.FindIndex(t => t.EndsWith(":"));
@@ -101,15 +135,19 @@ namespace MtgPaiGow.Core
             head[colon] = head[colon].TrimEnd(':');
             Head(head);
 
-            var verbs = new List<string>();
+            var ability = new Ability { Head = Call(head[0]).name };
             var step = new List<string>();
+            bool dependent = false;
             foreach (var t in tokens.Skip(colon + 1).Append(";"))
             {
                 if (t != ";" && t != ">") { step.Add(t); continue; }
-                verbs.Add(Step(step));
+                var parsed = Step(step);
+                parsed.Conditional |= dependent;
+                dependent |= t == ">";
+                ability.Steps.Add(parsed);
                 step.Clear();
             }
-            return verbs;
+            return ability;
         }
 
         private void Head(List<string> t)
@@ -132,15 +170,17 @@ namespace MtgPaiGow.Core
             for (; next < t.Count; next++) Word("mod", t[next]);
         }
 
-        private string Step(List<string> t)
+        private NoteStep Step(List<string> t)
         {
             int i = 0;
             if (t.Count > 0 && t[0].StartsWith("if(")) Condition(Arg(Call(t[i++]).inner, "if"));
-            if (i < t.Count && t[i] == "instead") i++;
+            bool conditional = i > 0;
+            if (i < t.Count && t[i] == "instead") { conditional = true; i++; }
             if (i < t.Count && t[i] == "may") i++;
             Require(i < t.Count, "step without verb");
             var verb = t[i++];
             var signature = Word("verb", verb);
+            int first = i;
 
             foreach (var arg in signature == "-" ? new string[0] : signature.Split(','))
             {
@@ -154,9 +194,11 @@ namespace MtgPaiGow.Core
                 if (arg == "TOKEN") i = Token(t, i);
                 else Argument(arg, t[i++]);
             }
+            var result = new NoteStep { Verb = verb, Args = t.GetRange(first, i - first).ToArray(), Conditional = conditional };
+            if (i < t.Count && _words.ContainsKey("duration " + t[i])) result.Duration = t[i];
             for (; i < t.Count; i++)
                 Require(_words.ContainsKey("duration " + t[i]) || _words.ContainsKey("extra " + t[i]), $"unexpected '{t[i]}'");
-            return verb;
+            return result;
         }
 
         private void Argument(string type, string value)
