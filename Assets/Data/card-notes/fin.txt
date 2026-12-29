@@ -1,0 +1,75 @@
+[fin] Iron Giant
+hash: ?
+kw: reach, vigilance, trample
+
+[fin] Balamb T-Rexaur
+hash: ?
+kw: trample
+etb: gain 3 @you
+kw: typecycling(Forest,mana)
+
+[fin] Sephiroth, Planet's Heir
+hash: ?
+kw: vigilance
+etb: pt -2/-2 @creature.opp#all eot
+on dies @creature.opp: put +1/+1 1 @self
+
+[fin] Syncopate
+hash: ?
+spell: cancel @spell unless(mana(X)) > exile @it
+
+[fin] The Crystal's Chosen
+hash: ?
+spell: token 4 1/1 colorless Hero ; put +1/+1 1 @creature.you#all
+
+[fin] Thunder Magic
+hash: ?
+kw: tiered
+spell: choose 1
+mode(mana): damage 2 @creature
+mode(mana): damage 4 @creature
+mode(mana): damage 8 @creature
+
+[fin] Sleep Magic
+hash: ?
+kw: enchant(creature)
+etb: tap @attached
+static: forbid untap @attached
+on damaged @attached: sacrifice @self
+
+[fin] Dragoon's Lance
+hash: ?
+kw: job-select
+static: pt +1/+0 @attached
+static: add-type Knight @attached
+static: if(your-turn) grant flying @attached
+kw: equip(mana)
+
+[fin] Adventurer's Inn
+hash: ?
+etb: gain 2 @you
+act(tap): mana C
+
+[fin] Summon: Shiva
+hash: ?
+kw: saga(3)
+chapter 1,2: tap @creature.opp ; put stun 1 @it
+chapter 3: draw count(@creature.opp.tapped) @you
+
+[fin] Crystal Fragments // Summon: Alexander
+hash: ?
+static: pt +1/+1 @attached
+act(mana) sorcery: exile @self ; raise @it transformed
+kw: equip(mana)
+//
+kw: saga(3), flying
+chapter 1,2: prevent damage @creature.you#all eot
+chapter 3: tap @creature.opp#all
+
+[fin] Cecil, Dark Knight // Cecil, Redeemed Paladin
+hash: ?
+kw: deathtouch
+deals: lose damage-dealt @you ; if(life(@you)<=half-start) untap @self ; if(life(@you)<=half-start) transform @self
+//
+kw: lifelink
+attacks: grant indestructible @creature.attacking.other#all eot

@@ -1,0 +1,306 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+
+namespace MtgPaiGow.Core
+{
+    /// <summary>Checks card note files against the word list (grammar: design/card-notation.md).
+    /// It finds unknown words and wrong arguments, not wrong meanings.</summary>
+    // shortcut: the stages in the word list are not turned into built / not built markers yet, add with the coverage report.
+    public class CardNotes
+    {
+        private readonly Dictionary<string, string> _words = new Dictionary<string, string>(); // "kind word" -> args
+
+        public CardNotes(string wordList)
+        {
+            foreach (var line in wordList.Split('\n').Select(l => l.Trim()))
+            {
+                if (line == "" || line.StartsWith("#")) continue;
+                var p = line.Split(' ');
+                _words.Add(p[0] + " " + p[1], p[2]);
+            }
+        }
+
+        /// <summary>FNV-1a 32 bit over the UTF-8 bytes, 8 hex digits.</summary>
+        public static string Hash(string oracleText)
+        {
+            uint hash = 2166136261;
+            foreach (var b in Encoding.UTF8.GetBytes(oracleText)) hash = unchecked((hash ^ b) * 16777619);
+            return hash.ToString("x8");
+        }
+
+        /// <summary>One message per bad line, "line N: ..."; empty when the file is fine.</summary>
+        public List<string> Check(string file)
+        {
+            var errors = new List<string>();
+            var lines = file.Split('\n');
+            bool choosing = false;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i].Trim();
+                try
+                {
+                    if (line == "" || line.StartsWith("#") || line == "//" || line == "vanilla") continue;
+                    if (line.StartsWith("[")) { Require(Regex.IsMatch(line, @"^\[\w+\] \S"), "title"); choosing = false; }
+                    else if (line.StartsWith("hash: ")) Require(Regex.IsMatch(line.Substring(6), @"^([0-9a-f]{8}|\?)$"), "hash");
+                    else if (line.StartsWith("kw: ")) foreach (var k in line.Substring(4).Split(new[] { ", " }, StringSplitOptions.None)) Keyword(k);
+                    else if (line.StartsWith("cost: ")) Costs(line.Substring(6), '|');
+                    else
+                    {
+                        bool mode = line.StartsWith("mode");
+                        if (mode) Require(choosing, "mode without choose");
+                        var verbs = Ability(line);
+                        if (!mode) choosing = verbs.Contains("choose");
+                    }
+                }
+                catch (FormatException e) { errors.Add($"line {i + 1}: {e.Message}"); }
+            }
+            return errors;
+        }
+
+        private static void Require(bool ok, string what)
+        {
+            if (!ok) throw new FormatException(what);
+        }
+
+        private string Word(string kind, string word)
+        {
+            Require(_words.TryGetValue(kind + " " + word, out var args), $"unknown {kind} '{word}'");
+            return args;
+        }
+
+        // Splits at spaces, keeping "..." and { ... } together.
+        private static List<string> Tokens(string text)
+        {
+            var tokens = new List<string>();
+            var current = new StringBuilder();
+            int depth = 0;
+            bool quoted = false;
+            foreach (var c in text)
+            {
+                if (c == '"') quoted = !quoted;
+                else if (!quoted && c == '{') depth++;
+                else if (!quoted && c == '}') depth--;
+                if (c == ' ' && !quoted && depth == 0) { tokens.Add(current.ToString()); current.Clear(); }
+                else current.Append(c);
+            }
+            tokens.Add(current.ToString());
+            Require(!quoted && depth == 0, "unclosed \" or {");
+            return tokens;
+        }
+
+        // "head modifiers: step ; step"; returns the verbs used.
+        private List<string> Ability(string text)
+        {
+            var tokens = Tokens(text);
+            int colon = tokens.FindIndex(t => t.EndsWith(":"));
+            Require(colon >= 0, "no ':' after the head");
+            var head = tokens.Take(colon + 1).ToList();
+            head[colon] = head[colon].TrimEnd(':');
+            Head(head);
+
+            var verbs = new List<string>();
+            var step = new List<string>();
+            foreach (var t in tokens.Skip(colon + 1).Append(";"))
+            {
+                if (t != ";" && t != ">") { step.Add(t); continue; }
+                verbs.Add(Step(step));
+                step.Clear();
+            }
+            return verbs;
+        }
+
+        private void Head(List<string> t)
+        {
+            var (name, inner) = Call(t[0]);
+            Require(name != "kw" && name != "cost", "bad head");
+            Word("head", name);
+            int next = 1;
+            if (name == "act") Costs(Arg(inner, name), ',');
+            else if (name == "mode") { if (inner != null) Costs(inner, ','); }
+            else Require(inner == null, $"'{name}' takes no ( )");
+            if (name == "loyalty") Require(next < t.Count && Regex.IsMatch(t[next++], @"^[+-](\d+|X)$"), "loyalty number");
+            if (name == "chapter") Require(next < t.Count && Regex.IsMatch(t[next++], @"^\d+(,\d+)*$"), "chapter number");
+            if (name == "on")
+            {
+                Require(t.Count >= 3, "on needs event and selector");
+                Word("event", t[next++]);
+                Selector(t[next++]);
+            }
+            for (; next < t.Count; next++) Word("mod", t[next]);
+        }
+
+        private string Step(List<string> t)
+        {
+            int i = 0;
+            if (t.Count > 0 && t[0].StartsWith("if(")) Condition(Arg(Call(t[i++]).inner, "if"));
+            if (i < t.Count && t[i] == "instead") i++;
+            if (i < t.Count && t[i] == "may") i++;
+            Require(i < t.Count, "step without verb");
+            var verb = t[i++];
+            var signature = Word("verb", verb);
+
+            foreach (var arg in signature == "-" ? new string[0] : signature.Split(','))
+            {
+                bool more = i < t.Count;
+                if (arg == "UNLESS?")
+                {
+                    if (more && t[i].StartsWith("unless(")) Costs(Arg(Call(t[i++]).inner, "unless"), ',');
+                    continue;
+                }
+                Require(more, $"'{verb}' needs more arguments");
+                if (arg == "TOKEN") i = Token(t, i);
+                else Argument(arg, t[i++]);
+            }
+            for (; i < t.Count; i++)
+                Require(_words.ContainsKey("duration " + t[i]) || _words.ContainsKey("extra " + t[i]), $"unexpected '{t[i]}'");
+            return verb;
+        }
+
+        private void Argument(string type, string value)
+        {
+            bool quoted = value.Length > 1 && value.StartsWith("\"") && value.EndsWith("\"");
+            bool braced = value.StartsWith("{") && value.EndsWith("}");
+            switch (type)
+            {
+                case "S": Selector(value); break;
+                case "N": Amount(value); break;
+                case "K": Word("counter", value); break;
+                case "C": Require(Regex.IsMatch(value, @"^\d+\+?$"), "choose number"); break;
+                case "PT": Require(Regex.IsMatch(value, @"^[+-](\d+|X)/[+-](\d+|X)$"), "power/toughness bonus"); break;
+                case "BASE": Require(Regex.IsMatch(value, @"^\d+/\d+$"), "base power/toughness"); break;
+                case "STAT": Require(value == "power" || value == "pt", "power or pt"); break;
+                case "TYPE": Require(Regex.IsMatch(value, "^[A-Z][a-z-]+$"), "creature type"); break;
+                case "F": Word("forbid", value); break;
+                case "DMG": Require(value == "damage", "prevent damage"); break;
+                case "MANA": Require(Regex.IsMatch(value, @"^([WUBRGC]+|any)(\|[WUBRGC]+)*$"), "mana"); break;
+                case "Q": Require(quoted, "text in quotes expected"); break;
+                case "A": Require(braced, "{ability} expected"); Inner(value); break;
+                case "G":
+                    if (braced) Inner(value);
+                    else foreach (var k in value.Split(',')) Keyword(k);
+                    break;
+                default: throw new FormatException($"word list: unknown argument type '{type}'");
+            }
+        }
+
+        private void Inner(string braced)
+        {
+            var text = braced.Substring(1, braced.Length - 2);
+            Require(!text.Contains("{"), "nested { }");
+            Ability(text);
+        }
+
+        // token N P/T COLOR Types ["Name"] [with=kw] [{ability}]  or  token N Treasure
+        private int Token(List<string> t, int i)
+        {
+            Amount(t[i++]);
+            Require(i < t.Count, "token kind");
+            if (t[i] == "Treasure" || t[i] == "Food" || t[i] == "Heartwood") return i + 1;
+            Require(i + 2 < t.Count && Regex.IsMatch(t[i], @"^(\d+|X)/(\d+|X)$")
+                    && Regex.IsMatch(t[i + 1], "^([WUBRG]+|colorless)$")
+                    && Regex.IsMatch(t[i + 2], "^[A-Z][A-Za-z,-]*$"), "token P/T COLOR Types");
+            i += 3;
+            if (i < t.Count && t[i].StartsWith("\"")) Argument("Q", t[i++]);
+            if (i < t.Count && t[i].StartsWith("with=")) foreach (var k in t[i++].Substring(5).Split(',')) Keyword(k);
+            if (i < t.Count && t[i].StartsWith("{")) Argument("A", t[i++]);
+            return i;
+        }
+
+        private static (string name, string inner) Call(string text)
+        {
+            int open = text.IndexOf('(');
+            if (open < 0) return (text, null);
+            Require(text.EndsWith(")"), $"missing ) in '{text}'");
+            return (text.Substring(0, open), text.Substring(open + 1, text.Length - open - 2));
+        }
+
+        private static string Arg(string inner, string name)
+        {
+            Require(!string.IsNullOrEmpty(inner), $"'{name}' needs ( )");
+            return inner;
+        }
+
+        private void Selector(string s)
+        {
+            var m = Regex.Match(s, @"^@([a-z+]+)((\.[^.#]+)*)(#(all|upto\d+|\d+(-\d+)?))?$");
+            Require(m.Success, $"bad selector '{s}'");
+            foreach (var noun in m.Groups[1].Value.Split('+')) Word("noun", noun);
+            foreach (var filter in m.Groups[2].Value.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var f = Regex.Match(filter, @"^!?([a-z-]+)((>=|<=|=)(.+))?$");
+                Require(f.Success, $"bad filter '{filter}'");
+                var type = Word("filter", f.Groups[1].Value);
+                var value = f.Groups[4].Value;
+                Require((type == "-") == (value == ""), $"filter '{filter}'");
+                if (type == "N") Amount(value);
+                else if (type == "KW") Keyword(value);
+                else if (type == "WORD") Require(Regex.IsMatch(value, "^[A-Z][a-z-]+$"), "type name");
+                else if (type == "COLOR") Require(Regex.IsMatch(value, @"^[WUBRG](\|[WUBRG])*$"), "color");
+            }
+        }
+
+        private void Amount(string a)
+        {
+            if (Regex.IsMatch(a, @"^\d+$")) return;
+            var (name, inner) = Call(a);
+            var type = Word("amount", name);
+            if (type == "-") Require(inner == null, $"'{name}' takes no ( )");
+            else if (type == "S") Selector(Arg(inner, name));
+            else
+            {
+                var p = Arg(inner, name).Split(new[] { ',' }, 2); // K,S
+                Require(p.Length == 2, name);
+                Word("counter", p[0]);
+                Selector(p[1]);
+            }
+        }
+
+        private void Condition(string c)
+        {
+            if (c.StartsWith("!")) c = c.Substring(1);
+            var m = Regex.Match(c, @"^(.+?)(>=|<=|=)([^<>=]+)$");
+            // A filter like power>=4 inside count( ) is not a comparison: split outside ( ) only.
+            if (c.Contains("(")) m = Regex.Match(c, @"^(.+\))(>=|<=|=)([^<>=]+)$");
+            if (!m.Success) { Word("cond", c); return; }
+            Amount(m.Groups[1].Value);
+            Amount(m.Groups[3].Value);
+        }
+
+        private void Costs(string costs, char separator)
+        {
+            foreach (var cost in costs.Split(separator))
+            {
+                var (name, inner) = Call(cost);
+                var type = Word("cost", name);
+                if (inner == null) { Require(type.EndsWith("?"), $"'{name}' needs ( )"); continue; }
+                if (name == "mana") Require(inner == "X", "mana(X)");
+                else if (type == "K,N")
+                {
+                    var p = inner.Split(',');
+                    Require(p.Length == 2, name);
+                    Word("counter", p[0]);
+                    Amount(p[1]);
+                }
+                else Argument(type.TrimEnd('?'), inner);
+            }
+        }
+
+        private void Keyword(string keyword)
+        {
+            var (name, inner) = Call(keyword);
+            var type = Word("kw", name);
+            Require((type == "-") == (inner == null), $"keyword '{keyword}'");
+            if (type == "N") Amount(inner);
+            else if (type == "COST") Costs(inner, ',');
+            else if (type == "WHAT,COST")
+            {
+                var p = inner.Split(new[] { ',' }, 2);
+                Require(p.Length == 2, name);
+                Costs(p[1], ',');
+            }
+        }
+    }
+}

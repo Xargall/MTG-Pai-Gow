@@ -1,0 +1,98 @@
+[fra] Yargle, Glutton of Urborg
+hash: ?
+vanilla
+
+[fra] Apex Witchstalker
+hash: ?
+kw: menace
+etb+dies: gain 2 @you
+kw: typecycling(basic-land,mana)
+
+[fra] Rampart Hunter
+hash: ?
+kw: deathtouch
+etb: pt +2/+2 @creature eot ; grant deathtouch @it eot
+
+[fra] Last Gasp
+hash: ?
+spell: pt -3/-3 @creature eot
+
+[fra] Extended Absence
+hash: ?
+spell: exile @creature+planeswalker ; damage 1 @opp ; gain 1 @you
+
+[fra] Unsummon
+hash: ?
+spell: bounce @creature
+
+[fra] Awaken the Inferno
+hash: ?
+spell: damage 6 @creature+planeswalker.opp ; put +1/+1 1 @creature.you#upto1
+kw: typecycling(basic-land,mana)
+
+[fra] Cast Away Doubt
+hash: ?
+spell: draw 2 @you ; damage 2 @player#all
+
+[fra] Predictive Preparations
+hash: ?
+spell: put +1/+1 1 @creature#1-2
+kw: flashback(mana)
+
+[fra] Surgical Precision
+hash: ?
+spell: choose 1
+mode: destroy @creature.toughness>=4 ; gain 1 @you
+mode: draw 1 @you ; gain 2 @you
+
+[fra] Stingerquill Charm
+hash: ?
+spell: choose 1
+mode: damage 3 @any
+mode: grant first-strike,deathtouch @creature eot
+mode: token 1 2/2 colorless Wizard,Soldier "Cadet" ; grant haste @it eot
+
+[fra] Ajani's Anguish
+hash: ?
+etb: damage X @any
+static: grant trample @creature.you#all
+
+[fra] Ferocity of the Hunt
+hash: ?
+kw: flash, enchant(creature)
+static: pt +1/+0 @attached
+static: grant deathtouch @attached
+on dies @attached: raise @it tapped
+
+[fra] Warrior's Blades
+hash: ?
+etb: damage 3 @any ; gain 3 @you
+static: pt +2/+1 @attached
+kw: equip(mana)
+static: cheaper @self
+
+[fra] Dedicated Commons
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana R|W
+
+[fra] Ajani Resolute
+hash: ?
+on gain @you: put loyalty 1 @self
+loyalty +0: gain 1 @you
+loyalty -4: token 1 2/2 W Cat,Soldier "Ajani's Pridemate" {on gain @you: put +1/+1 1 @self}
+loyalty -10: emblem {static: pt +2/+2 @creature.you#all}
+
+[fra] The Theorist, Jace Beleren
+hash: ?
+on drawstep @opp: draw 1 @you
+loyalty +1: token 1 1/1 U Illusion
+loyalty -2: bounce @artifact+creature.opp#upto1
+loyalty -6: draw 3 @you ; put +1/+1 count(@card.hand.you) @creature.you#all
+
+[fra] Blossom-Blessed Angel // Seed Suture
+hash: ?
+kw: flying, vigilance
+etb: prepare @self
+//
+spell: put +1/+1 1 @creature ; gain 1 @you
