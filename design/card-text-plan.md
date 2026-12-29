@@ -67,11 +67,14 @@ Help: the most valuable own creature that can attack. Ties: same lane, then left
 | today | eight combat keywords, vehicles | 1% | 2% |
 | **1 Opening** | "enters" effects, instants, sorceries; damage, removal, life, bonuses, counters; hexproof, menace, indestructible ... | 19% | 20% |
 | **2 Living table** | tokens, equipment, auras, permanent bonuses, attack/dies/turn triggers, return to hand, tapping, flashback | 65% | 60% |
-| **3 Specials** | activated abilities, planeswalkers, sagas, counterspells, copies, control, prevention | 97% | 94% |
+| **3 Specials** | activated abilities, sagas, counterspells, copies, control, prevention | 97% | 94% |
 
 "Fully handled" = every part is built or ruled as "no effect here". Computed from effect types per card (front faces), so conditions and special targets
 are not in it: an upper estimate. In a hand-read sample of 97 cards, 22% had no text that means anything here, and 37 / 73 / 78% had at
 least one working part after stage 1 / 2 / 3.
+
+**Planeswalkers** (author, 2026-12-29): fights should stay quick, so their text does nothing and they count like a spell (+1 attack), as today.
+Later idea: a special rule, one ability resolves once when the card enters. The coverage numbers above still count planeswalkers as buildable.
 
 **Never:** stack and responses, library and hand, extra turns, winning by text, voting, dungeons, monarch, the Ring, day/night, planes, attractions, stickers.
 

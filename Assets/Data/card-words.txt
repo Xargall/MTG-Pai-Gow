@@ -14,7 +14,7 @@ head combat - S2
 head endstep - S2
 head static - S2
 head act - S3
-head loyalty - S3
+head loyalty - none
 head chapter - S3
 head on - S2
 head mode - S1
@@ -89,7 +89,7 @@ noun it - S1
 noun controller - S1
 noun attached - S2
 noun creature - S1
-noun planeswalker - S3
+noun planeswalker - none
 noun artifact - S2
 noun enchantment - S2
 noun permanent - S2
@@ -107,7 +107,7 @@ filter tapped - S2
 filter legendary - S1
 filter token - S1
 filter creature - S1
-filter planeswalker - S1
+filter planeswalker - none
 filter artifact - S1
 filter land - S1
 filter equipment - S1
@@ -149,7 +149,7 @@ extra tapped - S2
 extra transformed - S3
 counter +1/+1 - S1
 counter -1/-1 - S1
-counter loyalty - S3
+counter loyalty - none
 counter stun - S2
 counter lore - S3
 counter charge - S1

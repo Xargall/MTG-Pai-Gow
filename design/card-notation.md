@@ -75,7 +75,7 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `endstep` | at the beginning of your end step | S2 |
 | `static` | always, while this is on the table | S2 |
 | `act(...)` | activated ability, costs in parentheses | S3 |
-| `loyalty` | planeswalker ability | S3 |
+| `loyalty` | planeswalker ability | none |
 | `chapter` | saga chapter | S3 |
 | `on` | "whenever ...", followed by event and selector | S2 |
 | `mode` | one choice of a `choose` | S1 |
@@ -115,7 +115,7 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `sacrifice S` | the controller sacrifices | S1 |
 | `gain N S` / `lose N S` | life | S1 |
 | `pt ±N/±N S` | power/toughness bonus | S1 |
-| `put KIND N S` / `remove KIND N S` | counters; KIND = `+1/+1`, `-1/-1`, `loyalty`, `stun`, `lore`, `charge` | S1 (`stun` S2, `lore` and `loyalty` S3) |
+| `put KIND N S` / `remove KIND N S` | counters; KIND = `+1/+1`, `-1/-1`, `loyalty`, `stun`, `lore`, `charge` | S1 (`stun` S2, `lore` S3, `loyalty` none) |
 | `grant kw,kw S` or `grant {ability} S` | give keywords or an ability | S1 (ability: S2) |
 | `fight S S` | two creatures damage each other | S1 |
 | `bounce S` | return to the owner's hand | S2 |
@@ -166,7 +166,7 @@ selector = "@" noun { "+" noun } { "." [ "!" ] filter } [ "#" count ]
 | `controller` | controller or owner of `it` | S1 |
 | `attached` | the creature this aura or equipment is on | S2 |
 | `creature` | creature | S1 |
-| `planeswalker` | planeswalker | S3 |
+| `planeswalker` | planeswalker | none |
 | `artifact`, `enchantment`, `permanent` | as written | S2 |
 | `land` | land | S2 |
 | `card` | a card in a zone (needs `gy`, `hand` or `exile`) | S2 |
@@ -179,7 +179,7 @@ selector = "@" noun { "+" noun } { "." [ "!" ] filter } [ "#" count ]
 | `attacking`, `blocking`, `damaged` | in that state | S1 |
 | `tapped` | tapped | S2 |
 | `legendary`, `token` | has that property | S1 |
-| `creature`, `planeswalker`, `artifact`, `land`, `equipment` | has that type | S1 |
+| `creature`, `planeswalker`, `artifact`, `land`, `equipment` | has that type (`planeswalker`: none) | S1 |
 | `type=Word` | subtype, capitalised (`type=Angel`) | S1 |
 | `color=WUBRG` | one of these colors, `\|` separated (`color=G\|B`) | S1 |
 | `has=keyword` | has the keyword | S1 |
@@ -646,7 +646,7 @@ loyalty +0: gain 1 @you
 loyalty -4: token 1 2/2 W Cat,Soldier "Ajani's Pridemate" {on gain @you: put +1/+1 1 @self}
 loyalty -10: emblem {static: pt +2/+2 @creature.you#all}
 ```
-> Gibt dir jeden Zug 1 Leben und sammelt dabei Loyalität, mit der er später eine wachsende Katze ruft. *(Stufe 3)*
+> Keine Wirkung: Ajani zählt wie ein Zauber (+1 Angriff für deine Kreaturen). *(Stufe: nichts zu bauen)*
 
 ### 26. The Theorist, Jace Beleren (fra), planeswalker
 
@@ -664,7 +664,7 @@ loyalty +1: token 1 1/1 U Illusion
 loyalty -2: bounce @artifact+creature.opp#upto1
 loyalty -6: draw 3 @you ; put +1/+1 count(@card.hand.you) @creature.you#all
 ```
-> Ruft 1/1-Illusionen oder schickt eine gegnerische Kreatur für zwei Züge weg, das Ziehen zählt nicht (*). *(Stufe 3)*
+> Keine Wirkung: Jace zählt wie ein Zauber (+1 Angriff für deine Kreaturen). *(Stufe: nichts zu bauen)*
 
 ### 27. Summon: Shiva (fin), saga
 
@@ -764,7 +764,7 @@ Only cards with visible text were judged; about ten long double-faced texts were
 
 ### 4.2 Holes in the catalogue or the plan (author to decide)
 
-1. **Planeswalker starting loyalty** is not in the card data. Without it stage 3 cannot run Ajani or Jace.
+1. **Planeswalkers** (decided 2026-12-29): no text effect, they count like a spell as today. Starting loyalty is not needed.
 2. **Prepare** (many fra cards) has no ruling. Proposal: when a creature becomes prepared, its spell face resolves once (S2).
 3. **Tiered** clashes with the plan's mode rule ("first mode that removes an enemy"), which would often pick the weakest tier. Proposal: take the highest tier.
 4. **Graveyard:** no ruling for bringing cards back. Proposal: `raise` works with creatures that died this round, `regrow` (to hand) does nothing.
