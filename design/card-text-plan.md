@@ -97,7 +97,8 @@ Each step is one commit with tests; the game stays playable after each.
 1. **Done (2026-12-28).** Load Oracle text and mana value from Scryfall (card, front and back; new cache version, the collection is not touched). Also fixes today's bug: five fin cards
    count as a creature or land because of their back face.
 2. Notation, catalogue as data file, checker. Claude translates 30 mixed cards; the author reads them. Then the notation is fixed.
-3. Rebuild the inside of `Battle.Fight` (changing values, event queue) with exactly the same results as today.
+3. **Done (2026-12-29).** `Battle.Fight` works on one table state with one `Settle` step; a fingerprint test over 5,000 rounds keeps the results.
+   The event queue and temporary bonuses come with step 4, where the first effects use them.
 4. Stage 1 effects with automatic targets, shown in the fight.
 5. The "Im Kampf" panel and the icons.
 6. Claude translates the remaining cards of both sets; coverage report.

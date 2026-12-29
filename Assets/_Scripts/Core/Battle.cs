@@ -69,21 +69,39 @@ namespace MtgPaiGow.Core
             deck.Select(c => Fights(c) ? new Creature { Card = c, Attack = Math.Max(0, Attack(c, deck)), Defense = Defense(c) } : null)
                 .Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
 
-        /// <summary>Plays one round. The sides take turns; on its turn every creature that achieves something attacks,
-        /// and the creature opposite blocks. Whoever drives the other to 0 life wins; when nobody can achieve anything
-        /// any more (or after MaxTurns) it is a draw.</summary>
-        public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> kai, bool playerStarts)
+        // Everything a round changes. Card effects will act on this and then call Settle, like combat does.
+        private class Table
         {
-            var round = new Round { Outcome = Outcome.Draw };
-            Creature[] mine = Lay(player), his = Lay(kai);
-            for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
-            {
-                bool playerAttacks = turn % 2 == 0 == playerStarts;
-                var attackers = playerAttacks ? mine : his;
-                var blockers = playerAttacks ? his : mine;
-                var lanes = Enumerable.Range(0, attackers.Length).Where(i => Attacks(attackers[i], i < blockers.Length ? blockers[i] : null)).ToList();
-                idle = lanes.Count == 0 ? idle + 1 : 0;
+            public readonly Creature[] Mine, His;
+            public readonly Round Round = new Round { Outcome = Outcome.Draw };
 
+            public Table(IReadOnlyList<Card> player, IReadOnlyList<Card> kai) { Mine = Lay(player); His = Lay(kai); }
+
+            public Creature[] Side(bool mine) => mine ? Mine : His;
+
+            /// <summary>After something happened: the dead leave and the step is recorded. True = the round is decided.</summary>
+            public bool Settle(CombatStep step)
+            {
+                Bury(Mine, true, step);
+                Bury(His, false, step);
+                step.PlayerLife = Round.PlayerLife = Math.Max(0, Round.PlayerLife);
+                step.KaiLife = Round.KaiLife = Math.Max(0, Round.KaiLife);
+                Round.Steps.Add(step);
+                if (Round.PlayerLife > 0 && Round.KaiLife > 0) return false;
+                Round.Outcome = Round.PlayerLife > 0 ? Outcome.Win : Outcome.Loss;
+                return true;
+            }
+
+            public void EndTurn() // wounds heal
+            {
+                foreach (var creature in Mine.Concat(His)) if (creature != null) creature.Damage = 0;
+            }
+
+            /// <summary>One side's attack. False = it had nothing to attack with.</summary>
+            public bool Combat(bool playerAttacks)
+            {
+                Creature[] attackers = Side(playerAttacks), blockers = Side(!playerAttacks);
+                var lanes = Enumerable.Range(0, attackers.Length).Where(i => Attacks(attackers[i], i < blockers.Length ? blockers[i] : null)).ToList();
                 var blocked = lanes.Where(i => Blocks(i < blockers.Length ? blockers[i] : null, attackers[i])).ToList();
                 foreach (bool first in new[] { true, false })
                 {
@@ -94,22 +112,29 @@ namespace MtgPaiGow.Core
 
                     foreach (var hit in step.Hits)
                     {
-                        int healed = (hit.ByPlayer ? mine : his)[hit.Lane].Has("Lifelink") ? hit.ToCreature + hit.ToLife : 0;
-                        round.PlayerLife += hit.ByPlayer ? healed : -hit.ToLife;
-                        round.KaiLife += hit.ByPlayer ? -hit.ToLife : healed;
+                        int healed = Side(hit.ByPlayer)[hit.Lane].Has("Lifelink") ? hit.ToCreature + hit.ToLife : 0;
+                        Round.PlayerLife += hit.ByPlayer ? healed : -hit.ToLife;
+                        Round.KaiLife += hit.ByPlayer ? -hit.ToLife : healed;
                     }
-                    Bury(mine, true, step);
-                    Bury(his, false, step);
-                    step.PlayerLife = round.PlayerLife = Math.Max(0, round.PlayerLife);
-                    step.KaiLife = round.KaiLife = Math.Max(0, round.KaiLife);
-                    round.Steps.Add(step);
-                    if (round.PlayerLife > 0 && round.KaiLife > 0) continue;
-                    round.Outcome = round.PlayerLife > 0 ? Outcome.Win : Outcome.Loss;
-                    return round;
+                    if (Settle(step)) break;
                 }
-                foreach (var creature in mine.Concat(his)) if (creature != null) creature.Damage = 0; // the turn ends, wounds heal
+                return lanes.Count > 0;
             }
-            return round;
+        }
+
+        /// <summary>Plays one round. The sides take turns; on its turn every creature that achieves something attacks,
+        /// and the creature opposite blocks. Whoever drives the other to 0 life wins; when nobody can achieve anything
+        /// any more (or after MaxTurns) it is a draw.</summary>
+        public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> kai, bool playerStarts)
+        {
+            var table = new Table(player, kai);
+            for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
+            {
+                idle = table.Combat(turn % 2 == 0 == playerStarts) ? 0 : idle + 1;
+                if (table.Round.PlayerLife == 0 || table.Round.KaiLife == 0) break;
+                table.EndTurn();
+            }
+            return table.Round;
         }
 
         private static bool Blocks(Creature blocker, Creature attacker) =>

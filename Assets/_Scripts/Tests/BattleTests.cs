@@ -143,6 +143,34 @@ namespace MtgPaiGow.Core.Tests
             Assert.AreEqual(Outcome.Draw, Battle.Fight(Deck(With("Defender", 5, 5)), Deck(Land), true).Outcome);
         }
 
+        // Safety net for rebuilding Fight: every hit, death and life total of many mixed rounds. A rule change
+        // changes the number on purpose; a pure rebuild must not.
+        [Test]
+        public void Fight_ManyMixedRounds_KeepTheirExactCourse()
+        {
+            var random = new Random(1);
+            var log = new System.Text.StringBuilder();
+            Card Any()
+            {
+                if (random.Next(6) == 0) return random.Next(2) == 0 ? Land : Other("Instant");
+                var keywords = string.Join(",", Battle.Abilities.Where(_ => random.Next(6) == 0));
+                return With(keywords, random.Next(0, 6), random.Next(0, 6));
+            }
+            for (int n = 0; n < 5000; n++)
+            {
+                var round = Battle.Fight(Deck(Any(), Any(), Any()), Deck(Any(), Any(), Any()), n % 2 == 0);
+                log.Append(round.Outcome).Append(round.PlayerLife).Append(round.KaiLife);
+                foreach (var step in round.Steps)
+                {
+                    log.Append('|').Append(step.PlayerAttacks).Append(step.PlayerLife).Append(step.KaiLife);
+                    foreach (var h in step.Hits) log.Append($" {h.Lane}{h.ByPlayer}{h.ToCreature},{h.ToLife}");
+                    foreach (var f in step.Fallen) log.Append($" x{f.mine}{f.lane}");
+                }
+            }
+
+            Assert.AreEqual("239a8d8e", CardNotes.Hash(log.ToString()));
+        }
+
         [Test]
         public void Judge_CountsRoundWins()
         {
