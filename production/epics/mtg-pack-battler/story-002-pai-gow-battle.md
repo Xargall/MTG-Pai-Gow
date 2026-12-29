@@ -1,4 +1,4 @@
-# Story 002: Pai Gow battle against Kai
+# Story 002: Pai Gow battle against the AI
 
 > **Epic**: MTG Pack Battler
 > **Status**: Ready
@@ -11,7 +11,7 @@
 ## Context
 
 **GDD**: `design/game-brief.md`
-**Requirement**: Brief MVP feature 5 (Pai Gow battle vs Kai; low priority)
+**Requirement**: Brief MVP feature 5 (Pai Gow battle vs the AI; low priority)
 
 **ADR Governing Implementation**: N/A (minimal — no ADRs)
 **ADR Decision Summary**: N/A (minimal — no ADRs)
@@ -28,12 +28,12 @@
 
 *From the author's battle rules (project notes, confirmed by the author) and the brief's Features item:*
 
-- [ ] Player and Kai each open one pack of the same series.
+- [ ] Player and the AI each open one pack of the same series.
 - [ ] Each side builds 4 mini-decks of 3 cards from its own pack; lands and spells may sit in a mini-deck (the player decides).
 - [ ] The match has 4 rounds; each round the player picks which mini-deck fights.
 - [ ] Each round has 5 life per side (20 total); mana is unlimited (no stack, no priority).
 - [ ] The winner takes both packs into their collection; the loser gets nothing; on a draw each keeps their own pack.
-- [ ] Kai builds his decks and picks his deck per round with a simple AI.
+- [ ] The AI builds its decks and picks its deck per round with a simple AI.
 - [ ] The match rules live in `Core` without Unity references and have EditMode tests (round result, match result, pack transfer incl. draw).
 - [ ] A battle UI lets the player build decks, play the 4 rounds and see the result; a retained screenshot of each screen is in `production/qa/evidence/`.
 - [ ] Taking the packs updates the saved collection.
@@ -44,7 +44,7 @@
 - A mini-deck's attack is the sum of its creatures' power, its defense the sum of their toughness. Each non-creature spell adds +1 attack, lands add nothing. Later extension: recognise common effects in the card text.
 - A round is an exchange of blows: both deal `attack - enemy defense` (not below 0) at the same time, repeated until a side has no life left. If nobody gets through, or both fall together, the round is a draw.
 - The match goes to the side with more round wins; with equal wins the higher remaining life over all rounds decides; still equal is a draw (each keeps their own pack).
-- Kai builds his mini-decks at random and picks them in random order.
+- The AI builds its mini-decks at random and picks them in random order.
 - A battle costs the player 1 pack from the stock.
 
 ---
@@ -96,12 +96,12 @@ Keep `Core` free of Unity references (asmdef `noEngineReferences`). Card data: `
 
 ## Rules added in the polish round (2026-12-23)
 
-- Before the player picks a deck, Kai's next deck shows one card.
+- Before the player picks a deck, the AI's next deck shows one card.
 - Keywords of fighting cards count: Flying (its power ignores the defense unless the other deck has Flying or
   Reach), First strike / Double strike (hits first, a felled side does not hit back), Lifelink (heals 1 per blow
   that hurts, up to 5), Deathtouch (at least 1 damage).
 - A round stops after 10 blows; then more remaining life wins it.
-- The author approved "Kai shows a card, then keywords"; the exact effect of each keyword is a first proposal.
+- The author approved "the AI shows a card, then keywords"; the exact effect of each keyword is a first proposal.
 
 ## Rules changed after the comparison with the real format (2026-12-28)
 

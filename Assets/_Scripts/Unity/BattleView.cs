@@ -10,7 +10,7 @@ namespace MtgPaiGow.Client
 {
     /// <summary>
     /// The battle tab, built in code. First the choice of a set, then the deck builder: four mini-decks of three cards
-    /// from the own pack (drag a card into a deck, or tap it for the marked one), then four rounds against Kai,
+    /// from the own pack (drag a card into a deck, or tap it for the marked one), then four rounds against the AI,
     /// shown on the <see cref="BattleStage"/>.
     /// </summary>
     // shortcut: a running battle lives in memory only, closing the app loses it (and the pack it cost); save it if that happens.
@@ -22,7 +22,7 @@ namespace MtgPaiGow.Client
         private RectTransform _choose, _choices, _build;
         private Func<string, Pack[]> _openPacks;
         private UiTheme _theme;
-        private Pack _own, _kai;
+        private Pack _own, _ai;
 
         private readonly List<CollectionCell> _cells = new List<CollectionCell>();
         private readonly RectTransform[] _homes = new RectTransform[14]; // the place of each card in the pack area
@@ -39,7 +39,7 @@ namespace MtgPaiGow.Client
         private readonly RectTransform[] _panels = new RectTransform[Battle.Decks]; // move from the builder to the rounds
         private readonly CardDrag[] _panelDrags = new CardDrag[Battle.Decks];
         private TMP_Text _chooseNote;
-        private List<List<Card>> _kaiDecks;
+        private List<List<Card>> _aiDecks;
         private readonly List<Round> _rounds = new List<Round>();
         private readonly bool[] _fought = new bool[Battle.Decks];
         private BattleStage.Show _shown; // the fought round on the board; null while a deck is being chosen
@@ -50,7 +50,7 @@ namespace MtgPaiGow.Client
         private bool _busy; // a round is being played out; the rules already have its result
 
         /// <summary>Creates the hidden view on the safe area, between the title and the bottom bar.</summary>
-        /// <param name="openPacks">Given a set code, spends a pack and returns the player's and Kai's; null when there is none left.</param>
+        /// <param name="openPacks">Given a set code, spends a pack and returns the player's and the AI's; null when there is none left.</param>
         /// <param name="award">Adds the cards the player won to the collection.</param>
         public static BattleView Create(Transform safeArea, UiTheme theme,
                                         Func<string, Pack[]> openPacks, Action<IReadOnlyList<Card>> award)
@@ -198,8 +198,8 @@ namespace MtgPaiGow.Client
         private void StartRounds()
         {
             if (!Battle.AreValid(_decks.Select(d => (IReadOnlyList<Card>)d.Select(i => _own.Cards[i]).ToList()).ToList(), _own.Cards)) return;
-            _kaiDecks = Battle.KaiDecks(_kai.Cards, new System.Random());
-            foreach (var card in _kaiDecks.Concat(_decks.Select(d => d.Select(i => _own.Cards[i]).ToList())).SelectMany(d => d)) Preload(BattleTile.ArtUrl(card));
+            _aiDecks = Battle.AiDecks(_ai.Cards, new System.Random());
+            foreach (var card in _aiDecks.Concat(_decks.Select(d => d.Select(i => _own.Cards[i]).ToList())).SelectMany(d => d)) Preload(BattleTile.ArtUrl(card));
             _fighting = true;
             _rounds.Clear();
             _shown = null;
@@ -234,13 +234,13 @@ namespace MtgPaiGow.Client
         // The player starts the first round, then it alternates.
         private bool PlayerStarts => _rounds.Count % 2 == 0;
 
-        // One round: the deck on the table against Kai's next one. The result is settled (and a reward saved) right away,
+        // One round: the deck on the table against the AI's next one. The result is settled (and a reward saved) right away,
         // the animation only tells it.
         private void Play()
         {
             if (_busy || _shown != null || _laid == null) return;
             var mine = _laid;
-            var his = _kaiDecks[_rounds.Count];
+            var his = _aiDecks[_rounds.Count];
             var round = Battle.Fight(mine, his, PlayerStarts);
             _laid = null;
             _fought[_laidDeck] = true;
@@ -248,16 +248,16 @@ namespace MtgPaiGow.Client
             int number = _rounds.Count;
             var show = new BattleStage.Show
             {
-                Mine = mine, Kai = his, Round = round,
+                Mine = mine, Ai = his, Round = round,
                 Banner = () => Loc.Get("battle.round" + round.Outcome, number),
-                Detail = () => round.Outcome == Outcome.Draw ? Loc.Get("battle.stall") : Loc.Get("battle.life", round.PlayerLife, round.KaiLife),
+                Detail = () => round.Outcome == Outcome.Draw ? Loc.Get("battle.stall") : Loc.Get("battle.life", round.PlayerLife, round.AiLife),
                 Next = () => Loc.Get("battle.next")
             };
 
             if (number == Battle.Decks)
             {
                 var outcome = Battle.Judge(_rounds);
-                var won = Battle.Reward(outcome, _own.Cards, _kai.Cards);
+                var won = Battle.Reward(outcome, _own.Cards, _ai.Cards);
                 if (won.Count > 0) _award(won); // saved at once, like the cards of an opened pack
                 show.Match = outcome;
                 show.Banner = () => Loc.Get("battle.match" + outcome);
@@ -293,7 +293,7 @@ namespace MtgPaiGow.Client
             if (packs == null) return;
             MovePanels(false);
             _own = packs[0];
-            _kai = packs[1];
+            _ai = packs[1];
             foreach (var cell in _cells) Destroy(cell.gameObject);
             _fighting = false;
             _cells.Clear();
@@ -382,8 +382,8 @@ namespace MtgPaiGow.Client
             ShowScore();
             if (_shown != null) _stage.ShowResult(_shown, _rounds.Count);
             else
-                _stage.ShowChoice(_kaiDecks[_rounds.Count], _rounds.Count, _laid,
-                    Loc.Get(PlayerStarts ? "battle.youStart" : "battle.kaiStarts") + "\n" + Loc.Get("battle.pick"),
+                _stage.ShowChoice(_aiDecks[_rounds.Count], _rounds.Count, _laid,
+                    Loc.Get(PlayerStarts ? "battle.youStart" : "battle.aiStarts") + "\n" + Loc.Get("battle.pick"),
                     Loc.Get(PlayerStarts ? "battle.attack" : "battle.defend"));
             for (int d = 0; d < Battle.Decks; d++)
                 _panels[d].GetComponent<CanvasGroup>().alpha = _fought[d] ? 0.25f : _laid != null && d == _laidDeck ? 0.5f : 1f;

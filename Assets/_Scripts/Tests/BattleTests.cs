@@ -32,7 +32,7 @@ namespace MtgPaiGow.Core.Tests
             var round = Battle.Fight(Deck(Creature(3, 3)), Deck(Land), true);
 
             Assert.AreEqual(Outcome.Win, round.Outcome);
-            CollectionAssert.AreEqual(new[] { 2, 0 }, round.Steps.Select(s => s.KaiLife));
+            CollectionAssert.AreEqual(new[] { 2, 0 }, round.Steps.Select(s => s.AiLife));
         }
 
         [Test]
@@ -51,7 +51,7 @@ namespace MtgPaiGow.Core.Tests
             var round = Battle.Fight(Deck(Creature(5, 5)), Deck(Creature(1, 1)), true);
 
             CollectionAssert.AreEqual(new[] { (false, 0) }, round.Steps[0].Fallen);
-            Assert.AreEqual(Battle.Life, round.Steps[0].KaiLife);
+            Assert.AreEqual(Battle.Life, round.Steps[0].AiLife);
             Assert.AreEqual(Outcome.Win, round.Outcome);
         }
 
@@ -98,7 +98,7 @@ namespace MtgPaiGow.Core.Tests
         {
             var round = Battle.Fight(Deck(With("Double strike", 3, 3)), Deck(Land), true);
 
-            CollectionAssert.AreEqual(new[] { 2, 0 }, round.Steps.Select(s => s.KaiLife));
+            CollectionAssert.AreEqual(new[] { 2, 0 }, round.Steps.Select(s => s.AiLife));
             Assert.IsTrue(round.Steps.All(s => s.PlayerAttacks));
         }
 
@@ -107,15 +107,15 @@ namespace MtgPaiGow.Core.Tests
         {
             var round = Battle.Fight(Deck(With("Double strike", 3, 3)), Deck(Creature(1, 1)), true);
 
-            Assert.AreEqual(Battle.Life, round.Steps[0].KaiLife);
-            Assert.AreEqual(2, round.Steps[1].KaiLife); // the next turn, the lane is empty now
+            Assert.AreEqual(Battle.Life, round.Steps[0].AiLife);
+            Assert.AreEqual(2, round.Steps[1].AiLife); // the next turn, the lane is empty now
         }
 
         [Test]
         public void Fight_TrampleSendsTheRestThrough_WithDeathtouchAllButOne()
         {
-            Assert.AreEqual(3, Battle.Fight(Deck(With("Trample", 4, 9)), Deck(Creature(1, 2)), true).Steps[0].KaiLife);
-            Assert.AreEqual(2, Battle.Fight(Deck(With("Trample,Deathtouch", 4, 9)), Deck(Creature(1, 8)), true).Steps[0].KaiLife);
+            Assert.AreEqual(3, Battle.Fight(Deck(With("Trample", 4, 9)), Deck(Creature(1, 2)), true).Steps[0].AiLife);
+            Assert.AreEqual(2, Battle.Fight(Deck(With("Trample,Deathtouch", 4, 9)), Deck(Creature(1, 8)), true).Steps[0].AiLife);
         }
 
         [Test]
@@ -159,10 +159,10 @@ namespace MtgPaiGow.Core.Tests
             for (int n = 0; n < 5000; n++)
             {
                 var round = Battle.Fight(Deck(Any(), Any(), Any()), Deck(Any(), Any(), Any()), n % 2 == 0);
-                log.Append(round.Outcome).Append(round.PlayerLife).Append(round.KaiLife);
+                log.Append(round.Outcome).Append(round.PlayerLife).Append(round.AiLife);
                 foreach (var step in round.Steps)
                 {
-                    log.Append('|').Append(step.PlayerAttacks).Append(step.PlayerLife).Append(step.KaiLife);
+                    log.Append('|').Append(step.PlayerAttacks).Append(step.PlayerLife).Append(step.AiLife);
                     foreach (var h in step.Hits) log.Append($" {h.Lane}{h.ByPlayer}{h.ToCreature},{h.ToLife}");
                     foreach (var f in step.Fallen) log.Append($" x{f.mine}{f.lane}");
                 }
@@ -182,11 +182,11 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
-        public void KaiDecks_AreValid_AndInvalidDecksAreRejected()
+        public void AiDecks_AreValid_AndInvalidDecksAreRejected()
         {
             var pack = Enumerable.Range(0, 14).Select(i => Creature(1, 1, "card" + i)).ToList();
 
-            var decks = Battle.KaiDecks(pack, new Random(3));
+            var decks = Battle.AiDecks(pack, new Random(3));
             Assert.IsTrue(Battle.AreValid(decks, pack));
 
             decks[1][0] = decks[0][0]; // the same card twice
@@ -197,11 +197,11 @@ namespace MtgPaiGow.Core.Tests
         public void Reward_WinnerTakesBoth_DrawKeepsOwn()
         {
             var own = new List<Card> { Creature(1, 1, "mine") };
-            var kai = new List<Card> { Creature(1, 1, "his") };
+            var ai = new List<Card> { Creature(1, 1, "his") };
 
-            Assert.AreEqual(2, Battle.Reward(Outcome.Win, own, kai).Count);
-            CollectionAssert.AreEqual(own, Battle.Reward(Outcome.Draw, own, kai));
-            Assert.IsEmpty(Battle.Reward(Outcome.Loss, own, kai));
+            Assert.AreEqual(2, Battle.Reward(Outcome.Win, own, ai).Count);
+            CollectionAssert.AreEqual(own, Battle.Reward(Outcome.Draw, own, ai));
+            Assert.IsEmpty(Battle.Reward(Outcome.Loss, own, ai));
         }
     }
 }

@@ -7,7 +7,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 **MTG Pack Battler** (Ordner "MTG Pai Gow"): eine Sammel-App im Stil von
 Pokémon TCG Pocket mit Magic-Karten (Daten von Scryfall). Packs öffnen, Sammlung,
-Wunderwahl; später ein vereinfachter Pai-Gow-Kampf gegen die KI "Kai"
+Wunderwahl; später ein vereinfachter Pai-Gow-Kampf gegen eine KI
 (4 Mini-Decks à 3 Karten, 4 Runden, 5 Leben pro Runde). **Sammeln ist die
 Hauptsache, der Kampf hat niedrige Priorität.** Privat für den Nutzer und wenige
 Freunde, PC zuerst, später Android per APK (sideload). Startset: `fra`

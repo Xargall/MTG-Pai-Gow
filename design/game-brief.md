@@ -8,7 +8,7 @@
 
 ## In your words
 Pokémon TCG Pocket with Magic cards (data from Scryfall): open packs, build a collection,
-Wonder Pick; later a simplified Pai Gow battle against the AI "Kai". Collecting is the main
+Wonder Pick; later a simplified Pai Gow battle against an AI. Collecting is the main
 point, battle has low priority. Private, for me and a few friends. PC first, Android later (APK).
 
 **Pitch:** A Pokémon-TCG-Pocket-style pack opener and collection app for Magic cards.
@@ -43,7 +43,7 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 - [x] Wonder Pick: several picks, NEU badges, shuffle, 1 energy (max 5, +1 per 6 h)
 - [x] Sets: 170 to choose from (Alpha 1993 to Star Trek 2026, `Assets/Data/sets.txt`); a set is loaded from Scryfall when first tapped
 - [x] Release pacing: 1 pack per 6 h, max 4 stored, unlimited in the editor and dev builds (story 001)
-- [ ] Pai Gow battle vs Kai (open; low priority; scoring of lands/spells undecided)
+- [ ] Pai Gow battle vs the AI (open; low priority; scoring of lands/spells undecided)
 - [ ] Android APK build
 - [x] German and English UI (localisation, key-based text layer)
 
@@ -65,7 +65,7 @@ point, battle has low priority. Private, for me and a few friends. PC first, And
 3. Wonder Pick (done; skip button and energy pill still open)
 4. Localisation German and English (before the top bar, so new strings use keys)
 5. Release pacing: pack timer and top bar
-6. Pai Gow battle vs Kai
+6. Pai Gow battle vs the AI
 7. Android APK
 
 ---

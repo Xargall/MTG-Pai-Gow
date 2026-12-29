@@ -20,14 +20,14 @@ namespace MtgPaiGow.Core
         public bool PlayerAttacks;
         public readonly List<Hit> Hits = new List<Hit>();
         public readonly List<(bool mine, int lane)> Fallen = new List<(bool mine, int lane)>();
-        public int PlayerLife, KaiLife;
+        public int PlayerLife, AiLife;
     }
 
     /// <summary>One fought round: a small game of Magic, step by step.</summary>
     public class Round
     {
         public Outcome Outcome;
-        public int PlayerLife = Battle.Life, KaiLife = Battle.Life;
+        public int PlayerLife = Battle.Life, AiLife = Battle.Life;
         public readonly List<CombatStep> Steps = new List<CombatStep>();
     }
 
@@ -75,7 +75,7 @@ namespace MtgPaiGow.Core
             public readonly Creature[] Mine, His;
             public readonly Round Round = new Round { Outcome = Outcome.Draw };
 
-            public Table(IReadOnlyList<Card> player, IReadOnlyList<Card> kai) { Mine = Lay(player); His = Lay(kai); }
+            public Table(IReadOnlyList<Card> player, IReadOnlyList<Card> ai) { Mine = Lay(player); His = Lay(ai); }
 
             public Creature[] Side(bool mine) => mine ? Mine : His;
 
@@ -85,9 +85,9 @@ namespace MtgPaiGow.Core
                 Bury(Mine, true, step);
                 Bury(His, false, step);
                 step.PlayerLife = Round.PlayerLife = Math.Max(0, Round.PlayerLife);
-                step.KaiLife = Round.KaiLife = Math.Max(0, Round.KaiLife);
+                step.AiLife = Round.AiLife = Math.Max(0, Round.AiLife);
                 Round.Steps.Add(step);
-                if (Round.PlayerLife > 0 && Round.KaiLife > 0) return false;
+                if (Round.PlayerLife > 0 && Round.AiLife > 0) return false;
                 Round.Outcome = Round.PlayerLife > 0 ? Outcome.Win : Outcome.Loss;
                 return true;
             }
@@ -114,7 +114,7 @@ namespace MtgPaiGow.Core
                     {
                         int healed = Side(hit.ByPlayer)[hit.Lane].Has("Lifelink") ? hit.ToCreature + hit.ToLife : 0;
                         Round.PlayerLife += hit.ByPlayer ? healed : -hit.ToLife;
-                        Round.KaiLife += hit.ByPlayer ? -hit.ToLife : healed;
+                        Round.AiLife += hit.ByPlayer ? -hit.ToLife : healed;
                     }
                     if (Settle(step)) break;
                 }
@@ -125,13 +125,13 @@ namespace MtgPaiGow.Core
         /// <summary>Plays one round. The sides take turns; on its turn every creature that achieves something attacks,
         /// and the creature opposite blocks. Whoever drives the other to 0 life wins; when nobody can achieve anything
         /// any more (or after MaxTurns) it is a draw.</summary>
-        public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> kai, bool playerStarts)
+        public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> ai, bool playerStarts)
         {
-            var table = new Table(player, kai);
+            var table = new Table(player, ai);
             for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
             {
                 idle = table.Combat(turn % 2 == 0 == playerStarts) ? 0 : idle + 1;
-                if (table.Round.PlayerLife == 0 || table.Round.KaiLife == 0) break;
+                if (table.Round.PlayerLife == 0 || table.Round.AiLife == 0) break;
                 table.EndTurn();
             }
             return table.Round;
@@ -192,8 +192,8 @@ namespace MtgPaiGow.Core
             return score > 0 ? Outcome.Win : score < 0 ? Outcome.Loss : Outcome.Draw;
         }
 
-        /// <summary>Kai's four mini-decks, random cards of his pack in random order (two or more stay unused).</summary>
-        public static List<List<Card>> KaiDecks(IReadOnlyList<Card> pack, Random random)
+        /// <summary>the AI's four mini-decks, random cards of his pack in random order (two or more stay unused).</summary>
+        public static List<List<Card>> AiDecks(IReadOnlyList<Card> pack, Random random)
         {
             var shuffled = pack.OrderBy(_ => random.Next()).ToList();
             return Enumerable.Range(0, Decks).Select(i => shuffled.GetRange(i * CardsPerDeck, CardsPerDeck)).ToList();
@@ -208,7 +208,7 @@ namespace MtgPaiGow.Core
         }
 
         /// <summary>The cards the player adds to the collection: both packs, the own one on a draw, nothing on a loss.</summary>
-        public static IReadOnlyList<Card> Reward(Outcome outcome, IReadOnlyList<Card> own, IReadOnlyList<Card> kai) =>
-            outcome == Outcome.Win ? own.Concat(kai).ToList() : outcome == Outcome.Draw ? own : new List<Card>();
+        public static IReadOnlyList<Card> Reward(Outcome outcome, IReadOnlyList<Card> own, IReadOnlyList<Card> ai) =>
+            outcome == Outcome.Win ? own.Concat(ai).ToList() : outcome == Outcome.Draw ? own : new List<Card>();
     }
 }

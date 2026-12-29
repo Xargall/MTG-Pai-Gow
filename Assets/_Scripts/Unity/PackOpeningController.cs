@@ -383,14 +383,14 @@ namespace MtgPaiGow.Client
             SetStatus("status.battle");
         }
 
-        // A battle costs the player one pack (Kai's is free). Null when the stock is empty.
+        // A battle costs the player one pack (the AI's is free). Null when the stock is empty.
         private Pack[] BattlePacks(string setCode)
         {
             var now = DateTime.UtcNow;
             if (!_pacing.TrySpendPack(now)) return null;
             _menu.RefreshPacing(now);
             var generator = _sets.Find(s => s.code == setCode).generator;
-            return new[] { generator.Open(), generator.Open() }; // the player's and Kai's
+            return new[] { generator.Open(), generator.Open() }; // the player's and the AI's
         }
 
         private void AwardCards(IReadOnlyList<Card> cards)

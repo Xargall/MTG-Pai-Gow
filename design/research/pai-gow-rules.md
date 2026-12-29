@@ -11,7 +11,7 @@ There is no official rulebook; the format is casual and unsanctioned. Compared h
 | Life, mana | 5, unlimited [all] | 5, unlimited | yes |
 | Hand | the whole pile, no library [all] | all three cards lie on the table | yes |
 | Who starts | alternates [A, B]; loser of the last game [C] | player starts, then alternates | yes [A, B] |
-| Which pile plays | random order [A, B, D]; opponent chooses [C] | player chooses after seeing one card; Kai random | own rule |
+| Which pile plays | random order [A, B, D]; opponent chooses [C] | player chooses after seeing one card; the AI random | own rule |
 | A round | a real game of Magic with turns | turns with attack and block, played automatically | simplified |
 | Blocking | normal Magic: the defender chooses | the creature opposite always blocks | own rule (lanes) |
 | Card text | counts; activated abilities once per turn [A, C], optional [B, D] | only keywords and power/toughness count | **no** |

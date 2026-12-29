@@ -58,7 +58,7 @@ Each ability triggers at most 3 times per turn, and a hard limit ends any loop.
 
 As soon as part of a spell's text works, its +1 attack goes, otherwise removal would count twice.
 
-**Targets.** The player chooses their own (section 8); this is Kai's rule. `Value = attack + defense left + 2 x keywords` (flying, menace, trample, first/double strike, deathtouch,
+**Targets.** The player chooses their own (section 8); this is the AI's rule. `Value = attack + defense left + 2 x keywords` (flying, menace, trample, first/double strike, deathtouch,
 lifelink, indestructible). Example: 6/4 with menace = 12.
 Damage: the player if lethal, otherwise the most valuable enemy it fells, otherwise the player. Removal: the most valuable enemy.
 Help: the most valuable own creature that can attack. Ties: same lane, then left. Hexproof and similar are respected.
@@ -119,6 +119,6 @@ An untranslated card stays playable as today and is marked.
 
 ## 8. Decisions by the author (2026-12-29)
 
-1. **Targets:** the player chooses the targets of their own effects after the reveal, to learn and understand the effects. Kai chooses automatically
+1. **Targets:** the player chooses the targets of their own effects after the reveal, to learn and understand the effects. The AI chooses automatically
    (rule in section 3). The fight therefore pauses and needs a target screen (steps 4 and 5).
 2. **"Draw a card":** nothing, a pure draw spell keeps +1 attack.

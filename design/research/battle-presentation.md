@@ -22,7 +22,7 @@ Notes, not a decision. Web claims come from search summaries; the pages were not
 ## Rules
 - Pai Gow Magic is an existing casual format (piles of three from a booster, 5 life): mtg.fandom.com/wiki/Pai_Gow_Magic
 - Every blow in a round is identical, so the outcome is known after the first one.
-- Small: Kai shows a card (or the deck) before the player chooses.
+- Small: The AI shows a card (or the deck) before the player chooses.
 - Medium: keywords from Scryfall `keywords` (flying, first strike, lifelink, deathtouch, trample).
 - Large: spell effects from `oracle_text` (pump, damage, removal, life gain, tokens). A rough pattern count
   matches 67 of 100 noncreature spells in fra and 56 of 116 in fin.
@@ -45,14 +45,14 @@ Notes, not a decision. "Read" = page opened; "search" = search summary only; "ow
 - Two floating panels instead of one table; the middle and the lower quarter stay empty.
 - Cards are 200 px wide on a 1080 px screen: the rules text is unreadable, and the value chip covers the art.
 - Attack and defense are sentences between the rows, not numbers on the cards.
-- Kai has no face or place. The remaining decks and the fought ones are not visible as piles.
+- The AI has no face or place. The remaining decks and the fought ones are not visible as piles.
 - All three cards lunge as one block, so no card has an opponent of its own.
 
 ## Board proposal, biggest effect first
 1. One table: a shared surface with a centre line, three marked places per side facing each other.
 2. Bigger cards in battle (about 300 px), art crop plus name, with attack and defense as badges in the lower corners;
    long press shows the full card.
-3. Kai with portrait, name and life at the top edge, the player mirrored at the bottom.
+3. The AI with portrait, name and life at the top edge, the player mirrored at the bottom.
 4. Remaining mini-decks as face-down piles at the side, fought ones on a discard pile.
 5. The chosen deck is dragged onto the table instead of tapped.
 6. The table takes the colour of the set or of the leading deck.
