@@ -28,6 +28,8 @@ namespace MtgPaiGow.Client
         public TextAsset textDe, textEn; // Data/Localization/de.txt and en.txt, read by Loc
 
         public TextAsset setList;        // Data/sets.txt, read by SetList
+        public TextAsset cardWords;      // Data/card-words.txt, read by CardNotes
+        public TextAsset[] cardNotes;    // Data/card-notes/<set>.txt, one per set
 
         [Header("Light and particles")]
         public Sprite softGlow;     // soft round blob

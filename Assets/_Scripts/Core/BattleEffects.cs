@@ -16,7 +16,8 @@ namespace MtgPaiGow.Core
     public class Choice
     {
         public Card Source;
-        public string Verb;
+        public int Lane; // of the source
+        public NoteStep Step;
         public List<Target> Options;
     }
 
@@ -25,7 +26,9 @@ namespace MtgPaiGow.Core
     {
         public Card Source;
         public bool ByPlayer;
-        public string Verb;
+        public int Lane; // of the source
+        public NoteStep Step;
+        public string Verb => Step.Verb;
         public List<Target> Targets;
     }
 
@@ -44,7 +47,7 @@ namespace MtgPaiGow.Core
         {
             if (s.Conditional || !Verbs.Contains(s.Verb) || (s.Duration != null && s.Duration != "eot")) return false;
             if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1") return false;
-            if (s.Verb == "grant" && s.Args[0].StartsWith("{")) return false;
+            if (s.Verb == "grant" && !s.Args[0].Split(',').All(k => Grantable.Contains(KeywordName(k)))) return false;
             if (s.Verb != "grant" && s.Verb != "pt" && s.Args.Length > 1 && !IsNumber(s.Args[s.Verb == "put" ? 1 : 0])) return false;
             return SelectorSupported(s.Args[s.Args.Length - 1]);
         }
@@ -67,7 +70,13 @@ namespace MtgPaiGow.Core
         private static IEnumerable<Ability> Opening(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
             (notes?.Invoke(card) ?? new Ability[0]).Where(a => (a.Head == "spell" || a.Head == "etb") && a.Steps.Any(Supported));
 
-        private static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) => Opening(card, notes).Any();
+        /// <summary>True when something of the card's text happens in a fight.</summary>
+        public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) => Opening(card, notes).Any();
+
+        private static IEnumerable<string> Grantable => Abilities.Concat(new[] { "Hexproof", "Indestructible" });
+
+        // "first-strike" -> "First strike", as Scryfall writes it
+        public static string KeywordName(string word) => char.ToUpperInvariant(word[0]) + word.Substring(1).Replace('-', ' ');
 
         private partial class Table
         {
@@ -127,23 +136,24 @@ namespace MtgPaiGow.Core
                         if (first && pick) return;
                         continue;
                     }
+                    var choice = new Choice { Source = card, Lane = lane, Step = step, Options = targets };
                     if (pick)
                     {
                         Target? picked = mine && Choose != null
-                            ? Choose(new Choice { Source = card, Verb = step.Verb, Options = targets })
+                            ? Choose(choice)
                             : AiPick(step, mine, lane, targets);
-                        if (picked == null) { Round.Pending = new Choice { Source = card, Verb = step.Verb, Options = targets }; return; }
+                        if (picked == null) { Round.Pending = choice; return; }
                         if (!targets.Contains(picked.Value)) throw new ArgumentException("not a legal target");
                         targets = new List<Target> { picked.Value };
                     }
                     first = false;
                     it = targets;
-                    Apply(step, targets);
                     var record = new CombatStep
                     {
                         PlayerAttacks = mine,
-                        Effect = new Effect { Source = card, ByPlayer = mine, Verb = step.Verb, Targets = targets }
+                        Effect = new Effect { Source = card, ByPlayer = mine, Lane = lane, Step = step, Targets = targets }
                     };
+                    Apply(step, targets, record);
                     if (Settle(record)) return;
                 }
             }
@@ -185,16 +195,13 @@ namespace MtgPaiGow.Core
                 if (filter == "you") return side == mine;
                 if (filter == "opp") return side != mine;
                 if (filter == "other") return !(side == mine && sameLane);
-                if (filter.StartsWith("has=")) return c.Has(Ability(filter.Substring(4)));
+                if (filter.StartsWith("has=")) return c.Has(KeywordName(filter.Substring(4)));
                 int value = filter.StartsWith("power") ? c.Attack : c.Defense;
                 int limit = Number(filter.Substring(filter.IndexOf('=') + 1));
                 return filter.Contains(">=") ? value >= limit : value <= limit;
             }
 
-            // "first-strike" -> "First strike", as Scryfall writes it
-            private static string Ability(string word) => char.ToUpperInvariant(word[0]) + word.Substring(1).Replace('-', ' ');
-
-            private void Apply(NoteStep step, List<Target> targets)
+            private void Apply(NoteStep step, List<Target> targets, CombatStep record)
             {
                 foreach (var t in targets)
                 {
@@ -208,8 +215,11 @@ namespace MtgPaiGow.Core
                     }
                     var c = At(t);
                     if (step.Verb == "damage") c.Damage += Number(step.Args[0]);
-                    else if (step.Verb == "destroy") { if (!c.Has("Indestructible")) Side(t.Mine)[t.Lane] = null; }
-                    else if (step.Verb == "exile") Side(t.Mine)[t.Lane] = null;
+                    else if (step.Verb == "exile" || step.Verb == "destroy" && !c.Has("Indestructible"))
+                    {
+                        Side(t.Mine)[t.Lane] = null;
+                        record.Fallen.Add((t.Mine, t.Lane));
+                    }
                     else if (step.Verb == "pt")
                     {
                         var bonus = step.Args[0].Split('/').Select(v => (v[0] == '-' ? -1 : 1) * Number(v.Substring(1))).ToArray();
@@ -223,7 +233,7 @@ namespace MtgPaiGow.Core
                         c.BaseDefense += n;
                     }
                     else if (step.Verb == "grant")
-                        foreach (var k in step.Args[0].Split(',')) (temp ? c.TempGranted : c.Granted).Add(Ability(k));
+                        foreach (var k in step.Args[0].Split(',')) (temp ? c.TempGranted : c.Granted).Add(KeywordName(k));
                 }
             }
 

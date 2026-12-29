@@ -23,6 +23,7 @@ namespace MtgPaiGow.Client
         private Func<string, Pack[]> _openPacks;
         private UiTheme _theme;
         private Pack _own, _ai;
+        private Func<Card, IReadOnlyList<Ability>> _notes;
 
         private readonly List<CollectionCell> _cells = new List<CollectionCell>();
         private readonly RectTransform[] _homes = new RectTransform[14]; // the place of each card in the pack area
@@ -67,11 +68,16 @@ namespace MtgPaiGow.Client
             view._theme = theme;
             view._openPacks = openPacks;
             view._award = award;
+            var words = new CardNotes(theme.cardWords.text);
+            var texts = theme.cardNotes.SelectMany(file => words.Parse(file.text)).ToDictionary(p => p.Key, p => p.Value);
+            view._notes = card => texts.TryGetValue(card.SetCode + "|" + card.Name, out var found) ? found : null;
             view.BuildChoice();
             view.BuildDeckBuilder();
             view._stage = BattleStage.Create(rect, theme);
+            view._stage.Notes = view._notes;
             view._stage.Next += view.Continue;
             view._stage.Fight += view.Play;
+            view._stage.Asked += () => view._busy = false;
             view._stage.Swapped += (a, c) => (view._laid[a], view._laid[c]) = (view._laid[c], view._laid[a]);
             view._stage.gameObject.SetActive(false);
             go.SetActive(false);
@@ -234,28 +240,32 @@ namespace MtgPaiGow.Client
         // The player starts the first round, then it alternates.
         private bool PlayerStarts => _rounds.Count % 2 == 0;
 
-        // One round: the deck on the table against the AI's next one. The result is settled (and a reward saved) right away,
-        // the animation only tells it.
+        // One round: the deck on the table against the AI's next one. Without a target choice the result is settled (and a
+        // reward saved) right away, the animation only tells it. With one, every answer replays the rules from the start:
+        // the same answers always give the same course, so the table just goes on where it stopped.
         private void Play()
         {
             if (_busy || _shown != null || _laid == null) return;
             var mine = _laid;
             var his = _aiDecks[_rounds.Count];
-            var round = Battle.Fight(mine, his, PlayerStarts);
-            _laid = null;
-            _fought[_laidDeck] = true;
-            _rounds.Add(round);
-            int number = _rounds.Count;
-            var show = new BattleStage.Show
+            bool starts = PlayerStarts;
+            int number = _rounds.Count + 1;
+            var picked = new List<Target>();
+            Round Fought()
             {
-                Mine = mine, Ai = his, Round = round,
-                Banner = () => Loc.Get("battle.round" + round.Outcome, number),
-                Detail = () => round.Outcome == Outcome.Draw ? Loc.Get("battle.stall") : Loc.Get("battle.life", round.PlayerLife, round.AiLife),
-                Next = () => Loc.Get("battle.next")
-            };
-
-            if (number == Battle.Decks)
+                int next = 0;
+                return Battle.Fight(mine, his, starts, _notes, _ => next < picked.Count ? picked[next++] : (Target?)null);
+            }
+            var show = new BattleStage.Show { Mine = mine, Ai = his };
+            void Judge()
             {
+                var round = show.Round = Fought();
+                if (round.Pending != null) return;
+                show.Banner = () => Loc.Get("battle.round" + round.Outcome, number);
+                show.Detail = () => round.Outcome == Outcome.Draw ? Loc.Get("battle.stall") : Loc.Get("battle.life", round.PlayerLife, round.AiLife);
+                show.Next = () => Loc.Get("battle.next");
+                _rounds.Add(round);
+                if (number < Battle.Decks) return;
                 var outcome = Battle.Judge(_rounds);
                 var won = Battle.Reward(outcome, _own.Cards, _ai.Cards);
                 if (won.Count > 0) _award(won); // saved at once, like the cards of an opened pack
@@ -264,10 +274,28 @@ namespace MtgPaiGow.Client
                 show.Detail = () => Loc.Get("battle.cards", won.Count);
                 show.Next = () => Loc.Get("battle.again");
             }
+            show.Pick = target =>
+            {
+                if (_busy || show.Round.Pending == null) return;
+                picked.Add(target);
+                Judge();
+                _busy = true;
+                _stage.Resume(show, Done);
+            };
 
+            _laid = null;
+            _fought[_laidDeck] = true;
+            Judge();
             _shown = show;
             _busy = true;
-            _stage.Play(show, number, () => { _busy = false; ShowScore(); }); // no Refresh: it would rebuild the table and end the effects
+            _stage.Play(show, number, Done);
+        }
+
+        // no Refresh: it would rebuild the table and end the effects
+        private void Done()
+        {
+            _busy = false;
+            ShowScore();
         }
 
         // The button under a finished round: on to the next one, or back to the choice of a set.
@@ -312,7 +340,7 @@ namespace MtgPaiGow.Client
                 var drag = CardDrag.Add(cell.gameObject, _build);
                 drag.Dropped += (screen, camera) => Drop(index, screen, camera);
 
-                BattleStage.AddValue(cell.transform, card);
+                BattleStage.AddValue(cell.transform, card, _notes);
                 _cells.Add(cell);
             }
             _choose.gameObject.SetActive(false);
@@ -380,7 +408,12 @@ namespace MtgPaiGow.Client
         {
             // a round whose animation was cut short counts as shown; its score appears with it
             ShowScore();
-            if (_shown != null) _stage.ShowResult(_shown, _rounds.Count);
+            if (_shown != null && _shown.Round.Pending != null) // still open: play it again up to the choice
+            {
+                _busy = true;
+                _stage.Play(_shown, _rounds.Count + 1, Done);
+            }
+            else if (_shown != null) _stage.ShowResult(_shown, _rounds.Count);
             else
                 _stage.ShowChoice(_aiDecks[_rounds.Count], _rounds.Count, _laid,
                     Loc.Get(PlayerStarts ? "battle.youStart" : "battle.aiStarts") + "\n" + Loc.Get("battle.pick"),

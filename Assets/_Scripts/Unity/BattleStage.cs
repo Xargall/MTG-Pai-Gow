@@ -11,8 +11,8 @@ using MtgPaiGow.Core;
 namespace MtgPaiGow.Client
 {
     /// <summary>
-    /// The table of the rounds: the AI on top, the player below, three lanes in which card faces card. It only shows what
-    /// the rules already decided. A tap skips the animation; the deck panels live in <see cref="Tray"/>.
+    /// The table of the rounds: the AI on top, the player below, three lanes in which card faces card. It shows what
+    /// the rules decided and asks for the player's targets. A tap skips the animation; the deck panels live in <see cref="Tray"/>.
     /// </summary>
     public class BattleStage : MonoBehaviour, IPointerClickHandler
     {
@@ -23,6 +23,7 @@ namespace MtgPaiGow.Client
             public Round Round;
             public Outcome? Match;          // set after the last round
             public Func<string> Banner, Detail, Next;
+            public Action<Target> Pick;     // the player's answer to Round.Pending
         }
 
         // One side of the table: its three places, what lies on them and the header with the life.
@@ -53,6 +54,11 @@ namespace MtgPaiGow.Client
         private BattleFx _fx;
         private bool _skip;
         private Show _playing;
+        private int _played, _me, _him; // steps of the round already shown, and the life after them
+        private readonly List<GameObject> _marks = new List<GameObject>(); // outlines of a pending choice
+
+        /// <summary>The card texts, for the values on the tiles.</summary>
+        public Func<Card, IReadOnlyList<Ability>> Notes;
 
         /// <summary>The place for the deck panels, at the bottom; it slides away while a round is played.</summary>
         public RectTransform Tray { get; private set; }
@@ -62,6 +68,9 @@ namespace MtgPaiGow.Client
 
         /// <summary>The button on the table was tapped: the laid deck fights.</summary>
         public event Action Fight;
+
+        /// <summary>The round stopped and waits for a target.</summary>
+        public event Action Asked;
 
         /// <summary>The player moved a card into another lane; the two cards change places.</summary>
         public event Action<int, int> Swapped;
@@ -325,6 +334,20 @@ namespace MtgPaiGow.Client
             StartCoroutine(Run(show, done));
         }
 
+        /// <summary>Goes on after a choice: the board stays, only the new steps are played.</summary>
+        public void Resume(Show show, Action done)
+        {
+            ClearMarks();
+            _skip = false;
+            StartCoroutine(Run(show, done));
+        }
+
+        private void ClearMarks()
+        {
+            foreach (var mark in _marks) Destroy(mark);
+            _marks.Clear();
+        }
+
         // Stops a running round and clears everything that moves.
         private void Reset(int round)
         {
@@ -333,6 +356,9 @@ namespace MtgPaiGow.Client
             _playing = null;
             _skip = false;
             _fx.Clear();
+            ClearMarks();
+            _played = 0;
+            _me = _him = Battle.Life;
             foreach (var side in new[] { _mine, _ai })
                 for (int s = 0; s < side.Tiles.Length; s++)
                 {
@@ -355,7 +381,7 @@ namespace MtgPaiGow.Client
 
         private BattleTile Lay(Side side, int lane, IReadOnlyList<Card> deck)
         {
-            var tile = BattleTile.Create(side.Places[lane], deck[lane], deck, _theme);
+            var tile = BattleTile.Create(side.Places[lane], deck[lane], deck, _theme, Notes);
             tile.transform.SetSiblingIndex(1); // above the outline, below the card back
             tile.Tapped += ShowDetail;
             return side.Tiles[lane] = tile;
@@ -369,6 +395,39 @@ namespace MtgPaiGow.Client
         private IEnumerator Run(Show show, Action done)
         {
             _playing = show;
+            if (_mine.Tiles[0] == null) yield return Intro(show);
+
+            _message.rectTransform.anchoredPosition = new Vector2(0, -760); // whose turn it is, below the table: the cards fly through the middle
+            while (_played < show.Round.Steps.Count)
+            {
+                int i = _played++;
+                var step = show.Round.Steps[i];
+                float pace = Mathf.Max(0.5f, 1f - 0.07f * i); // every attack a little quicker
+                if (step.Effect != null) yield return Cast(step);
+                else
+                {
+                    var before = i == 0 ? null : show.Round.Steps[i - 1];
+                    if (before == null || before.Effect != null || before.PlayerAttacks != step.PlayerAttacks)
+                    {
+                        _message.text = Loc.Get(step.PlayerAttacks ? "battle.myTurn" : "battle.aiTurn");
+                        _message.color = (step.PlayerAttacks ? _mine : _ai).Color;
+                        yield return Wait(0.35f * pace);
+                    }
+                    ShowStats(step);
+                    yield return Attack(step, pace, show.Round.Pending == null && i == show.Round.Steps.Count - 1, _me, _him);
+                }
+                _me = step.PlayerLife; _him = step.AiLife;
+            }
+            if (show.Round.Pending != null)
+            {
+                Ask(show);
+                yield break;
+            }
+            yield return Outro(show, done);
+        }
+
+        private IEnumerator Intro(Show show)
+        {
             SetLife(Battle.Life, Battle.Life);
             LayBoth(show);
             _covers[0].SetActive(false); // was already face up
@@ -400,22 +459,10 @@ namespace MtgPaiGow.Client
             for (int s = 0; s < Battle.CardsPerDeck; s++)
                 if (show.Mine[s].Rarity >= Rarity.Rare) Entrance(_mine.Places[s], show.Mine[s]);
             yield return Wait(0.6f);
+        }
 
-            _message.rectTransform.anchoredPosition = new Vector2(0, -760); // whose turn it is, below the table: the cards fly through the middle
-            int me = Battle.Life, him = Battle.Life;
-            for (int i = 0; i < show.Round.Steps.Count; i++)
-            {
-                var step = show.Round.Steps[i];
-                float pace = Mathf.Max(0.5f, 1f - 0.07f * i); // every attack a little quicker
-                if (i == 0 || show.Round.Steps[i - 1].PlayerAttacks != step.PlayerAttacks)
-                {
-                    _message.text = Loc.Get(step.PlayerAttacks ? "battle.myTurn" : "battle.aiTurn");
-                    _message.color = (step.PlayerAttacks ? _mine : _ai).Color;
-                    yield return Wait(0.35f * pace);
-                }
-                yield return Attack(step, pace, i == show.Round.Steps.Count - 1, me, him);
-                me = step.PlayerLife; him = step.AiLife;
-            }
+        private IEnumerator Outro(Show show, Action done)
+        {
             _message.text = "";
             _message.color = UiStyle.Text;
             if (show.Round.Steps.Count == 0)
@@ -440,6 +487,83 @@ namespace MtgPaiGow.Client
             _skip = false;
             ShowEnd(show);
             done();
+        }
+
+        private void ShowStats(CombatStep step)
+        {
+            for (int s = 0; s < Battle.CardsPerDeck; s++)
+            {
+                if (step.Mine[s] is (int a, int d)) _mine.Tiles[s].SetStats(a, d);
+                if (step.Ai[s] is (int b, int e)) _ai.Tiles[s].SetStats(b, e);
+            }
+        }
+
+        // What a card text does, as one line: "Last Gasp: -3/-3 until end of turn".
+        private static string Sentence(Card card, NoteStep step)
+        {
+            string arg = step.Args[step.Verb == "put" ? 1 : 0];
+            if (arg == "X") arg = "3";
+            if (step.Verb == "grant") arg = string.Join(", ", step.Args[0].Split(',').Select(k => AbilityName(Battle.KeywordName(k))));
+            if (step.Verb == "put") arg = (step.Args[0] == "+1/+1" ? "+" : "-") + arg + "/" + (step.Args[0] == "+1/+1" ? "+" : "-") + arg;
+            string text = Loc.Get("battle.fx." + step.Verb, arg);
+            if (step.Duration == "eot") text += " " + Loc.Get("battle.fx.eot");
+            return card.Name + ": " + text;
+        }
+
+        private RectTransform Spot(Target t)
+        {
+            var side = t.Mine ? _mine : _ai;
+            return t.Lane < 0 ? side.Header : side.Places[t.Lane];
+        }
+
+        // A card text takes effect: the source flashes its ring, then every target is hit.
+        private IEnumerator Cast(CombatStep step)
+        {
+            var effect = step.Effect;
+            var owner = effect.ByPlayer ? _mine : _ai;
+            var style = BattleFx.For(effect.Source.Colors);
+            _message.text = Sentence(effect.Source, effect.Step);
+            _message.color = owner.Color;
+            _fx.Ring(Point(owner.Places[effect.Lane]), style.Color, 2.4f);
+            Sound(SfxPlayer.Rare);
+            yield return Wait(0.8f);
+            foreach (var target in effect.Targets)
+            {
+                var at = Point(Spot(target));
+                _fx.Burst(at, style, 20);
+                if (effect.Verb == "damage") _fx.Float(at, "-" + effect.Step.Args[0].Replace("X", "3"), Color.white, 90);
+            }
+            ShowStats(step);
+            SetLife(step.PlayerLife, step.AiLife, _me, _him);
+            yield return Tween(0.3f, k =>
+            {
+                foreach (var (mine, lane) in step.Fallen) (mine ? _mine : _ai).Tiles[lane].Fade(1f - 0.7f * k);
+            });
+            yield return Wait(0.7f);
+        }
+
+        // The round waits: the source lights up, every legal target gets a golden frame that takes the tap.
+        private void Ask(Show show)
+        {
+            var choice = show.Round.Pending;
+            _playing = null; // cards can be read while the player thinks
+            _message.text = Sentence(choice.Source, choice.Step) + "\n" + Loc.Get("battle.target");
+            _message.color = UiStyle.Text;
+            var gold = new Color(1f, 0.82f, 0.3f);
+
+            var source = Child("Source", _mine.Places[choice.Lane], Vector2.zero, Vector2.one);
+            Frame(source, Color.white, 0f);
+            _marks.Add(source.gameObject);
+
+            foreach (var target in choice.Options)
+            {
+                var mark = Child("Target", Spot(target), Vector2.zero, Vector2.one);
+                Frame(mark, new Color(1f, 0.82f, 0.3f), 0.1f).raycastTarget = true;
+                var picked = target;
+                mark.gameObject.AddComponent<Button>().onClick.AddListener(() => show.Pick(picked));
+                _marks.Add(mark.gameObject);
+            }
+            Asked?.Invoke();
         }
 
         // One combat step: the attackers lunge in their lanes, everybody hits, the fallen turn pale.
@@ -553,7 +677,7 @@ namespace MtgPaiGow.Client
         private Vector2 Point(RectTransform target) => _fx.transform.InverseTransformPoint(target.TransformPoint(target.rect.center));
 
         /// <summary>What the card does in a fight, readable without reading the card (deck builder).</summary>
-        public static void AddValue(Transform cell, Card card)
+        public static void AddValue(Transform cell, Card card, Func<Card, IReadOnlyList<Ability>> notes)
         {
             var words = Battle.Fights(card) ? Battle.Abilities.Where(card.Has).ToList() : new List<string>();
 
@@ -565,8 +689,10 @@ namespace MtgPaiGow.Client
             back.raycastTarget = false;
             var value = MainMenu.AddText("Text", chip, 32, UiStyle.Text, new Vector2(0.5f, 0.5f), chip.sizeDelta);
             value.raycastTarget = false;
-            string numbers = Battle.Fights(card) ? (card.Power ?? 0) + "/" + Battle.Defense(card) : card.IsLand ? "–" : "+1";
-            LocalizedText.Bind(value, () => words.Count == 0 ? numbers : numbers + "\n<size=60%>" + string.Join("\n", words.Select(AbilityName)) + "</size>");
+            bool works = Battle.Works(card, notes);
+            string Numbers() => Battle.Fights(card) ? (card.Power ?? 0) + "/" + Battle.Defense(card)
+                : works ? Loc.Get("battle.effect") : card.IsLand ? "–" : "+1";
+            LocalizedText.Bind(value, () => words.Count == 0 ? Numbers() : Numbers() + "\n<size=60%>" + string.Join("\n", words.Select(AbilityName)) + "</size>");
         }
 
         public static string AbilityName(string ability) => Loc.Get("battle.kw." + ability.Replace(" ", ""));
@@ -580,6 +706,25 @@ namespace MtgPaiGow.Client
         }
 
         private static readonly Vector2 Top = new Vector2(0.5f, 1), Middle = new Vector2(0.5f, 0.5f);
+
+        // Four solid strips and a faint fill. Not a SmoothPanel: its border fades with its fill.
+        private static Image Frame(RectTransform rect, Color color, float fill)
+        {
+            const float thickness = 8f;
+            var back = rect.gameObject.AddComponent<Image>();
+            back.color = new Color(color.r, color.g, color.b, fill);
+            back.raycastTarget = false;
+            foreach (var (min, max) in new[] { (new Vector2(0, 0), new Vector2(1, 0)), (new Vector2(0, 1), Vector2.one),
+                                               (new Vector2(0, 0), new Vector2(0, 1)), (new Vector2(1, 0), Vector2.one) })
+            {
+                var strip = Child("Edge", rect, min, max);
+                strip.sizeDelta = new Vector2(min.x == max.x ? thickness : 0, min.y == max.y ? thickness : 0);
+                var image = strip.gameObject.AddComponent<Image>();
+                image.color = color;
+                image.raycastTarget = false;
+            }
+            return back;
+        }
 
         private SmoothPanel Panel(RectTransform rect, Color top, Color bottom, Color border, float radius, float borderPx)
         {

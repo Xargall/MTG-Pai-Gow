@@ -101,7 +101,7 @@ Each step is one commit with tests; the game stays playable after each.
    The event queue and temporary bonuses come with step 4, where the first effects use them.
 4. Stage 1 effects; the player picks their targets, shown in the fight. **4a, rules (2026-12-29), first part done:** damage, destroy, exile, life,
    bonuses, counters, granted keywords, hexproof, indestructible. Open in 4a: modes, conditions, costs, counts, fight, menace.
-   **4b:** screen.
+   **4b done (2026-12-29):** the fight stops at each target, gold frames, one sentence per effect. Screenshots: production/qa/evidence/card-texts/.
 5. The "Im Kampf" panel and the icons.
 6. Claude translates the remaining cards of both sets; coverage report.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

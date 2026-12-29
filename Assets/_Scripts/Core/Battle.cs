@@ -21,6 +21,8 @@ namespace MtgPaiGow.Core
         public readonly List<Hit> Hits = new List<Hit>();
         public readonly List<(bool mine, int lane)> Fallen = new List<(bool mine, int lane)>();
         public int PlayerLife, AiLife;
+        // attack and defense per lane after this step; null = no creature there
+        public (int attack, int defense)?[] Mine, Ai;
         public Effect Effect; // set when this step is a card text instead of combat
     }
 
@@ -94,6 +96,8 @@ namespace MtgPaiGow.Core
             {
                 Bury(Mine, true, step);
                 Bury(His, false, step);
+                step.Mine = Stats(Mine);
+                step.Ai = Stats(His);
                 step.PlayerLife = Round.PlayerLife = Math.Max(0, Round.PlayerLife);
                 step.AiLife = Round.AiLife = Math.Max(0, Round.AiLife);
                 Round.Steps.Add(step);
@@ -196,6 +200,9 @@ namespace MtgPaiGow.Core
             if (toCreature > 0) { blocker.Damage += toCreature; blocker.Poisoned |= attacker.Has("Deathtouch"); }
             if (back > 0) { attacker.Damage += back; attacker.Poisoned |= blocker.Has("Deathtouch"); }
         }
+
+        private static (int, int)?[] Stats(Creature[] side) =>
+            side.Select(c => c == null ? ((int, int)?)null : (c.Attack, c.Defense)).ToArray();
 
         private static void Bury(Creature[] side, bool mine, CombatStep step)
         {

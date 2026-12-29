@@ -32,6 +32,8 @@ namespace MtgPaiGow.Core.Tests
 
             Assert.AreEqual("destroy", round.Steps[0].Effect.Verb);
             Assert.AreEqual(1, round.Steps[0].Effect.Targets[0].Lane);
+            CollectionAssert.AreEqual(new[] { (false, 1) }, round.Steps[0].Fallen);
+            Assert.IsNull(round.Steps[0].Ai[1]);
             Assert.AreEqual(1, Battle.Attack(deck[0], deck, notes));
         }
 

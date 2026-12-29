@@ -16,6 +16,7 @@ namespace MtgPaiGow.Client
     {
         private Texture2D _art;
         private RawImage _image;
+        private TMP_Text _attack, _defense;
 
         public Card Card { get; private set; }
         public event Action<Card> Tapped;
@@ -24,17 +25,18 @@ namespace MtgPaiGow.Client
         public static string ArtUrl(Card card) => card.ImageUrl.Replace("/normal/", "/art_crop/");
 
         /// <param name="deck">The mini-deck the card fights in; its spells raise the attack.</param>
-        public static BattleTile Create(RectTransform place, Card card, IReadOnlyList<Card> deck, UiTheme theme)
+        public static BattleTile Create(RectTransform place, Card card, IReadOnlyList<Card> deck, UiTheme theme,
+                                        Func<Card, IReadOnlyList<Ability>> notes)
         {
             var rect = Child("Tile " + card.Name, place, Vector2.zero, Vector2.one);
             rect.SetAsFirstSibling(); // under the card back
             var tile = rect.gameObject.AddComponent<BattleTile>();
             tile.Card = card;
-            tile.Build(rect, deck, theme);
+            tile.Build(rect, deck, theme, notes);
             return tile;
         }
 
-        private void Build(RectTransform root, IReadOnlyList<Card> deck, UiTheme theme)
+        private void Build(RectTransform root, IReadOnlyList<Card> deck, UiTheme theme, Func<Card, IReadOnlyList<Ability>> notes)
         {
             var frame = Panel(root, theme, UiStyle.RarityColor(Card.Rarity), 22f);
             frame.raycastTarget = true;
@@ -58,11 +60,12 @@ namespace MtgPaiGow.Client
 
             if (!Battle.Fights(Card))
             {
-                Badge(root, theme, new Vector2(0.5f, 0), Card.IsLand ? "–" : "+1", new Color(0.45f, 0.3f, 0.75f));
+                string mark = Battle.Works(Card, notes) ? Loc.Get("battle.effect") : Card.IsLand ? "–" : "+1";
+                Badge(root, theme, new Vector2(0.5f, 0), mark, new Color(0.45f, 0.3f, 0.75f));
                 return;
             }
-            Badge(root, theme, Vector2.zero, Battle.Attack(Card, deck).ToString(), new Color(0.78f, 0.36f, 0.12f));
-            Badge(root, theme, new Vector2(1, 0), Battle.Defense(Card).ToString(), new Color(0.18f, 0.42f, 0.72f));
+            _attack = Badge(root, theme, Vector2.zero, Battle.Attack(Card, deck, notes).ToString(), new Color(0.78f, 0.36f, 0.12f));
+            _defense = Badge(root, theme, new Vector2(1, 0), Battle.Defense(Card).ToString(), new Color(0.18f, 0.42f, 0.72f));
 
             var words = Battle.Abilities.Where(Card.Has).Select(BattleStage.AbilityName).ToList();
             if (words.Count == 0) return;
@@ -96,17 +99,26 @@ namespace MtgPaiGow.Client
         }
 
         /// <summary>Fell in the fight: stays visible, but pale.</summary>
+        public void SetStats(int attack, int defense)
+        {
+            if (_attack == null) return;
+            _attack.text = attack.ToString();
+            _defense.text = defense.ToString();
+        }
+
         public void Fade(float alpha) => GetComponent<CanvasGroup>().alpha = alpha;
 
         public void OnPointerClick(PointerEventData e) => Tapped?.Invoke(Card);
 
-        private static void Badge(RectTransform root, UiTheme theme, Vector2 corner, string value, Color color)
+        private static TMP_Text Badge(RectTransform root, UiTheme theme, Vector2 corner, string value, Color color)
         {
             var badge = Child("Badge", root, corner, corner);
             badge.sizeDelta = new Vector2(76, 76);
             badge.anchoredPosition = new Vector2(corner.x == 0 ? 36 : corner.x == 1 ? -36 : 0, 34);
             Panel(badge, theme, color, 38f);
-            Text(badge, value, 46, 26).fontStyle = FontStyles.Bold;
+            var text = Text(badge, value, 46, 16);
+            text.fontStyle = FontStyles.Bold;
+            return text;
         }
 
         private static SmoothPanel Panel(RectTransform rect, UiTheme theme, Color color, float radius)
