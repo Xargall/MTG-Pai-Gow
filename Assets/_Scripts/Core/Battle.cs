@@ -74,7 +74,12 @@ namespace MtgPaiGow.Core
         }
 
         private static Creature[] Lay(IReadOnlyList<Card> deck, Func<Card, IReadOnlyList<Ability>> notes) =>
-            deck.Select(c => Fights(c) ? new Creature { Card = c, BaseAttack = Math.Max(0, Attack(c, deck, notes)), BaseDefense = Defense(c) } : null)
+            deck.Select(c => Fights(c) ? new Creature
+                {
+                    Card = c,
+                    BaseAttack = Math.Max(0, Attack(c, deck, notes)) + EntersWith(c, notes),
+                    BaseDefense = Defense(c) + EntersWith(c, notes)
+                } : null)
                 .Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
 
         // Everything a round changes. Card effects will act on this and then call Settle, like combat does.
@@ -140,12 +145,13 @@ namespace MtgPaiGow.Core
         /// and the creature opposite blocks. Whoever drives the other to 0 life wins; when nobody can achieve anything
         /// any more (or after MaxTurns) it is a draw.</summary>
         /// <param name="notes">The abilities of a card; null = card texts do not count.</param>
-        /// <param name="choose">Asked for every target of the player's effects; null as answer stops the round with
-        /// Round.Pending, so call again once the answer is known. Without it the AI's rule picks for both.</param>
+        /// <param name="choose">Asked for every mode and target of the player's effects, answered with an index into
+        /// them; null stops the round with Round.Pending, so call again once the answer is known. Without it the AI's rule
+        /// picks for both.</param>
         public static Round Fight(IReadOnlyList<Card> player, IReadOnlyList<Card> ai, bool playerStarts,
-                                  Func<Card, IReadOnlyList<Ability>> notes = null, Func<Choice, Target?> choose = null)
+                                  Func<Card, IReadOnlyList<Ability>> notes = null, Func<Choice, int?> choose = null)
         {
-            var table = new Table(player, ai, notes) { Choose = choose };
+            var table = new Table(player, ai, notes) { Choose = choose, PlayerStarts = playerStarts };
             if (notes != null && table.Open(player, ai, playerStarts, notes)) return table.Round;
             for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
             {

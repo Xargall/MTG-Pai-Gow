@@ -130,3 +130,5 @@ battle.fx.grant = grants {0}
 battle.fx.eot = (until end of turn)
 battle.kw.Hexproof = Hexproof
 battle.kw.Indestructible = Indestructible
+battle.mode = Choose one.
+battle.fx.fight = fights

@@ -43,11 +43,11 @@ namespace MtgPaiGow.Core.Tests
             var notes = Notes(("Zap", "spell: damage 2 @any"));
             Card[] mine = { Spell("Zap"), Land, Land }, his = { Creature(1, 1), Creature(1, 2), Land };
 
-            var waiting = Battle.Fight(mine, his, true, notes, _ => null);
+            var waiting = Battle.Fight(mine, his, true, notes, _ => (int?)null);
             Assert.AreEqual(3, waiting.Pending.Options.Count(t => !t.Mine));
             Assert.IsEmpty(waiting.Steps);
 
-            var done = Battle.Fight(mine, his, true, notes, _ => new Target(false, -1));
+            var done = Battle.Fight(mine, his, true, notes, c => c.Options.FindIndex(t => !t.Mine && t.Lane < 0));
             Assert.IsNull(done.Pending);
             Assert.AreEqual(3, done.Steps[0].AiLife);
         }
@@ -82,6 +82,58 @@ namespace MtgPaiGow.Core.Tests
             var deck = new[] { Creature(2, 2), Spell("Look"), Land };
 
             Assert.AreEqual(3, Battle.Attack(deck[0], deck, notes));
+        }
+
+        [Test]
+        public void Fight_AModalSpell_AsksForTheModeThenTheTarget()
+        {
+            var notes = Notes(("Charm", "spell: choose 1\nmode: damage 3 @any\nmode: gain 2 @you"));
+            Card[] mine = { Spell("Charm"), Land, Land }, his = { Creature(1, 3), Land, Land };
+
+            var first = Battle.Fight(mine, his, true, notes, _ => (int?)null);
+            Assert.AreEqual(2, first.Pending.Modes.Count);
+
+            var answers = new Queue<int>(new[] { 1 });
+            var healed = Battle.Fight(mine, his, true, notes, _ => answers.Count > 0 ? answers.Dequeue() : (int?)null);
+            Assert.AreEqual(7, healed.Steps[0].PlayerLife);
+        }
+
+        [TestCase("etb: if(count(@creature.opp)>=2) damage 2 @opp", 5)]
+        [TestCase("etb: if(count(@creature.opp)>=1) damage 2 @opp", 3)]
+        [TestCase("etb: damage 1 @opp ; if(kicked) instead damage 4 @opp", 1)]
+        [TestCase("etb: damage 1 @opp ; if(life(@you)<=2) instead damage 4 @opp", 4)]
+        [TestCase("etb: draw 1 @you > damage 2 @opp", 5)]
+        [TestCase("etb: damage count(@creature.you) @opp", 4)]
+        [TestCase("cost: discard(1)\netb: damage 2 @opp", 5)]
+        [TestCase("etb: exile @creature.opp ; raise @it ; damage 2 @opp", 5)]
+        public void Fight_ConditionsCostsAndCounts(string lines, int aiLifeAfterOpening)
+        {
+            var notes = Notes(("Test", lines));
+
+            // the AI starts and cannot attack, so the first recorded life is the one after the opening
+            var round = Battle.Fight(new[] { Creature(1, 1, "Test"), Land, Land }, new[] { Creature(0, 9), Land, Land }, true, notes);
+
+            Assert.AreEqual(aiLifeAfterOpening, round.Steps.FirstOrDefault(s => s.Effect != null)?.AiLife ?? Battle.Life);
+        }
+
+        [Test]
+        public void Fight_TwoCreaturesFight()
+        {
+            var notes = Notes(("Duel", "spell: fight @creature.you @creature.opp"));
+
+            var round = Battle.Fight(new[] { Creature(3, 4), Spell("Duel"), Land }, new[] { Creature(2, 3), Land, Land }, true, notes);
+
+            CollectionAssert.AreEqual(new[] { (false, 0) }, round.Steps[0].Fallen);
+        }
+
+        [Test]
+        public void Fight_ACreatureEnteringWithCounters_SurvivesAsZeroZero()
+        {
+            var notes = Notes(("Hydra", "etb: put +1/+1 X @self"));
+
+            var round = Battle.Fight(new[] { Creature(0, 0, "Hydra"), Land, Land }, new[] { Land, Land, Land }, true, notes);
+
+            Assert.AreEqual((3, 3), round.Steps[0].Mine[0]);
         }
 
         // every translated entry in one fight must neither throw nor loop

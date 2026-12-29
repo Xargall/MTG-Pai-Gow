@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace MtgPaiGow.Core
 {
@@ -12,13 +13,16 @@ namespace MtgPaiGow.Core
         public Target(bool mine, int lane) { Mine = mine; Lane = lane; }
     }
 
-    /// <summary>An effect waiting for a target of the player.</summary>
+    /// <summary>A question to the player: which mode of a card, or which target.</summary>
     public class Choice
     {
         public Card Source;
         public int Lane; // of the source
-        public NoteStep Step;
-        public List<Target> Options;
+        public NoteStep Step;                // targets: the step that wants one
+        public int Amount;                   // its damage, life or counters
+        public List<Target> Options;         // the legal targets, or null when a mode is asked
+        public List<Ability> Modes;          // the playable modes, or null when a target is asked
+        public List<int> ModeNumbers;        // their places among the card's modes, from 0
     }
 
     /// <summary>What a card text did: which card, which verb, on whom.</summary>
@@ -28,32 +32,36 @@ namespace MtgPaiGow.Core
         public bool ByPlayer;
         public int Lane; // of the source
         public NoteStep Step;
+        public int Amount;
         public string Verb => Step.Verb;
         public List<Target> Targets;
     }
 
     // Card texts in the battle (design/card-text-plan.md, stage 1): spells and "enters" effects, resolved one by one
     // before the first turn.
-    // shortcut: only the verbs, targets and filters below; a step with anything else (modes, conditions, costs, counts)
-    // is skipped, and its spell keeps +1. Extend together with the coverage report.
+    // shortcut: only the verbs, amounts, filters and conditions below; a step with anything else is skipped, and a spell
+    // without a playable step keeps +1. "choose 1+" and menace are not built. Extend together with the coverage report.
     public static partial class Battle
     {
-        private const int X = 3;
+        private const int X = 3, LifeToKeep = 3;
 
-        private static readonly string[] Verbs = { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant" };
+        private static readonly string[] Verbs = { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight" };
         private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose" };
 
         private static bool Supported(NoteStep s)
         {
-            if (s.Conditional || !Verbs.Contains(s.Verb) || (s.Duration != null && s.Duration != "eot")) return false;
+            if (!Verbs.Contains(s.Verb) || (s.Duration != null && s.Duration != "eot")) return false;
+            if (s.Condition != null && !ConditionSupported(s.Condition)) return false;
+            if (s.Verb == "fight") return SelectorSupported(s.Args[0]) && SelectorSupported(s.Args[1]);
             if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1") return false;
             if (s.Verb == "grant" && !s.Args[0].Split(',').All(k => Grantable.Contains(KeywordName(k)))) return false;
-            if (s.Verb != "grant" && s.Verb != "pt" && s.Args.Length > 1 && !IsNumber(s.Args[s.Verb == "put" ? 1 : 0])) return false;
+            var amount = AmountOf(s);
+            if (amount != null && !AmountSupported(amount)) return false;
             return SelectorSupported(s.Args[s.Args.Length - 1]);
         }
 
-        private static bool IsNumber(string amount) => amount == "X" || int.TryParse(amount, out _);
-        private static int Number(string amount) => amount == "X" ? X : int.Parse(amount);
+        private static string AmountOf(NoteStep s) =>
+            s.Verb == "damage" || s.Verb == "gain" || s.Verb == "lose" ? s.Args[0] : s.Verb == "put" ? s.Args[1] : null;
 
         private static bool SelectorSupported(string selector)
         {
@@ -67,11 +75,73 @@ namespace MtgPaiGow.Core
                                           || f.StartsWith("toughness>=") || f.StartsWith("toughness<="));
         }
 
-        private static IEnumerable<Ability> Opening(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
-            (notes?.Invoke(card) ?? new Ability[0]).Where(a => (a.Head == "spell" || a.Head == "etb") && a.Steps.Any(Supported));
+        // Numbers, X, and what can be counted on a table of creatures.
+        private static bool AmountSupported(string amount)
+        {
+            if (amount == "X" || amount == "half-start" || int.TryParse(amount, out _)) return true;
+            var m = Regex.Match(amount, @"^(count|power|toughness|life)\((@.+)\)$");
+            if (!m.Success) return false;
+            var selector = m.Groups[2].Value;
+            if (m.Groups[1].Value == "life") return selector == "@you" || selector == "@opp";
+            if (m.Groups[1].Value != "count") return selector == "@self" || selector == "@it";
+            return SelectorSupported(selector) && selector.Substring(1).Split('.', '#')[0] == "creature"; // nothing else lies there
+        }
+
+        private static readonly Regex Comparison = new Regex(@"^(.+?\)|[^()<>=]+)(>=|<=|=)([^<>=]+)$");
+
+        private static bool ConditionSupported(string condition)
+        {
+            var c = condition.TrimStart('!');
+            if (c == "kicked" || c == "was-cast" || c == "your-turn") return true;
+            var m = Comparison.Match(c);
+            return m.Success && AmountSupported(m.Groups[1].Value) && AmountSupported(m.Groups[3].Value);
+        }
+
+        // Plan section 3: life only if 3 or more remain, mana is free; nothing to sacrifice or discard.
+        // shortcut: sacrificing the card itself counts as unpayable too, build with tokens.
+        private static bool Payable(string cost, int life, out int paid)
+        {
+            foreach (var option in cost.Split('|'))
+            {
+                paid = 0;
+                bool ok = true;
+                foreach (var part in option.Split(','))
+                {
+                    var m = Regex.Match(part, @"^life\((\d+)\)$");
+                    if (m.Success) paid += int.Parse(m.Groups[1].Value);
+                    else ok &= part.StartsWith("mana");
+                }
+                if (ok && (paid == 0 || life - paid >= LifeToKeep)) return true;
+            }
+            paid = 0;
+            return false;
+        }
+
+        private static IReadOnlyList<Ability> Read(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
+            notes?.Invoke(card) ?? new Ability[0];
+
+        private static bool Playable(Ability mode) =>
+            (mode.Cost == null || mode.Cost.Split(',').All(c => c.StartsWith("mana"))) && mode.Steps.Any(Supported);
+
+        private static IEnumerable<Ability> Opening(Card card, Func<Card, IReadOnlyList<Ability>> notes)
+        {
+            var all = Read(card, notes);
+            if (all.Any(a => a.Head == "cost" && !Payable(a.Cost, Life, out _))) return new Ability[0];
+            // "exile it, then return it": returning does nothing here, so the exile alone would lose the card.
+            return all.Where(a => (a.Head == "spell" || a.Head == "etb") && !a.Steps.Any(s => s.Verb == "raise")
+                                  && (a.Steps.Any(Supported) || a.Modes.Any(Playable) && a.Steps.Any(s => s.Verb == "choose" && !s.Args[0].EndsWith("+"))));
+        }
 
         /// <summary>True when something of the card's text happens in a fight.</summary>
         public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) => Opening(card, notes).Any();
+
+        // "enters with counters": part of the creature from the start, so a 0/0 survives until it has them.
+        private static bool IsEntering(Ability ability, NoteStep s) =>
+            ability.Head == "etb" && s.Verb == "put" && s.Args[0] == "+1/+1" && s.Args[2] == "@self" && s.Condition == null
+            && !s.Then && (s.Args[1] == "X" || int.TryParse(s.Args[1], out _));
+
+        private static int EntersWith(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
+            Read(card, notes).Sum(a => a.Steps.Where(s => IsEntering(a, s)).Sum(s => s.Args[1] == "X" ? X : int.Parse(s.Args[1])));
 
         private static IEnumerable<string> Grantable => Abilities.Concat(new[] { "Hexproof", "Indestructible" });
 
@@ -80,8 +150,19 @@ namespace MtgPaiGow.Core
 
         private partial class Table
         {
-            public Func<Choice, Target?> Choose;
-            private readonly List<(Card card, bool mine, int lane, Ability ability)> _waiting = new List<(Card, bool, int, Ability)>();
+            public Func<Choice, int?> Choose;
+            public bool PlayerStarts;
+            private readonly List<Cast> _waiting = new List<Cast>();
+
+            // One ability of one card on its way.
+            private class Cast
+            {
+                public Card Card;
+                public bool Mine;
+                public int Lane, Cost;
+                public Ability Ability;
+                public List<Ability> All;
+            }
 
             private bool Over => Round.Pending != null || Round.PlayerLife == 0 || Round.AiLife == 0;
 
@@ -92,23 +173,29 @@ namespace MtgPaiGow.Core
                 {
                     var deck = mine ? player : ai;
                     for (int lane = 0; lane < deck.Count; lane++)
+                    {
+                        var all = Read(deck[lane], notes).ToList();
                         foreach (var ability in Opening(deck[lane], notes))
                         {
                             if (Fights(deck[lane]) && Side(mine)[lane] == null) continue; // already dead
-                            Resolve(deck[lane], mine, lane, ability);
+                            Resolve(new Cast { Card = deck[lane], Mine = mine, Lane = lane, Ability = ability, All = all });
                             if (Over) return true;
                         }
+                    }
                 }
+                // a 0/0 that got nothing leaves quietly, as it did before card texts
+                Bury(Mine, true, new CombatStep());
+                Bury(His, false, new CombatStep());
                 return false;
             }
 
             /// <summary>Spells that had no target try again at the start of their owner's turn.</summary>
             public bool Retry(bool mine)
             {
-                foreach (var w in _waiting.Where(w => w.mine == mine).ToList())
+                foreach (var cast in _waiting.Where(c => c.Mine == mine).ToList())
                 {
-                    _waiting.Remove(w);
-                    Resolve(w.card, w.mine, w.lane, w.ability);
+                    _waiting.Remove(cast);
+                    Resolve(cast);
                     if (Over) return true;
                 }
                 return false;
@@ -122,40 +209,147 @@ namespace MtgPaiGow.Core
                 Bury(His, false, new CombatStep());
             }
 
-            private void Resolve(Card card, bool mine, int lane, Ability ability)
+            // False = stop: the player has to answer first.
+            private bool Ask(Cast cast, Choice choice, out int answer)
             {
-                var it = new List<Target>();
-                bool first = true;
-                foreach (var step in ability.Steps.Where(Supported))
+                var given = cast.Mine && Choose != null ? Choose(choice) : null;
+                answer = given ?? 0;
+                if (cast.Mine && Choose != null && given == null) { Round.Pending = choice; return false; }
+                return true;
+            }
+
+            // The steps of the ability, with the chosen modes in place of "choose". Null = stop or wait.
+            private List<NoteStep> Steps(Cast cast)
+            {
+                var steps = new List<NoteStep>();
+                foreach (var step in cast.Ability.Steps)
                 {
-                    var selector = step.Args[step.Args.Length - 1];
-                    var targets = Find(selector, mine, lane, it, out bool pick);
+                    if (step.Verb != "choose") { steps.Add(step); continue; }
+                    var open = Enumerable.Range(0, cast.Ability.Modes.Count)
+                        .Where(i => Playable(cast.Ability.Modes[i]) && HasTarget(cast, cast.Ability.Modes[i])).ToList();
+                    if (open.Count == 0 && cast.Ability.Head == "spell") { _waiting.Add(cast); return null; }
+                    // Tiered: always the highest tier (author, 2026-12-29).
+                    bool tiered = cast.All.Any(a => a.Head == "kw" && a.Cost.Contains("tiered"));
+                    if (tiered && open.Count > 0) open = new List<int> { open[open.Count - 1] };
+                    var chosen = new List<int>();
+                    for (int n = 0; n < int.Parse(step.Args[0].TrimEnd('+')) && open.Count > 0; n++)
+                    {
+                        int pick = 0;
+                        var choice = new Choice
+                        {
+                            Source = cast.Card, Lane = cast.Lane, Step = step, ModeNumbers = open.ToList(),
+                            Modes = open.Select(i => cast.Ability.Modes[i]).ToList()
+                        };
+                        // shortcut: the AI takes the first playable mode, rank them when it plays badly.
+                        if (!tiered && !Ask(cast, choice, out pick)) return null;
+                        chosen.Add(open[pick]);
+                        open.RemoveAt(pick);
+                    }
+                    foreach (var i in chosen.OrderBy(i => i)) steps.AddRange(cast.Ability.Modes[i].Steps);
+                }
+                return steps;
+            }
+
+            private bool HasTarget(Cast cast, Ability mode)
+            {
+                var step = mode.Steps.First(Supported);
+                var selector = step.Args[step.Verb == "fight" ? 0 : step.Args.Length - 1];
+                return Find(selector, cast.Mine, cast.Lane, new List<Target>(), out bool pick).Count > 0 || !pick;
+            }
+
+            private void Resolve(Cast cast)
+            {
+                var steps = Steps(cast);
+                if (steps == null) return;
+                var cost = cast.All.FirstOrDefault(a => a.Head == "cost");
+                int paid = 0;
+                if (cost != null && !Payable(cost.Cost, cast.Mine ? Round.PlayerLife : Round.AiLife, out paid)) return;
+
+                var it = new List<Target>();
+                bool first = true, happened = false;
+                for (int i = 0; i < steps.Count; i++)
+                {
+                    var step = steps[i];
+                    bool before = happened;
+                    happened = false;
+                    if (!Supported(step) || IsEntering(cast.Ability, step) || step.Then && !before) continue;
+                    if (!Holds(step.Condition, cast, it)) { happened = before && step.Instead; continue; }
+                    var next = i + 1 < steps.Count ? steps[i + 1] : null;
+                    if (next != null && next.Instead && Supported(next) && Holds(next.Condition, cast, it)) { happened = before; continue; }
+
+                    int amount = AmountOf(step) == null ? 0 : Value(AmountOf(step), cast, it);
+                    bool fight = step.Verb == "fight";
+                    bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-");
+                    var targets = Pick(cast, step, step.Args[fight ? 0 : step.Args.Length - 1], it, amount, harm);
+                    if (targets != null && targets.Count > 0 && fight)
+                    {
+                        var other = Pick(cast, step, step.Args[1], targets, amount, true);
+                        targets = other == null ? null : other.Count == 0 ? other : new List<Target> { targets[0], other[0] };
+                    }
+                    if (targets == null) return; // the player has to choose
                     if (targets.Count == 0)
                     {
-                        if (first && pick && ability.Head == "spell") _waiting.Add((card, mine, lane, ability));
-                        if (first && pick) return;
+                        // nothing to aim at: a spell waits for its owner's next turn, anything else fizzles
+                        if (first && !step.Args[step.Args.Length - 1].Contains("#"))
+                        {
+                            if (cast.Ability.Head == "spell") _waiting.Add(cast);
+                            return;
+                        }
                         continue;
                     }
-                    var choice = new Choice { Source = card, Lane = lane, Step = step, Options = targets };
-                    if (pick)
-                    {
-                        Target? picked = mine && Choose != null
-                            ? Choose(choice)
-                            : AiPick(step, mine, lane, targets);
-                        if (picked == null) { Round.Pending = choice; return; }
-                        if (!targets.Contains(picked.Value)) throw new ArgumentException("not a legal target");
-                        targets = new List<Target> { picked.Value };
-                    }
+                    if (first && paid > 0) { if (cast.Mine) Round.PlayerLife -= paid; else Round.AiLife -= paid; }
                     first = false;
+                    happened = true;
                     it = targets;
                     var record = new CombatStep
                     {
-                        PlayerAttacks = mine,
-                        Effect = new Effect { Source = card, ByPlayer = mine, Lane = lane, Step = step, Targets = targets }
+                        PlayerAttacks = cast.Mine,
+                        Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Step = step, Amount = amount, Targets = targets }
                     };
-                    Apply(step, targets, record);
+                    Apply(step, amount, targets, record);
                     if (Settle(record)) return;
                 }
+            }
+
+            // The targets of one selector, after asking where one has to be picked. Null = stop.
+            private List<Target> Pick(Cast cast, NoteStep step, string selector, List<Target> it, int amount, bool harm)
+            {
+                var targets = Find(selector, cast.Mine, cast.Lane, it, out bool pick);
+                if (!pick || targets.Count == 0) return targets;
+                var choice = new Choice { Source = cast.Card, Lane = cast.Lane, Step = step, Amount = amount, Options = targets };
+                if (cast.Mine && Choose != null)
+                {
+                    if (!Ask(cast, choice, out int answer)) return null;
+                    return new List<Target> { targets[answer] };
+                }
+                return new List<Target> { AiPick(step.Verb, amount, cast.Mine, cast.Lane, targets, harm) };
+            }
+
+            private bool Holds(string condition, Cast cast, List<Target> it)
+            {
+                if (condition == null) return true;
+                bool not = condition.StartsWith("!");
+                var c = condition.TrimStart('!');
+                if (c == "kicked" || c == "was-cast") return !not; // costs are paid, cards are cast
+                if (c == "your-turn") return (cast.Mine == PlayerStarts) != not; // the opening is the starter's turn
+                var m = Comparison.Match(c);
+                int left = Value(m.Groups[1].Value, cast, it), right = Value(m.Groups[3].Value, cast, it);
+                bool holds = m.Groups[2].Value == ">=" ? left >= right : m.Groups[2].Value == "<=" ? left <= right : left == right;
+                return holds != not;
+            }
+
+            private int Value(string amount, Cast cast, List<Target> it)
+            {
+                if (amount == "X") return X;
+                if (amount == "half-start") return Life / 2;
+                if (int.TryParse(amount, out int number)) return number;
+                int open = amount.IndexOf('(');
+                string name = amount.Substring(0, open), selector = amount.Substring(open + 1, amount.Length - open - 2);
+                if (name == "life") return (selector == "@you") == cast.Mine ? Round.PlayerLife : Round.AiLife;
+                var found = Find(selector, cast.Mine, cast.Lane, it, out _).Where(t => t.Lane >= 0).ToList();
+                if (name == "count") return found.Count;
+                if (found.Count == 0) return 0;
+                return name == "power" ? At(found[0]).Attack : At(found[0]).Defense;
             }
 
             private Creature At(Target t) => Side(t.Mine)[t.Lane];
@@ -197,24 +391,31 @@ namespace MtgPaiGow.Core
                 if (filter == "other") return !(side == mine && sameLane);
                 if (filter.StartsWith("has=")) return c.Has(KeywordName(filter.Substring(4)));
                 int value = filter.StartsWith("power") ? c.Attack : c.Defense;
-                int limit = Number(filter.Substring(filter.IndexOf('=') + 1));
+                var bound = filter.Substring(filter.IndexOf('=') + 1);
+                int limit = bound == "X" ? X : int.TryParse(bound, out var n) ? n : 0;
                 return filter.Contains(">=") ? value >= limit : value <= limit;
             }
 
-            private void Apply(NoteStep step, List<Target> targets, CombatStep record)
+            private void Apply(NoteStep step, int amount, List<Target> targets, CombatStep record)
             {
+                if (step.Verb == "fight")
+                {
+                    Creature one = At(targets[0]), two = At(targets[1]);
+                    one.Damage += two.Attack; one.Poisoned |= two.Has("Deathtouch") && two.Attack > 0;
+                    two.Damage += one.Attack; two.Poisoned |= one.Has("Deathtouch") && one.Attack > 0;
+                    return;
+                }
                 foreach (var t in targets)
                 {
                     bool temp = step.Duration == "eot";
                     if (t.Lane < 0)
                     {
-                        int amount = step.Verb == "gain" ? Number(step.Args[0])
-                            : step.Verb == "lose" || step.Verb == "damage" ? -Number(step.Args[0]) : 0;
-                        if (t.Mine) Round.PlayerLife += amount; else Round.AiLife += amount;
+                        int life = step.Verb == "gain" ? amount : step.Verb == "lose" || step.Verb == "damage" ? -amount : 0;
+                        if (t.Mine) Round.PlayerLife += life; else Round.AiLife += life;
                         continue;
                     }
                     var c = At(t);
-                    if (step.Verb == "damage") c.Damage += Number(step.Args[0]);
+                    if (step.Verb == "damage") c.Damage += amount;
                     else if (step.Verb == "exile" || step.Verb == "destroy" && !c.Has("Indestructible"))
                     {
                         Side(t.Mine)[t.Lane] = null;
@@ -222,13 +423,13 @@ namespace MtgPaiGow.Core
                     }
                     else if (step.Verb == "pt")
                     {
-                        var bonus = step.Args[0].Split('/').Select(v => (v[0] == '-' ? -1 : 1) * Number(v.Substring(1))).ToArray();
+                        var bonus = step.Args[0].Split('/').Select(v => (v[0] == '-' ? -1 : 1) * (v.Substring(1) == "X" ? X : int.Parse(v.Substring(1)))).ToArray();
                         if (temp) { c.TempAttack += bonus[0]; c.TempDefense += bonus[1]; }
                         else { c.BaseAttack += bonus[0]; c.BaseDefense += bonus[1]; }
                     }
                     else if (step.Verb == "put")
                     {
-                        int n = (step.Args[0] == "+1/+1" ? 1 : -1) * Number(step.Args[1]);
+                        int n = step.Args[0] == "+1/+1" ? amount : -amount;
                         c.BaseAttack += n;
                         c.BaseDefense += n;
                     }
@@ -238,23 +439,22 @@ namespace MtgPaiGow.Core
             }
 
             // Plan section 3: value = attack + defense left + 2 x keywords; ties: same lane, then left.
-            private int Value(Creature c) => c.Attack + c.Defense - c.Damage + 2 * Valued.Count(c.Has);
+            private int Worth(Creature c) => c.Attack + c.Defense - c.Damage + 2 * Valued.Count(c.Has);
 
             private static readonly string[] Valued =
                 { "Flying", "Menace", "Trample", "First strike", "Double strike", "Deathtouch", "Lifelink", "Indestructible" };
 
-            private Target AiPick(NoteStep step, bool mine, int lane, List<Target> options)
+            private Target AiPick(string verb, int amount, bool mine, int lane, List<Target> options, bool harm)
             {
-                bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-");
                 var creatures = options.Where(t => t.Lane >= 0 && t.Mine == (harm ? !mine : mine))
                     .OrderByDescending(t => harm || (!At(t).Has("Defender") && At(t).Attack > 0))
-                    .ThenByDescending(t => Value(At(t))).ThenBy(t => t.Lane == lane ? -1 : t.Lane).ToList();
+                    .ThenByDescending(t => Worth(At(t))).ThenBy(t => t.Lane == lane ? -1 : t.Lane).ToList();
                 var players = options.Where(t => t.Lane < 0 && t.Mine == (harm ? !mine : mine)).ToList();
-                if (step.Verb == "damage")
+                if (verb == "damage")
                 {
-                    int damage = Number(step.Args[0]), life = mine ? Round.AiLife : Round.PlayerLife;
-                    if (players.Count > 0 && damage >= life) return players[0];
-                    var felled = creatures.Where(t => !At(t).Has("Indestructible") && At(t).Defense - At(t).Damage <= damage).ToList();
+                    int life = mine ? Round.AiLife : Round.PlayerLife;
+                    if (players.Count > 0 && amount >= life) return players[0];
+                    var felled = creatures.Where(t => !At(t).Has("Indestructible") && At(t).Defense - At(t).Damage <= amount).ToList();
                     if (felled.Count > 0) return felled[0];
                     if (players.Count > 0) return players[0];
                 }

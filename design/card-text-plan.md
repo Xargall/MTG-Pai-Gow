@@ -100,7 +100,8 @@ Each step is one commit with tests; the game stays playable after each.
 3. **Done (2026-12-29).** `Battle.Fight` works on one table state with one `Settle` step; a fingerprint test over 5,000 rounds keeps the results.
    The event queue and temporary bonuses come with step 4, where the first effects use them.
 4. Stage 1 effects; the player picks their targets, shown in the fight. **4a, rules (2026-12-29), first part done:** damage, destroy, exile, life,
-   bonuses, counters, granted keywords, hexproof, indestructible. Open in 4a: modes, conditions, costs, counts, fight, menace.
+   bonuses, counters, granted keywords, hexproof, indestructible. Modes, conditions, costs, counts, fight and
+   entering counters followed (2026-12-29). Open: menace, "choose one or more", tokens and everything from stage 2.
    **4b done (2026-12-29):** the fight stops at each target, gold frames, one sentence per effect. Screenshots: production/qa/evidence/card-texts/.
 5. The "Im Kampf" panel and the icons.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.

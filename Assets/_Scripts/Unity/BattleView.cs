@@ -250,11 +250,11 @@ namespace MtgPaiGow.Client
             var his = _aiDecks[_rounds.Count];
             bool starts = PlayerStarts;
             int number = _rounds.Count + 1;
-            var picked = new List<Target>();
+            var picked = new List<int>();
             Round Fought()
             {
                 int next = 0;
-                return Battle.Fight(mine, his, starts, _notes, _ => next < picked.Count ? picked[next++] : (Target?)null);
+                return Battle.Fight(mine, his, starts, _notes, _ => next < picked.Count ? picked[next++] : (int?)null);
             }
             var show = new BattleStage.Show { Mine = mine, Ai = his };
             void Judge()
@@ -274,10 +274,10 @@ namespace MtgPaiGow.Client
                 show.Detail = () => Loc.Get("battle.cards", won.Count);
                 show.Next = () => Loc.Get("battle.again");
             }
-            show.Pick = target =>
+            show.Pick = answer =>
             {
                 if (_busy || show.Round.Pending == null) return;
-                picked.Add(target);
+                picked.Add(answer);
                 Judge();
                 _busy = true;
                 _stage.Resume(show, Done);

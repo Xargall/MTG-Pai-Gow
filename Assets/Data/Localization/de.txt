@@ -130,3 +130,5 @@ battle.fx.grant = verleiht {0}
 battle.fx.eot = (bis Zugende)
 battle.kw.Hexproof = Fluchsicher
 battle.kw.Indestructible = Unzerstörbar
+battle.mode = Wähle aus.
+battle.fx.fight = kämpft

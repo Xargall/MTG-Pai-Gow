@@ -23,7 +23,7 @@ namespace MtgPaiGow.Client
             public Round Round;
             public Outcome? Match;          // set after the last round
             public Func<string> Banner, Detail, Next;
-            public Action<Target> Pick;     // the player's answer to Round.Pending
+            public Action<int> Pick;        // the player's answer to Round.Pending: which target or mode
         }
 
         // One side of the table: its three places, what lies on them and the header with the life.
@@ -499,12 +499,15 @@ namespace MtgPaiGow.Client
         }
 
         // What a card text does, as one line: "Last Gasp: -3/-3 until end of turn".
-        private static string Sentence(Card card, NoteStep step)
+        private static string Sentence(Card card, NoteStep step, int amount)
         {
-            string arg = step.Args[step.Verb == "put" ? 1 : 0];
-            if (arg == "X") arg = "3";
+            string arg = step.Verb == "pt" ? step.Args[0].Replace("X", "3") : amount.ToString();
             if (step.Verb == "grant") arg = string.Join(", ", step.Args[0].Split(',').Select(k => AbilityName(Battle.KeywordName(k))));
-            if (step.Verb == "put") arg = (step.Args[0] == "+1/+1" ? "+" : "-") + arg + "/" + (step.Args[0] == "+1/+1" ? "+" : "-") + arg;
+            if (step.Verb == "put")
+            {
+                string sign = step.Args[0] == "+1/+1" ? "+" : "-";
+                arg = sign + amount + "/" + sign + amount;
+            }
             string text = Loc.Get("battle.fx." + step.Verb, arg);
             if (step.Duration == "eot") text += " " + Loc.Get("battle.fx.eot");
             return card.Name + ": " + text;
@@ -522,7 +525,7 @@ namespace MtgPaiGow.Client
             var effect = step.Effect;
             var owner = effect.ByPlayer ? _mine : _ai;
             var style = BattleFx.For(effect.Source.Colors);
-            _message.text = Sentence(effect.Source, effect.Step);
+            _message.text = Sentence(effect.Source, effect.Step, effect.Amount);
             _message.color = owner.Color;
             _fx.Ring(Point(owner.Places[effect.Lane]), style.Color, 2.4f);
             Sound(SfxPlayer.Rare);
@@ -531,7 +534,7 @@ namespace MtgPaiGow.Client
             {
                 var at = Point(Spot(target));
                 _fx.Burst(at, style, 20);
-                if (effect.Verb == "damage") _fx.Float(at, "-" + effect.Step.Args[0].Replace("X", "3"), Color.white, 90);
+                if (effect.Verb == "damage") _fx.Float(at, "-" + effect.Amount, Color.white, 90);
             }
             ShowStats(step);
             SetLife(step.PlayerLife, step.AiLife, _me, _him);
@@ -547,7 +550,8 @@ namespace MtgPaiGow.Client
         {
             var choice = show.Round.Pending;
             _playing = null; // cards can be read while the player thinks
-            _message.text = Sentence(choice.Source, choice.Step) + "\n" + Loc.Get("battle.target");
+            _message.text = choice.Modes != null ? choice.Source.Name + "\n" + Loc.Get("battle.mode")
+                : Sentence(choice.Source, choice.Step, choice.Amount) + "\n" + Loc.Get("battle.target");
             _message.color = UiStyle.Text;
             var gold = new Color(1f, 0.82f, 0.3f);
 
@@ -555,14 +559,16 @@ namespace MtgPaiGow.Client
             Frame(source, Color.white, 0f);
             _marks.Add(source.gameObject);
 
-            foreach (var target in choice.Options)
-            {
-                var mark = Child("Target", Spot(target), Vector2.zero, Vector2.one);
-                Frame(mark, new Color(1f, 0.82f, 0.3f), 0.1f).raycastTarget = true;
-                var picked = target;
-                mark.gameObject.AddComponent<Button>().onClick.AddListener(() => show.Pick(picked));
-                _marks.Add(mark.gameObject);
-            }
+            if (choice.Modes != null) ModeButtons(show, choice);
+            else
+                for (int i = 0; i < choice.Options.Count; i++)
+                {
+                    var mark = Child("Target", Spot(choice.Options[i]), Vector2.zero, Vector2.one);
+                    Frame(mark, new Color(1f, 0.82f, 0.3f), 0.1f).raycastTarget = true;
+                    int picked = i;
+                    mark.gameObject.AddComponent<Button>().onClick.AddListener(() => show.Pick(picked));
+                    _marks.Add(mark.gameObject);
+                }
             Asked?.Invoke();
         }
 
@@ -706,6 +712,28 @@ namespace MtgPaiGow.Client
         }
 
         private static readonly Vector2 Top = new Vector2(0.5f, 1), Middle = new Vector2(0.5f, 0.5f);
+
+        // One button per mode, over the middle of the table. It shows the card's own bullet line, so that the player
+        // learns the real text.
+        private void ModeButtons(Show show, Choice choice)
+        {
+            var printed = (choice.Source.OracleText ?? "").Split('\n').Where(l => l.StartsWith("•")).ToList();
+            for (int i = 0; i < choice.Modes.Count; i++)
+            {
+                int number = choice.ModeNumbers[i], picked = i;
+                var button = MainMenu.AddButton("Mode", (RectTransform)Tray.parent, _theme, new Vector2(960, 170), Middle);
+                ((RectTransform)button.transform).anchoredPosition = new Vector2(0, 90 - i * 190);
+                var text = MainMenu.AddText("Label", (RectTransform)button.transform, UiStyle.Body, UiStyle.AccentText, Middle, new Vector2(900, 150));
+                text.enableAutoSizing = true;
+                text.fontSizeMin = 24;
+                text.fontSizeMax = UiStyle.Body;
+                text.raycastTarget = false;
+                text.text = number < printed.Count ? printed[number].TrimStart('•', ' ')
+                    : string.Join(", ", choice.Modes[i].Steps.Where(s => s.Args.Length > 0).Select(s => Loc.Get("battle.fx." + s.Verb, s.Args[0])));
+                button.onClick.AddListener(() => show.Pick(picked));
+                _marks.Add(button.gameObject);
+            }
+        }
 
         // Four solid strips and a faint fill. Not a SmoothPanel: its border fades with its fill.
         private static Image Frame(RectTransform rect, Color color, float fill)
