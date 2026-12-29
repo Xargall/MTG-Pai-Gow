@@ -1,0 +1,1005 @@
+[hob] Long-Bodied Grey Dog
+hash: ?
+kw: flash, reach
+etb: token 1 Treasure tapped
+
+[hob] Old Thrush
+hash: ?
+kw: flying
+etb: gain 2 @you ; none "You may search your library for a basic land card, reveal it, then shuffle and put that card on top."
+
+[hob] Troop of Ponies
+hash: ?
+act(mana,tap,sac(@self)): none "Search your library for up to two basic land cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle."
+
+[hob] Belladonna Took
+hash: ?
+on enters @permanent.you.token: todo "You gain 1 life if this is the first time this ability has resolved this turn. If it's the second time, draw a card. If it's the third time, put a +1/+1 counter on each creature you control."
+
+[hob] Bilbo's Gambit
+hash: ?
+spell: none "Gift a Treasure" ; bounce @spell ; none "If the gift was promised, players can't cast spells this turn."
+
+[hob] Bofur, Reliable Guardian // Concerted Care
+hash: ?
+kw: lifelink
+//
+spell: grant hexproof,indestructible @artifact+creature.you eot
+
+[hob] Celebrate the Mountain-king
+hash: ?
+etb: exile @permanent.opp.!land#upto1 while-source
+etb: todo "Recruit."
+
+[hob] Dáin, Lord of the Iron Hills
+hash: ?
+kw: vigilance
+static: todo "Storied"
+static: todo "As long as you have an enduring story, creatures can't attack you unless their controller pays {1} for each of those creatures."
+
+[hob] Dwarven Provisioner
+hash: ?
+act(mana): pt +1/+1 @creature.you#all eot
+
+[hob] Dwarven Shortsword
+hash: ?
+etb: token 1 2/2 R Dwarf ; attach @self @it
+static: pt +1/+2 @attached
+kw: equip(mana)
+
+[hob] Eagle of the Great Shelf
+hash: ?
+kw: flying
+attacks: todo "It gets +1/+1 until end of turn for each other creature you control."
+
+[hob] The Eagles Are Coming!
+hash: ?
+kw: kicker(mana)
+spell: bounce @creature.you ; if(kicked) instead bounce @creature.you#upto9 ; todo "At the beginning of the next upkeep, create a 4/4 white Bird Soldier creature token with flying for each creature returned to your hand this way."
+
+[hob] Esgaroth Garrison
+hash: ?
+static: todo "Esgaroth Garrison's power is equal to the number of creatures you control."
+etb: todo "Recruit."
+
+[hob] Fíli the Pathfinder
+hash: ?
+static: todo "Storied"
+static: todo "As long as you have an enduring story, creatures you control get +1/+1."
+etb: token 1 2/2 R Dwarf
+on enters @creature.you.other.type=Dwarf.!token: token 1 2/2 R Dwarf
+
+[hob] Gleaming Splendor
+hash: ?
+static: none "Whenever an opponent draws their second card each turn, you create a Treasure token."
+act(mana): draw 1 @player#2
+
+[hob] Iron Hills Blacksmith
+hash: ?
+kw: double-strike
+etb: todo "Create a colorless Equipment artifact token named Axe with 'Equipped creature gets +1/+0' and equip {2}."
+
+[hob] Kíli the Resourceful
+hash: ?
+static: todo "Storied"
+static: none "As long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn."
+static: none "Whenever another Dwarf or Equipment you control enters, draw a card. This ability triggers only once each turn."
+
+[hob] Lake-town Lookout
+hash: ?
+dies: todo "Recruit."
+
+[hob] Lake-town Toymaker
+hash: ?
+combat: todo "If you've drawn two or more cards this turn, another target creature you control gets +3/+0 and gains first strike until end of turn."
+
+[hob] Magnificent End
+hash: ?
+static: none "This spell costs {3} less to cast if it targets a tapped creature."
+spell: damage 5 @creature
+
+[hob] Moment of Glory
+hash: ?
+spell: put +1/+1 1 @creature.you ; todo "If this spell was cast from a graveyard, also put a +1/+1 counter on each other creature you control."
+kw: flashback(mana)
+
+[hob] The Mountain-king's Return
+hash: ?
+kw: saga(3)
+chapter 1: todo "Recruit."
+chapter 2: raise @card.creature.gy.you.mv<=3
+chapter 3: put +1/+1 1 @creature#upto1
+
+[hob] Ori, Keeper of Songs
+hash: ?
+static: todo "Storied"
+static: todo "As long as you have an enduring story, Ori gets +1/+0 and has vigilance."
+
+[hob] The Queen of Dale
+hash: ?
+on cast @spell.opp.!creature once: todo "You recruit."
+
+[hob] Roads Go Ever, Ever On
+hash: ?
+kw: saga(4)
+chapter 1: none "Search your library for up to two basic Plains cards, exile them, then shuffle." ; gain 2 @you
+chapter 2,3: none "Put a card exiled with this Saga into its owner's hand."
+chapter 4: todo "Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control."
+
+[hob] Settle the Wreckage
+hash: ?
+spell: exile @creature.attacking.opp#all ; none "That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle."
+
+[hob] Stone by Sunlight
+hash: ?
+spell: choose 1
+mode: destroy @creature.power>=4
+mode: add-type Artifact @creature eot ; grant indestructible @it eot
+
+[hob] Thorin's Last Stand
+hash: ?
+spell: choose 1
+mode: pt +2/+1 @creature.you#all eot
+mode: destroy @artifact+enchantment ; gain 2 @you
+
+[hob] An Unexpected Party // At the Door
+hash: ?
+static: todo "As this enchantment enters, choose a creature type."
+static: todo "Creatures you control of the chosen type get +2/+2."
+//
+spell: token X 2/2 R Dwarf
+
+[hob] Velvetwing Butterflies // Gaze in Wonder
+hash: ?
+kw: flying
+//
+spell: tap @creature#1-2
+
+[hob] Vow to Erebor
+hash: ?
+spell: pt +2/+2 @creature.you eot ; untap @it ; if(count(@it.type=Dwarf)>=1) may attach @permanent.you.equipment @it
+
+[hob] Bilbo, Luckwearer // Burglar's Plot
+hash: ?
+static: forbid be-blocked @self
+hits: draw 1 @you ; discard 1 @you
+//
+spell: todo "Exchange control of two target nonland permanents that share a card type."
+
+[hob] Bilbo, Thief in the Night
+hash: ?
+static: none "Spells you cast from anywhere other than your hand cost {1} less to cast."
+attacks: none "You may cast an artifact, instant, or sorcery spell from your graveyard. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead."
+
+[hob] Bilbo Baggins, Burglar // Take a Glance
+hash: ?
+etb: draw 1 @you
+//
+spell: scry 2
+
+[hob] Confusticate and Bebother
+hash: ?
+spell: choose 1
+mode: cancel @spell unless(mana)
+mode: draw 2 @you ; discard 1 @you
+
+[hob] Elrond, Moon-Reader
+hash: ?
+on activate @ability.creature.you once: draw 1 @you
+act(mana): todo "Exile up to two other target nonland permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step."
+
+[hob] Elven Raft-Steerer
+hash: ?
+on enters @land.you: choose 1
+mode: tap @creature.opp
+mode: untap @creature.you
+
+[hob] Elvenking's Harper
+hash: ?
+act(mana): forbid be-blocked @creature eot
+
+[hob] Enchanted River's Grasp
+hash: ?
+kw: enchant(creature)
+etb: todo "Tap enchanted creature and remove all counters from it."
+static: lose-abilities @attached ; forbid untap @attached
+
+[hob] Fateful Discovery
+hash: ?
+on enters @artifact.you: draw 1 @you
+
+[hob] Gandalf, Wandering Wizard
+hash: ?
+kw: ward(mana)
+act(mana): tuck @self ; draw 3 @you
+
+[hob] Great Gilded Boat
+hash: ?
+on attacks @creature.you once: todo "Recruit."
+kw: crew(2)
+
+[hob] Lakeshore Apothecary
+hash: ?
+kw: vigilance
+static: none "Whenever you draw your second card each turn, put a +1/+1 counter on this creature."
+
+[hob] Lake-town Mariners // Gone Fishing
+hash: ?
+kw: vigilance, ward(mana)
+//
+spell: todo "Exile two target creatures and/or lands you control, then return them to the battlefield under their owner's control."
+
+[hob] Long Lake Nuisance
+hash: ?
+kw: flying
+etb: todo "Recruit."
+
+[hob] The Lord of the Eagles
+hash: ?
+kw: flash, flying
+static: none "This spell costs {X} less to cast, where X is the total power of creatures you control with flying."
+
+[hob] Master's Councillors
+hash: ?
+kw: vigilance
+static: none "This creature gets +2/+0 for each graveyard with seven or more cards in it."
+static: none "Whenever you draw your second card each turn, target player mills three cards."
+
+[hob] Mirkwood Meditator
+hash: ?
+on enters @land.you: may base 4/2 @self eot
+
+[hob] Most Decrepit Old Bird // Speak Secrets
+hash: ?
+kw: flying
+static: none "This creature gets +1/+1 as long as there are seven or more cards in your graveyard."
+//
+spell: none "Mill four cards, then put an instant or sorcery card from among them into your hand."
+
+[hob] Old Fat Spider Can't See Me
+hash: ?
+kw: saga(4)
+chapter 1: grant hexproof @creature.you while-source
+chapter 2: todo "Prevent all damage that would be dealt by up to one target creature for as long as this Saga remains on the battlefield."
+chapter 3,4: draw 1 @you
+
+[hob] Plunder the Trollshaws
+hash: ?
+spell: draw 1 @you ; if(from-gy) instead draw 2 @you
+kw: flashback(mana)
+
+[hob] Ravenhill Flock
+hash: ?
+kw: flying
+static: none "Whenever you draw a card, put a +1/+1 counter on this creature."
+
+[hob] Riddles in the Dark
+hash: ?
+spell: none "Look at the top four cards of your library and separate them into a face-down pile and a face-up pile. An opponent chooses one of the piles. Put that pile into your hand and the other into your graveyard."
+
+[hob] Roll-Roll-Roll-Roll
+hash: ?
+kw: saga(4)
+chapter 1,2,3,4: todo "Exile up to one target creature or land you control. If you do, return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[hob] Sound the Trumpets
+hash: ?
+spell: cancel @spell ; todo "If that spell's mana value was 2 or less, recruit."
+
+[hob] Thranduil's Decree
+hash: ?
+spell: cancel @spell ; none "If a permanent spell is countered this way, exile it instead of putting it into its owner's graveyard. You may cast that card without paying its mana cost for as long as it remains exiled."
+
+[hob] Uncover the Moon-Letters
+hash: ?
+on cast @spell.you.!creature: none "You may draw X cards, where X is the amount of mana spent to cast that spell. If you do, discard two cards."
+
+[hob] Uneasy Partings
+hash: ?
+static: none "This spell costs {1} less to cast if it targets an attacking nontoken creature."
+spell: tuck @creature
+
+[hob] Wizard's Staff
+hash: ?
+static: grant prowess @attached
+static: todo "If a triggered ability of equipped creature triggers, that ability triggers an additional time."
+static: none "Equip Wizard {1}"
+kw: equip(mana)
+
+[hob] Along the Crooked Way
+hash: ?
+etb: regrow @card.creature.gy.you
+static: none "Whenever a creature card leaves your graveyard, amass Goblins 1."
+act(mana): grant menace @creature.you.type=Goblin#all eot ; grant menace @creature.you.type=Orc#all eot
+
+[hob] Azog, Moria's Ruin
+hash: ?
+etb: destroy @creature.other#upto1 ; todo "Its controller amasses Goblins X, where X is that creature's power." ; none "If you controlled that creature, draw a card."
+
+[hob] Bilbo's Deadly Slice
+hash: ?
+spell: destroy @creature
+
+[hob] Crude Bent Blade
+hash: ?
+etb: sacrifice @creature.opp
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[hob] Desolation Prowler
+hash: ?
+act(life(2)) once: pt +2/+2 @self eot
+
+[hob] Down, Down to Goblin-town
+hash: ?
+kw: saga(4)
+chapter 1: none "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card."
+chapter 2: todo "Amass Goblins 1."
+chapter 3,4: lose 1 @opp ; gain 1 @you
+
+[hob] Dreaded Bat-Cloud
+hash: ?
+static: none "This spell costs {3} less to cast if a creature died this turn."
+kw: flying, deathtouch
+
+[hob] Front Porch Sentries
+hash: ?
+dies: pt -1/-1 @creature.opp eot
+
+[hob] Gathering of Darkness
+hash: ?
+spell: regrow @card.creature.gy.you#upto1 ; todo "Amass Goblins 3."
+
+[hob] Gnashing of Teeth
+hash: ?
+spell: choose 1
+mode: pt -5/-5 @creature eot ; todo "If that creature would die this turn, exile it instead."
+mode: pt -1/-1 @creature.opp#all eot
+
+[hob] Gollum, Riddle Master
+hash: ?
+static: todo "As Gollum enters, choose odd or even."
+static: todo "Whenever an opponent casts a spell with mana value of the chosen quality, choose one that hasn't been chosen: Put a +1/+1 counter on Gollum; or each opponent loses 2 life and you gain 2 life; or draw a card."
+
+[hob] Gollum, Silent Slinker // Meager Meal
+hash: ?
+kw: menace
+//
+spell: put +1/+1 1 @creature#upto1 ; gain 2 @player
+
+[hob] Gollum the Abandoned
+hash: ?
+static: forbid block @self
+etb: none "Exile up to one target card from an opponent's graveyard." ; lose 2 @opp
+act(mana,sac(@artifact+creature.you)) sorcery: regrow @self
+
+[hob] Great Fierce Bee
+hash: ?
+kw: flying
+on dies @creature.other: scry 1
+
+[hob] Great Ugly-Looking Goblin // Clap! Snap!
+hash: ?
+static: todo "Each creature you control with a +1/+1 counter on it has menace."
+//
+spell: todo "Amass Goblins 2."
+
+[hob] Head of the Hunt
+hash: ?
+kw: flash
+static: todo "If a creature an opponent controls would die, exile it instead. When you do, create a 2/2 green Wolf creature token."
+
+[hob] Inside Information
+hash: ?
+spell: none "Exile the top X cards of target opponent's library. You may play those cards this turn. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost."
+
+[hob] The Master of Lake-town
+hash: ?
+kw: deathtouch
+on lose-life @player: mill damage-dealt @it
+dies: none "Draw a card for each graveyard with seven or more cards in it."
+
+[hob] Nighthowl Pursuer
+hash: ?
+kw: menace
+attacks: if(count(@creature.you.power>=4)>=1) pt +2/+2 @self eot
+
+[hob] Rage into the Valley
+hash: ?
+spell: draw 1 @you ; lose 1 @you ; todo "Amass Goblins 2."
+
+[hob] Ravening Warg
+hash: ?
+kw: deathtouch
+attacks: if(count(@creature.you.power>=4)>=1) gain 2 @you
+
+[hob] Reverent Howl
+hash: ?
+spell: choose 1
+mode: lose 2 @player ; draw 2 @it
+mode: pt +2/+2 @creature eot ; grant lifelink @it eot
+
+[hob] Rhovanion Rampager
+hash: ?
+attacks: may sacrifice @creature.you.other > put +1/+1 power(@it) @self
+dies: todo "Amass Goblins X, where X is this creature's power."
+
+[hob] The Sackville-Bagginses
+hash: ?
+etb: may sacrifice @creature+artifact.you.other > draw 1 @you ; token 1 Treasure
+static: todo "Whenever you sacrifice a token, target opponent loses 1 life."
+
+[hob] Stir Up Trouble
+hash: ?
+cost: sac(@artifact+creature.you)|mana
+spell: destroy @creature
+
+[hob] Stony-Voiced Goblins
+hash: ?
+etb: discard 1 @opp
+
+[hob] Supper for Spiders
+hash: ?
+spell: none "Put onto the battlefield under your control all creature cards in your opponents' graveyards that were put there from the battlefield this turn. They are Food artifacts with '{2}, {T}, Sacrifice this artifact: You gain 3 life.'"
+
+[hob] Balin, Loremaster
+hash: ?
+static: todo "Storied"
+static: none "Whenever Balin or another Dwarf you control enters, you may discard your hand. Draw X cards, where X is the number of cards discarded this way. If you have an enduring story, Balin deals X damage to each opponent."
+
+[hob] Bombur, Gentle Dreamer
+hash: ?
+static: todo "Storied"
+static: todo "Bombur doesn't untap during your untap step unless you have an enduring story."
+
+[hob] Bothersome Noisemaker
+hash: ?
+on cast @spell.you.!creature: todo "Amass Goblins 1."
+
+[hob] Burn, Burn, Tree and Fern
+hash: ?
+kw: saga(4)
+chapter 1: damage 6 @creature.opp
+chapter 2: destroy @artifact.opp
+chapter 3,4: mana R
+
+[hob] Dáin Ironfoot
+hash: ?
+etb: todo "Create a colorless Equipment artifact token named Axe with 'Equipped creature gets +1/+0' and equip {2}. When you do, attach it to target creature you control."
+attacks: todo "Each equipped attacking creature gains double strike until end of turn."
+
+[hob] Desert Were-Worm
+hash: ?
+static: todo "This creature gets +2/+0 for each Mountain you control."
+static: todo "Whenever you attack with creatures with total power 12 or greater for the first time each turn, untap all attacking creatures. After this phase, there is an additional combat phase."
+
+[hob] Desolation of Smaug
+hash: ?
+spell: damage 3 @creature.!type=Dragon#all ; none "Add four mana in any combination of colors. Spend this mana only to cast Dragon spells."
+
+[hob] Dori, Bearer of Friends
+hash: ?
+kw: trample
+etb: token 1 Treasure
+
+[hob] Dwarven Mauler
+hash: ?
+static: none "Equip abilities you activate that target this creature cost {2} less to activate."
+
+[hob] Gandalf, Goblins' Bane // Flameshape
+hash: ?
+on cast @spell.you.!creature: pt +1/+1 @self eot ; damage 1 @opp
+//
+spell: none "Look at the top two cards of your library and exile them face down. For as long as they remain exiled, you may play them if you control a Wizard."
+
+[hob] Gandalf, Spark Starter
+hash: ?
+kw: reach
+etb: todo "He deals 3 damage divided as you choose among one, two, or three targets."
+
+[hob] Getaway Barrel
+hash: ?
+dies: none "Reveal the top thirteen cards of your library. Put a random creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+
+[hob] Glóin the Mighty // Easy Pickings
+hash: ?
+static: none "At the beginning of your first main phase, add {R}{R}."
+//
+spell: damage 1 @creature.opp#all
+
+[hob] Goblin-town Flunkies
+hash: ?
+kw: haste
+etb: todo "Amass Goblins 1."
+
+[hob] Gundabad Opportunist
+hash: ?
+etb: none "Exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[hob] Iron Hills Stalwart
+hash: ?
+kw: reach, trample
+etb: attach @permanent.you.equipment @creature.you#upto1
+
+[hob] Last Light of Durin's Day
+hash: ?
+on enters @land.you.type=Mountain: none "Put a quest counter on this enchantment. If it has six or more quest counters on it, sacrifice it. If you do, search your hand and/or library for a Dragon card and put it onto the battlefield. If you search your library this way, shuffle."
+kw: typecycling(Mountain,mana)
+
+[hob] The Misty Mountains Cold
+hash: ?
+kw: saga(4)
+chapter 1,2,3,4: token 1 Treasure ; if(count(@permanent.you.type=Treasure)>=4) sacrifice @self > token 1 6/6 R Dragon with=flying
+
+[hob] Misty Mountains Raider
+hash: ?
+on attacks @creature.you once: todo "Amass Goblins 2."
+
+[hob] Óin the Brave
+hash: ?
+static: todo "Storied"
+static: todo "As long as you have an enduring story, Óin gets +1/+0 and has haste."
+act(mana,tap,discard(1)): draw 1 @you
+
+[hob] Pinecone Strike
+hash: ?
+spell: choose 1+
+mode: damage 3 @creature ; todo "If that creature would die this turn, exile it instead."
+mode: destroy @artifact.token
+
+[hob] Ragged Short Spear
+hash: ?
+etb: may discard 1 @you > draw 2 @you
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[hob] Smaug, the Great Calamity // Spew Flame
+hash: ?
+kw: flying
+//
+spell: damage 5 @creature
+
+[hob] Smaug the Magnificent
+hash: ?
+kw: flying, haste
+attacks: damage count(@permanent.you.type=Treasure) @any
+upkeep: token 1 Treasure
+
+[hob] Smaug's Fury
+hash: ?
+spell: pt +3/+0 @creature eot ; grant reach,first-strike @it eot
+
+[hob] Snowslope Hunter
+hash: ?
+act(sac(@creature+artifact.you.other)) once: none "Exile the top card of your library. You may play it until the end of your next turn. Activate only during your turn and only once each turn."
+
+[hob] Stone-Giant of High Pass
+hash: ?
+etb: token 1 3/1 colorless Artifact,Wall "Stone Boulder" with=defender
+attacks: token 1 3/1 colorless Artifact,Wall "Stone Boulder" with=defender
+act(mana,sac(@artifact.you)): damage 4 @any
+
+[hob] Thorin, Mountain-king
+hash: ?
+kw: trample
+etb: attach @permanent.you.equipment#upto9 @creature.you ; todo "When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature."
+
+[hob] Tidings of War
+hash: ?
+spell: todo "Amass Goblins 1. If this spell was cast from a graveyard, amass Goblins 3 instead."
+kw: flashback(mana)
+
+[hob] Attercop
+hash: ?
+kw: reach, deathtouch
+on enters @land.you: pt +1/+1 @self eot
+
+[hob] Bejeweled Warg
+hash: ?
+kw: trample
+hits: choose 1
+mode: put +1/+1 1 @creature.you.type=Wolf
+mode: token 1 Treasure
+
+[hob] Beorn, Reluctant Host // Till and Tend
+hash: ?
+kw: trample
+//
+spell: none "You may play an additional land this turn."
+
+[hob] Beorn the Fierce
+hash: ?
+kw: trample
+static: pt +2/+2 @creature.you.other.type=Bear#all
+combat: todo "Put a trample counter on up to one target creature you control. It becomes a Bear in addition to its other types." ; if(count(@creature.you.type=Bear)>=3) draw 2 @you
+
+[hob] Beorn's Hospitality
+hash: ?
+on enters @land.you: put +1/+1 1 @creature.you
+act(mana): todo "This enchantment becomes a Bear creature in addition to its other types and gains 'This creature's power and toughness are each equal to the number of lands you control.'"
+
+[hob] Boughside Wanderers
+hash: ?
+etb: none "Look at the top four cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+on enters @land.you: pt +2/+2 @self eot
+
+[hob] Cantankerous Keepers
+hash: ?
+kw: affinity(Elves)
+etb: none "Mill four cards, then put all Elf cards from among them into your hand."
+
+[hob] Dancing from Dark to Dawn
+hash: ?
+on cast @spell.you.creature: put +1/+1 mv(@it) @creature.you
+on enters @land.you: token 1 2/2 G Bear
+
+[hob] Down in the Valley
+hash: ?
+kw: saga(4)
+chapter 1: none "Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+chapter 2: grant {on enters @land.you: token 1 1/1 G Elf} @self
+chapter 3,4: pt +1/+0 @creature.you.type=Elf#all eot ; grant vigilance @creature.you.type=Elf#all eot
+
+[hob] Galion, Elvenking's Butler
+hash: ?
+attacks: todo "Choose up to one other target creature you control. Its base power and toughness become equal to Galion's power and toughness until end of turn."
+
+[hob] Gigantic Big Bear
+hash: ?
+static: forbid be-countered @self
+kw: hexproof, haste
+
+[hob] Guardian of the Halls
+hash: ?
+kw: trample
+act(mana): put +1/+1 3 @self
+
+[hob] Little Bear
+hash: ?
+kw: flash
+etb: untap @creature.you.other ; if(count(@it.type=Bear)>=1) put +1/+1 1 @it
+
+[hob] Mirkwood Pathmaker
+hash: ?
+static: todo "Mirkwood Pathmaker's power and toughness are each equal to the number of lands you control."
+
+[hob] Nasty Little Rabbit
+hash: ?
+combat: if(count(@creature.you.power>=4)>=1) put +1/+1 1 @self
+
+[hob] The Notary Hobbits
+hash: ?
+etb: todo "If they're not a token, create two tokens that are copies of them, except the tokens aren't legendary."
+act(tap): none "Add {C} for each Halfling you control."
+
+[hob] Old Fat Spider
+hash: ?
+kw: reach
+static: todo "This creature can't be blocked by creatures with power 2 or less."
+static: none "Whenever this creature becomes the target of a spell or ability an opponent controls, draw a card."
+
+[hob] Part in Friendship
+hash: ?
+on dies @creature.you.!token once: none "Reveal cards from the top of your library until you reveal a creature card. If its mana value is less than or equal to the number of lands you control, put it onto the battlefield. Otherwise, put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[hob] Quarrel
+hash: ?
+spell: damage power(@creature.you) @creature.opp
+
+[hob] Radagast of Rhosgobel
+hash: ?
+static: none "The first creature spell you cast each turn costs {2} less to cast and can be cast as though it had flash."
+
+[hob] Through the Forest Gate
+hash: ?
+spell: none "Look at the top twenty cards of your library, put any number of land cards from among them onto the battlefield tapped, then shuffle." ; gain 8 @you
+
+[hob] Troll Negotiations
+hash: ?
+spell: put +1/+1 2 @creature.you ; fight @it @creature.opp
+
+[hob] Warg Tactics
+hash: ?
+spell: choose 1
+mode: destroy @creature.has=flying
+mode: put +1/+1 1 @creature.you ; grant trample,hexproof @it eot
+
+[hob] Wargling
+hash: ?
+attacks: if(count(@creature.you.power>=4)>=1) pt +1/+0 @self eot ; if(count(@creature.you.power>=4)>=1) grant trample @creature.you#all eot
+
+[hob] Wilderland Scrounger
+hash: ?
+attacks: if(count(@creature.you.power>=4)>=1) put +1/+1 1 @creature.you#all
+
+[hob] Wood Elves
+hash: ?
+etb: none "Search your library for a Forest card, put that card onto the battlefield, then shuffle."
+
+[hob] Woodland Weavemaster
+hash: ?
+kw: vigilance
+on enters @permanent.you.other.type=Elf: pt +1/+1 @self eot
+act(tap): none "Add X mana of any one color, where X is this creature's power. Spend this mana only to cast Elf spells and activate abilities of Elf sources."
+
+[hob] Bard, King of Dale
+hash: ?
+kw: reach, vigilance
+static: none "If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead."
+static: todo "If one or more tokens would be created under your control, twice that many of those tokens are created instead."
+
+[hob] Bard the Bowman
+hash: ?
+kw: reach
+static: none "Whenever you draw your second card each turn, put a +1/+1 counter on target creature. It gains lifelink until end of turn."
+
+[hob] Bard's Company
+hash: ?
+static: none "You may cast this spell as though it had flash if you control a Human."
+static: pt +1/+1 @creature.you.other#all
+etb: todo "Recruit."
+attacks: todo "Recruit."
+
+[hob] Bifur, Melodic Rider
+hash: ?
+static: todo "Storied"
+etb: put +1/+1 1 @creature
+attacks: put +1/+1 1 @creature
+static: todo "As long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time."
+
+[hob] Bolg of the North
+hash: ?
+etb: may sacrifice @creature.you.other > damage power(@it) @creature.other ; todo "If excess damage was dealt this way, amass Goblins X, where X is that excess damage."
+
+[hob] Bolg's Company
+hash: ?
+static: if(count(@permanent.you.other.type=Goblin)>=1) grant haste @self
+act(tap,sac(@permanent.you.other.type=Goblin)): mana BR
+
+[hob] The Chief Warg
+hash: ?
+kw: menace
+on attacks @creature.you once: if(count(@creature.you.power>=4)>=1) draw 1 @you ; if(count(@creature.you.power>=4)>=1) lose 1 @you
+
+[hob] Chief Warg's Company
+hash: ?
+kw: trample
+static: if(count(@creature.you.other.type=Wolf)<=1) forbid attack @self
+upkeep: token 1 2/2 G Wolf
+
+[hob] Dáin's Company
+hash: ?
+static: if(count(@permanent.you.other.type=Dwarf)>=1) grant lifelink @self
+etb: none "Look at the top four cards of your library. You may reveal a Dwarf or Equipment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[hob] Duskwatch Hunter
+hash: ?
+static: todo "This creature can't be blocked by tokens."
+etb: put +1/+1 1 @creature
+
+[hob] Dwalin, Weaponmaster
+hash: ?
+kw: first-strike
+etb: todo "Put a hone counter on each Equipment you control."
+attacks: todo "Put a hone counter on each Equipment you control."
+
+[hob] Eagle's Rescue
+hash: ?
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant flying @attached
+act(mana) sorcery: none "Return this card from your graveyard to the battlefield attached to target creature you control with power 1 or less."
+
+[hob] Fearsome Goblin Pair
+hash: ?
+dies: todo "Amass Goblins 4."
+
+[hob] Goblin Plate Mail
+hash: ?
+etb: todo "Amass Goblins 1, then attach this Equipment to the amassed Army."
+static: pt +1/+0 @attached
+static: grant menace @attached
+kw: equip(mana)
+
+[hob] The Great Goblin
+hash: ?
+static: todo "Whenever you put one or more counters on a Goblin, Orc, or Army you control, The Great Goblin deals 2 damage to target opponent."
+static: none "Whenever another Goblin, Orc, or Army you control dies, exile the top card of your library. You may play it until the end of your next turn."
+
+[hob] Large Bear
+hash: ?
+kw: reach, trample, haste
+
+[hob] Mirkwood Nurturer
+hash: ?
+etb: bounce @permanent.you.other#upto1 > put +1/+1 1 @self
+
+[hob] Nori, Teller of Tales
+hash: ?
+attacks: grant first-strike @creature.attacking eot
+
+[hob] Patient Instructor
+hash: ?
+kw: vigilance
+etb: todo "Recruit."
+
+[hob] Silvan Reveler
+hash: ?
+etb: draw 1 @you ; discard 1 @you ; none "If you discard a land card this way, put it from your graveyard onto the battlefield tapped."
+on enters @land.you: none "You may pay {1}{G}{U}. If you do, return this card from your graveyard to your hand."
+
+[hob] Smaug, Wicked Worm
+hash: ?
+kw: flying
+etb: none "Create X tapped Treasure tokens, where X is the number of artifacts your opponents control."
+static: none "Whenever you cast a spell, if mana from a Treasure was spent to cast it, you draw a card and lose 1 life."
+
+[hob] Thorin Oakenshield
+hash: ?
+kw: trample
+static: todo "Storied"
+static: todo "As long as you have an enduring story, artifacts and creatures you control have ward {1}."
+
+[hob] Thranduil, Sindarin Liege // Silvan Rally
+hash: ?
+static: pt +1/+1 @creature.you.other.type=Elf#all
+on enters @land.you: token 1 1/1 G Elf
+//
+spell: none "Mill four cards, then put up to two land cards from among them into your hand."
+
+[hob] Thranduil, the Elvenking
+hash: ?
+static: none "Thranduil has all activated abilities of all Elf cards in your graveyard."
+on enters @permanent.you.other.legendary.type=Elf: draw 2 @you ; discard 1 @you
+
+[hob] Thranduil's Company
+hash: ?
+static: none "As long as you control another Elf, you may play an additional land on each of your turns."
+on enters @land.you: put +1/+1 2 @creature.you ; grant vigilance @it eot
+
+[hob] Tom, Bert, and William
+hash: ?
+act(mana,sac(@creature.you.other)): draw power(@it) @you ; discard 1 @you
+dies: none "If they were a creature, return them to the battlefield. They're an artifact."
+
+[hob] The Arkenstone // Seek the Heart
+hash: ?
+static: pt +1/+1 @creature.you#all
+endstep: draw 1 @you
+//
+spell: none "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle."
+
+[hob] The Black Arrow
+hash: ?
+kw: flash
+etb: damage 1 @any ; if(count(@it.type=Dragon)>=1) destroy @it
+static: pt +1/+1 @attached
+static: grant reach @attached
+kw: equip(mana)
+
+[hob] Dwarven Mattock
+hash: ?
+etb: attach @self @creature.you.type=Dwarf
+static: pt +2/+2 @attached
+static: grant ward(mana) @attached
+kw: equip(mana)
+
+[hob] Giant's Boulder
+hash: ?
+etb: scry 2
+act(mana,tap): mana any
+act(mana,tap,sac(@self)): destroy @permanent
+
+[hob] Glamdring, Foe-hammer // Gleam of Death
+hash: ?
+static: none "Instant and sorcery spells you cast cost {X} less to cast, where X is equipped creature's power."
+kw: equip(mana)
+//
+spell: none "Mill six cards, then put all instant and sorcery cards from among them into your hand."
+
+[hob] Key to the Side-Door
+hash: ?
+act(mana,tap): forbid be-blocked @creature eot
+act(mana,tap): none "Discard a legendary card with the same name as a legendary permanent you control: Draw two cards."
+
+[hob] My Precious // Allure of Power
+hash: ?
+static: grant hexproof @attached
+static: forbid be-blocked @attached
+kw: equip(mana,life(2))
+//
+cost: sac(@creature.you)
+spell: draw 2 @you
+
+[hob] Orcrist, Goblin-cleaver
+hash: ?
+static: pt +2/+2 @attached
+static: grant trample @attached
+static: none "Whenever equipped creature deals combat damage to a player, choose a creature type. Create a Treasure token for each creature you control of that type."
+kw: equip(mana)
+
+[hob] Sting, Bilbo's Sword
+hash: ?
+kw: flash
+etb: todo "Put a hone counter on Sting for each creature target opponent controls." ; attach @self @creature.you#upto1
+kw: equip(mana)
+
+[hob] Thrór's Map
+hash: ?
+etb: none "Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[hob] Well-Worn Spatula
+hash: ?
+etb: gain 2 @you
+static: pt +1/+1 @attached
+kw: equip(mana)
+
+[hob] Elven Passage
+hash: ?
+act(tap,life(1),sac(@self)): none "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. You may behold an Elf. If you do, untap that land."
+
+[hob] Elvenking's Halls
+hash: ?
+static: enters-tapped
+act(tap): mana G|U
+act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature.you.type=Elf
+
+[hob] Goblin-town
+hash: ?
+static: enters-tapped
+act(tap): mana B|R
+act(mana,tap,sac(@self)) sorcery: todo "Put two +1/+1 counters on target Goblin or Orc you control."
+
+[hob] Hobbit Hole
+hash: ?
+act(tap,sac(@self)): none "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+kw: typecycling(Halfling,mana)
+
+[hob] Iron Hills
+hash: ?
+static: enters-tapped
+act(tap): mana R|W
+act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature.you.type=Dwarf
+
+[hob] Lake-town
+hash: ?
+static: enters-tapped
+act(tap): mana W|U
+act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature.you.type=Human
+
+[hob] The Lonely Mountain
+hash: ?
+static: if(count(@permanent.you.equipment)=0) enters-tapped
+act(mana,tap) sorcery: token 1 2/2 R Dwarf
+static: none "This ability costs {1} less to activate for each Equipment you control."
+
+[hob] Mirkwood
+hash: ?
+static: enters-tapped
+act(tap): mana B|G
+act(mana,tap,sac(@self)) sorcery: todo "Put two +1/+1 counters on target Bear, Spider, or Wolf you control."
+
+[hob] Plains
+hash: ?
+vanilla
+
+[hob] Island
+hash: ?
+vanilla
+
+[hob] Swamp
+hash: ?
+vanilla
+
+[hob] Mountain
+hash: ?
+vanilla
+
+[hob] Forest
+hash: ?
+vanilla
+
+[hob] Ordinary Bear
+hash: ?
+vanilla

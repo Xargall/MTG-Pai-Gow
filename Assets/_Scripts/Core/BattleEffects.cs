@@ -121,7 +121,10 @@ namespace MtgPaiGow.Core
             notes?.Invoke(card) ?? new Ability[0];
 
         private static bool Playable(Ability mode) =>
-            (mode.Cost == null || mode.Cost.Split(',').All(c => c.StartsWith("mana"))) && mode.Steps.Any(Supported);
+            (mode.Cost == null || mode.Cost.Split(',').All(c => c.StartsWith("mana"))) && mode.Steps.Any(Standalone);
+
+        // "it" is what an earlier step was about; a step that only means "it" cannot start a card.
+        private static bool Standalone(NoteStep s) => Supported(s) && !s.Args[s.Args.Length - 1].StartsWith("@it");
 
         private static IEnumerable<Ability> Opening(Card card, Func<Card, IReadOnlyList<Ability>> notes)
         {
@@ -129,7 +132,7 @@ namespace MtgPaiGow.Core
             if (all.Any(a => a.Head == "cost" && !Payable(a.Cost, Life, out _))) return new Ability[0];
             // "exile it, then return it": returning does nothing here, so the exile alone would lose the card.
             return all.Where(a => (a.Head == "spell" || a.Head == "etb") && !a.Steps.Any(s => s.Verb == "raise")
-                                  && (a.Steps.Any(Supported) || a.Modes.Any(Playable) && a.Steps.Any(s => s.Verb == "choose" && !s.Args[0].EndsWith("+"))));
+                                  && (a.Steps.Any(Standalone) || a.Modes.Any(Playable) && a.Steps.Any(s => s.Verb == "choose" && !s.Args[0].EndsWith("+"))));
         }
 
         /// <summary>True when something of the card's text happens in a fight.</summary>
@@ -252,7 +255,7 @@ namespace MtgPaiGow.Core
 
             private bool HasTarget(Cast cast, Ability mode)
             {
-                var step = mode.Steps.First(Supported);
+                var step = mode.Steps.First(Standalone);
                 var selector = step.Args[step.Verb == "fight" ? 0 : step.Args.Length - 1];
                 return Find(selector, cast.Mine, cast.Lane, new List<Target>(), out bool pick).Count > 0 || !pick;
             }
@@ -289,6 +292,7 @@ namespace MtgPaiGow.Core
                     if (targets == null) return; // the player has to choose
                     if (targets.Count == 0)
                     {
+                        if (step.Args[step.Args.Length - 1].StartsWith("@it")) continue; // its step was not played
                         // nothing to aim at: a spell waits for its owner's next turn, anything else fizzles
                         if (first && !step.Args[step.Args.Length - 1].Contains("#"))
                         {

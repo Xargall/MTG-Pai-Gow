@@ -105,6 +105,7 @@ namespace MtgPaiGow.Core.Tests
         [TestCase("etb: draw 1 @you > damage 2 @opp", 5)]
         [TestCase("etb: damage count(@creature.you) @opp", 4)]
         [TestCase("cost: discard(1)\netb: damage 2 @opp", 5)]
+        [TestCase("etb: draw 1 @player ; lose 2 @it", 5)]
         [TestCase("etb: exile @creature.opp ; raise @it ; damage 2 @opp", 5)]
         public void Fight_ConditionsCostsAndCounts(string lines, int aiLifeAfterOpening)
         {
@@ -142,8 +143,8 @@ namespace MtgPaiGow.Core.Tests
         {
             var words = new CardNotes(File.ReadAllText("Assets/Data/card-words.txt"));
             var random = new System.Random(1);
-            var all = new[] { "fra", "fin" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
-            Assert.AreEqual(597, all.Count); // every distinct card of fra and fin
+            var all = new[] { "fra", "fin", "hob" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
+            Assert.AreEqual(790, all.Count); // every distinct card of fra, fin and hob
             var notes = all.ToDictionary(p => p.Key, p => p.Value);
             Card Any()
             {
