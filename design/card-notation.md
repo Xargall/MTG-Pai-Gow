@@ -120,7 +120,7 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `fight S S` | two creatures damage each other | S1 |
 | `bounce S` | return to the owner's hand | S2 |
 | `tuck S` | put into the library (like exile) | S2 |
-| `raise S` | from graveyard or exile to the battlefield | S2 |
+| `raise S` | from graveyard or exile to the battlefield | none |
 | `regrow S` | from graveyard to hand | none |
 | `token N P/T COLOR Types ["Name"] [with=kw,kw] [{ability}]` | creature token; COLOR = letters `WUBRG` or `colorless` | S2 |
 | `token N Treasure` / `Food` / `Heartwood` | the predefined artifact tokens | none |
@@ -135,7 +135,7 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `lose-abilities S` | loses all abilities | S2 |
 | `emblem {ability}` | you get an emblem | S3 |
 | `control S` | gain control | S3 |
-| `cancel S [unless(cost)]` | counter a spell or ability | S3 |
+| `cancel S [unless(cost)]` | counter a spell or ability | none |
 | `prevent damage S` | prevent damage | S3 |
 | `transform S` | turn a double-faced card | S3 |
 | `prepare S` | creature becomes prepared | S2 (proposal, see section 5) |
@@ -250,9 +250,9 @@ Catalogue names in lowercase, spaces become `-`. A new set adds its keywords to 
 |---|---|
 | `flying`, `reach`, `first-strike`, `double-strike`, `deathtouch`, `lifelink`, `trample`, `defender`, `crew(N)` | built |
 | `menace`, `hexproof`, `indestructible`, `kicker(cost)`, `tiered` | S1 |
-| `haste`, `prowess`, `equip(cost)`, `enchant(what)`, `flashback(cost)`, `job-select` | S2 |
+| `prowess`, `equip(cost)`, `enchant(what)`, `flashback(cost)`, `job-select` | S2 |
 | `vigilance`, `exhaust`, `saga(N)` (N = last chapter) | S3 |
-| `flash`, `ward(cost)`, `cycling(cost)`, `typecycling(what,cost)`, `affinity(what)`, `convoke`, `hideaway(N)` | none |
+| `haste`, `flash`, `ward(cost)`, `cycling(cost)`, `typecycling(what,cost)`, `affinity(what)`, `convoke`, `hideaway(N)` | none |
 
 `what` is one word: `creature`, `artifact+creature`, `Forest`, `basic-land`, `Birds`.
 
@@ -409,7 +409,7 @@ Counter target spell unless its controller pays {X}. If that spell is countered 
 hash: ?
 spell: cancel @spell unless(mana(X)) > exile @it
 ```
-> Zählt bisher nicht (es gibt keinen Stapel), die Karte gibt wie heute +1 Angriff. *(Stufe 3, siehe Abschnitt 5)*
+> Keine Wirkung (es gibt keinen Stapel), die Karte gibt wie heute +1 Angriff. *(Stufe: nichts zu bauen)*
 
 ### 11. Awaken the Inferno (fra), sorcery
 
@@ -496,7 +496,7 @@ mode(mana): damage 2 @creature
 mode(mana): damage 4 @creature
 mode(mana): damage 8 @creature
 ```
-> 8 Schaden an der wertvollsten gegnerischen Kreatur, die daran stirbt (*; "höchste Stufe" ist ein Vorschlag, siehe Abschnitt 5). *(Stufe 1)*
+> 8 Schaden an der wertvollsten gegnerischen Kreatur, die daran stirbt (*). *(Stufe 1)*
 
 ### 17. Stingerquill Charm (fra), modal
 
@@ -546,7 +546,7 @@ static: pt +1/+0 @attached
 static: grant deathtouch @attached
 on dies @attached: raise @it tapped
 ```
-> Deine wertvollste Kreatur bekommt +1/+0 und Todesberührung und kommt nach ihrem Tod getappt zurück (*). *(Stufe 2)*
+> Deine wertvollste Kreatur bekommt +1/+0 und Todesberührung (*); zurück kommt sie nach ihrem Tod nicht. *(Stufe 2)*
 
 ### 20. Sleep Magic (fin), aura
 
@@ -698,7 +698,7 @@ Flying
 [fin] Crystal Fragments // Summon: Alexander
 hash: ?
 static: pt +1/+1 @attached
-act(mana) sorcery: exile @self ; raise @it transformed
+act(mana) sorcery: transform @self
 kw: equip(mana)
 //
 kw: saga(3), flying
@@ -723,7 +723,7 @@ etb: prepare @self
 //
 spell: put +1/+1 1 @creature ; gain 1 @you
 ```
-> Sie fliegt, und beim Auslegen wirkt ihr Zauber einmal: eine eigene Kreatur +1/+1 und 1 Leben (*; Regel für "prepared" ist ein Vorschlag). *(Stufe 3)*
+> Sie fliegt, und beim Auslegen wirkt ihr Zauber einmal: eine eigene Kreatur +1/+1 und 1 Leben (*). *(Stufe 3)*
 
 ### 30. Cecil, Dark Knight // Cecil, Redeemed Paladin (fin), double-faced
 
@@ -765,10 +765,10 @@ Only cards with visible text were judged; about ten long double-faced texts were
 ### 4.2 Holes in the catalogue or the plan (author to decide)
 
 1. **Planeswalkers** (decided 2026-12-29): no text effect, they count like a spell as today. Starting loyalty is not needed.
-2. **Prepare** (many fra cards) has no ruling. Proposal: when a creature becomes prepared, its spell face resolves once (S2).
-3. **Tiered** clashes with the plan's mode rule ("first mode that removes an enemy"), which would often pick the weakest tier. Proposal: take the highest tier.
-4. **Graveyard:** no ruling for bringing cards back. Proposal: `raise` works with creatures that died this round, `regrow` (to hand) does nothing.
+2. **Prepare** (decided 2026-12-29): the spell face resolves once, automatically (S2).
+3. **Tiered** (decided 2026-12-29): always the highest tier.
+4. **Graveyard** (decided 2026-12-29): no effect; `raise` and `regrow` are `none`. Fights of three against three are too short for it.
 5. **Return to hand** is stage 1 in the catalogue (ChangeZone) and stage 2 in the plan. This document uses stage 2.
-6. **Counterspells:** stage 3, but the plan says there is no stack. Proposal: move them to "no effect here".
-7. **Haste** is stage 2 in the catalogue, but with no summoning sickness it changes nothing. Proposal: `none`.
+6. **Counterspells** (decided 2026-12-29): no effect, the card keeps +1 attack.
+7. **Haste** (decided 2026-12-29): no effect, there is no summoning sickness.
 8. Stages for `forbid`, `add-type`, `prepare`, `life-gained` and some filters are my assignment, the catalogue has no entry of that exact kind.

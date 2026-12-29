@@ -59,7 +59,7 @@ chapter 3: draw count(@creature.opp.tapped) @you
 [fin] Crystal Fragments // Summon: Alexander
 hash: ?
 static: pt +1/+1 @attached
-act(mana) sorcery: exile @self ; raise @it transformed
+act(mana) sorcery: transform @self
 kw: equip(mana)
 //
 kw: saga(3), flying

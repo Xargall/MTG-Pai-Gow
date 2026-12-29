@@ -50,7 +50,7 @@ verb grant G,S S1
 verb fight S,S S1
 verb bounce S S2
 verb tuck S S2
-verb raise S S2
+verb raise S none
 verb regrow S none
 verb token TOKEN S2
 verb copy S S3
@@ -65,7 +65,7 @@ verb forbid F,S S2
 verb lose-abilities S S2
 verb emblem A S3
 verb control S S3
-verb cancel S,UNLESS? S3
+verb cancel S,UNLESS? none
 verb prevent DMG,S S3
 verb transform S S3
 verb prepare S S2
@@ -173,7 +173,7 @@ kw hexproof - S1
 kw indestructible - S1
 kw kicker COST S1
 kw tiered - S1
-kw haste - S2
+kw haste - none
 kw prowess - S2
 kw equip COST S2
 kw enchant WHAT S2

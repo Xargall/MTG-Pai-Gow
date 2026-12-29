@@ -48,6 +48,9 @@ Each ability triggers at most 3 times per turn, and a hard limit ends any loop.
 | Tap, stun | misses the next block, stun also the next attack |
 | Equipment | on the best own creature, moves on when that falls; auras fall with it |
 | X | 3 |
+| Prepared | the spell face resolves once |
+| Tiered | the highest tier |
+| Return from the graveyard, counterspells, haste | nothing (author, 2026-12-29); a counterspell keeps +1 attack |
 | Other costs | life only if 3 or more remain; sacrifice only tokens or the source; discard cannot be paid |
 | Kicker, modes | paid; first mode that removes an enemy, makes a token, strengthens, gives life |
 | "May" | yes, unless it only harms the own side |
@@ -67,7 +70,7 @@ Help: the most valuable own creature that can attack. Ties: same lane, then left
 | today | eight combat keywords, vehicles | 1% | 2% |
 | **1 Opening** | "enters" effects, instants, sorceries; damage, removal, life, bonuses, counters; hexproof, menace, indestructible ... | 19% | 20% |
 | **2 Living table** | tokens, equipment, auras, permanent bonuses, attack/dies/turn triggers, return to hand, tapping, flashback | 65% | 60% |
-| **3 Specials** | activated abilities, sagas, counterspells, copies, control, prevention | 97% | 94% |
+| **3 Specials** | activated abilities, sagas, copies, control, prevention | 97% | 94% |
 
 "Fully handled" = every part is built or ruled as "no effect here". Computed from effect types per card (front faces), so conditions and special targets
 are not in it: an upper estimate. In a hand-read sample of 97 cards, 22% had no text that means anything here, and 37 / 73 / 78% had at
