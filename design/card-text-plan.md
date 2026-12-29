@@ -1,6 +1,6 @@
 # Plan: card texts in the Pai Gow battle
 
-> **Status:** proposal, 2026-12-28. Decided by the author: Claude translates the cards; every mechanic must be known. Open: the decisions in section 8.
+> **Status:** proposal, 2026-12-28. Decided by the author: Claude translates the cards; every mechanic must be known. Section 8 is decided.
 > **Made with:** systems-designer (rules), lead-programmer (technique), ux-designer (screen). Catalogue: `design/research/mechanics-catalogue.md`.
 
 ## 1. Goal
@@ -58,7 +58,7 @@ Each ability triggers at most 3 times per turn, and a hard limit ends any loop.
 
 As soon as part of a spell's text works, its +1 attack goes, otherwise removal would count twice.
 
-**Targets, same rule for player and Kai.** `Value = attack + defense left + 2 x keywords` (flying, menace, trample, first/double strike, deathtouch,
+**Targets.** The player chooses their own (section 8); this is Kai's rule. `Value = attack + defense left + 2 x keywords` (flying, menace, trample, first/double strike, deathtouch,
 lifelink, indestructible). Example: 6/4 with menace = 12.
 Damage: the player if lethal, otherwise the most valuable enemy it fells, otherwise the player. Removal: the most valuable enemy.
 Help: the most valuable own creature that can attack. Ties: same lane, then left. Hexproof and similar are respected.
@@ -117,8 +117,8 @@ An untranslated card stays playable as today and is marked.
 - **Wrong translations** are the largest risk, see section 2.
 - **Permanent effects that change each other** (rules section 613) grow complicated in stage 2; keep one simple order.
 
-## 8. Decisions for the author
+## 8. Decisions by the author (2026-12-29)
 
-1. **Targets:** automatic (recommended; two of Kai's cards are hidden before the attack) or chosen by the player after the reveal (closer to Magic, but
-   the fight must pause and needs more screens).
-2. **"Draw a card":** nothing, a pure draw spell keeps +1 attack (recommended), or draw from the unused cards of the pack (livelier, but needs a hand).
+1. **Targets:** the player chooses the targets of their own effects after the reveal, to learn and understand the effects. Kai chooses automatically
+   (rule in section 3). The fight therefore pauses and needs a target screen (steps 4 and 5).
+2. **"Draw a card":** nothing, a pure draw spell keeps +1 attack.
