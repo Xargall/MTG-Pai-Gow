@@ -96,3 +96,1392 @@ kw: flying, vigilance
 etb: prepare @self
 //
 spell: put +1/+1 1 @creature ; gain 1 @you
+
+[fra] Emrakul, the Exigent Doom
+hash: ?
+on cast @self: untap @land.you#all
+kw: flying, trample, ward(sac(@permanent.you#3))
+act(mana,exile(@self.hand)): none "Target land gains '{T}: Add {C}{C}' until this card is cast from exile. You may cast this card for as long as it remains exiled."
+
+[fra] Academic Ascent
+hash: ?
+spell: pt +2/+2 @creature eot ; grant flying @it eot ; empower 2
+
+[fra] Campus Crier
+hash: ?
+act(mana,exile(@self.gy)): empower 2
+
+[fra] Enlightened Confidant
+hash: ?
+kw: lifelink
+endstep: if(life-gained>=1) surveil 1 ; none "If you put a card with mana value less than or equal to the amount of life you gained this turn into your graveyard this way, put that card into your hand."
+
+[fra] Fateshaper Aspirant
+hash: ?
+etb: choose 1
+mode: regrow @card.legendary.gy
+mode: put +1/+1 1 @creature ; grant vigilance,indestructible @it eot
+
+[fra] Flickering Hound
+hash: ?
+on cast @spell.creature.you: todo "Exile up to one other target creature you control, then return that card to the battlefield under its owner's control."
+
+[fra] Generous Revival
+hash: ?
+spell: raise @card.creature.mv<=3.gy > put +1/+1 1 @it
+kw: flashback(mana)
+
+[fra] Germinate Recruits
+hash: ?
+spell: token life-gained 2/2 colorless Wizard,Soldier "Cadet"
+
+[fra] Graft Surgeon
+hash: ?
+etb: put +1/+1 1 @self
+dies: todo "Put its counters on up to one target creature you control."
+
+[fra] Guiding Hydra
+hash: ?
+etb: put +1/+1 X @self
+combat: may remove +1/+1 1 @self > put +1/+1 1 @creature.you.other#all
+
+[fra] Hexhaven Battalion
+hash: ?
+spell: token 3 2/2 colorless Wizard,Soldier "Cadet" ; empower 2
+kw: typecycling(basic-land,mana)
+
+[fra] Kindred Judgment
+hash: ?
+spell: todo "Choose a creature type. Destroy all creatures that aren't of the chosen type."
+
+[fra] Loyal Tutor
+hash: ?
+spell: none "Search your library for a planeswalker card, reveal it, then shuffle and put that card on top."
+
+[fra] Memory Trap
+hash: ?
+etb: exile @permanent.!land.opp while-source
+
+[fra] Prophesied End
+hash: ?
+spell: destroy @creature ; none "If it wasn't attacking, its controller draws a card."
+
+[fra] Refute Destiny
+hash: ?
+spell: exile @creature+planeswalker.color=G|U ; surveil 1
+
+[fra] Repurposed Enforcer
+hash: ?
+attacks: empower count(@creature.you)
+
+[fra] Return to the Light Realms
+hash: ?
+spell: raise @permanent.!land.gy#all
+
+[fra] Shatterwing Pegasus
+hash: ?
+kw: flying
+act(mana): pt +1/+1 @creature.you#all eot
+
+[fra] Unflinching Hortimancer
+hash: ?
+kw: ward(mana)
+on gain @you: put +1/+1 1 @self
+
+[fra] Your Fate Ends Here
+hash: ?
+spell: destroy @creature+planeswalker.mv>=3 ; surveil 1
+
+[fra] Countersculpt
+hash: ?
+cost: mana
+spell: cancel @spell ; empower 1
+
+[fra] Cruel Calculations
+hash: ?
+spell: none "Draw X cards, where X is the number of cards that were put into target player's graveyard from their library this turn."
+
+[fra] Cryotheory Adept
+hash: ?
+kw: prowess
+act(mana,exile(@self.gy)) sorcery: tap @creature ; put stun 1 @it
+
+[fra] Diviner of Victory // Unwind History
+hash: ?
+etb: prepare @self
+on scry @you: pt +1/+1 @self eot
+on surveil @you: pt +1/+1 @self eot
+//
+spell: bounce @creature.opp.mv<=3 ; surveil 1
+
+[fra] Divining Duelist
+hash: ?
+kw: flash
+etb: choose 1
+mode: tap @creature
+mode: untap @creature
+mode: draw 1 @you ; discard 1 @you
+
+[fra] Icy Reception
+hash: ?
+spell: choose 1
+mode: none "Counter target creature or legendary spell unless its controller pays {3}."
+mode: pt -5/-0 @creature eot
+
+[fra] Infinite Coursework
+hash: ?
+kw: enchant(creature)
+etb: tap @attached ; todo "It becomes unprepared."
+static: lose-abilities @attached
+static: forbid untap @attached
+
+[fra] Jace's Machinations
+hash: ?
+spell: none "Until end of turn, you may activate loyalty abilities of Jace planeswalkers you control on any player's turn any time you could cast an instant." ; empower 8
+
+[fra] Mindseeker Oculus
+hash: ?
+etb: empower 4
+
+[fra] Perfected Theory
+hash: ?
+spell: choose 1
+mode: base 1/1 @creature eot
+mode: base 4/5 @creature eot
+
+[fra] Plan for All Outcomes
+hash: ?
+etb: tuck @permanent.!land.other#upto1
+on cast @spell.!creature.you once: empower 1
+
+[fra] Precise Redaction
+hash: ?
+spell: cancel @spell.color=W|B
+
+[fra] Protege's Awakening
+hash: ?
+spell: empower 6 ; draw 1 @you
+
+[fra] Seasoned Cryomancer
+hash: ?
+etb: draw 2 @you ; discard 2 @you ; todo "When you discard one or more nonland cards this way, tap up to that many target creatures and put a stun counter on each of them."
+act(mana,exile(@self.gy)): draw 2 @you
+
+[fra] Semester Foreseer // Peer Review
+hash: ?
+etb: prepare @self
+etb: surveil 1
+//
+spell: token 1 2/2 colorless Wizard,Soldier "Cadet" ; surveil 1
+
+[fra] Sphinx of False Conclusions
+hash: ?
+kw: flash, flying
+attacks: draw 1 @you ; discard 1 @you
+dies: if(count(@self.token)=0) copy @self
+
+[fra] Sphinx's Approach
+hash: ?
+spell: draw 2 @you ; none "Then you may exile this spell and four cards named Sphinx's Approach from your graveyard. If you do, search your library for a Sphinx creature card, put it onto the battlefield, then shuffle."
+static: none "A deck can have any number of cards named Sphinx's Approach."
+
+[fra] Surveillance Phantasm
+hash: ?
+kw: defender, flying, vigilance
+static: todo "As long as you've scried or surveilled this turn, this creature can attack as though it didn't have defender."
+act(mana): surveil 1
+
+[fra] Theorist's Proxy
+hash: ?
+kw: flash
+etb: empower 3
+act(mana,sac(@self)): none "The next spell you cast this turn can't be countered."
+
+[fra] Undulating Witness
+hash: ?
+kw: flying
+act(mana): pt +1/-1 @self eot
+kw: typecycling(basic-land,mana)
+
+[fra] Variable Chaser // Arc of Fortune
+hash: ?
+kw: flying, prowess
+etb: prepare @self
+//
+spell: none "Each player may discard their hand and draw seven cards."
+
+[fra] Bloodline Recollector // Ancestral Craving
+hash: ?
+endstep each: todo "If three or more creatures died this turn, this creature becomes prepared."
+//
+spell: draw 3 @player ; lose 3 @it
+
+[fra] Break Under Pressure
+hash: ?
+spell: todo "Target opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control." ; gain 2 @you
+
+[fra] Dark Matter Manipulator
+hash: ?
+etb: mill 3 @you
+static: none "This creature gets +2/+0 for every seven cards in your graveyard."
+
+[fra] Darklight Phoenix
+hash: ?
+kw: flying, haste
+combat: none "If two or more creatures died this turn, return this card from your graveyard to the battlefield."
+
+[fra] Extrapolate the Impossible
+hash: ?
+spell: none "You may reveal exactly two cards you own with different names from outside the game. An opponent chooses one of them. You put that card into your hand."
+
+[fra] Lich's Relic
+hash: ?
+etb: destroy @creature+planeswalker.opp#upto1
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[fra] Multiply by Zero
+hash: ?
+spell: base 0/0 @creature eot
+
+[fra] Overwrite the Multiverse
+hash: ?
+spell: exile @creature#all ; empower count(@it)
+
+[fra] Rank Rat
+hash: ?
+etb: discard 1 @opp
+
+[fra] Rewrite Regrets
+hash: ?
+spell: raise @creature+planeswalker.mv<=6.gy ; empower 2
+
+[fra] Rise of the Deathbringer
+hash: ?
+spell: choose 1
+mode: todo "Draw cards equal to the greatest power among creatures you control. You lose life equal to the number of cards drawn this way."
+mode: pt -3/-3 @creature#all eot
+
+[fra] Sanctum Lurker
+hash: ?
+etb: empower 1
+static: none "Planeswalkers you control aren't put into their owners' graveyards for having 0 loyalty."
+static: none "Planeswalkers you control have '[+2]: This planeswalker deals 1 damage to each opponent and you gain 1 life.'"
+
+[fra] Screeching Soulbreaker
+hash: ?
+kw: flying
+attacks: damage 1 @opp ; gain 1 @you
+
+[fra] Silence the Echo
+hash: ?
+cost: sac(@creature+planeswalker.you)|mana
+spell: destroy @creature+planeswalker
+
+[fra] Solve for Disappointment
+hash: ?
+spell: none "Target opponent reveals their hand. You choose a nonland permanent card from it. That player discards that card." ; empower 1
+
+[fra] Terminal Criticism
+hash: ?
+spell: destroy @creature+planeswalker.color=U|R ; gain 1 @you
+
+[fra] Theoretical Necromancer
+hash: ?
+act(mana,exile(@self.gy)): regrow @card.creature.other.gy
+
+[fra] Void Extrapolator // Omit Variables
+hash: ?
+etb: prepare @self
+static: none "This creature gets +1/+1 as long as there are seven or more cards in your graveyard."
+//
+spell: mill 3 @you
+
+[fra] Vraska's Final Mercy
+hash: ?
+spell: choose 1
+mode: lose 2 @you ; destroy @creature+planeswalker
+mode: lose 2 @you ; empower 6
+
+[fra] Artifist Acumen
+hash: ?
+spell: grant first-strike @creature.you#all eot ; draw 1 @you
+
+[fra] Blazing Crescendo
+hash: ?
+spell: pt +3/+1 @creature eot ; none "Exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[fra] Chandra's Emberling
+hash: ?
+kw: haste
+on cast @spell.!creature.you: put +1/+1 1 @self
+
+[fra] Command the Stage
+hash: ?
+spell: put +1/+1 1 @permanent.you.token.type=Wizard#all ; token 1 2/2 colorless Wizard,Soldier "Cadet"
+upkeep each: none "If an opponent was dealt noncombat damage last turn, return this card from your graveyard to your hand."
+
+[fra] Craterclaw Colossus
+hash: ?
+kw: haste
+etb: todo "Creatures you control gain trample and get +X/+0 until end of turn, where X is the number of artifacts you control."
+
+[fra] Curse-Marred Demon
+hash: ?
+kw: flying, trample
+etb: none "Search your library for a card, put it into your hand, shuffle, then discard a card at random."
+
+[fra] Draconic Visitor
+hash: ?
+kw: flying
+static: todo "If one or more artifact tokens would be created under your control, that many 5/5 red Dragon creature tokens with flying are created instead."
+
+[fra] Eardrum Rattler
+hash: ?
+act(mana,tap): forbid be-blocked @creature.you.other.power<=2 eot
+
+[fra] Essence Burn
+hash: ?
+spell: damage 5 @creature+planeswalker.color=B|G ; todo "If that permanent would die this turn, exile it instead."
+
+[fra] Face Yourself
+hash: ?
+spell: todo "For each creature target player controls, create a token that's a copy of that creature, except it has haste and 'At the beginning of the end step, if you don't control a planeswalker, sacrifice this token.'"
+
+[fra] Fulminous Forte
+hash: ?
+spell: choose 1
+mode: damage 1 @creature+planeswalker.opp#all
+mode: damage 5 @creature+planeswalker
+
+[fra] Hallway Heckler // Vicious Verse
+hash: ?
+etb: prepare @self
+act(tap,discard(1)): draw 1 @you
+//
+spell: damage 1 @opp
+
+[fra] Heartstring Puller
+hash: ?
+kw: trample
+etb: token 1 2/2 colorless Wizard,Soldier "Cadet"
+
+[fra] Identity Echo
+hash: ?
+act(mana) sorcery: todo "Exile target creature or planeswalker you control. Reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order."
+
+[fra] Master of Barbs
+hash: ?
+kw: menace
+on noncombat-damage @opp: pt +1/+0 @creature.you#all eot
+
+[fra] No Admittance
+hash: ?
+spell: damage 3 @any ; empower 1
+
+[fra] Pompous Battlemage // Improvised Act
+hash: ?
+kw: prowess
+etb: prepare @self
+//
+spell: may discard 1 @you > draw 1 @you
+
+[fra] Pyre Rhymer // Molten Tide
+hash: ?
+kw: prowess
+etb: prepare @self
+//
+spell: none "Until end of turn, whenever you tap a Mountain for mana, add an additional {R}."
+
+[fra] Skilled Battlecarver
+hash: ?
+static: if(your-turn) grant first-strike @self
+act(mana): pt +1/+0 @self eot
+
+[fra] Stingcaster Mage
+hash: ?
+kw: haste
+etb: none "Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost."
+
+[fra] Tether Technician
+hash: ?
+kw: reach
+etb: may discard 1 @you > damage 2 @any
+
+[fra] Violent Echoes
+hash: ?
+spell: damage 6 @creature+planeswalker ; none "If excess damage was dealt to that permanent this way, empower Jace X, where X is that excess damage."
+
+[fra] Wrath of the Bloodmane
+hash: ?
+static: if(count(@creature.you.legendary)>=1) cheaper @self
+spell: damage 4 @creature+planeswalker
+
+[fra] Arcane Amphisbaena
+hash: ?
+kw: deathtouch
+etb: empower 2
+
+[fra] Bestial Incursion
+hash: ?
+spell: token 1 4/4 G Beast with=trample
+kw: flashback(mana)
+
+[fra] Budding Insurgent
+hash: ?
+kw: vigilance
+act(sac(@self)) sorcery: destroy @artifact+enchantment ; none "If that permanent was a legendary enchantment, draw a card."
+
+[fra] Carnivorous Cultivator // Enroot
+hash: ?
+kw: deathtouch
+etb: prepare @self
+hits: regrow @card.land.gy
+//
+spell: none "Search your library for a land card, put it into your graveyard, then shuffle."
+
+[fra] Compel Brutality
+hash: ?
+spell: choose 1
+mode: todo "Target creature you control deals damage equal to its power to target creature or planeswalker an opponent controls."
+mode: todo "Target planeswalker you control deals damage equal to its loyalty to target creature or planeswalker an opponent controls."
+
+[fra] Flourishing Grapple
+hash: ?
+spell: lose-abilities @creature+planeswalker.opp.color=R|W eot ; todo "Target creature you control deals damage equal to its power to that permanent."
+
+[fra] Gardenize
+hash: ?
+on dies @creature.you: put charge 1 @self
+static: none "At the beginning of your first main phase, add {G} for each charge counter on this enchantment."
+
+[fra] Greenhouse Propagator
+hash: ?
+on enters @creature.you.other: gain 1 @you
+act(tap): mana G
+
+[fra] Heartwood Crafter // Soul Tether
+hash: ?
+etb: prepare @self
+act(tap): mana C ; none "This mana can't be spent to cast spells from your hand."
+//
+spell: token 1 Heartwood
+
+[fra] Hexhaven Invigorator
+hash: ?
+kw: vigilance
+on damaged @self: none "You may search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle."
+
+[fra] Hungering Puppetbeast
+hash: ?
+etb: token 1 Heartwood
+act(mana,sac(@artifact.you.other)): put +1/+1 1 @self ; choose 1
+mode: grant trample @self eot
+mode: grant hexproof @self eot
+mode: grant haste @self eot
+
+[fra] Hunter's Axe
+hash: ?
+static: pt +2/+0 @attached
+on attacks @attached: choose 1
+mode: grant trample @it eot
+mode: grant deathtouch @it eot
+kw: equip(mana)
+
+[fra] Inspired Tethermage
+hash: ?
+static: none "Whenever you put one or more loyalty counters on a planeswalker, put a +1/+1 counter on this creature."
+act(mana): empower 2
+
+[fra] Omnipresence
+hash: ?
+static: none "You may cast spells with mana value less than or equal to the number of creatures you control from your hand without paying their mana costs."
+
+[fra] Puppet Crafting
+hash: ?
+kw: enchant(artifact+non-Aura-enchantment)
+static: todo "Enchanted permanent is a Construct creature with base power and toughness 5/5 in addition to its other types."
+act(mana): regrow @self
+
+[fra] Restore with Empathy
+hash: ?
+spell: regrow @permanent.gy.you ; gain 4 @you
+
+[fra] Simulacrum Shaper
+hash: ?
+etb: may search "a basic land card, put that card onto the battlefield tapped, then shuffle"
+dies: draw 1 @you
+
+[fra] Something Worth Saving
+hash: ?
+spell: mill 4 @you ; none "You may put a permanent card from among them into your hand." ; gain 1 @you
+
+[fra] Sureshot Sower
+hash: ?
+kw: reach
+static: none "{3}{G}, Discard this card: Destroy target creature with flying."
+
+[fra] Tarmogoyf
+hash: ?
+static: todo "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1."
+
+[fra] Tethermage's Advantage
+hash: ?
+spell: pt +2/+2 @creature eot ; grant reach @it eot ; untap @it
+
+[fra] Verdant Kraken
+hash: ?
+upkeep each: token 1 3/3 G Forest,Tentacle,Land {act(tap): mana G}
+
+[fra] Vinelasher Adept
+hash: ?
+kw: reach
+etb: put +1/+1 3 @creature
+kw: typecycling(basic-land,mana)
+
+[fra] Wrecking Gecko
+hash: ?
+kw: ward(mana)
+act(mana): pt +4/+4 @self eot ; grant trample @self eot
+
+[fra] Aerid Konstrari
+hash: ?
+kw: flying
+etb+dies: token 1 Heartwood
+act(mana): token 1 Heartwood ; todo "Then Aerid Konstrari gets +X/+0 until end of turn, where X is the number of artifacts you control."
+
+[fra] Avatar of Burgeoning Echoes
+hash: ?
+on enters @land.you: empower 2
+static: grant {loyalty -10: put +1/+1 count(@land.you) @creature} @planeswalker.you#all
+
+[fra] Blessed Ghoul
+hash: ?
+kw: lifelink
+act(mana): regrow @self
+
+[fra] Bloombrute
+hash: ?
+on gain @you once: draw 1 @you
+act(mana): grant trample,lifelink @creature eot
+
+[fra] Charge the Sanctum
+hash: ?
+spell: choose 1
+mode: pt +2/+0 @creature.you#all eot
+mode: pt +2/+0 @creature eot ; grant first-strike @it eot ; put +1/+1 1 @it
+
+[fra] Clash of Elements
+hash: ?
+spell: todo "Choose target nonland permanent. Its owner may put it on top of their library. If they do, Clash of Elements deals 2 damage to them. If they didn't put the card on top of their library, they put it on the bottom."
+
+[fra] Craftwork Crusher
+hash: ?
+kw: trample
+etb: choose 2
+mode: damage 4 @creature+planeswalker
+mode: token 1 2/2 colorless Wizard,Soldier "Cadet"
+mode: draw 1 @you
+
+[fra] Denzilore Fatehold
+hash: ?
+kw: flash, flying
+on scry @you: put +1/+1 1 @creature.you#all
+on surveil @you: put +1/+1 1 @creature.you#all
+
+[fra] Desperate Futurescribe
+hash: ?
+kw: flying
+combat: pt +1/+1 @creature.you.other eot ; none "If you've scried or surveilled this turn, put a +1/+1 counter on that creature instead."
+
+[fra] Emergency Phytomedic // Seed Suture
+hash: ?
+etb: prepare @self
+//
+spell: put +1/+1 1 @creature ; gain 1 @you
+
+[fra] Entrust the Spark
+hash: ?
+spell: may sacrifice @planeswalker.you > search "a planeswalker card, put it onto the battlefield, then shuffle"
+
+[fra] Fatehold Charm
+hash: ?
+spell: choose 1
+mode: draw 1 @you ; empower 2
+mode: bounce @spell+creature
+mode: pt +1/+2 @creature.you#all eot
+
+[fra] Fatehold Chronologist // Peer Review
+hash: ?
+kw: flying
+etb: prepare @self
+//
+spell: token 1 2/2 colorless Wizard,Soldier "Cadet" ; surveil 1
+
+[fra] Frostbite Pyromental
+hash: ?
+kw: trample, haste
+hits: draw 2 @you
+endstep each: sacrifice @self
+
+[fra] Grim Repriser
+hash: ?
+kw: prowess
+act(mana): none "Return this card from your graveyard to the battlefield with a finality counter on it. Activate only if an opponent has been dealt noncombat damage this turn."
+
+[fra] Ingris Stingerquill
+hash: ?
+kw: flying
+on attacks @creature.you: damage 1 @opp
+act(mana): token 1 2/2 colorless Wizard,Soldier "Cadet" ; grant haste @creature.you#all eot
+
+[fra] Konstrari Charm
+hash: ?
+spell: choose 1
+mode: damage 6 @creature.has=flying
+mode: put +1/+1 2 @creature ; grant trample @it eot
+mode: mana CCC
+
+[fra] Konstrari Improviser // Soul Tether
+hash: ?
+etb: prepare @self
+//
+spell: token 1 Heartwood
+
+[fra] Kwia Vigorbloom
+hash: ?
+kw: flying, vigilance, lifelink, ward(mana)
+on gain @you once: none "Create a colorless artifact token named Lotus with '{T}, Sacrifice this token: Add three mana of any one color.'"
+
+[fra] Mind Meanderer
+hash: ?
+kw: flying
+static: if(count(@planeswalker.you.type=Jace)>=1) grant vigilance @self
+etb: fight @self @creature.opp#upto1
+
+[fra] Null Summoner
+hash: ?
+etb: if(was-cast) none "Target opponent reveals their hand. You choose a nonland card from it. Exile that card."
+static: none "As long as there are seven or more cards in your graveyard, you may cast the exiled card, and mana of any type can be spent to cast that spell."
+
+[fra] Paradox Shaper // Omit Variables
+hash: ?
+upkeep: prepare @self
+act(mana): tuck @card.gy.you
+//
+spell: mill 3 @you
+
+[fra] Primal Witchstalker
+hash: ?
+kw: menace
+etb: mill 4 @you > raise @land.gy.you tapped
+
+[fra] Proctor of Potential
+hash: ?
+on enters @creature.you: surveil 1
+act(mana): none "Return this card from your graveyard to the battlefield with a finality counter on it. Activate only if you've scried or surveilled this turn."
+
+[fra] Prudent Fateseer // Peer Review
+hash: ?
+etb: prepare @self
+on scry @you once: pt +1/+0 @creature.you#all eot
+on surveil @you once: pt +1/+0 @creature.you#all eot
+//
+spell: token 1 2/2 colorless Wizard,Soldier "Cadet" ; surveil 1
+
+[fra] Recursive Recruitment
+hash: ?
+spell: token 2 2/2 colorless Wizard,Soldier "Cadet" ; todo "If this spell was cast from a graveyard, put a +1/+1 counter on each of them for every three cards in your graveyard."
+kw: flashback(mana)
+
+[fra] Solarium Sentry
+hash: ?
+on cast @spell.opp.mv<=2: gain 2 @you
+
+[fra] Solitary Cell
+hash: ?
+etb: exile @permanent.!land.opp.mv<=3 while-source
+static: none "{1}, {T}, Discard a legendary card: Draw a card."
+
+[fra] Stingerquill Voxmancer // Vicious Verse
+hash: ?
+upkeep: prepare @self
+//
+spell: damage 1 @opp
+
+[fra] Stinging Vitriol
+hash: ?
+spell: damage 2 @opp ; none "That player reveals their hand. You choose a nonland card from it. They discard that card."
+
+[fra] Tam's Resistance
+hash: ?
+spell: put +1/+1 1 @creature#upto1 ; grant vigilance @it eot ; empower 4
+
+[fra] Tenured Tethermage
+hash: ?
+etb: may sacrifice @land.you > token 2 Heartwood tapped
+act(tap(@artifact.you#2)): put +1/+1 2 @self
+
+[fra] Theorix Charm
+hash: ?
+spell: choose 1
+mode: cancel @spell.!creature unless(mana)
+mode: pt -2/-2 @creature eot
+mode: mill 3 @you ; draw 1 @you
+
+[fra] Theorix Metamage // Omit Variables
+hash: ?
+etb: prepare @self
+static: if(count(@card.gy.you)>=7) pt +1/+0 @self
+static: if(count(@card.gy.you)>=7) grant flying @self
+//
+spell: mill 3 @you
+
+[fra] Twinned Vision
+hash: ?
+spell: draw 1 @you ; none "If this spell wasn't cast from your hand, draw two cards instead."
+kw: flashback(mana,discard(1))
+
+[fra] Twisted Fates
+hash: ?
+spell: destroy @permanent.!land ; todo "Put a +1/+1 counter on each creature target player controls."
+
+[fra] Uldaros Theorix
+hash: ?
+kw: flying
+etb: if(was-cast) none "Exile up to one target nonland card of each card type from your graveyard. Copy those cards. You may cast any number of spells with total mana value 6 or less from among the copies without paying their mana costs."
+
+[fra] Vigorbloom Charm
+hash: ?
+spell: choose 1
+mode: grant hexproof,indestructible @permanent.you eot
+mode: draw 1 @you ; gain 3 @you
+mode: put +1/+1 1 @creature.you ; fight @it @creature.opp
+
+[fra] Vigorbloom Vanguard // Seed Suture
+hash: ?
+etb: prepare @self
+static: todo "Each creature you control with a +1/+1 counter on it has vigilance."
+//
+spell: put +1/+1 1 @creature ; gain 1 @you
+
+[fra] Vindictive Triumph
+hash: ?
+spell: exile @creature+planeswalker ; todo "If that permanent's mana value was 3 or less, return it to the battlefield tapped under your control. Exile it at the beginning of the next end step."
+
+[fra] Whiplash Wordsmith // Vicious Verse
+hash: ?
+etb: prepare @self
+static: todo "As long as an opponent was dealt noncombat damage this turn, this creature has flying and haste."
+//
+spell: damage 1 @opp
+
+[fra] Woodwork Prodigy // Soul Tether
+hash: ?
+upkeep: prepare @self
+//
+spell: token 1 Heartwood
+
+[fra] Afterthought Sentry
+hash: ?
+act(mana): grant flying @self eot
+attacks: none "Exile up to one target card from a graveyard."
+
+[fra] Archive Arbiter
+hash: ?
+kw: flying
+etb: choose 1
+mode: destroy @permanent.!creature.!land
+mode: gain 4 @you
+
+[fra] Codie, Ravenous Codex
+hash: ?
+static: todo "Whenever you cast a prepared spell, copy it. You may choose new targets for the copy."
+act(mana,tap): prepare @creature.you#all
+
+[fra] The Echoverse Fulcrum
+hash: ?
+etb: draw 1 @you ; discard 1 @you
+act(mana,tap,exile(@self)) sorcery: destroy @creature#all
+
+[fra] Eye of Jace
+hash: ?
+upkeep: surveil 1 ; if(count(@card.gy.you)>=7) sacrifice @self ; if(count(@card.gy.you)>=7) damage 2 @opp ; if(count(@card.gy.you)>=7) gain 2 @you
+
+[fra] Keeper of the Quiet Hour
+hash: ?
+etb: empower 2
+
+[fra] Living Library
+hash: ?
+act(mana,sac(@self)): tuck @creature+planeswalker.opp
+
+[fra] Medic's Kitesail
+hash: ?
+static: pt +1/+0 @attached
+static: grant flying @attached
+static: grant {attacks: gain 1 @you} @attached
+kw: equip(mana)
+
+[fra] Murmuring Volume
+hash: ?
+act(tap): mana any
+act(mana,tap,discard(1)): draw 1 @you
+
+[fra] Deserted Beach
+hash: ?
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana W|U
+
+[fra] Fatehold Annex
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana W|U
+
+[fra] Formidable Commons
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana B|G
+
+[fra] Hall of Echoes
+hash: ?
+act(tap): mana C
+act(mana): todo "This land becomes a copy of target creature you control until end of turn. The 'legend rule' doesn't apply to permanents you control this turn."
+
+[fra] Haunted Ridge
+hash: ?
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana B|R
+
+[fra] Hexhaven Dueling Arena
+hash: ?
+act(tap): mana C
+act(mana,tap) sorcery: todo "Target creature that attacked this turn becomes prepared."
+act(mana,tap): prepare @creature
+
+[fra] Innovative Commons
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana U|R
+
+[fra] Konstrari Annex
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana R|G
+
+[fra] Meticulous Commons
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana W|B
+
+[fra] Overgrown Farmland
+hash: ?
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana G|W
+
+[fra] Rockfall Vale
+hash: ?
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana R|G
+
+[fra] Roiling Canopy
+hash: ?
+static: enters-tapped
+on enters @land.you.type=Forest: if(count(@land.you.type=Forest)>=6) pt +3/+3 @creature.you eot
+act(tap): mana G
+
+[fra] Room of Refuge
+hash: ?
+static: enters-tapped
+static: none "As it enters, choose a color."
+act(tap): none "Add one mana of the chosen color."
+act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature
+
+[fra] Shipwreck Marsh
+hash: ?
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana U|B
+
+[fra] Stingerquill Annex
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana B|R
+
+[fra] Theorist's Sanctum
+hash: ?
+static: none "As this land enters, you may behold a Jace. If you don't, this land enters tapped."
+act(mana,tap): empower 2
+
+[fra] Theorix Annex
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana U|B
+
+[fra] Transformative Commons
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana G|U
+
+[fra] Vigorbloom Annex
+hash: ?
+static: if(count(@planeswalker.you)=0) enters-tapped
+act(tap): mana G|W
+
+[fra] Danitha, Sword of Hope
+hash: ?
+kw: first-strike
+static: none "Whenever you cast an Equipment spell or a spell that targets a creature you control, draw a card. This ability triggers only once each turn."
+
+[fra] Ghalta the Immovable
+hash: ?
+static: cheaper @self
+static: todo "Creatures you control can attack as though they didn't have defender."
+static: todo "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power."
+
+[fra] Gideon's Memorial
+hash: ?
+static: pt +1/+0 @creature.you.token#all
+static: grant vigilance @creature.you.token#all
+act(tap): none "Add one mana of any color. Spend this mana only to cast a planeswalker spell."
+static: none "{1}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature."
+
+[fra] Koth of the Homestead
+hash: ?
+on enters @land.you: gain 1 @you
+on enters @land.you.type=Plains: put +1/+1 1 @creature
+
+[fra] Liliana the Faultless
+hash: ?
+on enters @creature+planeswalker.you.other: gain 1 @you
+act(mana,tap,discard(1)): grant hexproof @creature+planeswalker.you.other eot
+
+[fra] Lyra, Archangel of Dawn
+hash: ?
+kw: flying
+on gain @you: put +1/+1 1 @creature.you.type=Angel#all
+
+[fra] Rescue Girl, First Responder
+hash: ?
+kw: flying
+act(tap): if(your-turn) bounce @permanent.you.other
+
+[fra] Saheeli, Consul of Oversight
+hash: ?
+kw: flying
+on scry @you once: token 1 1/1 colorless Artifact,Thopter with=flying
+on surveil @you once: token 1 1/1 colorless Artifact,Thopter with=flying
+
+[fra] Teyo, Lightshield Expert
+hash: ?
+kw: flash
+etb: grant hexproof @permanent.you eot ; if(count(@it.creature)>=1) put +1/+1 1 @it ; if(count(@it.planeswalker)>=1) put loyalty 1 @it
+
+[fra] Thalia, the Survivor
+hash: ?
+kw: lifelink
+static: cheaper @spell.!creature.opp
+
+[fra] Tomik, Orzhov Lawmage
+hash: ?
+kw: flying
+static: none "Planeswalkers you control have 'No more than one creature can attack this planeswalker each combat.'"
+act(tap): todo "Target creature with a +1/+1 counter on it gains flying until end of turn."
+
+[fra] Way of the Healer
+hash: ?
+etb: empower 5
+static: grant {loyalty -2: token 1 2/2 colorless Wizard,Soldier "Cadet" ; surveil 1} @planeswalker.you#all
+
+[fra] Way of the Mentor
+hash: ?
+etb: empower 5
+on gain @you: put loyalty 1 @planeswalker.you#all
+
+[fra] Yoshimaru, Beloved Companion
+hash: ?
+static: todo "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+act(mana): put +1/+1 1 @creature.legendary
+
+[fra] Yuriko, Blade of the Mighty
+hash: ?
+static: none "During combat, players can't cast spells or activate abilities that aren't mana abilities."
+on attacks @creature.you: if(count(@creature.you.attacking)=1) grant double-strike @it eot
+
+[fra] Arni, Humble Scribe
+hash: ?
+on enters @creature.you.other.!token: untap @self
+act(tap): draw 1 @you ; discard 1 @you
+
+[fra] Chandra, Chill of Compliance
+hash: ?
+loyalty +1: surveil 1 ; none "If you put a noncreature, nonland card into your graveyard this way, put that card into your hand."
+loyalty +1: mana U ; none "Spend this mana only to cast a noncreature spell."
+loyalty -X: tap @artifact+creature ; put stun X @it
+loyalty -6: emblem {on cast @spell.you: draw 1 @you}
+
+[fra] Fblthp, Impossibly Lost
+hash: ?
+on combat-damage @opp: if(your-turn) draw 2 @you ; none "If your library has no cards in it, you win the game." ; if(your-turn) tuck @self
+static: none "If you draw from an empty library this way, you still win the game."
+
+[fra] Geist of Saint Thalia
+hash: ?
+kw: flying
+static: cheaper @spell.you.!creature
+
+[fra] Hapatra, the Desert Frost
+hash: ?
+etb: tap @creature.opp#upto1 ; put stun 1 @it
+act(mana): untap @creature
+
+[fra] Jace, Reality Sculptor
+hash: ?
+loyalty +1: empower count(@land.you.type=Island)
+loyalty -3: todo "Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -5/-0 until end of turn."
+loyalty +0: none "Exile all but the bottom card of each opponent's library. Activate only if there are twenty-five or more loyalty counters among Jaces you control."
+
+[fra] Lyra, Tolarian Archangel
+hash: ?
+kw: flying
+endstep each: none "At the beginning of each end step, if you've drawn three or more cards this turn, create a 3/3 blue Angel creature token with flying."
+act(mana): grant {hits: draw 2 @you} @self eot
+
+[fra] Proft, Consulting Detective
+hash: ?
+static: none "Whenever you scry or surveil, you may pay {2}. If you do, put a +1/+1 counter on Proft and draw a card."
+
+[fra] Ruric Thar, Biomagus
+hash: ?
+kw: flying, prowess, prowess
+static: none "Whenever Ruric Thar becomes the target of a spell or ability an opponent controls, draw a card."
+
+[fra] Samut, Tyrant of Naktamun
+hash: ?
+static: none "Instant and sorcery spells you control have split second."
+
+[fra] Tetsuko Umezawa, Fugitive
+hash: ?
+static: forbid be-blocked @creature.you.power<=1#all
+static: forbid be-blocked @creature.you.toughness<=1#all
+
+[fra] Traxos, Academy Guardian
+hash: ?
+static: cheaper @self
+kw: flying, vigilance, prowess
+
+[fra] Way of the Cryomancer
+hash: ?
+etb: empower 5
+static: grant {loyalty -3: none "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."} @planeswalker.you#all
+
+[fra] Way of the Mind Sculptor
+hash: ?
+etb: empower 5
+static: none "Whenever you activate a loyalty ability, if you removed two or more loyalty counters to activate it, draw a card."
+
+[fra] Yuriko, Hope from the Shadows
+hash: ?
+kw: flash
+etb: choose 1
+mode: todo "Target creature gets -X/-0 until end of turn, where X is the number of cards in your graveyard."
+mode: surveil 2
+
+[fra] Danitha, Spear of Agony
+hash: ?
+kw: first-strike
+static: todo "Whenever you cast a spell that targets an opponent or a creature an opponent controls, put a +1/+1 counter on Danitha."
+
+[fra] Gallia, Tragic Host
+hash: ?
+kw: menace
+act(mana,exile(@card.creature.gy.other)): raise @self tapped > put +1/+1 1 @it
+
+[fra] Garruk, Veiled Butcher
+hash: ?
+static: todo "If a creature an opponent controls would die, exile it instead."
+loyalty +2: pt -4/-1 @creature#upto1 next-turn
+loyalty -2: sacrifice @creature.opp ; sacrifice @creature.you > token 1 4/4 G Beast with=trample
+loyalty -3: discard 2 @opp ; none "For each opponent who didn't discard two nonland cards this way, you draw a card."
+
+[fra] Gideon the Oathless
+hash: ?
+kw: ward(discard(1))
+on enters @creature.opp: damage 1 @opp
+static: none "Whenever an opponent activates a loyalty ability, Gideon deals 1 damage to that player."
+
+[fra] Liliana the Repentant
+hash: ?
+on enters @creature+planeswalker.you.other: mill 2 @you
+kw: exhaust
+act(mana) sorcery: raise @creature+planeswalker.gy > put +1/+1 1 @self
+
+[fra] Loot, the Anomaly
+hash: ?
+static: todo "If Loot's power is negative, he assigns combat damage as though his power were positive."
+act(sac(@creature+planeswalker.you.other)): if(count(@card.gy.you)>=7) pt -2/-0 @self eot
+
+[fra] Mabel, Bitter Recluse
+hash: ?
+kw: deathtouch
+etb: todo "Remove up to three counters from another target creature or planeswalker."
+
+[fra] Massacre Girl, Most Wanted
+hash: ?
+on dies @creature+planeswalker.you.other: damage 1 @opp ; gain 1 @you
+on noncombat-damage @opp: put +1/+1 1 @self
+
+[fra] Proft, Sinister Mastermind
+hash: ?
+static: todo "You can't cast this spell unless there are seven or more cards in your graveyard."
+kw: menace
+act(mana,discard(1)): pt -3/-1 @creature eot
+
+[fra] Teyo, Diamondblade Mage
+hash: ?
+kw: flash
+etb: grant deathtouch @permanent.you eot ; if(count(@it.creature)>=1) put +1/+1 1 @it ; if(count(@it.planeswalker)>=1) put loyalty 1 @it
+
+[fra] Tinybones, Pocket Nuisance
+hash: ?
+etb: discard 1 @opp
+on discard @player: damage 1 @opp
+
+[fra] Way of the Deathbringer
+hash: ?
+etb: empower 5
+static: grant {loyalty -2: may sacrifice @creature.you > token 1 4/4 G Beast with=trample} @planeswalker.you#all
+
+[fra] Way of the Necromancer
+hash: ?
+etb: empower 2
+on dies @creature.you: put loyalty 1 @planeswalker.you#all
+
+[fra] Winter, Tormented Loner
+hash: ?
+etb: may sacrifice @creature+planeswalker.you > sacrifice @creature.opp
+static: todo "Winter gets +1/+0 for each creature and planeswalker card in your graveyard."
+
+[fra] Ajani Unrelenting
+hash: ?
+static: none "Whenever you activate a loyalty ability, create a 2/2 colorless Wizard Soldier creature token named Cadet."
+loyalty +1: pt +1/+0 @creature.you#all eot ; grant haste @creature.you#all eot
+loyalty -2: discard count(@card.hand.you) @you ; draw count(@creature.you) @you
+loyalty -3: damage 4 @creature.opp#all ; damage 4 @creature.you.!token#all
+
+[fra] Arni, Renowned Champion
+hash: ?
+kw: trample
+static: todo "Whenever another creature you control enters, Arni gets +X/+0 until end of turn, where X is that creature's power."
+
+[fra] Chandra, Torch of Defiance
+hash: ?
+loyalty +1: todo "Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent."
+loyalty +1: mana RR
+loyalty -3: damage 4 @creature
+loyalty -7: emblem {on cast @spell.you: damage 5 @any}
+
+[fra] Gallia, the Merrymaker
+hash: ?
+kw: haste
+static: none "Each other creature you control with a +1/+1 counter on it has haste."
+act(mana,tap): todo "Put a +1/+1 counter on target creature that entered this turn."
+
+[fra] Jiang Yanggu, Alone
+hash: ?
+kw: menace
+on attacks @creature.you: if(count(@creature.you.attacking)=1) discard 1 @you ; if(count(@creature.you.attacking)=1) draw 1 @you ; todo "Then put a +1/+1 counter on that creature for each card you've discarded this turn."
+
+[fra] Kiora of Fire and Ashes
+hash: ?
+etb: token 1 5/5 R Dragon with=flying
+act(mana): token 1 5/5 R Dragon with=flying
+
+[fra] Koth, the Geomancer
+hash: ?
+kw: reach
+on enters @land.you: damage 1 @opp ; if(count(@it.type=Mountain)>=1) mana R
+
+[fra] Marwyn, the Clearcutter
+hash: ?
+act(mana,tap,sac(@artifact+land.you)): draw 1 @you
+
+[fra] Pia, Determined Rebuilder
+hash: ?
+etb: token 1 1/1 colorless Artifact,Thopter with=flying
+act(mana): todo "Target creature gets +X/+0 until end of turn, where X is the number of artifacts you control."
+
+[fra] Samut, Hazoret's Champion
+hash: ?
+static: grant haste @creature.you#all
+
+[fra] Tetsuko Umezawa, Pursuer
+hash: ?
+kw: double-strike, prowess
+static: todo "Whenever a creature an opponent controls with power or toughness 1 or less blocks, Tetsuko Umezawa deals 1 damage to that creature's controller."
+
+[fra] Tomik, Izzet Sparkmage
+hash: ?
+kw: prowess
+static: todo "If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead."
+
+[fra] Way of the Pyromancer
+hash: ?
+etb: empower 2
+static: grant {loyalty +1: mana R} @planeswalker.you#all
+
+[fra] Way of the Warlord
+hash: ?
+etb: empower 5
+static: grant {loyalty -4: damage 2 @creature+planeswalker#upto1 ; damage 2 @player} @planeswalker.you#all
+
+[fra] Winter, Team Player
+hash: ?
+kw: convoke
+on cast @spell.you.!creature: pt +1/+0 @creature.you#all eot
+
+[fra] Edgar, Moonlit Sovereign
+hash: ?
+kw: flash
+endstep: todo "If you didn't cast a spell this turn, put two +1/+1 counters on Edgar."
+act(mana): todo "Put a +1/+1 counter on each creature you control with a +1/+1 counter on it."
+
+[fra] Fblthp, Knows the Way
+hash: ?
+static: todo "Fblthp's power is equal to the number of basic land types among lands you control."
+etb: search "up to X basic land cards with different names, reveal them, put them into your hand, then shuffle"
+
+[fra] Garruk, Curse Breaker
+hash: ?
+on enters @creature.you.power>=4: draw 1 @you
+loyalty +2: untap @land#upto2
+loyalty -3: token 1 4/4 G Beast with=trample
+loyalty -4: todo "Until your next turn, whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn."
+
+[fra] Ghalta the Unstoppable
+hash: ?
+static: cheaper @self
+kw: trample
+static: grant trample @creature.you.other#all
+
+[fra] Jiang Yanggu, Never Alone
+hash: ?
+etb: token 1 3/3 G Legendary,Dog "Mowu"
+endstep: untap @permanent.you.token#all
+
+[fra] Loot, the Nexus
+hash: ?
+act(tap): none "Choose a color. Add one mana of that color for each different power among creatures you control."
+
+[fra] Marwyn, the Preserver
+hash: ?
+static: grant hexproof @land.you#all
+act(mana): regrow @card.land.gy
+
+[fra] Pia, Aether Ascetic
+hash: ?
+etb: may discard 1 @you > search "an enchantment card, reveal it, put it into your hand, then shuffle"
+
+[fra] Ruric Thar, Magecrusher
+hash: ?
+static: forbid be-countered @self
+kw: reach, vigilance, trample
+static: todo "Ruric Thar has hexproof as long as they haven't dealt combat damage yet."
+
+[fra] Titanbones, Towering Heart
+hash: ?
+kw: reach
+on gain @you: put +1/+1 2 @self
+static: none "When you discard this card, you gain 3 life."
+
+[fra] Way of the Paradox
+hash: ?
+etb: empower 5
+static: none "Whenever you activate a loyalty ability, you gain 1 life. You may play an additional land this turn."
+
+[fra] Way of the Wildspeaker
+hash: ?
+etb: empower 7
+static: grant {loyalty -4: token 1 4/4 G Beast with=trample} @planeswalker.you#all
+
+[fra] Yoshimaru, Scrappy Stray
+hash: ?
+etb: fight @creature.you.other @creature.opp#upto1
+act(mana): put +1/+1 1 @creature.!legendary
+
+[fra] Edgar, Ancient Bloodlord
+hash: ?
+on dies @creature+planeswalker.you.other: gain 1 @you
+act(mana,sac(@creature+planeswalker.you.other)): put +1/+1 1 @self ; grant menace @self eot
+
+[fra] Hapatra, the Desert Fang
+hash: ?
+etb: todo "For each opponent, put X -1/-1 counters on up to one target creature that player controls, where X is the greatest mana value among cards in your graveyard."
+
+[fra] Karn, Gilded Guardian
+hash: ?
+kw: vigilance, trample
+etb: none "Draw a card for each color among other artifacts you control."
+
+[fra] Kiora of Salt and Sand
+hash: ?
+static: none "Whenever you attack, if you've activated a loyalty ability this turn, untap target attacking creature. It can't be blocked this turn."
+static: grant {loyalty -8: token 1 8/8 U Leviathan with=hexproof} @planeswalker.you#all
+
+[fra] Mabel, Valley Hero
+hash: ?
+static: todo "Whenever Mabel or another creature you control enters, put a +1/+1 counter on target creature that entered this turn."
+
+[fra] Saheeli, Jewel of Avishkar
+hash: ?
+static: grant haste @permanent.you.type=Thopter#all
+on cast @spell.you.!creature: token 1 1/1 colorless Artifact,Thopter with=flying
+
+[fra] Tam, the Possibility
+hash: ?
+static: cheaper @spell.you.planeswalker
+act(mana,tap): todo "Proliferate X times, where X is the number of planeswalker types among planeswalkers you control."
+
+[fra] Vraska, Soul of Stone
+hash: ?
+static: grant vigilance @creature.you.artifact#all
+on cast @spell.you.!creature: token 1 1/1 colorless Artifact,Sculpture,Treasure {act(tap,sac(@self)): mana any}
+
+[fra] Vraska, the Cutting Glare
+hash: ?
+kw: deathtouch
+etb: if(count(@land.you)>=6) destroy @permanent.opp ; none "They create a Treasure token."
+
+[fra] Karn, Argent Defender
+hash: ?
+static: todo "Artifacts and creatures entering the battlefield don't cause abilities to trigger."
+
+[fra] Traxos, Scourge Eternal
+hash: ?
+kw: trample
+static: forbid untap @self
+on cast @spell.you.artifact: untap @self
+on cast @spell.you.creature: untap @self
+
+[fra] Plains
+hash: ?
+vanilla
+
+[fra] Island
+hash: ?
+vanilla
+
+[fra] Swamp
+hash: ?
+vanilla
+
+[fra] Mountain
+hash: ?
+vanilla
+
+[fra] Forest
+hash: ?
+vanilla
+
+[fra] Yargle, Goliath of Otaria
+hash: ?
+vanilla

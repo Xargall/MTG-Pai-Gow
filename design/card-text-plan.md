@@ -103,7 +103,8 @@ Each step is one commit with tests; the game stays playable after each.
    bonuses, counters, granted keywords, hexproof, indestructible. Open in 4a: modes, conditions, costs, counts, fight, menace.
    **4b done (2026-12-29):** the fight stops at each target, gold frames, one sentence per effect. Screenshots: production/qa/evidence/card-texts/.
 5. The "Im Kampf" panel and the icons.
-6. Claude translates the remaining cards of both sets; coverage report.
+6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.
+   Known gap: a 0/0 creature that enters with counters is removed before its "enters" effect.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.
 
 **All sets (author, 2026-12-28):** 170 sets with 49,648 cards (reprints counted per set) can already be opened; their texts are loaded with them. Translate set by set,

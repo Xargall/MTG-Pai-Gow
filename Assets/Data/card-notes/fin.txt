@@ -73,3 +73,1675 @@ deals: lose damage-dealt @you ; if(life(@you)<=half-start) untap @self ; if(life
 //
 kw: lifelink
 attacks: grant indestructible @creature.attacking.other#all eot
+
+[fin] Summon: Bahamut
+hash: ?
+kw: saga(4)
+chapter 1,2: destroy @permanent.!land#upto1
+chapter 3: draw 2 @you
+chapter 4: todo "This creature deals damage equal to the total mana value of other permanents you control to each opponent."
+kw: flying
+
+[fin] Ultima, Origin of Oblivion
+hash: ?
+kw: flying
+attacks: todo "Put a blight counter on target land. For as long as that land has a blight counter on it, it loses all land types and abilities and has '{T}: Add {C}.'"
+static: none "Whenever you tap a land for {C}, add an additional {C}."
+
+[fin] Adelbert Steiner
+hash: ?
+kw: lifelink
+static: todo "Adelbert Steiner gets +1/+1 for each Equipment you control."
+
+[fin] Aerith Gainsborough
+hash: ?
+kw: lifelink
+on gain @you: put +1/+1 1 @self
+dies: put +1/+1 counters(+1/+1,@self) @creature.you.legendary#all
+
+[fin] Aerith Rescue Mission
+hash: ?
+spell: choose 1
+mode: token 3 1/1 colorless Hero
+mode: tap @creature#upto3 ; todo "Put a stun counter on one of them."
+
+[fin] Ambrosia Whiteheart
+hash: ?
+kw: flash
+etb: may bounce @permanent.you.other
+on enters @land.you: pt +1/+0 @self eot
+
+[fin] Ashe, Princess of Dalmasca
+hash: ?
+attacks: search "look at the top five cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[fin] Auron's Inspiration
+hash: ?
+spell: pt +2/+0 @creature.attacking#all eot
+kw: flashback(mana)
+
+[fin] Battle Menu
+hash: ?
+spell: choose 1
+mode: token 1 2/2 W Knight
+mode: pt +0/+4 @creature eot
+mode: destroy @creature.power>=4
+mode: gain 4 @you
+
+[fin] Cloud, Midgar Mercenary
+hash: ?
+etb: search "an Equipment card, reveal it, put it into your hand, then shuffle"
+static: todo "As long as Cloud is equipped, if a triggered ability of Cloud or an Equipment attached to it triggers, that ability triggers an additional time."
+
+[fin] Cloudbound Moogle
+hash: ?
+kw: flying
+etb: put +1/+1 1 @creature
+kw: typecycling(Plains,mana)
+
+[fin] Coeurl
+hash: ?
+act(mana,tap): todo "Tap target nonenchantment creature."
+
+[fin] Delivery Moogle
+hash: ?
+kw: flying
+etb: search "your library and/or graveyard for an artifact card with mana value 2 or less, reveal it, and put it into your hand. If you search your library this way, shuffle."
+
+[fin] Dion, Bahamut's Dominant // Bahamut, Warden of Light
+hash: ?
+static: if(your-turn) grant flying @self
+static: if(your-turn) grant flying @creature.you.other.type=Knight#all
+etb: token 1 2/2 W Knight
+act(mana,tap) sorcery: transform @self
+//
+kw: saga(3)
+chapter 1,2: put +1/+1 1 @creature.you.other#all ; grant flying @it eot
+chapter 3: destroy @permanent ; transform @self
+kw: flying
+
+[fin] Dwarven Castle Guard
+hash: ?
+dies: token 1 1/1 colorless Hero
+
+[fin] Fate of the Sun-Cryst
+hash: ?
+static: cheaper @self
+spell: destroy @permanent.!land
+
+[fin] From Father to Son
+hash: ?
+spell: search "your library for a Vehicle card, reveal it, and put it into your hand. If this spell was cast from a graveyard, put that card onto the battlefield instead. Then shuffle."
+kw: flashback(mana)
+
+[fin] G'raha Tia
+hash: ?
+kw: reach
+on dies @creature+artifact.you.other once: draw 1 @you
+
+[fin] Gaelicat
+hash: ?
+kw: flying, vigilance
+static: if(count(@artifact.you)>=2) pt +2/+0 @self
+
+[fin] Machinist's Arsenal
+hash: ?
+kw: job-select
+static: todo "Equipped creature gets +2/+2 for each artifact you control and is an Artificer in addition to its other types."
+kw: equip(mana)
+
+[fin] Magitek Armor
+hash: ?
+etb: token 1 1/1 colorless Hero
+kw: crew(1)
+
+[fin] Magitek Infantry
+hash: ?
+static: if(count(@artifact.you.other)>=1) pt +1/+0 @self
+act(mana): search "a card named Magitek Infantry, put it onto the battlefield tapped, then shuffle"
+
+[fin] Minwu, White Mage
+hash: ?
+kw: vigilance, lifelink
+on gain @you: put +1/+1 1 @creature.you.type=Cleric#all
+
+[fin] Moogles' Valor
+hash: ?
+spell: token count(@creature.you) 1/2 W Moogle with=lifelink ; grant indestructible @creature.you#all eot
+
+[fin] Paladin's Arms
+hash: ?
+kw: job-select
+static: pt +2/+1 @attached
+static: grant ward(mana) @attached
+static: add-type Knight @attached
+kw: equip(mana)
+
+[fin] Phoenix Down
+hash: ?
+act(mana,tap,exile(@self)): choose 1
+mode: raise @card.gy.you.creature.mv<=4 tapped
+mode: todo "Exile target Skeleton, Spirit, or Zombie."
+
+[fin] Restoration Magic
+hash: ?
+kw: tiered
+spell: choose 1
+mode(mana): grant hexproof,indestructible @permanent eot
+mode(mana): grant hexproof,indestructible @permanent eot ; gain 3 @you
+mode(mana): grant hexproof,indestructible @permanent.you#all eot ; gain 6 @you
+
+[fin] Sidequest: Catch a Fish // Cooking Campsite
+hash: ?
+upkeep: search "look at the top card of your library; if it's an artifact or creature card, you may reveal it and put it into your hand" ; todo "If you put a card into your hand this way, create a Food token and transform this enchantment."
+//
+act(tap): mana W
+act(mana,tap,sac(@artifact)) sorcery: put +1/+1 1 @creature.you#all
+
+[fin] Slash of Light
+hash: ?
+spell: todo "Slash of Light deals damage equal to the number of creatures you control plus the number of Equipment you control to target creature."
+
+[fin] Snow Villiers
+hash: ?
+kw: vigilance
+static: todo "Snow Villiers's power is equal to the number of creatures you control."
+
+[fin] Stiltzkin, Moogle Merchant
+hash: ?
+kw: lifelink
+act(mana,tap): todo "Target opponent gains control of another target permanent you control. If they do, you draw a card."
+
+[fin] Summon: Choco/Mog
+hash: ?
+kw: saga(4)
+chapter 1,2,3,4: pt +1/+0 @creature.you.other#all eot
+
+[fin] Summon: Knights of Round
+hash: ?
+kw: saga(5), indestructible
+chapter 1,2,3,4: token 3 2/2 W Knight
+chapter 5: pt +2/+2 @creature.you.other#all eot ; todo "Put an indestructible counter on each of them."
+
+[fin] Summon: Primal Garuda
+hash: ?
+kw: saga(3), flying
+chapter 1: damage 4 @creature.tapped.opp
+chapter 2,3: pt +1/+0 @creature.you.other eot ; grant flying @it eot
+
+[fin] Ultima
+hash: ?
+spell: destroy @artifact+creature#all ; todo "End the turn."
+
+[fin] Venat, Heart of Hydaelyn // Hydaelyn, the Mothercrystal
+hash: ?
+on cast @spell.you.legendary once: draw 1 @you
+act(mana,tap) sorcery: exile @permanent.!land ; transform @self
+//
+kw: indestructible
+combat: put +1/+1 1 @creature.you.other ; grant indestructible @it next-turn ; none "If that creature is legendary, draw a card."
+
+[fin] Weapons Vendor
+hash: ?
+etb: draw 1 @you
+combat: if(count(@artifact.you.equipment)>=1) may attach @artifact.you.equipment @creature.you
+
+[fin] White Auracite
+hash: ?
+etb: exile @permanent.!land.opp while-source
+act(tap): mana W
+
+[fin] White Mage's Staff
+hash: ?
+kw: job-select
+static: pt +1/+1 @attached
+static: grant {attacks: gain 1 @you} @attached
+static: add-type Cleric @attached
+kw: equip(mana)
+
+[fin] The Wind Crystal
+hash: ?
+static: cheaper @spell.you.color=W
+static: todo "If you would gain life, you gain twice that much life instead."
+act(mana,tap): grant flying,lifelink @creature.you#all eot
+
+[fin] You're Not Alone
+hash: ?
+spell: pt +2/+2 @creature eot ; if(count(@creature.you)>=3) instead pt +4/+4 @it eot
+
+[fin] Zack Fair
+hash: ?
+etb: put +1/+1 1 @self
+act(mana,sac(@self)): grant indestructible @creature.you eot ; todo "Put Zack Fair's counters on that creature and attach an Equipment that was attached to Zack Fair to that creature."
+
+[fin] Astrologian's Planisphere
+hash: ?
+kw: job-select
+static: add-type Wizard @attached
+static: grant {on cast @spell.you.!creature: put +1/+1 1 @self} @attached
+static: none "Equipped creature has 'Whenever you draw your third card each turn, put a +1/+1 counter on this creature.'"
+kw: equip(mana)
+
+[fin] Cargo Ship
+hash: ?
+kw: flying, vigilance
+act(tap): mana C ; none "Spend this mana only to cast an artifact spell or activate an ability of an artifact source."
+kw: crew(1)
+
+[fin] Combat Tutorial
+hash: ?
+spell: draw 2 @player ; put +1/+1 1 @creature.you#upto1
+
+[fin] Dragoon's Wyvern
+hash: ?
+kw: flying
+etb: token 1 1/1 colorless Hero
+
+[fin] Dreams of Laguna
+hash: ?
+spell: surveil 1 ; draw 1 @you
+kw: flashback(mana)
+
+[fin] Edgar, King of Figaro
+hash: ?
+etb: draw count(@artifact.you) @you
+static: none "The first time you flip one or more coins each turn, those coins come up heads and you win those flips."
+
+[fin] Eject
+hash: ?
+static: none "This spell can't be countered."
+spell: bounce @permanent.!land ; draw 1 @you
+
+[fin] Ether
+hash: ?
+act(tap,exile(@self)): mana U ; todo "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+
+[fin] Gogo, Master of Mimicry
+hash: ?
+act(mana(X),tap): todo "Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0."
+
+[fin] Ice Flan
+hash: ?
+etb: tap @artifact+creature.opp ; put stun 1 @it
+kw: typecycling(Island,mana)
+
+[fin] Ice Magic
+hash: ?
+kw: tiered
+spell: choose 1
+mode(mana): bounce @creature
+mode(mana): tuck @creature
+mode(mana): tuck @creature
+
+[fin] Il Mheg Pixie
+hash: ?
+kw: flying
+attacks: surveil 1
+
+[fin] Jill, Shiva's Dominant // Shiva, Warden of Ice
+hash: ?
+etb: bounce @permanent.other.!land#upto1
+act(mana,tap) sorcery: transform @self
+//
+kw: saga(3)
+chapter 1,2: forbid be-blocked @creature eot
+chapter 3: tap @land.opp#all ; transform @self
+
+[fin] Louisoix's Sacrifice
+hash: ?
+cost: sac(@creature.legendary)|mana
+spell: cancel @ability+spell.!creature
+
+[fin] The Lunar Whale
+hash: ?
+kw: flying
+static: none "You may look at the top card of your library any time."
+static: none "As long as The Lunar Whale attacked this turn, you may play the top card of your library."
+kw: crew(1)
+
+[fin] Magic Damper
+hash: ?
+spell: pt +1/+1 @creature.you eot ; grant hexproof @it eot ; untap @it
+
+[fin] Matoya, Archon Elder
+hash: ?
+on scry @you: draw 1 @you
+on surveil @you: draw 1 @you
+
+[fin] Memories Returning
+hash: ?
+spell: none "Reveal the top five cards of your library. Put one of them into your hand. Then choose an opponent. They put one on the bottom of your library. Then you put one into your hand. Then they put one on the bottom of your library. Put the other into your hand."
+kw: flashback(mana)
+
+[fin] The Prima Vista
+hash: ?
+kw: flying
+on cast @spell.you.!creature: todo "If at least four mana was spent to cast it, The Prima Vista becomes an artifact creature until end of turn."
+kw: crew(2)
+
+[fin] Qiqirn Merchant
+hash: ?
+act(mana,tap): draw 1 @you ; discard 1 @you
+act(mana,tap,sac(@self)): draw 3 @you ; none "This ability costs {1} less to activate for each Town you control."
+
+[fin] Quistis Trepe
+hash: ?
+etb: none "You may cast target instant or sorcery card from a graveyard, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead."
+
+[fin] Relm's Sketching
+hash: ?
+spell: copy @artifact+creature+land
+
+[fin] Retrieve the Esper
+hash: ?
+spell: token 1 3/3 U Artifact,Robot,Warrior ; if(from-gy) put +1/+1 2 @it
+kw: flashback(mana)
+
+[fin] Rook Turret
+hash: ?
+kw: flying
+on enters @artifact.you.other: may draw 1 @you > discard 1 @you
+
+[fin] Sage's Nouliths
+hash: ?
+kw: job-select
+static: pt +1/+0 @attached
+static: grant {attacks: untap @creature.attacking} @attached
+static: add-type Cleric @attached
+kw: equip(mana)
+
+[fin] Sahagin
+hash: ?
+on cast @spell.you.!creature: todo "If at least four mana was spent to cast it, put a +1/+1 counter on this creature and it can't be blocked this turn."
+
+[fin] Scorpion Sentinel
+hash: ?
+static: if(count(@land.you)>=7) pt +3/+0 @self
+
+[fin] Sidequest: Card Collection // Magicked Card
+hash: ?
+etb: draw 3 @you ; discard 2 @you
+endstep: if(count(@card.gy.you)>=8) transform @self
+//
+kw: flying, crew(1)
+
+[fin] Stolen Uniform
+hash: ?
+spell: control @artifact.equipment eot ; attach @it @creature.you ; todo "When you lose control of that Equipment this turn, if it's attached to a creature you control, unattach it."
+
+[fin] Stuck in Summoner's Sanctum
+hash: ?
+kw: flash, enchant(artifact+creature)
+etb: tap @attached
+static: forbid untap @attached
+static: forbid activate @attached
+
+[fin] Summon: Leviathan
+hash: ?
+kw: saga(3)
+chapter 1: bounce @creature.!type=Kraken.!type=Leviathan.!type=Merfolk.!type=Octopus.!type=Serpent#all
+chapter 2,3: none "Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card."
+kw: ward(mana)
+
+[fin] Swallowed by Leviathan
+hash: ?
+spell: surveil 2 ; cancel @spell unless(mana)
+
+[fin] Thief's Knife
+hash: ?
+kw: job-select
+static: pt +1/+1 @attached
+static: grant {hits: draw 1 @you} @attached
+static: add-type Rogue @attached
+kw: equip(mana)
+
+[fin] Travel the Overworld
+hash: ?
+kw: affinity(Towns)
+spell: draw 4 @you
+
+[fin] Ultros, Obnoxious Octopus
+hash: ?
+on cast @spell.you.!creature: todo "If at least four mana was spent to cast it, tap target creature an opponent controls and put a stun counter on it."
+on cast @spell.you.!creature: todo "If at least eight mana was spent to cast it, put eight +1/+1 counters on Ultros."
+
+[fin] Valkyrie Aerial Unit
+hash: ?
+kw: affinity(artifact), flying
+etb: surveil 2
+
+[fin] The Water Crystal
+hash: ?
+static: cheaper @spell.you.color=U
+static: none "If an opponent would mill one or more cards, they mill that many cards plus four instead."
+act(mana,tap): mill count(@card.hand.you) @opp
+
+[fin] Y'shtola Rhul
+hash: ?
+endstep: todo "Exile target creature you control, then return it to the battlefield under its owner's control." ; todo "Then if it's the first end step of the turn, there is an additional end step after this step."
+
+[fin] Ahriman
+hash: ?
+kw: flying, deathtouch
+act(mana,sac(@creature+artifact.other)): draw 1 @you
+
+[fin] Al Bhed Salvagers
+hash: ?
+on dies @creature+artifact.you: lose 1 @opp ; gain 1 @you
+
+[fin] Ardyn, the Usurper
+hash: ?
+static: grant menace,lifelink,haste @creature.you.type=Demon#all
+combat: none "Exile up to one target creature card from a graveyard. If you exiled a card this way, create a token that's a copy of that card, except it's a 5/5 black Demon."
+
+[fin] Black Mage's Rod
+hash: ?
+kw: job-select
+static: pt +1/+0 @attached
+static: grant {on cast @spell.you.!creature: damage 1 @opp} @attached
+static: add-type Wizard @attached
+kw: equip(mana)
+
+[fin] Circle of Power
+hash: ?
+spell: draw 2 @you ; lose 2 @you ; token 1 0/1 B Wizard {on cast @spell.you.!creature: damage 1 @opp} ; pt +1/+0 @creature.you.type=Wizard#all eot ; grant lifelink @creature.you.type=Wizard#all eot
+
+[fin] Cornered by Black Mages
+hash: ?
+spell: sacrifice @creature.opp ; token 1 0/1 B Wizard {on cast @spell.you.!creature: damage 1 @opp}
+
+[fin] Dark Confidant
+hash: ?
+upkeep: todo "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value."
+
+[fin] Dark Knight's Greatsword
+hash: ?
+kw: job-select
+static: pt +3/+0 @attached
+static: add-type Knight @attached
+act(life(3)) sorcery once: attach @self @creature.you
+
+[fin] The Darkness Crystal
+hash: ?
+static: cheaper @spell.you.color=B
+static: todo "If a nontoken creature an opponent controls would die, instead exile it and you gain 2 life."
+act(mana,tap): none "Put target creature card exiled with The Darkness Crystal onto the battlefield tapped under your control with two additional +1/+1 counters on it."
+
+[fin] Demon Wall
+hash: ?
+kw: defender, menace
+static: todo "As long as this creature has a counter on it, it can attack as though it didn't have defender."
+act(mana): put +1/+1 2 @self
+
+[fin] Evil Reawakened
+hash: ?
+spell: raise @card.gy.you.creature > put +1/+1 2 @it
+
+[fin] Fang, Fearless l'Cie
+hash: ?
+static: todo "Whenever one or more cards leave your graveyard, you draw a card and you lose 1 life. This ability triggers only once each turn."
+
+[fin] Ragnarok, Divine Deliverance
+hash: ?
+kw: reach, vigilance, menace, trample, haste
+dies: destroy @permanent ; raise @permanent.gy.you.!legendary
+
+[fin] Fight On!
+hash: ?
+spell: regrow @card.gy.you.creature#upto2
+
+[fin] The Final Days
+hash: ?
+spell: token 2 2/2 B Horror tapped ; if(from-gy) instead token count(@card.gy.you.creature) 2/2 B Horror tapped
+kw: flashback(mana)
+
+[fin] Gaius van Baelsar
+hash: ?
+etb: choose 1
+mode: sacrifice @creature.token.you ; sacrifice @creature.token.opp
+mode: sacrifice @creature.!token.you ; sacrifice @creature.!token.opp
+mode: sacrifice @enchantment.you ; sacrifice @enchantment.opp
+
+[fin] Hecteyes
+hash: ?
+etb: discard 1 @opp
+
+[fin] Jecht, Reluctant Guardian // Braska's Final Aeon
+hash: ?
+kw: menace
+hits: may transform @self
+//
+kw: saga(3)
+chapter 1,2: discard 1 @opp ; draw 1 @you
+chapter 3: sacrifice @creature.opp#2
+kw: menace
+
+[fin] Kain, Traitorous Dragoon
+hash: ?
+static: if(your-turn) grant flying @self
+hits: todo "That player gains control of Kain. If they do, you draw that many cards, create that many tapped Treasure tokens, then lose that much life."
+
+[fin] Malboro
+hash: ?
+etb: discard 1 @opp ; lose 2 @opp ; none "Each opponent exiles the top three cards of their library."
+kw: typecycling(Swamp,mana)
+
+[fin] Namazu Trader
+hash: ?
+etb: lose 1 @you ; token 1 Treasure
+attacks: may sacrifice @creature+artifact.you.other > surveil 2
+
+[fin] Ninja's Blades
+hash: ?
+kw: job-select
+static: pt +1/+1 @attached
+static: add-type Ninja @attached
+static: grant {hits: draw 1 @you ; discard 1 @you ; todo "That player loses life equal to the discarded card's mana value."} @attached
+kw: equip(mana)
+
+[fin] Overkill
+hash: ?
+spell: pt -0/-9999 @creature eot
+
+[fin] Phantom Train
+hash: ?
+kw: trample
+act(sac(@artifact+creature.other)): put +1/+1 1 @self ; todo "It becomes a Spirit artifact creature in addition to its other types until end of turn."
+
+[fin] Poison the Waters
+hash: ?
+spell: choose 1
+mode: pt -1/-1 @creature#all eot
+mode: none "Target player reveals their hand. You choose an artifact or creature card from it. That player discards that card."
+
+[fin] Qutrub Forayer
+hash: ?
+etb: choose 1
+mode: destroy @creature.damaged
+mode: none "Exile up to two target cards from a single graveyard."
+
+[fin] Reno and Rude
+hash: ?
+kw: menace
+hits: none "Exile the top card of that player's library. Then you may sacrifice another creature or artifact. If you do, you may play the exiled card this turn, and mana of any type can be spent to cast it."
+
+[fin] Resentful Revelation
+hash: ?
+spell: none "Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard."
+kw: flashback(mana)
+
+[fin] Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel
+hash: ?
+etb: may sacrifice @creature.you.other > draw 1 @you
+attacks: may sacrifice @creature.you.other > draw 1 @you
+on dies @creature.other: lose 1 @opp ; gain 1 @you ; todo "If this is the fourth time this ability has resolved this turn, transform Sephiroth."
+//
+kw: flying
+static: todo "As this creature transforms into Sephiroth, One-Winged Angel, you get an emblem with 'Whenever a creature dies, target opponent loses 1 life and you gain 1 life.'"
+attacks: todo "You may sacrifice any number of other creatures. If you do, draw that many cards."
+
+[fin] Sephiroth's Intervention
+hash: ?
+spell: destroy @creature ; gain 2 @you
+
+[fin] Shambling Cie'th
+hash: ?
+static: enters-tapped
+on cast @spell.you.!creature: may regrow @self
+
+[fin] Shinra Reinforcements
+hash: ?
+etb: mill 3 @you ; gain 3 @you
+
+[fin] Sidequest: Hunt the Mark // Yiazmat, Ultimate Mark
+hash: ?
+etb: destroy @creature#upto1
+endstep: todo "If a creature died under an opponent's control this turn, create a Treasure token." ; if(count(@artifact.you.type=Treasure)>=3) transform @self
+//
+act(mana,sac(@creature+artifact.you.other)): grant indestructible @self eot ; tap @self
+
+[fin] Summon: Anima
+hash: ?
+kw: saga(4), menace
+chapter 1,2,3: draw 1 @you ; lose 1 @you
+chapter 4: sacrifice @creature.opp ; lose 3 @opp
+
+[fin] Summon: Primal Odin
+hash: ?
+kw: saga(3)
+chapter 1: destroy @creature.opp
+chapter 2: todo "This creature gains 'Whenever this creature deals combat damage to a player, that player loses the game.'"
+chapter 3: draw 2 @you ; lose 2 @player#all
+
+[fin] Tonberry
+hash: ?
+static: enters-tapped
+etb: put stun 1 @self
+static: if(your-turn) grant first-strike,deathtouch @self
+
+[fin] Undercity Dire Rat
+hash: ?
+dies: token 1 Treasure
+
+[fin] Vayne's Treachery
+hash: ?
+kw: kicker(sac(@artifact+creature.you))
+spell: pt -2/-2 @creature eot ; if(kicked) instead pt -6/-6 @it eot
+
+[fin] Vincent Valentine // Galian Beast
+hash: ?
+on dies @creature.opp: put +1/+1 power(@it) @self
+attacks: may transform @self
+//
+kw: trample, lifelink
+dies: raise @self tapped
+
+[fin] Vincent's Limit Break
+hash: ?
+kw: tiered
+spell: choose 1
+mode(mana): base 3/2 @creature.you eot ; grant {dies: raise @self tapped} @it eot
+mode(mana): base 5/2 @creature.you eot ; grant {dies: raise @self tapped} @it eot
+mode(mana): base 7/2 @creature.you eot ; grant {dies: raise @self tapped} @it eot
+
+[fin] Zenos yae Galvus // Shinryu, Transcendent Rival
+hash: ?
+etb: todo "When Zenos yae Galvus enters, choose a creature an opponent controls. Until end of turn, creatures other than Zenos yae Galvus and the chosen creature get -2/-2."
+static: todo "When the chosen creature leaves the battlefield, transform Zenos yae Galvus."
+//
+kw: flying
+static: none "As this creature transforms into Shinryu, choose an opponent."
+static: none "When the chosen player loses the game, you win the game."
+
+[fin] Zodiark, Umbral God
+hash: ?
+kw: indestructible
+etb: todo "When Zodiark enters, each player sacrifices half the non-God creatures they control of their choice, rounded down."
+static: todo "Whenever a player sacrifices another creature, put a +1/+1 counter on Zodiark."
+
+[fin] Barret Wallace
+hash: ?
+kw: reach
+attacks: todo "Whenever Barret Wallace attacks, it deals damage equal to the number of equipped creatures you control to defending player."
+
+[fin] Blazing Bomb
+hash: ?
+static: todo "Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on this creature."
+act(tap,sac(@self)) sorcery: damage power(@self) @creature
+
+[fin] Call the Mountain Chocobo
+hash: ?
+spell: search "Mountain card to hand" ; token 1 2/2 G Bird {on enters @land.you: pt +1/+0 @self eot}
+kw: flashback(mana)
+
+[fin] Choco-Comet
+hash: ?
+spell: damage X @any ; token 1 2/2 G Bird {on enters @land.you: pt +1/+0 @self eot}
+
+[fin] Clive, Ifrit's Dominant // Ifrit, Warden of Inferno
+hash: ?
+etb: none "When Clive enters, you may discard your hand, then draw cards equal to your devotion to red."
+act(mana,tap) sorcery: transform @self
+//
+kw: saga(3)
+chapter 1: fight @self @creature.other#upto1
+chapter 2,3: mana RRRR ; if(counters(lore,@self)>=3) transform @self
+
+[fin] Coral Sword
+hash: ?
+kw: flash, equip(mana)
+etb: attach @self @creature.you ; grant first-strike @attached eot
+static: pt +1/+0 @attached
+
+[fin] The Fire Crystal
+hash: ?
+static: cheaper @spell.you.color=R
+static: grant haste @creature.you#all
+act(mana,tap): todo "Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step."
+
+[fin] Fire Magic
+hash: ?
+kw: tiered
+spell: choose 1
+mode(mana): damage 1 @creature#all
+mode(mana): damage 2 @creature#all
+mode(mana): damage 3 @creature#all
+
+[fin] Firion, Wild Rose Warrior
+hash: ?
+static: none "Equipped creatures you control have haste."
+static: todo "Whenever a nontoken Equipment you control enters, create a token that's a copy of it, except it has 'This Equipment's equip abilities cost {2} less to activate.' Sacrifice that token at the beginning of the next upkeep."
+
+[fin] Freya Crescent
+hash: ?
+static: if(your-turn) grant flying @self
+act(tap): none "Add {R}. Spend this mana only to cast an Equipment spell or activate an equip ability."
+
+[fin] Gilgamesh, Master-at-Arms
+hash: ?
+etb: todo "Whenever Gilgamesh enters or attacks, look at the top six cards of your library. You may put any number of Equipment cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control."
+attacks: todo "Whenever Gilgamesh enters or attacks, look at the top six cards of your library. You may put any number of Equipment cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control."
+
+[fin] Haste Magic
+hash: ?
+spell: pt +3/+1 @creature eot ; grant haste @it eot ; none "Exile the top card of your library. You may play it until your next end step."
+
+[fin] Hill Gigas
+hash: ?
+kw: trample, haste, typecycling(Mountain,mana)
+
+[fin] Item Shopkeep
+hash: ?
+static: todo "Whenever you attack, target attacking equipped creature gains menace until end of turn."
+
+[fin] Laughing Mad
+hash: ?
+cost: discard(1)
+spell: draw 2 @you
+kw: flashback(mana)
+
+[fin] Light of Judgment
+hash: ?
+spell: damage 6 @creature ; todo "Destroy up to one Equipment attached to that creature."
+
+[fin] Mysidian Elder
+hash: ?
+etb: token 1 0/1 B Wizard {on cast @spell.you.!creature: damage 1 @opp}
+
+[fin] Nibelheim Aflame
+hash: ?
+spell: todo "Choose target creature you control. It deals damage equal to its power to each other creature." ; none "If this spell was cast from a graveyard, discard your hand and draw four cards."
+kw: flashback(mana)
+
+[fin] Opera Love Song
+hash: ?
+spell: choose 1
+mode: none "Exile the top two cards of your library. You may play those cards until your next end step."
+mode: pt +2/+0 @creature#1-2 eot
+
+[fin] Prompto Argentum
+hash: ?
+kw: haste
+static: none "Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token."
+
+[fin] Queen Brahne
+hash: ?
+kw: prowess
+attacks: token 1 0/1 B Wizard {on cast @spell.you.!creature: damage 1 @opp}
+
+[fin] Random Encounter
+hash: ?
+spell: todo "Shuffle your library, then mill four cards. Put each creature card milled this way onto the battlefield. They gain haste. At the beginning of the next end step, return those creatures to their owner's hand."
+kw: flashback(mana)
+
+[fin] Raubahn, Bull of Ala Mhigo
+hash: ?
+kw: ward(life(power(@self)))
+attacks: attach @artifact.equipment.you#upto1 @creature.attacking
+
+[fin] Red Mage's Rapier
+hash: ?
+kw: job-select
+static: grant {on cast @spell.you.!creature: pt +2/+0 @self eot} @attached
+static: add-type Wizard @attached
+kw: equip(mana)
+
+[fin] Sabotender
+hash: ?
+kw: reach
+on enters @land.you: damage 1 @opp
+
+[fin] Samurai's Katana
+hash: ?
+kw: job-select
+static: pt +2/+2 @attached
+static: grant trample,haste @attached
+static: add-type Samurai @attached
+kw: equip(mana)
+
+[fin] Sandworm
+hash: ?
+kw: haste
+etb: destroy @land ; none "Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle."
+
+[fin] Seifer Almasy
+hash: ?
+static: todo "Whenever a creature you control attacks alone, it gains double strike until end of turn."
+hits: none "You may cast target instant or sorcery card with mana value 3 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead."
+
+[fin] Self-Destruct
+hash: ?
+spell: todo "Target creature you control deals X damage to any other target and X damage to itself, where X is its power."
+
+[fin] Sidequest: Play Blitzball // World Champion, Celestial Weapon
+hash: ?
+combat: pt +2/+0 @creature.you eot
+static: todo "At the end of combat on your turn, if a player was dealt 6 or more combat damage this turn, transform this enchantment, then attach it to a creature you control."
+//
+static: pt +2/+0 @attached
+static: grant double-strike @attached
+kw: equip(mana)
+
+[fin] Sorceress's Schemes
+hash: ?
+spell: none "Return target instant or sorcery card from your graveyard or exiled card with flashback you own to your hand." ; mana R
+kw: flashback(mana)
+
+[fin] Summon: Brynhildr
+hash: ?
+kw: saga(3)
+chapter 1: none "Exile the top card of your library. During any turn you put a lore counter on this Saga, you may play that card."
+chapter 2,3: none "When you next cast a creature spell this turn, it gains haste until end of turn."
+
+[fin] Summon: Esper Ramuh
+hash: ?
+kw: saga(3)
+chapter 1: damage count(@card.gy.you.!creature.!land) @creature.opp
+chapter 2,3: pt +1/+0 @creature.you.type=Wizard#all eot
+
+[fin] Summon: G.F. Cerberus
+hash: ?
+kw: saga(3)
+chapter 1: surveil 1
+chapter 2: todo "When you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy."
+chapter 3: todo "When you next cast an instant or sorcery spell this turn, copy it twice. You may choose new targets for the copies."
+
+[fin] Summon: G.F. Ifrit
+hash: ?
+kw: saga(4)
+chapter 1,2: may discard 1 @you > draw 1 @you
+chapter 3,4: mana R
+
+[fin] Suplex
+hash: ?
+spell: choose 1
+mode: damage 3 @creature ; todo "If that creature would die this turn, exile it instead."
+mode: exile @artifact
+
+[fin] Triple Triad
+hash: ?
+upkeep: none "Each player exiles the top card of their library. Until end of turn, you may play the card you own exiled this way and each other card exiled this way with lesser mana value than it without paying their mana costs."
+
+[fin] Unexpected Request
+hash: ?
+spell: control @creature eot ; untap @it ; grant haste @it eot ; todo "You may attach an Equipment you control to that creature. If you do, unattach it at the beginning of the next end step."
+
+[fin] Vaan, Street Thief
+hash: ?
+static: todo "Whenever one or more Scouts, Pirates, and/or Rogues you control deal combat damage to a player, exile the top card of that player's library. You may cast it. If you don't, create a Treasure token."
+static: todo "Whenever you cast a spell you don't own, put a +1/+1 counter on each Scout, Pirate, and Rogue you control."
+
+[fin] Warrior's Sword
+hash: ?
+kw: job-select
+static: pt +3/+2 @attached
+static: add-type Warrior @attached
+kw: equip(mana)
+
+[fin] Zell Dincht
+hash: ?
+static: none "You may play an additional land on each of your turns."
+static: todo "Zell Dincht gets +1/+0 for each land you control."
+endstep: bounce @land.you
+
+[fin] Airship Crash
+hash: ?
+spell: choose 1
+mode: destroy @artifact+enchantment
+mode: destroy @creature.has=flying
+kw: cycling(mana)
+
+[fin] Ancient Adamantoise
+hash: ?
+kw: vigilance, ward(mana)
+static: todo "Damage isn't removed from this creature during cleanup steps."
+static: todo "All damage that would be dealt to you and other permanents you control is dealt to this creature instead."
+dies: exile @self ; token 10 Treasure tapped
+
+[fin] Bard's Bow
+hash: ?
+kw: job-select
+static: pt +2/+2 @attached
+static: grant reach @attached
+static: add-type Bard @attached
+kw: equip(mana)
+
+[fin] Bartz and Boko
+hash: ?
+kw: affinity(Birds)
+etb: todo "When Bartz and Boko enters, each other Bird you control deals damage equal to its power to target creature an opponent controls."
+
+[fin] Blitzball Shot
+hash: ?
+spell: pt +3/+3 @creature eot ; grant trample @it eot
+
+[fin] Cactuar
+hash: ?
+kw: trample
+endstep: todo "At the beginning of your end step, if this creature didn't enter the battlefield this turn, return it to its owner's hand."
+
+[fin] Chocobo Kick
+hash: ?
+kw: kicker(return(@land.you))
+spell: damage power(@creature.you) @creature.opp ; if(kicked) instead todo "If this spell was kicked, the creature you control deals twice that much damage instead."
+
+[fin] Chocobo Racetrack
+hash: ?
+on enters @land.you: token 1 2/2 G Bird {on enters @land.you: pt +1/+0 @self eot}
+
+[fin] Clash of the Eikons
+hash: ?
+spell: choose 1+
+mode: fight @creature.you @creature.opp
+mode: remove lore 1 @permanent.you.type=Saga
+mode: put lore 1 @permanent.you.type=Saga
+
+[fin] Coliseum Behemoth
+hash: ?
+kw: trample
+etb: choose 1
+mode: destroy @artifact+enchantment
+mode: draw 1 @you
+
+[fin] Commune with Beavers
+hash: ?
+spell: search "top three cards: an artifact, creature, or land card to hand"
+
+[fin] Diamond Weapon
+hash: ?
+static: cheaper @self
+kw: reach
+static: todo "Prevent all combat damage that would be dealt to Diamond Weapon."
+
+[fin] The Earth Crystal
+hash: ?
+static: cheaper @spell.you.color=G
+static: todo "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead."
+act(mana,tap): todo "Distribute two +1/+1 counters among one or two target creatures you control."
+
+[fin] Esper Origins // Summon: Esper Maduin
+hash: ?
+spell: surveil 2 ; gain 2 @you ; todo "If this spell was cast from a graveyard, exile it, then put it onto the battlefield transformed under its owner's control with a finality counter on it."
+kw: flashback(mana)
+//
+kw: saga(3)
+chapter 1: none "Reveal the top card of your library. If it's a permanent card, put it into your hand."
+chapter 2: mana GG
+chapter 3: pt +2/+2 @creature.you.other#all eot ; grant trample @creature.you.other#all eot
+
+[fin] Galuf's Final Act
+hash: ?
+spell: pt +1/+0 @creature eot ; grant {dies: put +1/+1 power(@self) @creature#upto1} @it eot
+
+[fin] Gigantoad
+hash: ?
+static: if(count(@land.you)>=7) pt +2/+2 @self
+
+[fin] Goobbue Gardener
+hash: ?
+act(tap): mana G
+
+[fin] Gran Pulse Ochu
+hash: ?
+kw: deathtouch
+act(mana): todo "Until end of turn, this creature gets +1/+1 for each permanent card in your graveyard."
+
+[fin] Gysahl Greens
+hash: ?
+spell: token 1 2/2 G Bird {on enters @land.you: pt +1/+0 @self eot}
+kw: flashback(mana)
+
+[fin] Jumbo Cactuar
+hash: ?
+attacks: pt +9999/+0 @self eot
+
+[fin] Loporrit Scout
+hash: ?
+on enters @creature.you.other: pt +1/+1 @self eot
+
+[fin] Prishe's Wanderings
+hash: ?
+spell: search "basic land card or Town card onto the battlefield tapped" ; put +1/+1 1 @creature.you
+
+[fin] Quina, Qu Gourmet
+hash: ?
+static: todo "If one or more tokens would be created under your control, those tokens plus a 1/1 green Frog creature token are created instead."
+act(mana,sac(@creature.you.type=Frog)): put +1/+1 1 @self
+
+[fin] Reach the Horizon
+hash: ?
+spell: search "up to two basic land cards and/or Town cards with different names onto the battlefield tapped"
+
+[fin] A Realm Reborn
+hash: ?
+static: grant {act(tap): mana any} @permanent.you.other#all
+
+[fin] Ride the Shoopuf
+hash: ?
+on enters @land.you: put +1/+1 1 @creature.you
+act(mana): todo "This enchantment becomes a 7/7 Beast creature in addition to its other types."
+
+[fin] Rydia's Return
+hash: ?
+spell: choose 1
+mode: pt +3/+3 @creature.you#all eot
+mode: regrow @permanent.gy.you#upto2
+
+[fin] Sazh Katzroy
+hash: ?
+etb: may search "Bird or basic land card to hand"
+attacks: put +1/+1 1 @creature ; put +1/+1 counters(+1/+1,@it) @it
+
+[fin] Sazh's Chocobo
+hash: ?
+on enters @land.you: put +1/+1 1 @self
+
+[fin] Sidequest: Raise a Chocobo // Black Chocobo
+hash: ?
+etb: token 1 2/2 G Bird {on enters @land.you: pt +1/+0 @self eot}
+static: todo "At the beginning of your first main phase, if you control four or more Birds, transform this enchantment."
+//
+static: none "When this permanent transforms into Black Chocobo, search your library for a land card, put it onto the battlefield tapped, then shuffle."
+on enters @land.you: pt +1/+0 @creature.you.type=Bird#all eot
+
+[fin] Summon: Fat Chocobo
+hash: ?
+kw: saga(4)
+chapter 1: token 1 2/2 G Bird {on enters @land.you: pt +1/+0 @self eot}
+chapter 2,3,4: grant trample @creature.you#all eot
+
+[fin] Summon: Fenrir
+hash: ?
+kw: saga(3)
+chapter 1: search "basic land card onto the battlefield tapped"
+chapter 2: todo "When you next cast a creature spell this turn, that creature enters with an additional +1/+1 counter on it."
+chapter 3: none "Draw a card if you control the creature with the greatest power or tied for the greatest power."
+
+[fin] Summon: Titan
+hash: ?
+kw: saga(3), reach, trample
+chapter 1: mill 5 @you
+chapter 2: raise @card.land.gy.you#all tapped
+chapter 3: todo "Until end of turn, another target creature you control gains trample and gets +X/+X, where X is the number of lands you control."
+
+[fin] Summoner's Grimoire
+hash: ?
+kw: job-select
+static: add-type Shaman @attached
+static: grant {attacks: none "You may put a creature card from your hand onto the battlefield. If that card is an enchantment card, it enters tapped and attacking."} @attached
+kw: equip(mana)
+
+[fin] Tifa Lockhart
+hash: ?
+kw: trample
+on enters @land.you: mult 2 power @self eot
+
+[fin] Tifa's Limit Break
+hash: ?
+kw: tiered
+spell: choose 1
+mode(mana): pt +2/+2 @creature eot
+mode(mana): mult 2 pt @creature eot
+mode(mana): mult 3 pt @creature eot
+
+[fin] Torgal, A Fine Hound
+hash: ?
+static: todo "Whenever you cast your first Human creature spell each turn, that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control."
+act(tap): mana any
+
+[fin] Town Greeter
+hash: ?
+etb: mill 4 @you ; none "You may put a land card from among them into your hand." ; todo "If you put a Town card into your hand this way, you gain 2 life."
+
+[fin] Traveling Chocobo
+hash: ?
+static: none "You may look at the top card of your library any time."
+static: none "You may play lands and cast Bird spells from the top of your library."
+static: todo "If a land or Bird you control entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+
+[fin] Vanille, Cheerful l'Cie
+hash: ?
+etb: mill 2 @you ; regrow @permanent.gy.you
+static: todo "At the beginning of your first main phase, if you both own and control Vanille and a creature named Fang, Fearless l'Cie, you may pay {3}{B}{G}. If you do, exile them, then meld them into Ragnarok, Divine Deliverance."
+
+[fin] Absolute Virtue
+hash: ?
+static: forbid be-countered @self
+kw: flying
+static: todo "You have protection from each of your opponents."
+
+[fin] Balthier and Fran
+hash: ?
+kw: reach
+static: pt +1/+1 @artifact.you.type=Vehicle#all
+static: grant reach,vigilance @artifact.you.type=Vehicle#all
+static: todo "Whenever a Vehicle crewed by Balthier and Fran this turn attacks, if it's the first combat phase of the turn, you may pay {1}{R}{G}. If you do, after this phase, there is an additional combat phase."
+
+[fin] Black Waltz No. 3
+hash: ?
+kw: flying, deathtouch
+on cast @spell.you.!creature: damage 2 @opp
+
+[fin] Choco, Seeker of Paradise
+hash: ?
+static: none "Whenever one or more Birds you control attack, look at that many cards from the top of your library. You may put one of them into your hand. Then put any number of land cards from among them onto the battlefield tapped and the rest into your graveyard."
+on enters @land.you: pt +1/+0 @self eot
+
+[fin] Cid, Timeless Artificer
+hash: ?
+static: todo "Artifact creatures and Heroes you control get +1/+1 for each Artificer you control and each Artificer card in your graveyard."
+static: none "A deck can have any number of cards named Cid, Timeless Artificer."
+kw: cycling(mana)
+
+[fin] Cloud of Darkness
+hash: ?
+kw: flying
+etb: todo "When Cloud of Darkness enters, target creature an opponent controls gets -X/-X until end of turn, where X is the number of permanent cards in your graveyard."
+
+[fin] Emet-Selch, Unsundered // Hades, Sorcerer of Eld
+hash: ?
+kw: vigilance
+etb: draw 1 @you ; discard 1 @you
+attacks: draw 1 @you ; discard 1 @you
+upkeep: if(count(@card.gy.you)>=14) may transform @self
+//
+kw: vigilance
+static: none "During your turn, you may play cards from your graveyard."
+static: todo "If a card or token would be put into your graveyard from anywhere, exile it instead."
+
+[fin] The Emperor of Palamecia // The Lord Master of Hell
+hash: ?
+act(tap): mana U|R ; none "Spend this mana only to cast a noncreature spell."
+static: todo "Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it."
+//
+attacks: damage count(@card.!creature.!land.gy.you) @opp
+
+[fin] Exdeath, Void Warlock // Neo Exdeath, Dimension's End
+hash: ?
+etb: gain 3 @you
+endstep: if(count(@permanent.gy.you)>=6) transform @self
+//
+kw: trample
+static: todo "Neo Exdeath's power is equal to the number of permanent cards in your graveyard."
+
+[fin] Garland, Knight of Cornelia // Chaos, the Endless
+hash: ?
+on cast @spell.!creature.you: surveil 1
+act(mana) sorcery: raise @self transformed
+//
+kw: flying
+dies: tuck @self
+
+[fin] Garnet, Princess of Alexandria
+hash: ?
+kw: lifelink
+attacks: todo "You may remove a lore counter from each of any number of Sagas you control. Put a +1/+1 counter on Garnet for each lore counter removed this way."
+
+[fin] Giott, King of the Dwarves
+hash: ?
+kw: double-strike
+on enters @permanent.type=Dwarf.you: may discard 1 @you > draw 1 @you
+on enters @permanent.equipment.you: may discard 1 @you > draw 1 @you
+
+[fin] Gladiolus Amicitia
+hash: ?
+etb: search "a land card, put it onto the battlefield tapped, then shuffle"
+on enters @land.you: pt +2/+2 @creature.you.other eot ; grant trample @it eot
+
+[fin] Golbez, Crystal Collector
+hash: ?
+on enters @artifact.you: surveil 1
+endstep: if(count(@artifact.you)>=4) regrow @card.creature.gy.you > if(count(@artifact.you)>=8) lose power(@it) @opp
+
+[fin] Hope Estheim
+hash: ?
+kw: lifelink
+endstep: mill life-gained @opp
+
+[fin] Ignis Scientia
+hash: ?
+etb: search "top six cards, may put a land card from among them onto the battlefield tapped, rest on the bottom in a random order"
+act(mana,tap): none "Exile target card from a graveyard. If a creature card was exiled this way, create a Food token."
+
+[fin] Jenova, Ancient Calamity
+hash: ?
+combat: put +1/+1 power(@self) @creature.other#upto1 ; add-type Mutant @it
+on dies @creature.type=Mutant.you: if(your-turn) draw power(@it) @you
+
+[fin] Joshua, Phoenix's Dominant // Phoenix, Warden of Fire
+hash: ?
+etb: none "Discard up to two cards, then draw that many cards."
+act(mana,tap) sorcery: transform @self
+//
+kw: saga(3), flying, lifelink
+chapter 1,2: damage 2 @opp
+chapter 3: none "Return any number of target creature cards with total mana value 6 or less from your graveyard to the battlefield." ; transform @self
+
+[fin] Judge Magister Gabranth
+hash: ?
+kw: menace
+on dies @creature+artifact.you.other: put +1/+1 1 @self
+
+[fin] Kefka, Court Mage // Kefka, Ruler of Ruin
+hash: ?
+etb: discard 1 @player#all ; none "Then you draw a card for each card type among cards discarded this way."
+attacks: discard 1 @player#all ; none "Then you draw a card for each card type among cards discarded this way."
+act(mana) sorcery: sacrifice @permanent.opp ; transform @self
+//
+kw: flying
+on lose-life @opp: if(your-turn) draw damage-dealt @you
+
+[fin] Kuja, Genome Sorcerer // Trance Kuja, Fate Defied
+hash: ?
+endstep: token 1 0/1 B Wizard {on cast @spell.!creature.you: damage 1 @opp} tapped ; if(count(@permanent.type=Wizard.you)>=4) transform @self
+//
+static: todo "If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead."
+
+[fin] Lightning, Army of One
+hash: ?
+kw: first-strike, trample, lifelink
+hits: todo "Until your next turn, if a source would deal damage to that player or a permanent that player controls, it deals double that damage instead."
+
+[fin] Locke Cole
+hash: ?
+kw: deathtouch, lifelink
+hits: draw 1 @you ; discard 1 @you
+
+[fin] Noctis, Prince of Lucis
+hash: ?
+kw: lifelink
+static: none "You may cast artifact spells from your graveyard by paying 3 life in addition to paying their other costs. If you cast a spell this way, that artifact enters with a finality counter on it."
+
+[fin] Omega, Heartless Evolution
+hash: ?
+etb: tap @permanent.!land.opp#upto1 ; todo "Put X stun counters on each of those permanents and you gain X life, where X is the number of nonbasic lands you control."
+
+[fin] Rinoa Heartilly
+hash: ?
+etb: todo "Create Angelo, a legendary 1/1 green and white Dog creature token."
+attacks: todo "Another target creature you control gets +1/+1 until end of turn for each creature you control."
+
+[fin] Rufus Shinra
+hash: ?
+attacks: todo "If you don't control a creature named Darkstar, create Darkstar, a legendary 2/2 white and black Dog creature token."
+
+[fin] Rydia, Summoner of Mist
+hash: ?
+on enters @land.you: may discard 1 @you > draw 1 @you
+act(mana,tap) sorcery: none "Return target Saga card with mana value X from your graveyard to the battlefield with a finality counter on it. It gains haste until end of turn."
+
+[fin] Serah Farron // Crystallized Serah
+hash: ?
+static: none "The first legendary creature spell you cast each turn costs {2} less to cast."
+combat: if(count(@creature.legendary.you.other)>=2) may transform @self
+//
+static: none "The first legendary creature spell you cast each turn costs {2} less to cast."
+static: pt +2/+2 @creature.legendary.you#all
+
+[fin] Shantotto, Tactician Magician
+hash: ?
+on cast @spell.!creature.you: todo "Shantotto gets +X/+0 until end of turn, where X is the amount of mana spent to cast that spell. If X is 4 or more, draw a card."
+
+[fin] Sin, Spira's Punishment
+hash: ?
+kw: flying
+static: none "Whenever Sin enters or attacks, exile a permanent card from your graveyard at random, then create a tapped token that's a copy of that card. If the exiled card is a land card, repeat this process."
+
+[fin] Squall, SeeD Mercenary
+hash: ?
+static: todo "Whenever a creature you control attacks alone, it gains double strike until end of turn."
+hits: raise @permanent.gy.you.mv<=3
+
+[fin] Tellah, Great Sage
+hash: ?
+on cast @spell.!creature.you: token 1 1/1 colorless Hero ; none "If four or more mana was spent to cast that spell, draw two cards." ; todo "If eight or more mana was spent to cast that spell, sacrifice Tellah and it deals that much damage to each opponent."
+
+[fin] Terra, Magical Adept // Esper Terra
+hash: ?
+etb: mill 5 @you ; none "Put up to one enchantment card milled this way into your hand."
+act(mana,tap) sorcery: transform @self
+//
+kw: saga(4), flying
+chapter 1,2,3: todo "Create a token that's a copy of target nonlegendary enchantment you control. It gains haste. If it's a Saga, put up to three lore counters on it. Sacrifice it at the beginning of your next end step."
+chapter 4: mana WWUUBBRRGG ; transform @self
+
+[fin] Tidus, Blitzball Star
+hash: ?
+on enters @artifact.you: put +1/+1 1 @self
+attacks: tap @creature.opp
+
+[fin] Ultimecia, Time Sorceress // Ultimecia, Omnipotent
+hash: ?
+etb: surveil 2
+attacks: surveil 2
+endstep: todo "You may pay {4}{U}{U}{B}{B} and exile eight cards from your graveyard. If you do, transform Ultimecia."
+//
+kw: menace
+static: todo "When this creature transforms into Ultimecia, Omnipotent, take an extra turn after this one."
+
+[fin] Vivi Ornitier
+hash: ?
+act(mana) once: none "Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn."
+on cast @spell.!creature.you: put +1/+1 1 @self ; damage 1 @opp
+
+[fin] The Wandering Minstrel
+hash: ?
+static: none "Lands you control enter untapped."
+combat: if(count(@land.you.type=Town)>=5) token 1 2/2 WUBRG Elemental
+act(mana): todo "Other creatures you control get +X/+X until end of turn, where X is the number of Towns you control."
+
+[fin] Yuna, Hope of Spira
+hash: ?
+static: if(your-turn) grant trample,lifelink,ward(mana) @self ; if(your-turn) grant trample,lifelink,ward(mana) @enchantment.creature.you#all
+endstep: none "Return up to one target enchantment card from your graveyard to the battlefield with a finality counter on it."
+
+[fin] Zidane, Tantalus Thief
+hash: ?
+etb: control @creature.opp eot ; untap @it ; grant lifelink,haste @it eot
+static: none "Whenever an opponent gains control of a permanent from you, you create a Treasure token."
+
+[fin] Adventurer's Airship
+hash: ?
+kw: flying, crew(2)
+attacks: draw 1 @you ; discard 1 @you
+
+[fin] Aettir and Priwen
+hash: ?
+static: todo "Equipped creature has base power and toughness X/X, where X is your life total."
+kw: equip(mana)
+
+[fin] Blitzball
+hash: ?
+act(tap): mana any
+act(tap,sac(@self)): none "Draw two cards. Activate only if an opponent was dealt combat damage by a legendary creature this turn."
+
+[fin] Buster Sword
+hash: ?
+static: pt +3/+2 @attached
+static: todo "Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost."
+kw: equip(mana)
+
+[fin] Elixir
+hash: ?
+static: enters-tapped
+act(mana,tap,exile(@self)): todo "Shuffle all nonland cards from your graveyard into your library. You gain life equal to the number of cards shuffled into your library this way."
+
+[fin] Excalibur II
+hash: ?
+on gain @you: put charge 1 @self
+static: todo "Equipped creature gets +1/+1 for each charge counter on Excalibur II."
+kw: equip(mana)
+
+[fin] Genji Glove
+hash: ?
+static: grant double-strike @attached
+on attacks @attached: todo "If it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase."
+kw: equip(mana)
+
+[fin] Instant Ramen
+hash: ?
+kw: flash
+etb: draw 1 @you
+act(mana,tap,sac(@self)): gain 3 @you
+
+[fin] Lion Heart
+hash: ?
+etb: damage 2 @any
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[fin] Lunatic Pandora
+hash: ?
+act(mana,tap): surveil 1
+act(mana,tap,sac(@self)): destroy @permanent.!land
+
+[fin] Magic Pot
+hash: ?
+dies: token 1 Treasure
+act(mana,tap): none "Exile target card from a graveyard."
+
+[fin] The Masamune
+hash: ?
+static: todo "As long as equipped creature is attacking, it has first strike and must be blocked if able."
+static: todo "Equipped creature has 'If a creature dying causes a triggered ability of this creature or an emblem you own to trigger, that ability triggers an additional time.'"
+kw: equip(mana)
+
+[fin] Monk's Fist
+hash: ?
+kw: job-select
+static: pt +1/+0 @attached
+static: add-type Monk @attached
+kw: equip(mana)
+
+[fin] PuPu UFO
+hash: ?
+kw: flying
+act(tap): none "You may put a land card from your hand onto the battlefield."
+act(mana): todo "Until end of turn, this creature's base power becomes equal to the number of Towns you control."
+
+[fin] The Regalia
+hash: ?
+kw: haste, crew(1)
+attacks: search "reveal until a land card, put it onto the battlefield tapped, rest on the bottom in a random order"
+
+[fin] Relentless X-ATM092
+hash: ?
+static: todo "This creature can't be blocked except by three or more creatures."
+act(mana): none "Return this card from your graveyard to the battlefield tapped with a finality counter on it."
+
+[fin] Ring of the Lucii
+hash: ?
+act(tap): mana CC
+act(mana,tap,life(1)): tap @permanent.!land
+
+[fin] World Map
+hash: ?
+act(mana,tap,sac(@self)): search "a basic land card, reveal it, put it into your hand, then shuffle"
+act(mana,tap,sac(@self)): search "a land card, reveal it, put it into your hand, then shuffle"
+
+[fin] Balamb Garden, SeeD Academy // Balamb Garden, Airborne
+hash: ?
+static: enters-tapped
+act(tap): mana G|U
+act(mana,tap): transform @self
+static: cheaper @self
+//
+kw: flying, crew(1)
+attacks: draw 1 @you
+
+[fin] Baron, Airship Kingdom
+hash: ?
+static: enters-tapped
+act(tap): mana U|R
+
+[fin] Capital City
+hash: ?
+act(tap): mana C
+act(mana,tap): mana any
+kw: cycling(mana)
+
+[fin] Clive's Hideaway
+hash: ?
+kw: hideaway(4)
+act(tap): mana C
+act(mana,tap): none "You may play the exiled card without paying its mana cost if you control four or more legendary creatures."
+
+[fin] Crossroads Village
+hash: ?
+static: enters-tapped ; none "As it enters, choose a color."
+act(tap): none "Add one mana of the chosen color."
+
+[fin] Eden, Seat of the Sanctum
+hash: ?
+act(tap): mana C
+act(mana,tap): mill 2 @you ; may sacrifice @self > regrow @permanent.gy.you.other
+
+[fin] Gohn, Town of Ruin
+hash: ?
+static: enters-tapped
+act(tap): mana B|G
+
+[fin] The Gold Saucer
+hash: ?
+act(tap): mana C
+act(mana,tap): none "Flip a coin. If you win the flip, create a Treasure token."
+act(mana,tap,sac(@artifact.you#2)): draw 1 @you
+
+[fin] Gongaga, Reactor Town
+hash: ?
+static: enters-tapped
+act(tap): mana R|G
+
+[fin] Guadosalam, Farplane Gateway
+hash: ?
+static: enters-tapped
+act(tap): mana G|U
+
+[fin] Insomnia, Crown City
+hash: ?
+static: enters-tapped
+act(tap): mana W|B
+
+[fin] Ishgard, the Holy See // Faith & Grief
+hash: ?
+static: enters-tapped
+act(tap): mana W
+//
+spell: regrow @artifact+enchantment.gy.you#upto2
+
+[fin] Jidoor, Aristocratic Capital // Overture
+hash: ?
+static: enters-tapped
+act(tap): mana U
+//
+spell: none "Target opponent mills half their library, rounded down."
+
+[fin] Lindblum, Industrial Regency // Mage Siege
+hash: ?
+static: enters-tapped
+act(tap): mana R
+//
+spell: token 1 0/1 B Wizard {on cast @spell.!creature.you: damage 1 @opp}
+
+[fin] Midgar, City of Mako // Reactor Raid
+hash: ?
+static: enters-tapped
+act(tap): mana B
+//
+spell: may sacrifice @artifact+creature.you > draw 2 @you
+
+[fin] Rabanastre, Royal City
+hash: ?
+static: enters-tapped
+act(tap): mana R|W
+
+[fin] Sharlayan, Nation of Scholars
+hash: ?
+static: enters-tapped
+act(tap): mana W|U
+
+[fin] Starting Town
+hash: ?
+static: none "This land enters tapped unless it's your first, second, or third turn of the game."
+act(tap): mana C
+act(tap,life(1)): mana any
+
+[fin] Treno, Dark City
+hash: ?
+static: enters-tapped
+act(tap): mana U|B
+
+[fin] Vector, Imperial Capital
+hash: ?
+static: enters-tapped
+act(tap): mana B|R
+
+[fin] Windurst, Federation Center
+hash: ?
+static: enters-tapped
+act(tap): mana G|W
+
+[fin] Zanarkand, Ancient Metropolis // Lasting Fayth
+hash: ?
+static: enters-tapped
+act(tap): mana G
+//
+spell: token 1 1/1 colorless Hero ; put +1/+1 count(@land.you) @it
+
+[fin] Plains
+hash: ?
+vanilla
+
+[fin] Island
+hash: ?
+vanilla
+
+[fin] Swamp
+hash: ?
+vanilla
+
+[fin] Mountain
+hash: ?
+vanilla
+
+[fin] Forest
+hash: ?
+vanilla
+
+[fin] Wastes
+hash: ?
+act(tap): mana C
+
+[fin] Cloud, Planet's Champion
+hash: ?
+static: todo "During your turn, as long as Cloud is equipped, it has double strike and indestructible."
+static: none "Equip abilities you activate that target Cloud cost {2} less to activate."
+
+[fin] Beatrix, Loyal General
+hash: ?
+kw: vigilance
+combat: may attach @artifact.equipment.you#upto99 @creature.you
+
+[fin] Rosa, Resolute White Mage
+hash: ?
+kw: reach
+combat: put +1/+1 1 @creature.you ; grant lifelink @it eot
+
+[fin] Ultimecia, Temporal Threat
+hash: ?
+etb: tap @creature.opp#all
+static: none "Whenever a creature you control deals combat damage to a player, draw a card."
+
+[fin] Deadly Embrace
+hash: ?
+spell: destroy @creature.opp ; none "Then draw a card for each creature that died this turn."
+
+[fin] Seymour Flux
+hash: ?
+upkeep: may lose 1 @you > put +1/+1 1 @self ; draw 1 @you
+
+[fin] Judgment Bolt
+hash: ?
+spell: damage 5 @creature ; damage count(@artifact.equipment.you) @controller
+
+[fin] Lightning, Security Sergeant
+hash: ?
+kw: menace
+hits: none "Exile the top card of your library. You may play that card for as long as you control Lightning."
+
+[fin] Xande, Dark Mage
+hash: ?
+kw: menace
+static: todo "Xande gets +1/+1 for each noncreature, nonland card in your graveyard."
+
+[fin] Magitek Scythe
+hash: ?
+etb: may attach @self @creature.you ; todo "If you do, that creature gains first strike until end of turn and must be blocked this turn if able."
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[fin] Ultima Weapon
+hash: ?
+on attacks @attached: destroy @creature.opp
+static: pt +7/+7 @attached
+kw: equip(mana)

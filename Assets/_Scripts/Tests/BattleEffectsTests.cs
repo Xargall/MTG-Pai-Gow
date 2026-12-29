@@ -84,14 +84,14 @@ namespace MtgPaiGow.Core.Tests
             Assert.AreEqual(3, Battle.Attack(deck[0], deck, notes));
         }
 
-        // every pilot entry in one fight must neither throw nor loop
+        // every translated entry in one fight must neither throw nor loop
         [Test]
-        public void Fight_EveryPilotCard_PlaysThrough()
+        public void Fight_EveryTranslatedCard_PlaysThrough()
         {
             var words = new CardNotes(File.ReadAllText("Assets/Data/card-words.txt"));
             var random = new System.Random(1);
             var all = new[] { "fra", "fin" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
-            Assert.AreEqual(30, all.Count);
+            Assert.AreEqual(597, all.Count); // every distinct card of fra and fin
             var notes = all.ToDictionary(p => p.Key, p => p.Value);
             Card Any()
             {
