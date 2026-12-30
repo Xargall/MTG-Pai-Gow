@@ -95,6 +95,29 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Fight_CastingASpellTriggers_BeforeItsEffect_ForTheRightSpellsOnly()
+        {
+            var notes = Notes(("Mage", "on cast @spell.you.!creature: damage 1 @opp"), ("Heal", "spell: gain 2 @you"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "Mage"), Spell("Heal"), Creature(0, 1) }, Lands, true, notes);
+
+            CollectionAssert.AreEqual(new[] { "damage", "gain" }, round.Steps.Select(s => s.Effect.Verb));
+            Assert.AreEqual(4, round.Steps[1].AiLife);
+        }
+
+        [Test]
+        public void Fight_AnOpponentsSpellTriggers_OnceOnly_AndNeverTheCardItself()
+        {
+            var notes = Notes(("Queen", "on cast @spell.opp.!creature once: recruit"), ("Echo", "on cast @spell.you: gain 1 @you"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "Queen"), Creature(0, 1, "Echo"), Land },
+                                     new[] { Spell("a"), Spell("b"), Land }, true, notes);
+
+            // Echo hears the Queen being cast, but not itself; the Queen recruits for the first of two spells
+            CollectionAssert.AreEqual(new[] { "gain", "recruit" }, round.Steps.Where(s => s.Effect != null).Select(s => s.Effect.Verb));
+        }
+
+        [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {
             var notes = Notes(("Kill", "spell: destroy @creature"));

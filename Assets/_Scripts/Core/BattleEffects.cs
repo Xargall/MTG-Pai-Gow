@@ -38,7 +38,7 @@ namespace MtgPaiGow.Core
     }
 
     // Card texts in the battle (design/card-text-plan.md): spells and "enters" effects resolve one by one before the
-    // first turn, "attacks" and "dies" triggers during the fight.
+    // first turn (every card but a land is cast then), "attacks" and "dies" triggers during the fight.
     // shortcut: only the verbs, amounts, filters and conditions below; a step with anything else is skipped, and a spell
     // without a playable step keeps +1. "choose 1+" is not built. Extend together with the coverage report.
     public static partial class Battle
@@ -139,6 +139,27 @@ namespace MtgPaiGow.Core
         private static bool OnDeath(Ability a) => a.Head == "dies" || a.Head == "etb+dies";
         private static bool OnAnyAttack(Ability a) => a.Head == "on" && a.Event == "attacks" && a.Watched == "@creature.you";
 
+        private static bool OnCast(Ability a) => a.Head == "on" && a.Event == "cast" && WatchSupported(a.Watched);
+
+        private static readonly string[] SpellTypes = { "creature", "artifact", "legendary" };
+
+        // "@spell.you.!creature": whose spell and of which kind.
+        private static bool WatchSupported(string watched)
+        {
+            var words = watched.Substring(1).Split('.');
+            return words[0] == "spell" && words.Skip(1).All(f => f == "you" || f == "opp" || f.StartsWith("mv<=")
+                                                                 || SpellTypes.Contains(f.TrimStart('!')));
+        }
+
+        private static bool Watches(string watched, Card spell, bool ownSpell) =>
+            watched.Substring(1).Split('.').Skip(1).All(f =>
+                f == "you" ? ownSpell : f == "opp" ? !ownSpell
+                : f.StartsWith("mv<=") ? spell.ManaValue <= int.Parse(f.Substring(4))
+                : spell.FrontType.IndexOf(f.TrimStart('!'), StringComparison.OrdinalIgnoreCase) >= 0 != f.StartsWith("!"));
+
+        // Instants and sorceries are never on the table, so their text cannot watch for anything.
+        private static bool Stays(Card card) => !card.FrontType.Contains("Instant") && !card.FrontType.Contains("Sorcery");
+
         private static IEnumerable<Ability> TextOf(Card card, Func<Card, IReadOnlyList<Ability>> notes, Func<Ability, bool> when)
         {
             var all = Read(card, notes);
@@ -148,7 +169,7 @@ namespace MtgPaiGow.Core
 
         /// <summary>True when something of the card's text happens in a fight.</summary>
         public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
-            TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a)
+            TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || OnCast(a) && Stays(card)
                                          || Fights(card) && (OnDeath(a) || a.Head == "attacks")).Any();
 
         // Storied, house rule for three lanes: two artifacts, legendaries or Sagas in the deck are enough (author, 2026-12-30).
@@ -188,6 +209,7 @@ namespace MtgPaiGow.Core
             private readonly IReadOnlyList<Card> _mineDeck, _hisDeck;
             private readonly Func<Card, IReadOnlyList<Ability>> _notes;
             private readonly Queue<Cast> _triggers = new Queue<Cast>();
+            private readonly HashSet<(bool, int, Ability)> _fired = new HashSet<(bool, int, Ability)>(); // "once"
             private int _tokens;
 
             private bool Over => Round.Pending != null || Round.PlayerLife == 0 || Round.AiLife == 0;
@@ -221,6 +243,24 @@ namespace MtgPaiGow.Core
             {
                 for (int i = 0; i < side.Length; i++)
                     if (side[i] != null && side[i].Falls) Die(mine, i, step);
+            }
+
+            // Every permanent of the decks watches, except the card being cast. True = the round stops here.
+            private bool CastTriggers(Card spell, bool caster)
+            {
+                foreach (bool mine in new[] { PlayerStarts, !PlayerStarts })
+                {
+                    var deck = Deck(mine);
+                    for (int lane = 0; lane < deck.Count; lane++)
+                    {
+                        var card = deck[lane];
+                        if (card == spell || !Stays(card) || Fights(card) && Own(mine, lane, card) == null) continue;
+                        foreach (var ability in TextOf(card, _notes, OnCast))
+                            if (Watches(ability.Watched, spell, mine == caster) && (!ability.Once || _fired.Add((mine, lane, ability))))
+                                Queue(card, mine, lane, ability);
+                    }
+                }
+                return Drain();
             }
 
             private bool AttackTriggers(bool mine, List<int> attacking)
@@ -300,6 +340,8 @@ namespace MtgPaiGow.Core
                     for (int lane = 0; lane < deck.Count; lane++)
                     {
                         var all = Read(deck[lane], notes).ToList();
+                        bool dead = Fights(deck[lane]) && Own(mine, lane, deck[lane]) == null;
+                        if (!dead && !deck[lane].IsLand && CastTriggers(deck[lane], mine)) return true;
                         foreach (var ability in TextOf(deck[lane], notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(deck[lane]))))
                         {
                             if (Fights(deck[lane]) && Own(mine, lane, deck[lane]) == null) continue; // already dead
