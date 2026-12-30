@@ -56,6 +56,9 @@ namespace MtgPaiGow.Core
             _lands = _all.Where(c => c.IsLand && c.Rarity == Rarity.Common).ToList();
         }
 
+        /// <summary>False for cards of the set that these packs never hold.</summary>
+        public bool InPacks(Card card) => _all.Contains(card);
+
         public Pack Open()
         {
             var cards = new List<Card>();

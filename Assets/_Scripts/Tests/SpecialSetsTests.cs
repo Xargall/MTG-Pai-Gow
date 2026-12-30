@@ -1,0 +1,34 @@
+using MtgPaiGow.Core.Scryfall;
+using NUnit.Framework;
+
+namespace MtgPaiGow.Core.Tests
+{
+    public class SpecialSetsTests
+    {
+        private static ScryfallSetDto Set(string code, string type, string date, string parent = null) =>
+            new ScryfallSetDto { code = code, set_type = type, released_at = date, parent_set_code = parent };
+
+        private static readonly ScryfallSetDto[] Sets =
+        {
+            Set("aaa", "expansion", "2024-01-01"), Set("paaa", "promo", "2024-01-01", "aaa"),
+            Set("taaa", "token", "2024-01-01", "aaa"), Set("judge", "promo", "2024-02-01"),
+            Set("late", "promo", "2024-05-01"), Set("bbb", "core", "2024-04-01"), Set("mmm", "masters", "2024-02-01"),
+        };
+
+        [Test]
+        public void Query_TakesOwnPromos_AndTheTimeWindowUpToTheNextMainSet() =>
+            Assert.AreEqual("(e:paaa or ((e:sld or e:slu or e:slp or e:judge) date>=2024-01-01 date<2024-04-01)) game:paper -t:token",
+                            SpecialSets.Query("aaa", Sets));
+
+        [Test]
+        public void Query_ForTheNewestMainSet_HasNoEnd() =>
+            StringAssert.EndsWith("date>=2024-04-01)) game:paper -t:token", SpecialSets.Query("bbb", Sets));
+
+        [Test]
+        public void Query_ForASideSetWithoutPromos_IsNull()
+        {
+            Assert.IsNull(SpecialSets.Query("mmm", Sets));
+            Assert.IsNull(SpecialSets.Query("nope", Sets));
+        }
+    }
+}

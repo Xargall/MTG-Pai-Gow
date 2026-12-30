@@ -14,17 +14,32 @@ namespace MtgPaiGow.Client
         // Scryfall requires a User-Agent and an Accept header. Generic on purpose: no personal data.
         private const string UserAgent = "MtgPaiGowLearning/0.1";
 
+        private readonly bool _special;
+
+        /// <param name="special">Load the set's special cards (every printing) instead of the set itself.</param>
+        public ScryfallCardSource(bool special = false) => _special = special;
+
         public async Task<IReadOnlyList<Card>> GetSetCardsAsync(string setCode)
         {
             var cards = new List<Card>();
-            string url = "https://api.scryfall.com/cards/search?q=" + UnityWebRequest.EscapeURL("e:" + setCode)
-                         + "&unique=cards&order=set";
+            string query = "e:" + setCode;
+            if (_special)
+            {
+                var sets = JsonUtility.FromJson<ScryfallSetListDto>(await GetAsync("https://api.scryfall.com/sets"));
+                query = SpecialSets.Query(setCode, sets.data);
+                if (query == null) return cards;
+                await Task.Delay(100);
+            }
+            string url = "https://api.scryfall.com/cards/search?q=" + UnityWebRequest.EscapeURL(query)
+                         + (_special ? "&unique=prints" : "&unique=cards") + "&order=set";
 
             while (url != null)
             {
-                var page = await GetPageAsync(url);
+                var json = await GetAsync(url);
+                if (json == null) break; // Scryfall answers 404 for a search without results
+                var page = JsonUtility.FromJson<ScryfallPageDto>(json);
                 foreach (var dto in page.data)
-                    if (ScryfallMapper.TryToCard(dto, out var card))
+                    if (ScryfallMapper.TryToCard(dto, out var card, _special))
                         cards.Add(card);
 
                 url = page.has_more ? page.next_page : null;
@@ -33,7 +48,7 @@ namespace MtgPaiGow.Client
             return cards;
         }
 
-        private static async Task<ScryfallPageDto> GetPageAsync(string url)
+        private static async Task<string> GetAsync(string url)
         {
             using var request = UnityWebRequest.Get(url);
             request.SetRequestHeader("User-Agent", UserAgent);
@@ -42,10 +57,11 @@ namespace MtgPaiGow.Client
 
             await request.SendWebRequest();
 
+            if (request.responseCode == 404 && url.Contains("/cards/search")) return null;
             if (request.result != UnityWebRequest.Result.Success)
                 throw new Exception($"Scryfall request failed ({request.responseCode}): {request.error}");
 
-            return JsonUtility.FromJson<ScryfallPageDto>(request.downloadHandler.text);
+            return request.downloadHandler.text;
         }
     }
 }

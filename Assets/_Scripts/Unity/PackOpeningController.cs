@@ -42,10 +42,11 @@ namespace MtgPaiGow.Client
             public IReadOnlyList<Card> cards;
             public PackGenerator generator;
             public List<Card> keyArt;
+            public IReadOnlyList<Card> specials; // promos, Secret Lair, bonus sheets; in no pack of this set
         }
 
         private readonly List<SetData> _sets = new List<SetData>();
-        private CachedCardSource _source;
+        private CachedCardSource _source, _specialSource;
         private readonly System.Random _random = new System.Random();
         private BattleView _battle;
         private bool _addingSet;
@@ -104,6 +105,8 @@ namespace MtgPaiGow.Client
             {
                 // 30 days: printed sets hardly change, and every expired set is a download at the start
                 _source = new CachedCardSource(new ScryfallCardSource(), Application.persistentDataPath, TimeSpan.FromDays(30));
+                _specialSource = new CachedCardSource(new ScryfallCardSource(special: true),
+                    System.IO.Path.Combine(Application.persistentDataPath, "special"), TimeSpan.FromDays(30));
                 var codes = GameSettings.Sets;
                 foreach (var code in codes)
                 {
@@ -162,8 +165,33 @@ namespace MtgPaiGow.Client
             {
                 code = code, name = cards[0].SetName, cards = cards,
                 generator = new PackGenerator(code, cards, _random),
-                keyArt = PickKeyArt(cards, _random, PackChoices)
+                keyArt = PickKeyArt(cards, _random, PackChoices),
+                specials = await LoadSpecials(code)
             };
+        }
+
+        // Never worth losing the set over: without them the collection just has no special section for it.
+        private async Task<IReadOnlyList<Card>> LoadSpecials(string code)
+        {
+            try { return await _specialSource.GetSetCardsAsync(code); }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"No special cards for '{code}': {e.Message}");
+                return new Card[0];
+            }
+        }
+
+        // Each set twice: what its packs hold, then its special cards (also those of the set itself that no pack holds).
+        private List<(string key, string name, bool special, List<Card> cards)> CollectionSections()
+        {
+            var sections = new List<(string, string, bool, List<Card>)>();
+            foreach (var set in _sets)
+            {
+                var special = set.cards.Where(c => !set.generator.InPacks(c)).Concat(set.specials).ToList();
+                sections.Add((set.code, set.name, false, set.cards.Where(set.generator.InPacks).ToList()));
+                if (special.Count > 0) sections.Add((set.code + "+", set.name, true, special));
+            }
+            return sections;
         }
 
         // The packs of this set are the ones the carousel shows and the next pack comes from.
@@ -302,7 +330,7 @@ namespace MtgPaiGow.Client
             _screens.Show(AppScreen.Collection);
             ClearGrid();
             _menu.SetTab(1);
-            collectionView.Show(_allCards, _collection, reveal.Theme, reveal.FoilFor, _newIds);
+            collectionView.Show(CollectionSections(), _collection, reveal.Theme, reveal.FoilFor, _newIds);
             SetStatus("status.collection");
         }
 

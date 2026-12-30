@@ -1,6 +1,6 @@
 # Special cards: promos, Secret Lair, bonus sheets
 
-**Status:** Draft, 2026-12-30. Numbers marked (guess) are not decided.
+**Status:** Approved 2026-12-30; step 1 built. Numbers marked (guess) are not decided.
 
 ## Overview
 
@@ -13,11 +13,12 @@ a small promo pack for every third battle won, and a points shop.
 - **Time window:** each main set owns its own promo and bonus sheets, plus the Secret Lair cards released from its
   release date up to the next main set.
 - **Own category** in the collection, separate from the set's booster cards.
+- **Every set on Scryfall** should be usable in the end: nothing may be tied to a fixed list of sets.
 - **Wonder Pick:** about 1 in 5 offers is a promo pack holding only special cards.
 - **Battle reward:** every 3 battles won give a pack of 3 random special cards.
 - **Points:** one currency per set, earned from duplicates, spent on special cards of the same window.
 
-## Defaults (proposed, change if wrong)
+## Defaults (accepted)
 
 - Every printing is its own card (a promo with new art is a different card from the booster one).
 - Cards of a main set that are in no booster (`OutsideBoosters`) count as special cards of that set.

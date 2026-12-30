@@ -99,6 +99,15 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void AsASpecialCard_AnOddRarityCountsAsMythic_AndIsInNoBooster()
+        {
+            var json = "{'id':'z','name':'Odd','set':'sld','set_name':'Secret Lair','rarity':'bonus','type_line':'Card','booster':true}";
+
+            Assert.IsTrue(ScryfallMapper.TryToCard(Parse(json), out var card, special: true));
+            Assert.AreEqual((Rarity.Mythic, true), (card.Rarity, card.OutsideBoosters));
+        }
+
+        [Test]
         public void TryToCard_JoinsColoursAndKeywords()
         {
             var dto = new ScryfallCardDto { rarity = "common", colors = new[] { "W", "U" }, keywords = new[] { "Flying", "First strike" } };

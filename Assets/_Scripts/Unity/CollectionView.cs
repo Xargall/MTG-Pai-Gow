@@ -28,7 +28,7 @@ namespace MtgPaiGow.Client
         private int _filter; // index into FilterNames
         private const float SectionHeaderHeight = 190f;
         private readonly HashSet<string> _expanded = new HashSet<string>(); // the sets that are folded open (kept while the screen is closed)
-        private IReadOnlyList<Card> _allCards;
+        private IReadOnlyList<(string key, string name, bool special, List<Card> cards)> _sections;
         private Collection _collection;
         private UiTheme _theme;
         private ICollection<string> _newIds;
@@ -39,11 +39,10 @@ namespace MtgPaiGow.Client
         private RawImage _detailImage;
         private TMP_Text _detailLabel, _detailInfo;
 
-        public void Show(IReadOnlyList<Card> allCards, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
+        public void Show(IReadOnlyList<(string key, string name, bool special, List<Card> cards)> sections, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
         {
             _foilFor = foilFor;
-            // cards no pack holds only show once owned, otherwise no set could ever be completed
-            _allCards = allCards.Where(c => !c.OutsideBoosters || collection.CountOf(c.Id) > 0).ToList();
+            _sections = sections;
             _collection = collection;
             _theme = theme;
             _newIds = newIds;
@@ -70,27 +69,24 @@ namespace MtgPaiGow.Client
         {
             foreach (Transform child in _content) Destroy(child.gameObject); // frees the textures of the last view
 
-            // One section per set, in the order the sets come in; each can be folded open and shut like in Pokémon TCG Pocket.
-            var sections = new List<(string code, string name, List<Card> cards)>();
-            foreach (var card in _allCards)
-            {
-                int at = sections.FindIndex(x => x.code == card.SetCode);
-                if (at < 0) { sections.Add((card.SetCode, card.SetName, new List<Card>())); at = sections.Count - 1; }
-                if (_filter == 0 || (int)card.Rarity == _filter - 1) sections[at].cards.Add(card);
-            }
-            if (_expanded.Count == 0 && sections.Count > 0) _expanded.Add(sections[0].code); // the first set starts open
+            // One section per set and one for its special cards; each can be folded open and shut like in Pokémon TCG Pocket.
+            if (_expanded.Count == 0 && _sections.Count > 0) _expanded.Add(_sections[0].key); // the first set starts open
 
-            var shown = new List<Card>();
+            var shown = new List<Card>(); // the header counts what packs hold; special cards only count in their own section
             int owned = 0;
-            foreach (var section in sections)
+            foreach (var section in _sections)
             {
-                int ownedHere = 0;
-                foreach (var card in section.cards) if (_collection.CountOf(card.Id) > 0) ownedHere++;
-                owned += ownedHere;
-                shown.AddRange(section.cards);
-                // the rarity row counts the whole set, whatever the filter hides
-                var (ownedBy, totalBy) = _collection.CountByRarity(_allCards.Where(c => c.SetCode == section.code));
-                BuildSection(section.code, section.name, section.cards, ownedHere, ownedBy, totalBy);
+                var cards = section.cards.Where(c => _filter == 0 || (int)c.Rarity == _filter - 1).ToList();
+                int ownedHere = cards.Count(c => _collection.CountOf(c.Id) > 0);
+                if (!section.special)
+                {
+                    owned += ownedHere;
+                    shown.AddRange(cards);
+                }
+                // the rarity row counts the whole section, whatever the filter hides
+                var (ownedBy, totalBy) = _collection.CountByRarity(section.cards);
+                var title = section.special ? Loc.Get("collection.special", section.name) : section.name;
+                BuildSection(section.key, title, cards, ownedHere, ownedBy, totalBy);
             }
 
             _header.text = _filter == 0
@@ -142,7 +138,7 @@ namespace MtgPaiGow.Client
 
             var title = Stretch("Name", panelRect, new Vector2(0, 0.52f), new Vector2(1, 1), new Vector2(230, 0), new Vector2(-230, -10));
             var titleText = title.gameObject.AddComponent<TextMeshProUGUI>();
-            UiStyle.StyleText(titleText, _theme.titleFont, 40, UiStyle.Text, TextAlignmentOptions.Center, bold: true);
+            UiStyle.StyleText(titleText, _theme.titleFont, 40, UiStyle.Text, TextAlignmentOptions.Center, bold: true, minSize: 22); // long names shrink instead of running into the pills
             titleText.raycastTarget = false;
             titleText.text = name;
 

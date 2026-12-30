@@ -6,10 +6,15 @@ namespace MtgPaiGow.Core.Scryfall
     {
         // False for a card we cannot represent: Scryfall also has rarities "special" and "bonus",
         // which our Rarity enum does not model. The caller skips those.
-        public static bool TryToCard(ScryfallCardDto dto, out Card card)
+        // As a special card (promo, Secret Lair, bonus sheet) those two rarities count as mythic.
+        public static bool TryToCard(ScryfallCardDto dto, out Card card, bool special = false)
         {
             card = null;
-            if (!TryParseRarity(dto.rarity, out var rarity)) return false;
+            if (!TryParseRarity(dto.rarity, out var rarity))
+            {
+                if (!special || dto.rarity != "special" && dto.rarity != "bonus") return false;
+                rarity = Rarity.Mythic;
+            }
 
             // Cards with two faces on separate images have no top-level image/power;
             // those values then live on the front face (same fallback as the TCG Vault sync).
@@ -30,7 +35,7 @@ namespace MtgPaiGow.Core.Scryfall
                 string.Join(",", dto.keywords ?? new string[0]),
                 front != null ? string.Join("\n//\n", dto.card_faces.Select(f => f.oracle_text ?? "")) : dto.oracle_text ?? "",
                 (int)dto.cmc,
-                !dto.booster);
+                special || !dto.booster);
             return true;
         }
 

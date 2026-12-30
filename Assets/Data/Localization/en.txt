@@ -48,6 +48,7 @@ overview.newPack = New pack
 
 collection.all = All
 collection.complete = Complete!
+collection.special = Special cards: {0}
 collection.closeHint = Tap to close
 collection.header = {0} of {1} unique · {2} cards total
 collection.headerFiltered = {0} of {1} {2}

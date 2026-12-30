@@ -45,6 +45,23 @@ namespace MtgPaiGow.Core.Scryfall
         public ScryfallFace[] card_faces;
     }
 
+    // One entry of /sets.
+    [Serializable]
+    public class ScryfallSetDto
+    {
+        public string code;
+        public string set_type;
+        public string released_at; // yyyy-MM-dd
+        public string parent_set_code;
+        public bool digital;
+    }
+
+    [Serializable]
+    public class ScryfallSetListDto
+    {
+        public ScryfallSetDto[] data;
+    }
+
     // One page of /cards/search; next_page is the URL of the following page while has_more is true.
     [Serializable]
     public class ScryfallPageDto
