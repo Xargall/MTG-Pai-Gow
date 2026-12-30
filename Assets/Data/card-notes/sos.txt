@@ -202,7 +202,7 @@ on cast @spell.you: if(increment) put +1/+1 1 @self
 
 [sos] Daydream
 hash: aab6b9dc
-spell: todo "Exile target creature you control, then return that card to the battlefield under its owner's control with a +1/+1 counter on it."
+spell: blink @creature.you ; put +1/+1 1 @it
 kw: flashback(mana)
 
 [sos] Deathcap Glade
@@ -319,7 +319,7 @@ spell: none "Search your library for a card, put that card into your hand, then 
 
 [sos] Emil, Vastlands Roamer
 hash: de47e15d
-static: todo "Creatures you control with +1/+1 counters on them have trample."
+static: grant trample @creature.you.countered#all
 act(mana,tap): token 1 0/0 GU Fractal ; todo "Put X +1/+1 counters on it, where X is the number of differently named lands you control."
 
 [sos] Encouraging Aviator // Jump
@@ -335,7 +335,7 @@ spell: todo "Target opponent exiles a creature or planeswalker they control with
 
 [sos] Ennis, Debate Moderator
 hash: 6b977e21
-etb: todo "Exile up to one other target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+etb: blink @creature.you.other#upto1
 endstep: todo "If one or more cards were put into exile this turn, put a +1/+1 counter on Ennis."
 
 [sos] Environmental Scientist
@@ -1038,7 +1038,7 @@ hash: c89a8181
 kw: flash, flying, vigilance
 etb: prepare @self
 //
-spell: todo "Exile target non-Pilot creature you control, then return that card to the battlefield under its owner's control."
+spell: blink @creature.you
 
 [sos] Skycoach Waypoint
 hash: c542e39a

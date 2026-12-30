@@ -838,7 +838,7 @@ kw: affinity(Equipment), trample
 [one] Paladin of Predation
 hash: 5a8f37cf
 kw: toxic(6)
-static: todo "This creature can't be blocked by creatures with power 2 or less."
+static: forbid blocked-by-weak @self
 
 [one] Pestilent Syphoner
 hash: 55ee6436
@@ -1033,7 +1033,7 @@ act(mana,tap): todo "Choose a color. Another target creature you control gains t
 [one] Skyscythe Engulfer
 hash: e87856f8
 kw: reach, trample
-static: todo "This creature can't be blocked by creatures with flying."
+static: forbid blocked-by-flyers @self
 
 [one] Slaughter Singer
 hash: 481cd150

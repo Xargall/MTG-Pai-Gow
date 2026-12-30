@@ -33,6 +33,26 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_ABlinkedCreatureEntersAgain()
+        {
+            var notes = Notes(("Healer", "etb: gain 2 @you"), ("Flicker", "spell: blink @creature.you"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Healer"), Spell("Flicker"), Land }, Lands, true, notes);
+
+            Assert.AreEqual(2, round.Steps.Count(s => s.Effect?.Step.Verb == "gain"));
+        }
+
+        [Test]
+        public void Fight_ASmallBlockerCannotStopWhatEvadesIt()
+        {
+            var notes = Notes(("Brute", "static: forbid blocked-by-weak @self"));
+
+            var round = Battle.Fight(new[] { Creature(3, 3, "Brute"), Land, Land }, new[] { Creature(2, 9, "wall"), Land, Land }, true, notes);
+
+            Assert.AreEqual(Outcome.Win, round.Outcome);
+        }
+
+        [Test]
         public void Fight_OilCountersMakeAndPayAbilities()
         {
             var notes = Notes(("Golem", "etb: put oil 2 @self\nstatic: pt +1/+0 @self each(counters(oil,@self))\nact(remove(oil,1)): damage 1 @opp"));

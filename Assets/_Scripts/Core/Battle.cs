@@ -216,7 +216,13 @@ namespace MtgPaiGow.Core
         }
 
         private static bool CanBlock(Creature blocker, Creature attacker) =>
-            blocker != null && !blocker.Has(NoBlock) && !attacker.Has(Unblockable) && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
+            blocker != null && !blocker.Has(NoBlock) && !attacker.Has(Unblockable) && !Evades(attacker, blocker) && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
+
+        // "can't be blocked by ...": power 2 or less, power 4 or more, flyers, tokens
+        private static bool Evades(Creature attacker, Creature blocker) =>
+            attacker.Has(NotByWeak) && blocker.Attack <= 2 || attacker.Has(NotByStrong) && blocker.Attack >= 4
+            || attacker.Has(NotByFlyers) && blocker.Has("Flying")
+            || attacker.Has(NotByTokens) && blocker.Card.TypeLine.StartsWith("Token");
 
         // Menace, house rule for three lanes: the creature opposite needs a second one on its side that could block too.
         private static bool Blocks(Creature blocker, Creature attacker, Creature[] defenders) =>

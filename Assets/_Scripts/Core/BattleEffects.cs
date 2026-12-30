@@ -46,11 +46,14 @@ namespace MtgPaiGow.Core
         private const int X = 3, LifeToKeep = 3;
         private const string NoAttack = "Cannot attack", NoBlock = "Cannot block"; // from "forbid" and "tap", like a keyword
         private const string Unblockable = "Cannot be blocked", Tapped = "Tapped";
+        private const string NotByWeak = "Unblockable by weak", NotByStrong = "Unblockable by strong",
+                             NotByFlyers = "Unblockable by flyers", NotByTokens = "Unblockable by tokens";
 
         private static readonly string[] Verbs =
-            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid", "raise", "remove" };
+            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid", "raise", "remove", "blink" };
         private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose", "tap", "bounce", "sacrifice" };
-        private static readonly string[] Forbidden = { "attack", "block", "be-blocked" };
+        private static readonly string[] Forbidden =
+            { "attack", "block", "be-blocked", "blocked-by-weak", "blocked-by-strong", "blocked-by-flyers", "blocked-by-tokens" };
 
         private static bool Supported(NoteStep s)
         {
@@ -123,7 +126,7 @@ namespace MtgPaiGow.Core
         }
 
         private static readonly Regex FilterSupported = new Regex(
-            @"^!?(you|opp|other|toxic|token|legendary|artifact|enchantment|creature|land|attacking|tapped|damaged|has=.+|type=.+|color=.+|(power|toughness|mv)(>=|<=).+)$");
+            @"^!?(you|opp|other|toxic|token|legendary|artifact|enchantment|creature|land|attacking|tapped|damaged|countered|has=.+|type=.+|color=.+|(power|toughness|mv)(>=|<=).+)$");
 
         // Numbers, X, and what can be counted on a table of creatures.
         private static bool AmountSupported(string amount)
@@ -143,7 +146,7 @@ namespace MtgPaiGow.Core
         private static bool ConditionSupported(string condition)
         {
             var c = condition.TrimStart('!');
-            if (c == "kicked" || c == "was-cast" || c == "your-turn" || c == "story" || c == "increment" || c == "corrupted") return true;
+            if (c == "kicked" || c == "was-cast" || c == "your-turn" || c == "story" || c == "increment" || c == "corrupted" || c == "died") return true;
             var m = Comparison.Match(c);
             return m.Success && AmountSupported(m.Groups[1].Value) && AmountSupported(m.Groups[3].Value);
         }
@@ -315,7 +318,10 @@ namespace MtgPaiGow.Core
                && Read(card, notes).Any(a => a.Steps.Any(s => IsLasting(a, s) && s.Args[1].EndsWith("#all")))
             || (IsEquipment(card) || IsAura(card)) && Read(card, notes).Any(a => a.Head == "static" && a.Steps.Any(s => IsBonus(s) && s.Args[1] == "@attached"));
 
-        private static string Flag(string forbidden) => forbidden == "attack" ? NoAttack : forbidden == "block" ? NoBlock : Unblockable;
+        private static string Flag(string forbidden) =>
+            forbidden == "attack" ? NoAttack : forbidden == "block" ? NoBlock : forbidden == "blocked-by-weak" ? NotByWeak
+            : forbidden == "blocked-by-strong" ? NotByStrong : forbidden == "blocked-by-flyers" ? NotByFlyers
+            : forbidden == "blocked-by-tokens" ? NotByTokens : Unblockable;
 
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
 
@@ -412,6 +418,7 @@ namespace MtgPaiGow.Core
 
             private readonly HashSet<(bool, int)> _fallen = new HashSet<(bool, int)>(); // deck creatures in the graveyard
             private readonly HashSet<(bool, int)> _raised = new HashSet<(bool, int)>(); // once a round, so no loop of dying
+            private readonly HashSet<(bool, int)> _blinked = new HashSet<(bool, int)>(); // once a round, or two would loop
             private readonly HashSet<(bool, int)> _gone = new HashSet<(bool, int)>();   // destroyed non-creature permanents
 
             private bool Removed(bool mine, int lane) => _gone.Contains((mine, lane));
@@ -578,10 +585,12 @@ namespace MtgPaiGow.Core
             public void NewTurn() => _fired.Clear();
 
             private bool _turn; // whose turn it is, for "during your turn"
+            private bool _died; // a creature, this turn
 
             public void TurnOf(bool mine)
             {
                 _turn = mine;
+                _died = false;
                 Refresh();
                 Bury(Mine, true, new CombatStep()); // a bonus that ended may have been holding a creature up
                 Bury(His, false, new CombatStep());
@@ -658,6 +667,7 @@ namespace MtgPaiGow.Core
                 var creature = Side(mine)[lane];
                 Side(mine)[lane] = null;
                 step.Fallen.Add((mine, lane));
+                _died = true;
                 if (Deck(mine)[lane] == creature.Card) _fallen.Add((mine, lane));
                 foreach (var ability in TextOf(creature.Card, _notes, OnDeath)) Queue(creature.Card, mine, lane, ability, creature);
                 Watch("dies", (a, watching, at, watcher) => IsSubject(a.Watched, creature.Card, mine, creature, watching, at, watcher), null);
@@ -1089,7 +1099,7 @@ namespace MtgPaiGow.Core
                         : AmountOf(step) == null ? 0 : Value(AmountOf(step), cast, it);
                     bool fight = step.Verb == "fight";
                     bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-")
-                                || step.Verb == "forbid" && step.Args[0] != "be-blocked";
+                                || step.Verb == "forbid" && (step.Args[0] == "attack" || step.Args[0] == "block");
                     var selector = step.Args[fight ? 0 : step.Args.Length - 1];
                     var targets = step.Verb == "raise" ? Raise(selector, cast, it)
                         : (step.Verb == "destroy" || step.Verb == "exile") && RemovesPermanent(selector) ? Removal(selector, cast)
@@ -1163,6 +1173,7 @@ namespace MtgPaiGow.Core
                 if (c == "your-turn") return (cast.Mine == _turn) != not;
                 if (c == "story") return HasStory(Deck(cast.Mine)) != not;
                 if (c == "corrupted") return Corrupted(cast.Mine) != not;
+                if (c == "died") return _died != not; // a creature died this turn
                 if (c == "increment")
                 {
                     var self = Own(cast.Mine, cast.Lane, cast.Card);
@@ -1251,6 +1262,7 @@ namespace MtgPaiGow.Core
                 if (filter == "attacking") return _attackers.Contains(c);
                 if (filter == "tapped") return c.Has(Tapped);
                 if (filter == "damaged") return c.Damage > 0;
+                if (filter == "countered") return c.Counters > 0; // at least one +1/+1 counter
                 var rest = filter.Substring(filter.IndexOf('=') + 1);
                 if (filter.StartsWith("has=")) return c.Has(KeywordName(rest));
                 if (filter.StartsWith("type=")) return card.FrontType.IndexOf(rest, StringComparison.OrdinalIgnoreCase) >= 0;
@@ -1267,6 +1279,22 @@ namespace MtgPaiGow.Core
                     Creature one = At(targets[0]), two = At(targets[1]);
                     one.Damage += two.Attack; one.Poisoned |= two.Has("Deathtouch") && two.Attack > 0;
                     two.Damage += one.Attack; two.Poisoned |= one.Has("Deathtouch") && one.Attack > 0;
+                    return;
+                }
+                if (step.Verb == "blink") // out and straight back: fresh, and it "enters" again
+                {
+                    foreach (var t in targets)
+                    {
+                        var card = t.Lane < 0 ? null : Side(t.Mine)[t.Lane]?.Card;
+                        if (card == null || !_blinked.Add((t.Mine, t.Lane))) continue;
+                        Side(t.Mine)[t.Lane] = null;
+                        if (_tokenTexts.ContainsKey(card)) { record.Fallen.Add((t.Mine, t.Lane)); continue; } // a token is gone
+                        Side(t.Mine)[t.Lane] = Enter(card, Deck(t.Mine), _notes);
+                        record.Raised.Add((t.Mine, t.Lane, card));
+                        Entered(card, t.Mine, t.Lane);
+                        foreach (var ability in TextOf(card, _notes, a => a.Head == "etb" || a.Head == "etb+dies"))
+                            Queue(card, t.Mine, t.Lane, ability);
+                    }
                     return;
                 }
                 if (step.Verb == "raise")

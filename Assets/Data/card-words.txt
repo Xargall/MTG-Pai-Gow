@@ -54,6 +54,7 @@ verb raise S none
 verb regrow S none
 verb token TOKEN built
 verb copy S S3
+verb blink S built
 verb tap S S2
 verb untap S S2
 verb enters-tapped - S2
@@ -112,6 +113,7 @@ filter attacking - S1
 filter blocking - S1
 filter damaged - S1
 filter tapped - S2
+filter countered - built
 filter legendary - S1
 filter token - S1
 filter creature - S1
@@ -143,6 +145,7 @@ cond story - built
 cond your-turn - S2
 cond increment - built
 cond corrupted - built
+cond died - built
 cond kicked - S1
 cond from-gy - S2
 cond was-cast - S1
@@ -173,6 +176,10 @@ forbid block - built
 forbid be-blocked - S2
 forbid activate - S3
 forbid be-countered - S3
+forbid blocked-by-weak - built
+forbid blocked-by-strong - built
+forbid blocked-by-flyers - built
+forbid blocked-by-tokens - built
 kw flying - built
 kw reach - built
 kw first-strike - built

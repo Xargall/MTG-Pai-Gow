@@ -40,7 +40,7 @@ etb: none "You may put a land card from your hand onto the battlefield tapped."
 
 [war] Arlinn's Wolf
 hash: dddbc306
-static: todo "This creature can't be blocked by creatures with power 2 or less."
+static: forbid blocked-by-weak @self
 
 [war] Arlinn, Voice of the Pack
 hash: 986bf4e9
@@ -312,7 +312,7 @@ act(mana,sac(@creature+planeswalker.you.other)): put +1/+1 2 @self
 
 [war] Duskmantle Operative
 hash: 3c9704df
-static: todo "This creature can't be blocked by creatures with power 4 or greater."
+static: forbid blocked-by-strong @self
 
 [war] Elite Guardmage
 hash: 5cc43b4f

@@ -344,7 +344,7 @@ mode: fight @creature.you @creature.opp
 [fdn] Cackling Prowler
 hash: 539bc9d2
 kw: ward(mana)
-endstep: todo "If a creature died this turn, put a +1/+1 counter on this creature."
+endstep: if(died) put +1/+1 1 @self
 
 [fdn] Campus Guide
 hash: 83771269
@@ -395,7 +395,7 @@ hash: 79f1dd1f
 etb: choose 1
 mode: scry 2
 mode: gain 3 @you
-mode: todo "Exile another target creature you own. Return it to the battlefield under your control at the beginning of the next end step."
+mode: blink @creature.you.other
 
 [fdn] Chart a Course
 hash: 43467239
@@ -915,7 +915,7 @@ on enters @creature.you.power>=4: draw 1 @you
 [fdn] Gate Colossus
 hash: b66295c0
 kw: affinity(Gate)
-static: todo "This creature can't be blocked by creatures with power 2 or less."
+static: forbid blocked-by-weak @self
 on enters @land.you.type=Gate: none "You may put this card from your graveyard on top of your library."
 
 [fdn] Gatekeeper of Malakir
@@ -978,7 +978,7 @@ static: none "Whenever you cast a spell that targets this creature, draw a card.
 hash: 630d1e5c
 kw: kicker(mana)
 etb: if(kicked) put +1/+1 2 @self
-static: todo "Each creature you control with a +1/+1 counter on it has trample."
+static: grant trample @creature.you.countered#all
 
 [fdn] Goblin Boarders
 hash: a7b4d675
@@ -1220,7 +1220,7 @@ etb: gain 1 @you ; draw 1 @you
 [fdn] Inspiring Paladin
 hash: fae39e30
 static: if(your-turn) grant first-strike @self
-static: todo "During your turn, creatures you control with +1/+1 counters on them have first strike."
+static: if(your-turn) grant first-strike @creature.you.countered#all
 
 [fdn] Into the Roil
 hash: 7f8fbfbd
@@ -1323,7 +1323,7 @@ act(tap): token count(@creature.you.type=Goblin) 1/1 R Goblin
 hash: 88c0b299
 kw: flying
 on cast @spell.you.!creature: choose 1
-mode: todo "Exile another target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+mode: blink @creature.you.other
 mode: token 1 1/1 W Spirit with=flying
 
 [fdn] Lathliss, Dragon Queen
@@ -1532,7 +1532,7 @@ kw: flashback(mana)
 
 [fdn] Needletooth Pack
 hash: 7627cee0
-endstep: todo "If a creature died this turn, put two +1/+1 counters on target creature you control."
+endstep: if(died) put +1/+1 2 @creature.you
 
 [fdn] Negate
 hash: 23861f26
@@ -2258,8 +2258,7 @@ kw: ward(mana)
 
 [fdn] Tragic Banshee
 hash: 7fc6f1f2
-etb: pt -1/-1 @creature.opp eot
-static: todo "If a creature died this turn, that creature gets -13/-13 until end of turn instead."
+etb: pt -1/-1 @creature.opp eot ; if(died) instead pt -13/-13 @it eot
 
 [fdn] Tranquil Cove
 hash: d2523402

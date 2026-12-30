@@ -124,7 +124,7 @@ mode: put +1/+1 1 @creature ; grant vigilance,indestructible @it eot
 
 [fra] Flickering Hound
 hash: ?
-on cast @spell.creature.you: todo "Exile up to one other target creature you control, then return that card to the battlefield under its owner's control."
+on cast @spell.creature.you: blink @creature.you.other#upto1
 
 [fra] Generous Revival
 hash: ?
@@ -861,7 +861,7 @@ mode: put +1/+1 1 @creature.you ; fight @it @creature.opp
 [fra] Vigorbloom Vanguard // Seed Suture
 hash: ?
 etb: prepare @self
-static: todo "Each creature you control with a +1/+1 counter on it has vigilance."
+static: grant vigilance @creature.you.countered#all
 //
 spell: put +1/+1 1 @creature ; gain 1 @you
 
@@ -1085,7 +1085,7 @@ static: cheaper @spell.!creature.opp
 hash: ?
 kw: flying
 static: none "Planeswalkers you control have 'No more than one creature can attack this planeswalker each combat.'"
-act(tap): todo "Target creature with a +1/+1 counter on it gains flying until end of turn."
+act(tap): grant flying @creature.countered eot
 
 [fra] Way of the Healer
 hash: ?
@@ -1343,7 +1343,7 @@ on cast @spell.you.!creature: pt +1/+0 @creature.you#all eot
 hash: ?
 kw: flash
 endstep: todo "If you didn't cast a spell this turn, put two +1/+1 counters on Edgar."
-act(mana): todo "Put a +1/+1 counter on each creature you control with a +1/+1 counter on it."
+act(mana): put +1/+1 1 @creature.you.countered#all
 
 [fra] Fblthp, Knows the Way
 hash: ?

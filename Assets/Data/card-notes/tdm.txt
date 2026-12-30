@@ -429,7 +429,7 @@ vanilla
 [tdm] Formation Breaker
 hash: 74baddcc
 static: todo "Creatures with power less than this creature's power can't block it."
-static: todo "As long as you control a creature with a counter on it, this creature gets +1/+2."
+static: if(count(@creature.you.countered)>=1) pt +1/+2 @self
 
 [tdm] Fortress Kin-Guard
 hash: fb7c9d9c

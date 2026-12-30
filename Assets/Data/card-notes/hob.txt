@@ -185,7 +185,7 @@ mode: draw 2 @you ; discard 1 @you
 [hob] Elrond, Moon-Reader
 hash: ?
 on activate @ability.creature.you once: draw 1 @you
-act(mana): todo "Exile up to two other target nonland permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step."
+act(mana): blink @creature.you.other#upto2
 
 [hob] Elven Raft-Steerer
 hash: ?
@@ -226,7 +226,7 @@ static: none "Whenever you draw your second card each turn, put a +1/+1 counter 
 hash: ?
 kw: vigilance, ward(mana)
 //
-spell: todo "Exile two target creatures and/or lands you control, then return them to the battlefield under their owner's control."
+spell: blink @creature.you#upto2
 
 [hob] Long Lake Nuisance
 hash: ?
@@ -279,7 +279,7 @@ spell: none "Look at the top four cards of your library and separate them into a
 [hob] Roll-Roll-Roll-Roll
 hash: ?
 kw: saga(4)
-chapter 1,2,3,4: todo "Exile up to one target creature or land you control. If you do, return it to the battlefield under its owner's control at the beginning of the next end step."
+chapter 1,2,3,4: blink @creature.you#upto1
 
 [hob] Sound the Trumpets
 hash: ?
@@ -379,7 +379,7 @@ on dies @creature.other: scry 1
 
 [hob] Great Ugly-Looking Goblin // Clap! Snap!
 hash: ?
-static: todo "Each creature you control with a +1/+1 counter on it has menace."
+static: grant menace @creature.you.countered#all
 //
 spell: amass Goblins 2
 
@@ -674,7 +674,7 @@ act(tap): none "Add {C} for each Halfling you control."
 [hob] Old Fat Spider
 hash: ?
 kw: reach
-static: todo "This creature can't be blocked by creatures with power 2 or less."
+static: forbid blocked-by-weak @self
 static: none "Whenever this creature becomes the target of a spell or ability an opponent controls, draw a card."
 
 [hob] Part in Friendship
@@ -773,7 +773,7 @@ etb: none "Look at the top four cards of your library. You may reveal a Dwarf or
 
 [hob] Duskwatch Hunter
 hash: ?
-static: todo "This creature can't be blocked by tokens."
+static: forbid blocked-by-tokens @self
 etb: put +1/+1 1 @creature
 
 [hob] Dwalin, Weaponmaster
