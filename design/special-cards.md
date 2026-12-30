@@ -1,6 +1,6 @@
 # Special cards: promos, Secret Lair, bonus sheets
 
-**Status:** Approved 2026-12-30; step 1 built. Numbers marked (guess) are not decided.
+**Status:** Approved 2026-12-30; steps 1 and 2 built. Numbers marked (guess) are not decided.
 
 ## Overview
 

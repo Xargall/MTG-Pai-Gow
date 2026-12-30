@@ -143,7 +143,7 @@ namespace MtgPaiGow.Client
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
-                _battle = BattleView.Create(_safeArea.transform, reveal.Theme, BattlePacks, AwardCards);
+                _battle = BattleView.Create(_safeArea.transform, reveal.Theme, BattlePacks, AwardCards, CountBattleWin);
                 _battle.SetSets(SetCovers());
                 _screens.Register(AppScreen.Battle, _battle.gameObject);
                 _menu.BattleSelected += ShowBattle;
@@ -426,6 +426,31 @@ namespace MtgPaiGow.Client
             _collection.Add(cards);
             try { _store.Save(_collection); }
             catch (Exception e) { Debug.LogException(e); }
+        }
+
+        private const string WinsKey = "winsToPromo"; // won battles since the last promo pack, kept across restarts
+
+        // A won battle; every third one brings a promo pack out of the special cards of all loaded sets.
+        // Returns its cards (none yet: empty) and the wins still missing.
+        private (List<Card> cards, HashSet<string> fresh, int missing) CountBattleWin()
+        {
+            int wins = PlayerPrefs.GetInt(WinsKey) + 1;
+            var cards = new List<Card>();
+            var fresh = new HashSet<string>(); // ids the player did not own before
+            if (wins >= SpecialSets.WinsPerPack)
+            {
+                var pool = CollectionSections().Where(s => s.special).SelectMany(s => s.cards).ToList();
+                cards = SpecialSets.PromoPack(pool, _random);
+                if (cards.Count > 0) // nothing loaded (offline): the pack stays due
+                {
+                    wins = 0;
+                    foreach (var card in cards) if (_collection.CountOf(card.Id) == 0 && fresh.Add(card.Id)) _newIds.Add(card.Id);
+                    AwardCards(cards);
+                }
+            }
+            PlayerPrefs.SetInt(WinsKey, wins);
+            PlayerPrefs.Save();
+            return (cards, fresh, Math.Max(1, SpecialSets.WinsPerPack - wins));
         }
 
         // Frees the cards of the last overview; whether the grid is shown is up to _screens.

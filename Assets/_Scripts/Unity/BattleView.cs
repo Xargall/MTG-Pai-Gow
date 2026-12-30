@@ -45,6 +45,8 @@ namespace MtgPaiGow.Client
         private readonly bool[] _fought = new bool[Battle.Decks];
         private BattleStage.Show _shown; // the fought round on the board; null while a deck is being chosen
         private Action<IReadOnlyList<Card>> _award;
+        private Func<(List<Card> cards, HashSet<string> fresh, int missing)> _countWin;
+        private (List<Card> cards, HashSet<string> fresh, int missing) _promo; // cards won and not shown yet: they appear when the last round has been told
         private List<Card> _laid; // the deck on the table, in lane order; null while none is chosen
         private int _laidDeck;
         private bool _fighting;
@@ -54,7 +56,8 @@ namespace MtgPaiGow.Client
         /// <param name="openPacks">Given a set code, spends a pack and returns the player's and the AI's; null when there is none left.</param>
         /// <param name="award">Adds the cards the player won to the collection.</param>
         public static BattleView Create(Transform safeArea, UiTheme theme,
-                                        Func<string, Pack[]> openPacks, Action<IReadOnlyList<Card>> award)
+                                        Func<string, Pack[]> openPacks, Action<IReadOnlyList<Card>> award,
+                                        Func<(List<Card> cards, HashSet<string> fresh, int missing)> countWin)
         {
             var go = new GameObject("Battle", typeof(RectTransform), typeof(BattleView));
             go.layer = safeArea.gameObject.layer;
@@ -68,6 +71,7 @@ namespace MtgPaiGow.Client
             view._theme = theme;
             view._openPacks = openPacks;
             view._award = award;
+            view._countWin = countWin;
             var words = new CardNotes(theme.cardWords.text);
             var texts = theme.cardNotes.SelectMany(file => words.Parse(file.text)).ToDictionary(p => p.Key, p => p.Value);
             view._notes = card => texts.TryGetValue(card.SetCode + "|" + card.Name, out var found) ? found : null;
@@ -273,7 +277,14 @@ namespace MtgPaiGow.Client
                 if (won.Count > 0) _award(won); // saved at once, like the cards of an opened pack
                 show.Match = outcome;
                 show.Banner = () => Loc.Get("battle.match" + outcome);
-                show.Detail = () => Loc.Get("battle.cards", won.Count);
+                int missing = 0;
+                if (outcome == Outcome.Win)
+                {
+                    var promo = _countWin();
+                    if (promo.cards.Count > 0) _promo = promo;
+                    else missing = promo.missing;
+                }
+                show.Detail = () => Loc.Get("battle.cards", won.Count) + (missing > 0 ? "\n" + Loc.Get("promo.missing", missing) : "");
                 show.Next = () => Loc.Get("battle.again");
             }
             show.Pick = answer =>
@@ -298,6 +309,14 @@ namespace MtgPaiGow.Client
         {
             _busy = false;
             ShowScore();
+            ShowPromo();
+        }
+
+        private void ShowPromo()
+        {
+            if (_promo.cards == null || _shown == null || _shown.Match == null) return;
+            PromoPackOverlay.Show(GetComponentInParent<Canvas>().rootCanvas.transform, _theme, _promo.cards, card => _promo.fresh.Contains(card.Id));
+            _promo = default;
         }
 
         // The button under a finished round: on to the next one, or back to the choice of a set.
@@ -415,7 +434,11 @@ namespace MtgPaiGow.Client
                 _busy = true;
                 _stage.Play(_shown, _rounds.Count + 1, Done);
             }
-            else if (_shown != null) _stage.ShowResult(_shown, _rounds.Count);
+            else if (_shown != null)
+            {
+                _stage.ShowResult(_shown, _rounds.Count);
+                ShowPromo(); // the tab was left while the last round was still being told
+            }
             else
                 _stage.ShowChoice(_aiDecks[_rounds.Count], _rounds.Count, _laid,
                     Loc.Get(PlayerStarts ? "battle.youStart" : "battle.aiStarts") + "\n" + Loc.Get("battle.pick"),

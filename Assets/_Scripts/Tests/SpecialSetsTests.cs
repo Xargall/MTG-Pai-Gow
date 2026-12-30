@@ -16,6 +16,17 @@ namespace MtgPaiGow.Core.Tests
         };
 
         [Test]
+        public void PromoPack_HasThreeDifferentCards()
+        {
+            var pool = new System.Collections.Generic.List<Card>();
+            for (int i = 0; i < 5; i++)
+                pool.Add(new Card("id" + i, "c" + i, "sld", "Secret Lair", Rarity.Rare, "Creature", "", 1, 1));
+
+            CollectionAssert.AllItemsAreUnique(SpecialSets.PromoPack(pool, new System.Random(1)));
+            Assert.AreEqual(3, SpecialSets.PromoPack(pool, new System.Random(1)).Count);
+        }
+
+        [Test]
         public void Query_TakesOwnPromos_AndTheTimeWindowUpToTheNextMainSet() =>
             Assert.AreEqual("(e:paaa or ((e:sld or e:slu or e:slp or e:judge) date>=2024-01-01 date<2024-04-01)) game:paper -t:token",
                             SpecialSets.Query("aaa", Sets));

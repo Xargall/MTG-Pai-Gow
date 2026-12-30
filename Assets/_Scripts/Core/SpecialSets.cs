@@ -9,6 +9,13 @@ namespace MtgPaiGow.Core
     {
         private static readonly string[] SecretLair = { "sld", "slu", "slp" };
 
+        /// <summary>Won battles that earn one promo pack, and the cards in it.</summary>
+        public const int WinsPerPack = 3, CardsPerPack = 3;
+
+        /// <summary>A promo pack: different random cards of the pool. Usage: <c>var cards = SpecialSets.PromoPack(pool, random);</c></summary>
+        public static List<Card> PromoPack(IReadOnlyList<Card> pool, System.Random random) =>
+            pool.OrderBy(_ => random.Next()).Take(CardsPerPack).ToList();
+
         /// <summary>
         /// Scryfall search for the special cards of a set, or null when there are none. Usage:
         /// <c>var q = SpecialSets.Query("fdn", sets); // "(e:pfdn or (e:sld or ...) date&gt;=2024-11-15 date&lt;2025-02-14) game:paper -t:token"</c>
