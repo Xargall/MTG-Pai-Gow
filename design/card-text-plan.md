@@ -158,3 +158,13 @@ An untranslated card stays playable as today and is marked.
 1. **Targets:** the player chooses the targets of their own effects after the reveal, to learn and understand the effects. The AI chooses automatically
    (rule in section 3). The fight therefore pauses and needs a target screen (steps 4 and 5).
 2. **"Draw a card":** nothing, a pure draw spell keeps +1 attack.
+
+## Sets without hand-written notes (2026-12-30)
+
+`Core/AutoNotes.cs` translates the printed text of every other card into the same notation while the battle runs: common
+sentences, triggers, activated abilities and keyword mechanics (fabricate, support, afterlife, annihilator, persist,
+undying, living weapon, battle cry, exalted, riot, shroud). A paragraph counts only when all of it is understood.
+Hand-written notes win where they exist. Measured on the 13 other sets cached on the dev machine (4244 cards with text):
+907 have at least one effect that is played; 3900 test fights without errors. Full coverage of all sets is not reachable
+with patterns alone: most remaining lines occur once.
+

@@ -77,7 +77,14 @@ namespace MtgPaiGow.Client
             view._countWin = countWin;
             var words = new CardNotes(theme.cardWords.text);
             var texts = theme.cardNotes.SelectMany(file => words.Parse(file.text)).ToDictionary(p => p.Key, p => p.Value);
-            view._notes = card => texts.TryGetValue(card.SetCode + "|" + card.Name, out var found) ? found : null;
+            // hand-written notes first; every other card is translated from its printed text, once
+            view._notes = card =>
+            {
+                var key = card.SetCode + "|" + card.Name;
+                if (!texts.TryGetValue(key, out var found) && !string.IsNullOrEmpty(card.OracleText))
+                    texts[key] = found = words.Parse(AutoNotes.File(card))[key];
+                return found;
+            };
             view.BuildChoice();
             view.BuildDeckBuilder();
             view._stage = BattleStage.Create(rect, theme);
