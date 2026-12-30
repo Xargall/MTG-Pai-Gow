@@ -116,7 +116,9 @@ Each step is one commit with tests; the game stays playable after each.
    Timing triggers built (2026-12-30): upkeep, beginning of combat, end step ("each" also on the other side's turn) and
    "hits". Permanent bonuses without a condition count. "Until end of turn" ends after every turn from the second on.
    A turn without an attack still counts for the round if a text changed life, poison or a creature. Where "draw a card"
-   comes with a price and nothing else, the price is not paid either. Next: the other "on" events, then activated
+   comes with a price and nothing else, the price is not paid either. "on" events built (2026-12-30): something enters (lands too, at their lane's turn in the opening; tokens), a creature
+   dies, the equipped creature attacks, somebody gains life. At most 3 times each per turn. Not built: scry, surveil,
+   damaged, leaves, lose-life. Next: playtest, then activated
    abilities (author, 2026-12-30: each creature once per turn, free, before it attacks; costs of 5 mana or more drop out),
    then sagas and the todo list.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.

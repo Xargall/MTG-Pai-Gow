@@ -150,7 +150,8 @@ namespace MtgPaiGow.Core
             !a.Steps.Any(s => s.Verb == "raise")
             // "draw a card, lose 1 life": drawing does nothing here, so the price alone would only hurt
             && (!a.Steps.Any(s => s.Verb == "draw") || a.Steps.Any(s => Standalone(s) && !(s.Verb == "lose" && s.Args[1] == "@you")))
-            && (a.Steps.Any(Standalone) || a.Modes.Any(Playable) && a.Steps.Any(s => s.Verb == "choose" && !s.Args[0].EndsWith("+")));
+            // after "on ...", "it" is what set the trigger off, so a step may start with it
+            && (a.Steps.Any(Standalone) || a.Head == "on" && a.Steps.Any(Supported) || a.Modes.Any(Playable) && a.Steps.Any(s => s.Verb == "choose" && !s.Args[0].EndsWith("+")));
 
         private static bool OnEnter(Ability a) => a.Head == "spell" || a.Head == "etb" || a.Head == "etb+dies";
         private static bool OnDeath(Ability a) => a.Head == "dies" || a.Head == "etb+dies";
@@ -164,6 +165,24 @@ namespace MtgPaiGow.Core
         private static bool OnAnyAttack(Ability a) => a.Head == "on" && a.Event == "attacks" && a.Watched == "@creature.you";
 
         private static bool OnCast(Ability a) => a.Head == "on" && a.Event == "cast" && WatchSupported(a.Watched);
+
+        // "Whenever something enters / dies / attacks what it is on / somebody gains life".
+        private static bool OnEvent(Ability a) =>
+            a.Head == "on" && (a.Event == "enters" || a.Event == "dies" ? SubjectSupported(a.Watched)
+                               : a.Event == "attacks" ? a.Watched == "@attached"
+                               : a.Event == "gain" && (a.Watched == "@you" || a.Watched == "@opp"));
+
+        private static readonly string[] SubjectNouns = { "creature", "artifact", "enchantment", "land", "permanent", "planeswalker", "attached" };
+
+        // "@creature.you.other.!token.power>=4": who has to enter or die.
+        private static bool SubjectSupported(string watched)
+        {
+            var words = watched.Split('#')[0].Substring(1).Split('.');
+            return words[0].Split('+').All(SubjectNouns.Contains)
+                   && words.Skip(1).Select(f => f.TrimStart('!')).All(f => f == "you" || f == "opp" || f == "other" || f == "token"
+                       || f == "legendary" || f == "land" || f == "creature" || f.StartsWith("type=") || f.StartsWith("has=")
+                       || Regex.IsMatch(f, @"^(power|toughness)(>=|<=)\d+$"));
+        }
 
         private static readonly string[] SpellTypes = { "creature", "artifact", "legendary" };
         private static readonly string[] SpellKinds = { "instant-or-sorcery", "at-creature", "second" };
@@ -203,7 +222,7 @@ namespace MtgPaiGow.Core
 
         /// <summary>True when something of the card's text happens in a fight.</summary>
         public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
-            TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || OnCast(a) && Stays(card)
+            TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || (OnCast(a) || OnEvent(a)) && Stays(card)
                                          || Timed(a) && Stays(card)
                                          || Fights(card) && (OnDeath(a) || a.Head == "attacks" || a.Head == "hits")).Any()
             || Stays(card) && !Fights(card) && !IsEquipment(card) && !IsAura(card)
@@ -265,6 +284,7 @@ namespace MtgPaiGow.Core
                 public int Lane;
                 public Creature Dead; // a "dies" trigger remembers what it was
                 public Card Spell;    // a cast trigger: what was cast
+                public Target? About; // "on enters / dies / attacks": who set it off, "it" in the text
                 public Ability Ability;
                 public List<Ability> All;
             }
@@ -272,7 +292,8 @@ namespace MtgPaiGow.Core
             private readonly IReadOnlyList<Card> _mineDeck, _hisDeck;
             private readonly Func<Card, IReadOnlyList<Ability>> _notes;
             private readonly Queue<Cast> _triggers = new Queue<Cast>();
-            private readonly HashSet<(bool, int, Ability)> _fired = new HashSet<(bool, int, Ability)>(); // "once"
+            private const int MostPerTurn = 3; // plan section 3: ends any loop of triggers
+            private readonly Dictionary<(bool, int, Ability), int> _fired = new Dictionary<(bool, int, Ability), int>(); // this turn
             private readonly Dictionary<Card, Ability[]> _tokenTexts = new Dictionary<Card, Ability[]>(); // every token made
             private readonly Card[] _lastToken = new Card[2];
             private readonly HashSet<(bool, int)> _prepared = new HashSet<(bool, int)>(); // once per card
@@ -295,13 +316,70 @@ namespace MtgPaiGow.Core
             private Creature Own(bool mine, int lane, Card card) =>
                 lane < Side(mine).Length && Side(mine)[lane]?.Card == card ? Side(mine)[lane] : null;
 
-            private void Queue(Card card, bool mine, int lane, Ability ability, Creature dead = null, Card spell = null) =>
-                _triggers.Enqueue(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Dead = dead, Spell = spell, All = Read(card, _notes).ToList() });
+            private void Queue(Card card, bool mine, int lane, Ability ability, Creature dead = null, Card spell = null,
+                               Target? about = null) =>
+                _triggers.Enqueue(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Dead = dead, Spell = spell,
+                                             About = about, All = Read(card, _notes).ToList() });
+
+            // "once each turn", and never more than a few times a turn
+            private bool Fire(bool mine, int lane, Ability ability)
+            {
+                _fired.TryGetValue((mine, lane, ability), out int times);
+                if (times >= (ability.Once ? 1 : MostPerTurn)) return false;
+                _fired[(mine, lane, ability)] = times + 1;
+                return true;
+            }
+
+            public void NewTurn() => _fired.Clear();
+
+            // Queues every "on <event>" of the table that the test accepts.
+            private void Watch(string happening, Func<Ability, bool, int, Card, bool> accepts, Target? about)
+            {
+                foreach (bool mine in new[] { PlayerStarts, !PlayerStarts })
+                    foreach (var (lane, card) in Permanents(mine))
+                        foreach (var ability in TextOf(card, _notes, a => OnEvent(a) && a.Event == happening))
+                            if (accepts(ability, mine, lane, card) && Fire(mine, lane, ability))
+                                Queue(card, mine, lane, ability, about: about);
+            }
+
+            // Whether the card that entered or died is the one the watcher waits for.
+            private bool IsSubject(string watched, Card subject, bool side, Creature creature, bool mine, int lane, Card watcher)
+            {
+                var words = watched.Split('#')[0].Substring(1).Split('.');
+                bool Is(string type) => subject.FrontType.IndexOf(type, StringComparison.OrdinalIgnoreCase) >= 0;
+                bool noun = words[0].Split('+').Any(n => n == "permanent"
+                    || (n == "attached" ? creature != null && _attached.TryGetValue((mine, lane), out var host) && host == creature : Is(n)));
+                return noun && words.Skip(1).All(word =>
+                {
+                    bool not = word.StartsWith("!");
+                    var f = word.TrimStart('!');
+                    var size = Regex.Match(f, @"^(power|toughness)(>=|<=)(\d+)$");
+                    bool holds = f == "you" ? side == mine : f == "opp" ? side != mine : f == "other" ? subject != watcher
+                        : f == "token" ? _tokenTexts.ContainsKey(subject)
+                        : f.StartsWith("type=") ? Is(f.Substring(5))
+                        : f.StartsWith("has=") ? creature?.Has(KeywordName(f.Substring(4))) ?? subject.Has(KeywordName(f.Substring(4)))
+                        : size.Success ? creature != null
+                            && (size.Groups[2].Value == ">=") == ((size.Groups[1].Value == "power" ? creature.Attack : creature.Defense)
+                                                                  >= int.Parse(size.Groups[3].Value) + (size.Groups[2].Value == ">=" ? 0 : 1))
+                        : Is(f); // legendary, land, creature
+                    return holds != not;
+                });
+            }
+
+            // A card or token came onto the table.
+            private void Entered(Card subject, bool side, int lane)
+            {
+                var creature = lane < Side(side).Length && Side(side)[lane]?.Card == subject ? Side(side)[lane] : null;
+                Watch("enters", (a, mine, at, watcher) => IsSubject(a.Watched, subject, side, creature, mine, at, watcher),
+                      creature == null ? (Target?)null : new Target(side, lane));
+            }
 
             private void GainLife(bool mine, int life)
             {
                 if (mine) Round.PlayerLife += life; else Round.AiLife += life;
-                if (life > 0) _gained[mine ? 0 : 1] += life;
+                if (life <= 0) return;
+                _gained[mine ? 0 : 1] += life;
+                Watch("gain", (a, watching, lane, card) => (a.Watched == "@you") == (watching == mine), null);
             }
 
             // "Prepared": the spell on the back face resolves, once per card.
@@ -326,6 +404,7 @@ namespace MtgPaiGow.Core
                 Side(mine)[lane] = null;
                 step.Fallen.Add((mine, lane));
                 foreach (var ability in TextOf(creature.Card, _notes, OnDeath)) Queue(creature.Card, mine, lane, ability, creature);
+                Watch("dies", (a, watching, at, watcher) => IsSubject(a.Watched, creature.Card, mine, creature, watching, at, watcher), null);
             }
 
             private void Bury(Creature[] side, bool mine, CombatStep step)
@@ -344,7 +423,7 @@ namespace MtgPaiGow.Core
                     {
                         if (card == spell) continue;
                         foreach (var ability in TextOf(card, _notes, OnCast))
-                            if (Watches(ability.Watched, spell, mine == caster, number) && (!ability.Once || _fired.Add((mine, lane, ability))))
+                            if (Watches(ability.Watched, spell, mine == caster, number) && Fire(mine, lane, ability))
                                 Queue(card, mine, lane, ability, spell: spell);
                     }
                 return Drain();
@@ -386,6 +465,11 @@ namespace MtgPaiGow.Core
                     bool attacks = attacking.Contains(lane) && Own(mine, lane, card) != null;
                     foreach (var ability in TextOf(card, _notes, a => OnAnyAttack(a) || a.Head == "attacks" && attacks))
                         Queue(card, mine, lane, ability);
+                    if (!_attached.TryGetValue((mine, lane), out var host)) continue;
+                    int at = Array.IndexOf(Side(mine), host);
+                    if (at < 0 || !attacking.Contains(at)) continue;
+                    foreach (var ability in TextOf(card, _notes, a => OnEvent(a) && a.Event == "attacks"))
+                        if (Fire(mine, lane, ability)) Queue(card, mine, lane, ability, about: new Target(mine, at));
                 }
                 return Drain();
             }
@@ -472,6 +556,7 @@ namespace MtgPaiGow.Core
                 _lastToken[mine ? 0 : 1] = token;
                 side[free] = new Creature { Card = token, BaseAttack = token.Power ?? 0, BaseDefense = token.Toughness ?? 0 };
                 record.Token = (mine, free, token);
+                Entered(token, mine, free);
                 return new Target(mine, free);
             }
 
@@ -547,6 +632,11 @@ namespace MtgPaiGow.Core
                         bool dead = Fights(deck[lane]) && Own(mine, lane, deck[lane]) == null;
                         if (!dead && !deck[lane].IsLand && CastTriggers(deck[lane], mine)) return true;
                         if (IsAura(deck[lane]) && Works(deck[lane], notes) && Enchant(deck[lane], mine, lane)) return true;
+                        if (Stays(deck[lane]) && !dead)
+                        {
+                            Entered(deck[lane], mine, lane); // lands too: they enter at their lane's turn
+                            if (Drain()) return true;
+                        }
                         foreach (var ability in TextOf(deck[lane], notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(deck[lane]))))
                         {
                             if (Fights(deck[lane]) && Own(mine, lane, deck[lane]) == null) continue; // already dead
@@ -645,6 +735,7 @@ namespace MtgPaiGow.Core
                 if (cost != null && !Payable(cost.Cost, cast.Mine ? Round.PlayerLife : Round.AiLife, out paid)) return;
 
                 var it = new List<Target>();
+                if (cast.About is Target about) it.Add(about);
                 bool first = true, happened = false;
                 for (int i = 0; i < steps.Count; i++)
                 {

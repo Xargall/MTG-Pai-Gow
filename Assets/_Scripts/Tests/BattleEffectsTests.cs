@@ -28,6 +28,50 @@ namespace MtgPaiGow.Core.Tests
         private static Card[] Lands => new[] { Land, Land, Land };
 
         [Test]
+        public void Fight_ALandThatEntersTriggers()
+        {
+            var notes = Notes(("Scout", "on enters @land.you: damage 1 @opp"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "Scout"), Land, Land }, Lands, true, notes);
+
+            Assert.AreEqual(Battle.Life - 2, round.AiLife); // its own two lands, not the opponent's three
+        }
+
+        [Test]
+        public void Fight_OtherCreaturesEnteringAndDyingTrigger()
+        {
+            var notes = Notes(("Warden", "on enters @creature.you.other: gain 1 @you"), ("Mourner", "on dies @creature.opp: gain 1 @you"),
+                              ("Call", "spell: recruit"), ("Kill", "spell: destroy @creature.opp"));
+
+            var entered = Battle.Fight(new[] { Creature(0, 1, "Warden"), Spell("Call"), Land }, Lands, true, notes);
+            var died = Battle.Fight(new[] { Creature(0, 1, "Mourner"), Spell("Kill"), Land }, new[] { Creature(0, 1), Land, Land }, true, notes);
+
+            Assert.AreEqual(Battle.Life + 1, entered.PlayerLife); // the token, not the Warden itself
+            Assert.AreEqual(Battle.Life + 1, died.PlayerLife);
+        }
+
+        [Test]
+        public void Fight_AGainTriggerThatGainsAgain_StopsAfterThreeTimes()
+        {
+            var notes = Notes(("Loop", "on gain @you: gain 1 @you"), ("Heal", "spell: gain 1 @you"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "Loop"), Spell("Heal"), Land }, Lands, true, notes);
+
+            Assert.AreEqual(Battle.Life + 4, round.PlayerLife);
+        }
+
+        [Test]
+        public void Fight_EquipmentSeesItsCreatureAttack_AndKnowsItAsIt()
+        {
+            var notes = Notes(("Sword", "on attacks @attached: put +1/+1 1 @it"));
+            var sword = new Card("s", "Sword", "fra", "Reality Fracture", Rarity.Common, "Artifact — Equipment", "");
+
+            var round = Battle.Fight(new[] { Creature(1, 1), sword, Land }, Lands, true, notes);
+
+            CollectionAssert.AreEqual(new[] { 3, 0 }, round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife));
+        }
+
+        [Test]
         public void Fight_UpkeepTextsComeEveryTurn_AndKeepTheRoundAlive()
         {
             var notes = Notes(("Pinger", "upkeep: damage 1 @opp"), ("Arena", "upkeep: draw 1 @you ; lose 1 @you"));
