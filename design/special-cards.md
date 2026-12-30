@@ -1,6 +1,6 @@
 # Special cards: promos, Secret Lair, bonus sheets
 
-**Status:** Approved 2026-12-30; steps 1 to 3 built. Numbers marked (guess) are not decided.
+**Status:** Approved 2026-12-30; all four steps built.
 
 ## Overview
 
@@ -34,12 +34,15 @@ Points are derived, so only what was spent has to be saved, and duplicates you a
 
 `points(set) = Σ (copies - 1) × value(rarity) over owned cards of the set's window − spent(set)`
 
-| Rarity | Value of a duplicate (guess) | Shop price (guess) |
-|---|---|---|
-| common | 1 | 20 |
-| uncommon | 2 | 20 |
-| rare | 5 | 50 |
-| mythic | 10 | 100 |
+| Rarity | Value of a duplicate | Price, booster card | Price, special card |
+|---|---|---|---|
+| common | 1 | 5 | 20 |
+| uncommon | 2 | 10 | 20 |
+| rare | 5 | 50 | 50 |
+| mythic | 10 | 100 | 100 |
+
+The shop sells every missing card of a set, booster cards included (author, 2026-12-30). It lives in the collection:
+tap a missing card.
 
 ## Edge cases
 

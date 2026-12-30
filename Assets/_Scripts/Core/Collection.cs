@@ -8,7 +8,13 @@ namespace MtgPaiGow.Core
     {
         private readonly Dictionary<string, int> _counts = new Dictionary<string, int>();
 
+        private readonly Dictionary<string, int> _spent = new Dictionary<string, int>(); // shop points per set
+
         public int UniqueCount => _counts.Count;
+
+        public int SpentOn(string setCode) => _spent.TryGetValue(setCode, out var points) ? points : 0;
+
+        public void Spend(string setCode, int points) => _spent[setCode] = SpentOn(setCode) + points;
 
         public int TotalCount
         {
@@ -45,6 +51,7 @@ namespace MtgPaiGow.Core
         {
             var snapshot = new CollectionSnapshot();
             foreach (var pair in _counts) snapshot.entries.Add(new CollectionEntry { cardId = pair.Key, count = pair.Value });
+            foreach (var pair in _spent) snapshot.spent.Add(new CollectionEntry { cardId = pair.Key, count = pair.Value });
             return snapshot;
         }
 
@@ -52,6 +59,8 @@ namespace MtgPaiGow.Core
         public static Collection FromSnapshot(CollectionSnapshot snapshot)
         {
             var collection = new Collection();
+            foreach (var entry in snapshot?.spent ?? new List<CollectionEntry>())
+                if (entry != null && !string.IsNullOrEmpty(entry.cardId) && entry.count > 0) collection.Spend(entry.cardId, entry.count);
             if (snapshot?.entries == null) return collection;
             foreach (var entry in snapshot.entries)
             {
@@ -74,5 +83,6 @@ namespace MtgPaiGow.Core
     public class CollectionSnapshot
     {
         public List<CollectionEntry> entries = new List<CollectionEntry>();
+        public List<CollectionEntry> spent = new List<CollectionEntry>(); // here cardId holds a set code
     }
 }

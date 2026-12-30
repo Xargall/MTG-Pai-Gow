@@ -332,7 +332,7 @@ namespace MtgPaiGow.Client
             _screens.Show(AppScreen.Collection);
             ClearGrid();
             _menu.SetTab(1);
-            collectionView.Show(CollectionSections(), _collection, reveal.Theme, reveal.FoilFor, _newIds);
+            collectionView.Show(CollectionSections(), _collection, reveal.Theme, reveal.FoilFor, _newIds, SaveCollection);
             SetStatus("status.collection");
         }
 
@@ -426,6 +426,11 @@ namespace MtgPaiGow.Client
         private void AwardCards(IReadOnlyList<Card> cards)
         {
             _collection.Add(cards);
+            SaveCollection();
+        }
+
+        private void SaveCollection()
+        {
             try { _store.Save(_collection); }
             catch (Exception e) { Debug.LogException(e); }
         }

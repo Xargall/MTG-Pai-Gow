@@ -21,12 +21,17 @@ namespace MtgPaiGow.Client
         // Raised when an owned card is tapped. A drag does not count as a tap, so scrolling never opens a card.
         public event Action<Card, int, Texture> Tapped;
 
-        public static CollectionCell Create(Transform parent, Card card, int count, UiTheme theme, bool isNew)
+        // Raised when a missing card is tapped that can be bought (price > 0).
+        public event Action<Card> Wanted;
+        private int _price;
+
+        public static CollectionCell Create(Transform parent, Card card, int count, UiTheme theme, bool isNew, int price = 0)
         {
             var go = new GameObject(card.Name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
             go.layer = parent.gameObject.layer;
             var cell = go.AddComponent<CollectionCell>();
+            cell._price = price;
             cell.Build(go, card, count, theme, isNew);
             return cell;
         }
@@ -42,7 +47,7 @@ namespace MtgPaiGow.Client
             var bg = root.GetComponent<Image>(); // the frame
             bg.material = theme.cardPlain;
             bg.color = owned ? UiStyle.RarityColor(card.Rarity) : new Color(0.09f, 0.10f, 0.15f);
-            bg.raycastTarget = owned; // only owned cards can be tapped; drags still bubble up to the ScrollRect
+            bg.raycastTarget = owned || _price > 0; // drags still bubble up to the ScrollRect
 
             var image = Child("Image", transform, 0, 0, 1, 1).gameObject.AddComponent<RawImage>();
             image.rectTransform.offsetMin = new Vector2(FramePx, FramePx);
@@ -54,6 +59,12 @@ namespace MtgPaiGow.Client
 
             if (!owned) AddText(Child("Unknown", transform, 0, 0.2f, 1, 0.8f), "?", 120, new Color(1, 1, 1, 0.12f));
 
+            if (!owned && _price > 0)
+            {
+                AddText(Child("Name", transform, 0.05f, 0.76f, 0.95f, 0.97f), card.Name, 30, UiStyle.TextDim);
+                AddText(Child("Price", transform, 0.05f, 0.03f, 0.95f, 0.18f), Loc.Get("shop.points", _price), 34, UiStyle.Accent);
+            }
+
             if (owned) Badge.RarityMark(transform, theme, card.Rarity, CardView.RarityMarkScale);
             if (count > 1) Badge.Count(transform, theme, count);
             if (isNew) Badge.New(transform, theme);
@@ -64,6 +75,7 @@ namespace MtgPaiGow.Client
         public void OnPointerClick(PointerEventData e)
         {
             if (_count > 0 && _image.texture != null) Tapped?.Invoke(_card, _count, _image.texture);
+            else if (_count == 0 && _price > 0) Wanted?.Invoke(_card);
         }
 
         private async void Load(Card card)
