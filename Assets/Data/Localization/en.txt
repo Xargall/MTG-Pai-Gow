@@ -13,6 +13,10 @@ home.allSets = All sets
 home.energy = Energy {0}/{1}
 home.shop = Shop
 error.load = The cards could not be loaded.\nCheck your internet connection.
+category.Promo = Promos
+category.SecretLair = Secret Lair
+category.Bonus = Bonus sheets
+category.Extra = Extras
 tab.wonder = Wonder Pick
 
 status.loadingSet = Loading set {0} ...
@@ -53,7 +57,6 @@ overview.newPack = New pack
 
 collection.all = All
 collection.complete = Complete!
-collection.special = Special cards: {0}
 shop.title = Point shop
 shop.booster = Booster
 shop.special = Special cards

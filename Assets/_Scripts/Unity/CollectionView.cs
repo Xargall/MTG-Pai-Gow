@@ -31,7 +31,7 @@ namespace MtgPaiGow.Client
         private readonly HashSet<string> _expanded = new HashSet<string>(); // the sets that are folded open (kept while the screen is closed)
         private Func<List<(string key, string name, bool special, List<Card> cards)>> _source;
         private List<(string key, string name, bool special, List<Card> cards)> _sections;
-        private Func<string, Task<bool>> _load; // loads a set that is only indexed; true if it did
+        private Func<string, Task<bool>> _load; // loads what a section still lacks; true if that changed anything
         private Collection _collection;
         private UiTheme _theme;
         private ICollection<string> _newIds;
@@ -94,8 +94,7 @@ namespace MtgPaiGow.Client
                 }
                 // the rarity row counts the whole section, whatever the filter hides
                 var (ownedBy, totalBy) = _collection.CountByRarity(section.cards);
-                var title = section.special ? Loc.Get("collection.special", section.name) : section.name;
-                BuildSection(section.key, title, cards, ownedHere, ownedBy, totalBy);
+                BuildSection(section.key, section.name, section.special, cards, ownedHere, ownedBy, totalBy);
             }
 
             _header.text = _filter == 0
@@ -125,7 +124,7 @@ namespace MtgPaiGow.Client
 
         // The header of one set (name, rarity counts, "Complete!") and under it the grid of its cards. The cards of a closed set are not
         // even created, so a long collection stays cheap; opening the set builds them.
-        private void BuildSection(string code, string name, List<Card> cards, int owned, int[] ownedBy, int[] totalBy)
+        private void BuildSection(string code, string name, bool category, List<Card> cards, int owned, int[] ownedBy, int[] totalBy)
         {
             var section = Stretch("Set " + code, _content, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var sectionLayout = section.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -151,12 +150,13 @@ namespace MtgPaiGow.Client
             titleText.raycastTarget = false;
             titleText.text = name;
 
-            bool complete = cards.Count > 0 && owned == cards.Count;
+            // a category only lists what is owned, so it has no total and is never complete
+            bool complete = !category && cards.Count > 0 && owned == cards.Count;
             var count = Stretch("Count", panelRect, new Vector2(0, 0.52f), new Vector2(1, 1), new Vector2(34, 0), new Vector2(-230, -10));
             var countText = count.gameObject.AddComponent<TextMeshProUGUI>();
             UiStyle.StyleText(countText, null, 36, complete ? UiStyle.Accent : UiStyle.Text, TextAlignmentOptions.Left, bold: true);
             countText.raycastTarget = false;
-            countText.text = complete ? Loc.Get("collection.complete") : owned + "/" + cards.Count;
+            countText.text = complete ? Loc.Get("collection.complete") : category ? owned.ToString() : owned + "/" + cards.Count;
 
             var fold = Stretch("Fold", panelRect, new Vector2(1, 0.52f), new Vector2(1, 1), new Vector2(-70, 0), new Vector2(-14, -10));
             var foldText = fold.gameObject.AddComponent<TextMeshProUGUI>();
@@ -173,7 +173,7 @@ namespace MtgPaiGow.Client
                 pill.material = _theme.smoothPanel;
                 pill.StyleGlass();
                 pill.raycastTarget = false;
-                bool all = totalBy[i] > 0 && ownedBy[i] == totalBy[i];
+                bool all = !category && totalBy[i] > 0 && ownedBy[i] == totalBy[i];
                 if (_theme.iconRarity != null && _theme.iconRarity.Length > i)
                 {
                     var iconRect = Stretch("Icon", slot, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero);
@@ -189,7 +189,7 @@ namespace MtgPaiGow.Client
                 var numberText = number.gameObject.AddComponent<TextMeshProUGUI>();
                 UiStyle.StyleText(numberText, null, 34, all ? UiStyle.Accent : UiStyle.Text, TextAlignmentOptions.Center, bold: true, minSize: 22);
                 numberText.raycastTarget = false;
-                numberText.text = ownedBy[i] + "/" + totalBy[i];
+                numberText.text = category ? ownedBy[i].ToString() : ownedBy[i] + "/" + totalBy[i];
             }
 
             var grid = Stretch("Cards", section, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
@@ -211,7 +211,7 @@ namespace MtgPaiGow.Client
                 {
                     built = true;
                     // only indexed so far (no names, no pictures): load the set, which rebuilds the view
-                    if (cards.Count > 0 && cards[0].Name.Length == 0) { LoadThenRebuild(code.TrimEnd('+')); return; }
+                    if (cards.Any(c => c.Name.Length == 0)) { LoadThenRebuild(code); return; }
                     // owned cards first (in set order), then the ones still missing
                     foreach (var card in cards)
                     {
@@ -230,10 +230,10 @@ namespace MtgPaiGow.Client
             Apply();
         }
 
-        // An opened section of a set that is only indexed has no names or pictures yet: load it and rebuild in place.
-        private async void LoadThenRebuild(string set)
+        // An opened section with cards of a set that is only indexed has no names or pictures yet: load it and rebuild in place.
+        private async void LoadThenRebuild(string key)
         {
-            if (!await _load(set) || this == null) return;
+            if (!await _load(key) || this == null) return;
             float y = _content.anchoredPosition.y;
             Refresh();
             Canvas.ForceUpdateCanvases();

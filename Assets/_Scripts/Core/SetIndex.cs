@@ -5,7 +5,7 @@ namespace MtgPaiGow.Core
 {
     /// <summary>
     /// What the app knows about a set it has not loaded: name, cover and of every card only id and rarity, enough for the
-    /// collection's counters. Usage: <c>var text = index.Write(); var back = SetIndex.Parse("fra", text);</c>
+    /// collection's counters; of a special card also the code it was printed under. Usage: <c>var text = index.Write(); var back = SetIndex.Parse("fra", text);</c>
     /// </summary>
     public class SetIndex
     {
@@ -26,7 +26,7 @@ namespace MtgPaiGow.Core
         {
             var lines = new List<string> { Name, Cover.Name, Cover.ImageUrl };
             foreach (var c in Booster) lines.Add("B\t" + c.Id + "\t" + (int)c.Rarity);
-            foreach (var c in Special) lines.Add("S\t" + c.Id + "\t" + (int)c.Rarity);
+            foreach (var c in Special) lines.Add("S\t" + c.Id + "\t" + (int)c.Rarity + "\t" + c.SetCode);
             return string.Join("\n", lines);
         }
 
@@ -40,8 +40,9 @@ namespace MtgPaiGow.Core
             for (int i = 3; i < lines.Length; i++)
             {
                 var part = lines[i].Split('\t');
-                if (part.Length != 3 || !int.TryParse(part[2], out var rarity) || !Enum.IsDefined(typeof(Rarity), rarity)) return null;
-                (part[0] == "B" ? booster : special).Add(new Card(part[1], "", setCode, lines[0], (Rarity)rarity, "", "", null, null));
+                bool isBooster = part[0] == "B";
+                if (part.Length != (isBooster ? 3 : 4) || !int.TryParse(part[2], out var rarity) || !Enum.IsDefined(typeof(Rarity), rarity)) return null;
+                (isBooster ? booster : special).Add(new Card(part[1], "", isBooster ? setCode : part[3], lines[0], (Rarity)rarity, "", "", null, null));
             }
             var cover = new Card("", lines[1], setCode, lines[0], Rarity.Common, "", lines[2], null, null);
             return new SetIndex(lines[0], cover, booster, special);

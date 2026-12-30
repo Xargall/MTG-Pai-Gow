@@ -66,3 +66,10 @@ Promo offer chance (1/5), wins per reward (3), cards per reward (3), duplicate v
 2. Promo pack every 3 wins: the win counter survives a restart; 3 cards arrive in the collection.
 3. Promo offer in Wonder Pick: only special cards in that row.
 4. Points shop: balance matches the formula; buying adds the card and lowers the balance.
+
+## Collection categories (2026-12-30)
+
+- The collection lists the player's sets with their booster cards, then the owned special cards of all sets under
+  Promos, Secret Lair, Bonus sheets and Extras (a set's own cards that no booster holds). Categories show no missing
+  cards and no total; missing ones are still in the points shop.
+- A set that only a promo pack brought gets no booster, no set section and no shop page until the player chooses it.

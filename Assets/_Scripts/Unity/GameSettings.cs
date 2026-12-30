@@ -29,6 +29,13 @@ namespace MtgPaiGow.Client
             set { PlayerPrefs.SetString("recent", string.Join(",", value)); PlayerPrefs.Save(); }
         }
 
+        /// <summary>Sets the player only has special cards of, from promo packs: no booster of theirs is offered.</summary>
+        public static string[] PromoSets
+        {
+            get => PlayerPrefs.GetString("promoSets", "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries);
+            set { PlayerPrefs.SetString("promoSets", string.Join(",", value)); PlayerPrefs.Save(); }
+        }
+
         // Every sound that is not music.
         public static bool Sounds
         {

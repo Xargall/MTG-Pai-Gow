@@ -16,6 +16,15 @@ namespace MtgPaiGow.Core.Tests
         };
 
         [Test]
+        public void Kind_IsToldByTheCodeTheCardWasPrintedUnder()
+        {
+            Assert.AreEqual(SpecialKind.Extra, SpecialSets.Kind("pcy", "pcy"));
+            Assert.AreEqual(SpecialKind.SecretLair, SpecialSets.Kind("fdn", "sld"));
+            Assert.AreEqual(SpecialKind.Promo, SpecialSets.Kind("fdn", "pfdn"));
+            Assert.AreEqual(SpecialKind.Bonus, SpecialSets.Kind("kld", "mps"));
+        }
+
+        [Test]
         public void PromoPack_HasThreeDifferentCards()
         {
             var pool = new System.Collections.Generic.List<Card>();

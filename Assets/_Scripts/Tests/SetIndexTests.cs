@@ -15,7 +15,7 @@ namespace MtgPaiGow.Core.Tests
 
             Assert.AreEqual(("Reality Fracture", "Cover", "https://x/c.jpg"), (back.Name, back.Cover.Name, back.Cover.ImageUrl));
             Assert.AreEqual(("c", Rarity.Mythic), (back.Booster[0].Id, back.Booster[0].Rarity));
-            Assert.AreEqual(("s", Rarity.Rare), (back.Special[0].Id, back.Special[0].Rarity));
+            Assert.AreEqual(("s", Rarity.Rare, "pfra"), (back.Special[0].Id, back.Special[0].Rarity, back.Special[0].SetCode));
         }
 
         [Test]

@@ -15,6 +15,16 @@ namespace MtgPaiGow.Core
         /// <summary>One Wonder Pick offer in this many holds special cards, and how many cards an offer has.</summary>
         public const int PromoOfferOneIn = 5, CardsPerOffer = 5;
 
+        /// <summary>
+        /// The category of a special card of <paramref name="setCode"/>, told by the code it was printed under
+        /// (Scryfall's promo codes start with p). Usage: <c>SpecialSets.Kind("fdn", "sld") // SecretLair</c>
+        /// </summary>
+        public static SpecialKind Kind(string setCode, string cardSetCode) =>
+            cardSetCode == setCode ? SpecialKind.Extra // first: some main sets start with p too
+            : SecretLair.Contains(cardSetCode) ? SpecialKind.SecretLair
+            : cardSetCode.StartsWith("p") ? SpecialKind.Promo
+            : SpecialKind.Bonus;
+
         /// <summary>A promo pack: different random cards of the pool. Usage: <c>var cards = SpecialSets.PromoPack(pool, random);</c></summary>
         public static List<Card> PromoPack(IReadOnlyList<Card> pool, System.Random random, int count = CardsPerPack) =>
             pool.OrderBy(_ => random.Next()).Take(count).ToList();

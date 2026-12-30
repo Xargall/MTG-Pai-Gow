@@ -48,10 +48,12 @@ namespace MtgPaiGow.Client
             public IReadOnlyList<Card> cards;   // null until loaded, like the generator
             public PackGenerator generator;
             public Task loading;
+            public bool promoOnly; // only here for special cards from a promo pack
             public bool Loaded => generator != null;
         }
 
         private readonly List<SetData> _sets = new List<SetData>();
+        private IEnumerable<SetData> Chosen => _sets.Where(s => !s.promoOnly); // the sets whose boosters the player has
         private CachedCardSource _source, _specialSource;
         private readonly System.Random _random = new System.Random();
         private BattleView _battle;
@@ -141,6 +143,17 @@ namespace MtgPaiGow.Client
                     }
                 }
                 if (!_sets.Any(s => s.Loaded)) throw new InvalidOperationException("No set could be loaded.");
+                foreach (var code in GameSettings.PromoSets.Except(codes))
+                {
+                    try
+                    {
+                        var set = Stub(code) ?? await LoadSet(code);
+                        if (this == null) return;
+                        set.promoOnly = true;
+                        _sets.Add(set);
+                    }
+                    catch (Exception e) { Debug.LogException(e); } // its cards are missing from the collection until it loads again
+                }
                 SelectSet(ByRecency().First(s => s.Loaded));
                 // created before the menu, so the bottom bar is drawn above it
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
@@ -264,16 +277,35 @@ namespace MtgPaiGow.Client
             }
         }
 
-        // Each set twice: what its packs hold, then its special cards (also those of the set itself that no pack holds).
+        private static string Key(SpecialKind kind) => "#" + kind;
+
+        // The player's sets with what their packs hold, then every special card they own, sorted into categories across all sets.
         private List<(string key, string name, bool special, List<Card> cards)> CollectionSections()
         {
             var sections = new List<(string, string, bool, List<Card>)>();
-            foreach (var set in _sets)
+            foreach (var set in Chosen) sections.Add((set.code, set.name, false, set.booster));
+            foreach (SpecialKind kind in Enum.GetValues(typeof(SpecialKind)))
             {
-                sections.Add((set.code, set.name, false, set.booster));
-                if (set.special.Count > 0) sections.Add((set.code + "+", set.name, true, set.special));
+                var cards = OwnedSpecials(kind).Select(o => o.card).ToList();
+                if (cards.Count > 0) sections.Add((Key(kind), Loc.Get("category." + kind), true, cards));
             }
             return sections;
+        }
+
+        private IEnumerable<(SetData set, Card card)> OwnedSpecials(SpecialKind kind) =>
+            _sets.SelectMany(s => s.special.Where(c => _collection.CountOf(c.Id) > 0 && SpecialSets.Kind(s.code, c.SetCode) == kind)
+                                           .Select(c => (s, c)));
+
+        // Loads what a section of the collection still lacks; true if that changed anything.
+        // shortcut: a category loads every set it has a card of; keep names and picture links in the index if that gets slow.
+        private async Task<bool> LoadSection(string key)
+        {
+            var codes = key.StartsWith("#")
+                ? OwnedSpecials((SpecialKind)Enum.Parse(typeof(SpecialKind), key.Substring(1))).Select(o => o.set.code).Distinct().ToList()
+                : new List<string> { key };
+            bool loaded = false;
+            foreach (var code in codes) loaded |= await EnsureLoaded(code);
+            return loaded;
         }
 
         // The packs of this set are the ones the carousel shows and the next pack comes from.
@@ -330,7 +362,7 @@ namespace MtgPaiGow.Client
         }
 
         private void OpenShop(SetData set) => ShopView.Open(statusText.canvas.transform, reveal.Theme,
-            _sets.Select(s => (s.code, s.name)).ToList(), _sets.IndexOf(set), async code =>
+            Chosen.Select(s => (s.code, s.name)).ToList(), Chosen.ToList().IndexOf(set), async code =>
             {
                 await EnsureLoaded(code);
                 var shown = _sets.Find(s => s.code == code);
@@ -389,7 +421,7 @@ namespace MtgPaiGow.Client
         private List<SetData> ByRecency()
         {
             var recent = GameSettings.Recent;
-            return _sets.OrderBy(s => Array.IndexOf(recent, s.code) is var at && at < 0 ? int.MaxValue : at).ToList(); // stable: the rest keeps its order
+            return Chosen.OrderBy(s => Array.IndexOf(recent, s.code) is var at && at < 0 ? int.MaxValue : at).ToList(); // stable: the rest keeps its order
         }
 
         // Once per second: counts the timers down in the top bar and on the Home button (not per frame, the text would be rebuilt for nothing).
@@ -450,7 +482,7 @@ namespace MtgPaiGow.Client
             _screens.Show(AppScreen.Collection);
             ClearGrid();
             _menu.SetTab(1);
-            collectionView.Show(CollectionSections, _collection, reveal.Theme, reveal.FoilFor, _newIds, EnsureLoaded);
+            collectionView.Show(CollectionSections, _collection, reveal.Theme, reveal.FoilFor, _newIds, LoadSection);
             SetStatus("status.collection");
         }
 
@@ -462,7 +494,7 @@ namespace MtgPaiGow.Client
             _menu.SetTab(0);
             _menu.SetBarVisible(true);
             ClearGrid();
-            _setSelect.Show(SetList.Parse(reveal.Theme.setList.text), _sets.Select(s => s.code).ToList(), reveal.Theme);
+            _setSelect.Show(SetList.Parse(reveal.Theme.setList.text), Chosen.Select(s => s.code).ToList(), reveal.Theme);
             SetStatus("status.sets", "status.setsHint");
         }
 
@@ -470,7 +502,7 @@ namespace MtgPaiGow.Client
         private List<(string code, string name, Card cover)> SetCovers()
         {
             var list = new List<(string, string, Card)>();
-            foreach (var set in _sets) list.Add((set.code, set.name, set.keyArt[0]));
+            foreach (var set in Chosen) list.Add((set.code, set.name, set.keyArt[0]));
             return list;
         }
 
@@ -501,6 +533,14 @@ namespace MtgPaiGow.Client
                 }
                 finally { _addingSet = false; }
                 if (!_setSelect.gameObject.activeSelf) return; // the player went elsewhere meanwhile; the set waits on Home
+            }
+            else if (_sets[index].promoOnly)
+            {
+                _sets[index].promoOnly = false;
+                GameSettings.Sets = GameSettings.Sets.Append(code).ToArray();
+                await EnsureLoaded(code); // the battle list needs a real cover
+                if (this == null) return;
+                _battle.SetSets(SetCovers());
             }
             OnSetChosen(index);
         }
@@ -577,7 +617,7 @@ namespace MtgPaiGow.Client
         private const int PromoTries = 20; // older sets may have no special cards, then another one is drawn
 
         // Every card: first a set out of the whole list, then one of its special cards. A set the player did not have yet
-        // joins their sets, so that the card has its place in the collection.
+        // is remembered for those cards only (PromoSets): it gets no booster.
         private async Task<(List<Card> cards, HashSet<string> fresh)> DrawPromoPack()
         {
             var codes = SetList.Parse(reveal.Theme.setList.text).Select(s => s.code).ToList();
@@ -607,9 +647,12 @@ namespace MtgPaiGow.Client
             }
             if (cards.Count == 0) return (cards, fresh);
 
-            foreach (var set in newSets.Where(n => _sets.All(s => s.code != n.code))) _sets.Add(set);
-            GameSettings.Sets = GameSettings.Sets.Union(newSets.Select(s => s.code)).ToArray();
-            if (newSets.Count > 0) _battle.SetSets(SetCovers());
+            foreach (var set in newSets.Where(n => _sets.All(s => s.code != n.code)))
+            {
+                set.promoOnly = true;
+                _sets.Add(set);
+                GameSettings.PromoSets = GameSettings.PromoSets.Append(set.code).ToArray();
+            }
 
             PlayerPrefs.SetInt(WinsKey, 0);
             PlayerPrefs.Save();
