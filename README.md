@@ -4,9 +4,9 @@ Open boosters, collect cards, battle the AI: a collection game in the style of *
 Magic: The Gathering cards. A private learning project made with Unity, not an official product.
 
 <p align="center">
-  <img src="production/qa/evidence/home-pocket.png" width="30%" alt="Home screen with three boosters, Wonder Pick and shop">
-  <img src="production/qa/evidence/collection-categories.png" width="30%" alt="Collection showing the Promos category">
-  <img src="production/qa/evidence/shop-set-arrows.png" width="30%" alt="Points shop with missing cards">
+  <img src="docs/images/home.png" width="30%" alt="Home screen with three boosters, Wonder Pick and shop">
+  <img src="docs/images/collection.png" width="30%" alt="Collection showing the Promos category">
+  <img src="docs/images/shop.png" width="30%" alt="Points shop with missing cards">
 </p>
 
 ## Features
