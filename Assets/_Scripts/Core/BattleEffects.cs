@@ -50,7 +50,7 @@ namespace MtgPaiGow.Core
                              NotByFlyers = "Unblockable by flyers", NotByTokens = "Unblockable by tokens";
 
         private static readonly string[] Verbs =
-            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid", "raise", "remove", "blink" };
+            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid", "raise", "remove", "blink", "base", "mult", "copy" };
         private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose", "tap", "bounce", "sacrifice" };
         private static readonly string[] Forbidden =
             { "attack", "block", "be-blocked", "blocked-by-weak", "blocked-by-strong", "blocked-by-flyers", "blocked-by-tokens" };
@@ -66,10 +66,11 @@ namespace MtgPaiGow.Core
             // shortcut: "tapped" tokens come in untapped, build with tapping.
             if (s.Verb == "token") // not Treasure, Food or Heartwood: "1 Treasure" has no power and toughness
                 return s.Args.Length >= 4 && AmountSupported(s.Args[0])
-                       && s.Args.Where(a => a.StartsWith("with=")).All(a => a.Substring(5).Split(',').All(CanGrant));
-            if (!Verbs.Contains(s.Verb) || (s.Duration != null && s.Duration != "eot")) return false;
+                       && s.Args.Where(a => a.StartsWith("with=")).All(a => a.Substring(5).Split(',').All(k => CanGrant(k) || Idle(k)));
+            // shortcut: "exile until this leaves" is for good, build when removal of the source matters.
+            if (!Verbs.Contains(s.Verb) || s.Duration != null && s.Duration != "eot" && !(s.Verb == "exile" && s.Duration == "while-source")) return false;
             if (s.Verb == "fight") return SelectorSupported(s.Args[0]) && SelectorSupported(s.Args[1]);
-            if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison" && s.Args[0] != "oil") return false;
+            if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison" && s.Args[0] != "oil" && s.Args[0] != "stun") return false;
             if (s.Verb == "remove" && (s.Args[0] != "oil" || s.Args[2] != "@self")) return false;
             if (s.Verb == "attach") return s.Args[0] == "@self" && s.Args[1] == "@it";
             if (s.Each != null && !CountSupported(s.Each)) return false;
@@ -79,7 +80,8 @@ namespace MtgPaiGow.Core
             if ((s.Verb == "destroy" || s.Verb == "exile") && RemovesPermanent(s.Args[0])) return s.Duration == null;
             // a sacrifice hits the opponent's side or the card itself; giving up an own creature for a bonus is left out
             if (s.Verb == "sacrifice" && !(s.Args[0] == "@self" ? !s.May : s.Args[0].Contains(".opp"))) return false;
-            if (s.Verb == "grant" && !s.Args[0].Split(',').All(k => CanGrant(k))) return false;
+            if (s.Verb == "grant" && !Grants(s.Args[0])) return false;
+            if (s.Verb == "mult" && s.Args[1] != "power" && s.Args[1] != "pt") return false;
             var amount = AmountOf(s);
             if (amount != null && !AmountSupported(amount)) return false;
             return SelectorSupported(s.Args[s.Args.Length - 1]);
@@ -94,7 +96,7 @@ namespace MtgPaiGow.Core
             if (parts.Length > 1 && !Regex.IsMatch(parts[1], @"^(all|upto\d+|\d+(-\d+)?)$")) return false;
             var words = parts[0].Substring(1).Split('.');
             var nouns = words[0].Split('+');
-            if (!nouns.Any(n => n == "any" || n == "you" || n == "opp" || n == "player" || n == "self" || n == "it" || n == "creature" || n == "attached")) return false;
+            if (!nouns.Any(n => n == "any" || n == "you" || n == "opp" || n == "player" || n == "self" || n == "it" || n == "creature" || n == "permanent" || n == "attached")) return false;
             return words.Skip(1).All(f => FilterSupported.IsMatch(f));
         }
 
@@ -326,7 +328,7 @@ namespace MtgPaiGow.Core
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
 
         private static bool IsBonus(NoteStep s) => (s.Condition == null || ConditionSupported(s.Condition)) &&
-           (s.Verb == "pt" && (s.Each == null || CountSupported(s.Each)) || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant)
+           (s.Verb == "pt" && (s.Each == null || CountSupported(s.Each)) || s.Verb == "grant" && Grants(s.Args[0])
                            || s.Verb == "forbid" && Forbidden.Contains(s.Args[0]));
 
         private static bool IsAura(Card card) => card.FrontType.Contains("Aura");
@@ -354,6 +356,15 @@ namespace MtgPaiGow.Core
         private static IEnumerable<string> Grantable => Abilities.Concat(new[] { "Hexproof", "Indestructible", "Prowess" });
 
         private static bool CanGrant(string word) => Grantable.Contains(KeywordName(word)) || ToxicOf(KeywordName(word)) > 0;
+
+        // haste, vigilance and ward change nothing here; they must not take a useful keyword down with them
+        private static bool Idle(string word) => word == "haste" || word == "vigilance" || word.StartsWith("ward");
+
+        private static bool Grants(string keywords)
+        {
+            var words = keywords.Split(',');
+            return words.All(k => CanGrant(k) || Idle(k)) && words.Any(CanGrant);
+        }
 
         private static int ToxicOf(string keyword)
         {
@@ -1099,6 +1110,7 @@ namespace MtgPaiGow.Core
                         : AmountOf(step) == null ? 0 : Value(AmountOf(step), cast, it);
                     bool fight = step.Verb == "fight";
                     bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-")
+                                || step.Verb == "put" && step.Args[0] == "stun" || step.Verb == "base" && step.Args[0].Split('/').Sum(int.Parse) <= 2
                                 || step.Verb == "forbid" && (step.Args[0] == "attack" || step.Args[0] == "block");
                     var selector = step.Args[fight ? 0 : step.Args.Length - 1];
                     var targets = step.Verb == "raise" ? Raise(selector, cast, it)
@@ -1235,7 +1247,7 @@ namespace MtgPaiGow.Core
                 var found = new List<Target>();
                 foreach (bool side in new[] { !mine, mine })
                 {
-                    if (nouns.Contains("creature") || nouns.Contains("any"))
+                    if (nouns.Contains("creature") || nouns.Contains("permanent") || nouns.Contains("any"))
                         for (int i = 0; i < Side(side).Length; i++)
                         {
                             var c = Side(side)[i];
@@ -1279,6 +1291,17 @@ namespace MtgPaiGow.Core
                     Creature one = At(targets[0]), two = At(targets[1]);
                     one.Damage += two.Attack; one.Poisoned |= two.Has("Deathtouch") && two.Attack > 0;
                     two.Damage += one.Attack; two.Poisoned |= one.Has("Deathtouch") && one.Attack > 0;
+                    return;
+                }
+                if (step.Verb == "copy") // a token with what is printed on the creature, on the caster's side
+                {
+                    foreach (var t in targets)
+                    {
+                        var card = t.Lane < 0 ? null : Side(t.Mine)[t.Lane]?.Card;
+                        if (card == null) continue;
+                        Put(Token(card, card.Name, "Token " + card.TypeLine, card.Power ?? 0, Defense(card), card.Colors, string.Join(",", card.Keywords)),
+                            null, record.PlayerAttacks, 1, record);
+                    }
                     return;
                 }
                 if (step.Verb == "blink") // out and straight back: fresh, and it "enters" again
@@ -1344,6 +1367,21 @@ namespace MtgPaiGow.Core
                         if (step.Each != null) bonus = new[] { bonus[0] * amount, bonus[1] * amount };
                         if (temp) { c.TempAttack += bonus[0]; c.TempDefense += bonus[1]; }
                         else { c.BaseAttack += bonus[0]; c.BaseDefense += bonus[1]; }
+                    }
+                    else if (step.Verb == "put" && step.Args[0] == "stun") // like tapped: out until the turn ends
+                        foreach (var flag in new[] { Tapped, NoAttack, NoBlock }) c.TempGranted.Add(flag);
+                    else if (step.Verb == "base")
+                    {
+                        var size = step.Args[0].Split('/').Select(int.Parse).ToArray();
+                        int attack = size[0] - c.BaseAttack, defense = size[1] - c.BaseDefense;
+                        if (temp) { c.TempAttack += attack; c.TempDefense += defense; }
+                        else { c.BaseAttack += attack; c.BaseDefense += defense; }
+                    }
+                    else if (step.Verb == "mult")
+                    {
+                        int times = int.Parse(step.Args[0]) - 1, attack = times * c.Attack, defense = step.Args[1] == "pt" ? times * c.Defense : 0;
+                        if (temp) { c.TempAttack += attack; c.TempDefense += defense; }
+                        else { c.BaseAttack += attack; c.BaseDefense += defense; }
                     }
                     else if (step.Verb == "remove") c.Oil = Math.Max(0, c.Oil - amount);
                     else if (step.Verb == "put" && step.Args[0] == "oil") c.Oil += amount;

@@ -533,6 +533,7 @@ namespace MtgPaiGow.Client
         private static string Sentence(Card card, NoteStep step, int amount)
         {
             string arg = step.Verb == "pt" ? step.Args[0].Replace("X", "3") : amount.ToString();
+            if (step.Verb == "base" || step.Verb == "mult") arg = step.Args[0];
             if (step.Verb == "grant") arg = string.Join(", ", step.Args[0].Split(',').Select(k => AbilityName(Battle.KeywordName(k))));
             if (step.Verb == "pt" && step.Each != null) // amount = how many were counted
                 arg = string.Join("/", step.Args[0].Split('/').Select(v => v[0] + (int.Parse(v.Substring(1)) * amount).ToString()));
@@ -541,7 +542,7 @@ namespace MtgPaiGow.Client
                 string sign = step.Args[0] == "+1/+1" ? "+" : "-";
                 arg = sign + amount + "/" + sign + amount;
             }
-            string key = step.Verb == "put" && (step.Args[0] == "poison" || step.Args[0] == "oil") ? step.Args[0] : FxKey(step);
+            string key = step.Verb == "put" && (step.Args[0] == "poison" || step.Args[0] == "oil" || step.Args[0] == "stun") ? step.Args[0] : FxKey(step);
             string text = Loc.Get("battle.fx." + key, key == "poison" || key == "oil" || key == "remove" ? amount.ToString() : arg);
             if (step.Duration == "eot") text += " " + Loc.Get("battle.fx.eot");
             return card.Name + ": " + text;

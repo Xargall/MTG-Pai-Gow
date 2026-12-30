@@ -132,7 +132,10 @@ Each step is one commit with tests; the game stays playable after each.
    creatures (14 cards moved from todo; a "*" toughness stays 1, so "power and toughness equal to" gives one toughness more).
    Conditional static bonuses work for every supported condition. Oil counters built for creatures (put, remove as an
    activation cost, enters with, counted by conditions and each()); artifacts and lands with oil stay todo, and the count is
-   not shown on the tile. Next: playtest, then the other todo lines.
+   not shown on the tile. Also built (2026-12-30): blink (leaves and enters again, once a round), "can't be blocked by" weak, strong, flying or
+   token creatures, "a creature died this turn", creatures with +1/+1 counters, base power and toughness, doubling,
+   token copies, stun (like tap), "exile until this leaves" is for good, and haste, vigilance or ward no longer drop
+   the keywords granted with them. Next: playtest, then the remaining todo lines (mostly one of a kind).
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.
    Known gap: a 0/0 creature that enters with counters is removed before its "enters" effect.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

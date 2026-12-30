@@ -33,6 +33,17 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_AUselessKeywordDoesNotSwallowTheUsefulOne_AndACopyJoins()
+        {
+            var notes = Notes(("Banner", "static: grant haste,flying @creature.you#all"), ("Twin", "spell: copy @creature.you"));
+
+            var round = Battle.Fight(new[] { Creature(2, 2), Spell("Banner"), Spell("Twin") }, new[] { Creature(0, 9, "wall"), Land, Land }, true, notes);
+
+            Assert.IsNotNull(round.Steps.Single(s => s.Token != null).Token);
+            Assert.AreEqual(Outcome.Win, round.Outcome); // flies past the wall
+        }
+
+        [Test]
         public void Fight_ABlinkedCreatureEntersAgain()
         {
             var notes = Notes(("Healer", "etb: gain 2 @you"), ("Flicker", "spell: blink @creature.you"));
