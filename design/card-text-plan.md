@@ -121,7 +121,12 @@ Each step is one commit with tests; the game stays playable after each.
    damaged, leaves, lose-life. Activated abilities built (2026-12-30), rule approved by the author: every card on the table uses one ability once
    per ROUND, free, on its owner's turn before the attack; 5 mana or more drops out. Life costs are paid (3 must remain);
    only a non-creature may sacrifice itself; other costs (discard, sacrificing others) cannot be paid. Mana and draw
-   abilities do nothing. Next: playtest, then sagas and the todo list.
+   abilities do nothing.
+   Sagas built (2026-12-30) as printed: chapter I as the card enters, one more at the start of each of its owner's turns,
+   sacrificed after the last one. Also built: more target filters, "up to N targets" (never an own creature for harm),
+   tap (no attack or block until the turn ends), can't attack / block / be blocked, return to hand (opponent's creatures
+   only, gone for the round), sacrifice (the opponent's weakest, or the card itself). Next: playtest, then return from
+   the graveyard, artifacts as targets and the todo lines.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.
    Known gap: a 0/0 creature that enters with counters is removed before its "enters" effect.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

@@ -33,6 +33,45 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_ASagaReadsOneChapterATurn_ThenLeaves()
+        {
+            var notes = Notes(("Tale", "chapter 1: damage 1 @opp\nchapter 2,3: gain 1 @you"));
+            var saga = new Card("s", "Tale", "fra", "Reality Fracture", Rarity.Common, "Enchantment Creature — Saga", "", 0, 4);
+
+            var round = Battle.Fight(new[] { saga, Land, Land }, Lands, true, notes);
+
+            CollectionAssert.AreEqual(new[] { "damage", "gain", "gain", "sacrifice" }, round.Steps.Select(s => s.Effect.Verb));
+            Assert.IsNull(round.Steps.Last().Mine[0]);
+        }
+
+        [Test]
+        public void Fight_UptoTargetsHitOnlyTheOtherSide()
+        {
+            var notes = Notes(("Bolts", "spell: destroy @creature#upto2"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "own"), Spell("Bolts"), Land },
+                                     new[] { Creature(0, 1, "a"), Creature(0, 1, "b"), Creature(0, 1, "c") }, true, notes);
+
+            var last = round.Steps.Last();
+            Assert.IsNotNull(last.Mine[0]);
+            Assert.AreEqual(1, last.Ai.Count(c => c != null));
+        }
+
+        [Test]
+        public void Fight_ATappedCreatureCannotBlock_AndOneThatCannotBeBlockedGetsThrough()
+        {
+            var tap = Notes(("Net", "spell: tap @creature.opp"));
+            var slip = Notes(("Sneak", "spell: forbid be-blocked @creature.you"));
+            var wall = new[] { Creature(0, 9, "wall"), Land, Land };
+
+            var tapped = Battle.Fight(new[] { Creature(2, 2), Spell("Net"), Land }, wall, true, tap);
+            var unblockable = Battle.Fight(new[] { Creature(2, 2), Spell("Sneak"), Land }, wall, true, slip);
+
+            Assert.AreEqual(Battle.Life - 2, tapped.Steps.First(s => s.Effect == null).AiLife); // only until the turn ends
+            Assert.AreEqual(Outcome.Win, unblockable.Outcome);
+        }
+
+        [Test]
         public void Fight_AnActivatedAbilityIsUsedOnceARound_UnlessItCostsFiveOrMore()
         {
             var notes = Notes(("Pump", "act(mana): pt +1/+0 @self eot"));

@@ -14,6 +14,7 @@ namespace MtgPaiGow.Core
         public string Condition;  // inside if(...), null = none
         public bool Instead;      // replaces the step before
         public bool Then;         // follows ">": only if the step before happened
+        public bool May;          // the text says "may"
         public Ability Given;     // "token ... { ability }": the text the token comes with
     }
 
@@ -158,7 +159,7 @@ namespace MtgPaiGow.Core
             Head(head);
 
             var (headName, inner) = Call(head[0]);
-            var ability = new Ability { Head = headName, Cost = inner };
+            var ability = new Ability { Head = headName, Cost = headName == "chapter" ? head[1] : inner }; // chapters: "1,2"
             if (headName == "on") { ability.Event = head[1]; ability.Watched = head[2]; }
             ability.Once = head.Contains("once");
             ability.Each = head.Contains("each");
@@ -203,7 +204,8 @@ namespace MtgPaiGow.Core
             if (t.Count > 0 && t[0].StartsWith("if(")) Condition(condition = Arg(Call(t[i++]).inner, "if"));
             bool instead = i < t.Count && t[i] == "instead";
             if (instead) i++;
-            if (i < t.Count && t[i] == "may") i++;
+            bool may = i < t.Count && t[i] == "may";
+            if (may) i++;
             Require(i < t.Count, "step without verb");
             var verb = t[i++];
             var signature = Word("verb", verb);
@@ -221,7 +223,7 @@ namespace MtgPaiGow.Core
                 if (arg == "TOKEN") i = Token(t, i);
                 else Argument(arg, t[i++]);
             }
-            var result = new NoteStep { Verb = verb, Args = t.GetRange(first, i - first).ToArray(), Condition = condition, Instead = instead };
+            var result = new NoteStep { Verb = verb, Args = t.GetRange(first, i - first).ToArray(), Condition = condition, Instead = instead, May = may };
             var last = result.Args.LastOrDefault();
             if (verb == "token" && last.StartsWith("{")) result.Given = Ability(last.Substring(1, last.Length - 2));
             if (i < t.Count && _words.ContainsKey("duration " + t[i])) result.Duration = t[i];

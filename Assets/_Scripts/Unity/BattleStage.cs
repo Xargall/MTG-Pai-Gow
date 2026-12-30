@@ -521,6 +521,8 @@ namespace MtgPaiGow.Client
             }
         }
 
+        private static string FxKey(NoteStep step) => step.Verb == "forbid" ? "forbid." + step.Args[0] : step.Verb;
+
         // What a card text does, as one line: "Last Gasp: -3/-3 until end of turn".
         private static string Sentence(Card card, NoteStep step, int amount)
         {
@@ -531,7 +533,7 @@ namespace MtgPaiGow.Client
                 string sign = step.Args[0] == "+1/+1" ? "+" : "-";
                 arg = sign + amount + "/" + sign + amount;
             }
-            string key = step.Verb == "put" && step.Args[0] == "poison" ? "poison" : step.Verb;
+            string key = step.Verb == "put" && step.Args[0] == "poison" ? "poison" : FxKey(step);
             string text = Loc.Get("battle.fx." + key, key == "poison" ? amount.ToString() : arg);
             if (step.Duration == "eot") text += " " + Loc.Get("battle.fx.eot");
             return card.Name + ": " + text;
@@ -754,7 +756,7 @@ namespace MtgPaiGow.Client
                 text.fontSizeMax = UiStyle.Body;
                 text.raycastTarget = false;
                 text.text = number < printed.Count ? printed[number].TrimStart('•', ' ')
-                    : string.Join(", ", choice.Modes[i].Steps.Where(s => s.Args.Length > 0).Select(s => Loc.Get("battle.fx." + s.Verb, s.Args[0])));
+                    : string.Join(", ", choice.Modes[i].Steps.Where(s => s.Args.Length > 0).Select(s => Loc.Get("battle.fx." + FxKey(s), s.Args[0])));
                 button.onClick.AddListener(() => show.Pick(picked));
                 _marks.Add(button.gameObject);
             }

@@ -44,10 +44,13 @@ namespace MtgPaiGow.Core
     public static partial class Battle
     {
         private const int X = 3, LifeToKeep = 3;
-        private const string NoAttack = "Cannot attack", NoBlock = "Cannot block"; // from "forbid", like a keyword
+        private const string NoAttack = "Cannot attack", NoBlock = "Cannot block"; // from "forbid" and "tap", like a keyword
+        private const string Unblockable = "Cannot be blocked", Tapped = "Tapped";
 
-        private static readonly string[] Verbs = { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach" };
-        private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose" };
+        private static readonly string[] Verbs =
+            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid" };
+        private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose", "tap", "bounce", "sacrifice" };
+        private static readonly string[] Forbidden = { "attack", "block", "be-blocked" };
 
         private static bool Supported(NoteStep s)
         {
@@ -65,6 +68,9 @@ namespace MtgPaiGow.Core
             if (s.Verb == "fight") return SelectorSupported(s.Args[0]) && SelectorSupported(s.Args[1]);
             if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison") return false;
             if (s.Verb == "attach") return s.Args[0] == "@self" && s.Args[1] == "@it";
+            if (s.Verb == "forbid" && !Forbidden.Contains(s.Args[0])) return false;
+            // a sacrifice hits the opponent's side or the card itself; giving up an own creature for a bonus is left out
+            if (s.Verb == "sacrifice" && !(s.Args[0] == "@self" ? !s.May : s.Args[0].Contains(".opp"))) return false;
             if (s.Verb == "grant" && !s.Args[0].Split(',').All(k => CanGrant(k))) return false;
             var amount = AmountOf(s);
             if (amount != null && !AmountSupported(amount)) return false;
@@ -77,14 +83,15 @@ namespace MtgPaiGow.Core
         private static bool SelectorSupported(string selector)
         {
             var parts = selector.Split('#');
-            if (parts.Length > 1 && parts[1] != "all") return false;
+            if (parts.Length > 1 && !Regex.IsMatch(parts[1], @"^(all|upto\d+|\d+(-\d+)?)$")) return false;
             var words = parts[0].Substring(1).Split('.');
             var nouns = words[0].Split('+');
             if (!nouns.Any(n => n == "any" || n == "you" || n == "opp" || n == "player" || n == "self" || n == "it" || n == "creature" || n == "attached")) return false;
-            return words.Skip(1).All(f => f == "you" || f == "opp" || f == "other" || f == "toxic" || f.StartsWith("has=")
-                                          || f.StartsWith("power>=") || f.StartsWith("power<=")
-                                          || f.StartsWith("toughness>=") || f.StartsWith("toughness<="));
+            return words.Skip(1).All(f => FilterSupported.IsMatch(f));
         }
+
+        private static readonly Regex FilterSupported = new Regex(
+            @"^!?(you|opp|other|toxic|token|legendary|artifact|attacking|tapped|damaged|has=.+|type=.+|color=.+|(power|toughness|mv)(>=|<=).+)$");
 
         // Numbers, X, and what can be counted on a table of creatures.
         private static bool AmountSupported(string amount)
@@ -263,18 +270,20 @@ namespace MtgPaiGow.Core
         /// <summary>True when something of the card's text happens in a fight.</summary>
         public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
             TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || (OnCast(a) || OnEvent(a)) && Stays(card)
-                                         || Timed(a) && Stays(card)
+                                         || (Timed(a) || a.Head == "chapter") && Stays(card)
                                          || Fights(card) && (OnDeath(a) || a.Head == "attacks" || a.Head == "hits")).Any()
             || Stays(card) && Activated(card, notes, Life).Any()
             || Stays(card) && !Fights(card) && !IsEquipment(card) && !IsAura(card)
                && Read(card, notes).Any(a => a.Steps.Any(s => IsLasting(a, s) && s.Args[1].EndsWith("#all")))
             || (IsEquipment(card) || IsAura(card)) && Read(card, notes).Any(a => a.Head == "static" && a.Steps.Any(s => IsBonus(s) && s.Args[1] == "@attached"));
 
+        private static string Flag(string forbidden) => forbidden == "attack" ? NoAttack : forbidden == "block" ? NoBlock : Unblockable;
+
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
 
         private static bool IsBonus(NoteStep s) =>
             s.Verb == "pt" || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant)
-                           || s.Verb == "forbid" && (s.Args[0] == "attack" || s.Args[0] == "block");
+                           || s.Verb == "forbid" && Forbidden.Contains(s.Args[0]);
 
         private static bool IsAura(Card card) => card.FrontType.Contains("Aura");
 
@@ -363,7 +372,48 @@ namespace MtgPaiGow.Core
                 _triggers.Enqueue(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Dead = dead, Spell = spell,
                                              About = about, All = Read(card, _notes).ToList() });
 
+            private readonly HashSet<Creature> _attackers = new HashSet<Creature>();
             private readonly HashSet<(bool, int, Card)> _used = new HashSet<(bool, int, Card)>(); // activated, this round
+
+            private readonly Dictionary<(bool, int), int> _chapter = new Dictionary<(bool, int), int>(); // sagas: the last one read
+
+            // The next chapter of a saga; after its last one the saga is sacrificed. True = the round stops here.
+            private bool Chapter(Card saga, bool mine, int lane)
+            {
+                var chapters = Read(saga, _notes).Where(a => a.Head == "chapter").ToList();
+                if (chapters.Count == 0 || !Works(saga, _notes)) return false; // nothing to read here: it stays as printed
+                _chapter.TryGetValue((mine, lane), out int read);
+                int last = chapters.Max(a => a.Cost.Split(',').Max(int.Parse));
+                if (read >= last) return false;
+                _chapter[(mine, lane)] = ++read;
+                foreach (var ability in TextOf(saga, _notes, a => a.Head == "chapter" && a.Cost.Split(',').Contains(read.ToString())))
+                    Queue(saga, mine, lane, ability);
+                if (Drain()) return true;
+                if (read < last || Own(mine, lane, saga) == null) return false;
+                var step = new CombatStep
+                {
+                    PlayerAttacks = mine,
+                    Effect = new Effect
+                    {
+                        Source = saga, ByPlayer = mine, Lane = lane, Targets = new List<Target> { new Target(mine, lane) },
+                        Step = new NoteStep { Verb = "sacrifice", Args = new[] { "@self" } }
+                    }
+                };
+                Die(mine, lane, step);
+                return Settle(step) || Drain();
+            }
+
+            // At the start of its owner's turn every saga on the table moves on.
+            public bool Chapters(bool mine)
+            {
+                for (int lane = 0; lane < Deck(mine).Count; lane++)
+                {
+                    var card = Deck(mine)[lane];
+                    if (!card.FrontType.Contains("Saga") || Fights(card) && Own(mine, lane, card) == null) continue;
+                    if (Chapter(card, mine, lane)) return true;
+                }
+                return false;
+            }
 
             // Every card on the table uses one activated ability a round, on its owner's turn before the attack. One that
             // finds nothing to do is tried again next turn. True = the round stops here.
@@ -585,7 +635,7 @@ namespace MtgPaiGow.Core
                             foreach (var c in targets)
                             {
                                 if (c == null) continue;
-                                if (step.Verb == "forbid") c.StaticGranted.Add(step.Args[0] == "attack" ? NoAttack : NoBlock);
+                                if (step.Verb == "forbid") c.StaticGranted.Add(Flag(step.Args[0]));
                                 else if (step.Verb == "grant") foreach (var k in step.Args[0].Split(',')) c.StaticGranted.Add(KeywordName(k));
                                 else
                                 {
@@ -703,6 +753,7 @@ namespace MtgPaiGow.Core
                             Entered(deck[lane], mine, lane); // lands too: they enter at their lane's turn
                             if (Drain()) return true;
                         }
+                        if (deck[lane].FrontType.Contains("Saga") && !dead && Chapter(deck[lane], mine, lane)) return true;
                         foreach (var ability in TextOf(deck[lane], notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(deck[lane]))))
                         {
                             if (Fights(deck[lane]) && Own(mine, lane, deck[lane]) == null) continue; // already dead
@@ -895,7 +946,8 @@ namespace MtgPaiGow.Core
 
                     int amount = AmountOf(step) == null ? 0 : Value(AmountOf(step), cast, it);
                     bool fight = step.Verb == "fight";
-                    bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-");
+                    bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-")
+                                || step.Verb == "forbid" && step.Args[0] != "be-blocked";
                     var targets = Pick(cast, step, step.Args[fight ? 0 : step.Args.Length - 1], it, amount, harm);
                     if (targets != null && targets.Count > 0 && fight)
                     {
@@ -903,6 +955,7 @@ namespace MtgPaiGow.Core
                         targets = other == null ? null : other.Count == 0 ? other : new List<Target> { targets[0], other[0] };
                     }
                     if (targets == null) return; // the player has to choose
+                    if (fight && targets.Any(t => t.Lane < 0)) continue; // only creatures can fight
                     if (targets.Count == 0)
                     {
                         if (OnIt(step)) continue; // its step was not played
@@ -917,7 +970,8 @@ namespace MtgPaiGow.Core
                     if (first && paid > 0) { if (cast.Mine) Round.PlayerLife -= paid; else Round.AiLife -= paid; }
                     first = false;
                     happened = true;
-                    it = targets;
+                    // "you gain 3 life, it fights": a player as a target does not become "it" in place of a creature
+                    if (targets.Any(t => t.Lane >= 0) || it.All(t => t.Lane < 0)) it = targets;
                     var record = new CombatStep
                     {
                         PlayerAttacks = cast.Mine,
@@ -932,14 +986,27 @@ namespace MtgPaiGow.Core
             private List<Target> Pick(Cast cast, NoteStep step, string selector, List<Target> it, int amount, bool harm)
             {
                 var targets = Find(selector, cast, it, out bool pick);
+                // bouncing an own creature would only lose it, there is no hand to cast it from again
+                if (step.Verb == "bounce") targets.RemoveAll(t => t.Mine == cast.Mine);
                 if (!pick || targets.Count == 0) return targets;
-                var choice = new Choice { Source = cast.Card, Lane = cast.Lane, Step = step, Amount = amount, Options = targets };
-                if (cast.Mine && Choose != null)
+                var count = selector.Split('#');
+                int most = count.Length == 1 ? 1 : int.Parse(Regex.Matches(count[1], @"\d+").Cast<Match>().Last().Value);
+                // a sacrifice is the victim's choice: the weakest go
+                if (step.Verb == "sacrifice") return targets.OrderBy(t => Worth(At(t))).Take(most).ToList();
+                // several targets: only the side the text is meant for, nobody has to hit their own
+                if (count.Length > 1) targets = targets.Where(t => t.Mine == (harm ? !cast.Mine : cast.Mine)).ToList();
+
+                var chosen = new List<Target>();
+                while (chosen.Count < most && targets.Count > 0)
                 {
-                    if (!Ask(cast, choice, out int answer)) return null;
-                    return new List<Target> { targets[answer] };
+                    int answer = 0;
+                    var choice = new Choice { Source = cast.Card, Lane = cast.Lane, Step = step, Amount = amount, Options = targets.ToList() };
+                    if (cast.Mine && Choose != null) { if (!Ask(cast, choice, out answer)) return null; }
+                    else answer = targets.IndexOf(AiPick(step.Verb, amount, cast.Mine, cast.Lane, targets, harm));
+                    chosen.Add(targets[answer]);
+                    targets.RemoveAt(answer);
                 }
-                return new List<Target> { AiPick(step.Verb, amount, cast.Mine, cast.Lane, targets, harm) };
+                return chosen;
             }
 
             private bool Holds(string condition, Cast cast, List<Target> it)
@@ -1012,25 +1079,34 @@ namespace MtgPaiGow.Core
                         {
                             var c = Side(side)[i];
                             if (c != null && words.Skip(1).All(f => Passes(c, f, side, mine, c.Card == cast.Card))
-                                && !(side != mine && parts.Length == 1 && c.Has("Hexproof")))
+                                && !(side != mine && (parts.Length == 1 || parts[1] != "all") && c.Has("Hexproof")))
                                 found.Add(new Target(side, i));
                         }
                     if (nouns.Contains("any") || nouns.Contains("player")) found.Add(new Target(side, -1));
                 }
-                pick = parts.Length == 1;
+                pick = parts.Length == 1 || parts[1] != "all";
                 return found;
             }
 
-            private static bool Passes(Creature c, string filter, bool side, bool mine, bool isSource)
+            private bool Passes(Creature c, string filter, bool side, bool mine, bool isSource)
             {
+                if (filter.StartsWith("!")) return !Passes(c, filter.Substring(1), side, mine, isSource);
+                var card = c.Card;
                 if (filter == "you") return side == mine;
                 if (filter == "opp") return side != mine;
                 if (filter == "other") return !isSource;
                 if (filter == "toxic") return c.Toxic > 0;
-                if (filter.StartsWith("has=")) return c.Has(KeywordName(filter.Substring(4)));
-                int value = filter.StartsWith("power") ? c.Attack : c.Defense;
-                var bound = filter.Substring(filter.IndexOf('=') + 1);
-                int limit = bound == "X" ? X : int.TryParse(bound, out var n) ? n : 0;
+                if (filter == "token") return _tokenTexts.ContainsKey(card);
+                if (filter == "legendary" || filter == "artifact") return card.FrontType.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0;
+                if (filter == "attacking") return _attackers.Contains(c);
+                if (filter == "tapped") return c.Has(Tapped);
+                if (filter == "damaged") return c.Damage > 0;
+                var rest = filter.Substring(filter.IndexOf('=') + 1);
+                if (filter.StartsWith("has=")) return c.Has(KeywordName(rest));
+                if (filter.StartsWith("type=")) return card.FrontType.IndexOf(rest, StringComparison.OrdinalIgnoreCase) >= 0;
+                if (filter.StartsWith("color=")) return rest.Split('|').Any(card.Colors.Contains);
+                int value = filter.StartsWith("power") ? c.Attack : filter.StartsWith("mv") ? card.ManaValue : c.Defense;
+                int limit = rest == "X" ? X : int.TryParse(rest, out var n) ? n : 0;
                 return filter.Contains(">=") ? value >= limit : value <= limit;
             }
 
@@ -1057,7 +1133,10 @@ namespace MtgPaiGow.Core
                     if (step.Verb == "put" && step.Args[0] == "poison") continue;
                     if (step.Verb == "damage") c.Damage += amount;
                     else if (step.Verb == "destroy" && !c.Has("Indestructible")) Die(t.Mine, t.Lane, record);
-                    else if (step.Verb == "exile")
+                    else if (step.Verb == "sacrifice") Die(t.Mine, t.Lane, record);
+                    else if (step.Verb == "tap") foreach (var flag in new[] { Tapped, NoAttack, NoBlock }) c.TempGranted.Add(flag);
+                    else if (step.Verb == "forbid") (temp ? c.TempGranted : c.Granted).Add(Flag(step.Args[0]));
+                    else if (step.Verb == "exile" || step.Verb == "bounce") // without a hand a returned creature is gone too
                     {
                         Side(t.Mine)[t.Lane] = null;
                         record.Fallen.Add((t.Mine, t.Lane));

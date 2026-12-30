@@ -149,6 +149,8 @@ namespace MtgPaiGow.Core
                 var lanes = Enumerable.Range(0, attackers.Length).Where(i => Attacks(attackers[i], i < blockers.Length ? blockers[i] : null, blockers)).ToList();
                 if (lanes.Count == 0) return false;
                 var declared = (Creature[])attackers.Clone();
+                _attackers.Clear();
+                foreach (int i in lanes) _attackers.Add(attackers[i]);
                 if (AttackTriggers(playerAttacks, lanes)) return true;
                 lanes.RemoveAll(i => attackers[i] != declared[i]); // fell to a trigger, maybe replaced by a token
                 var blocked = lanes.Where(i => Blocks(i < blockers.Length ? blockers[i] : null, attackers[i], blockers)).ToList();
@@ -173,6 +175,7 @@ namespace MtgPaiGow.Core
                     }
                     if (Settle(step)) break;
                 }
+                _attackers.Clear();
                 return true;
             }
         }
@@ -194,7 +197,7 @@ namespace MtgPaiGow.Core
                 bool playerTurn = turn % 2 == 0 == playerStarts;
                 if (turn > 0) table.NewTurn(); // the first turn shares its trigger limit with the opening
                 var before = table.Standing();
-                if (table.At("upkeep", playerTurn) || table.Retry(playerTurn) || table.At("combat", playerTurn)
+                if (table.At("upkeep", playerTurn) || table.Chapters(playerTurn) || table.Retry(playerTurn) || table.At("combat", playerTurn)
                     || table.Activate(playerTurn)) break;
                 bool attacked = table.Combat(playerTurn);
                 if (table.Drain() || table.At("endstep", playerTurn)) break;
@@ -207,7 +210,7 @@ namespace MtgPaiGow.Core
         }
 
         private static bool CanBlock(Creature blocker, Creature attacker) =>
-            blocker != null && !blocker.Has(NoBlock) && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
+            blocker != null && !blocker.Has(NoBlock) && !attacker.Has(Unblockable) && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
 
         // Menace, house rule for three lanes: the creature opposite needs a second one on its side that could block too.
         private static bool Blocks(Creature blocker, Creature attacker, Creature[] defenders) =>
