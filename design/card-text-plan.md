@@ -170,6 +170,7 @@ with patterns alone: most remaining lines occur once.
 `isd` is translated by hand like the first eight sets (254 cards, 2026-12-30, two agents, unproofread): 165 cards have
 steps, against 58 from the automatic translator.
 `otj` followed the same way (269 cards not covered by reuse, 2026-12-30, unproofread).
+`kld`, `ogw` and `jou` as well (583 cards, unproofread).
 A hand-written entry is reused for every printing with the same name and text (`Core/NoteBook.cs`); across the other
 cached sets that covers between 0 and 80 cards per set.
 

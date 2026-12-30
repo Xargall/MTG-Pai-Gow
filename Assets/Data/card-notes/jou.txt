@@ -1,0 +1,741 @@
+[jou] Aegis of the Gods
+hash: aede938c
+static: todo "You have hexproof."
+
+[jou] Aerial Formation
+hash: 0c84a10a
+static: cheaper @self
+spell: pt +1/+1 @creature#upto9 eot ; grant flying @it eot
+
+[jou] Agent of Erebos
+hash: faf27baf
+on enters @enchantment.you: none "Exile target player's graveyard."
+
+[jou] Ajani's Presence
+hash: 2c6d55ab
+static: cheaper @self
+spell: pt +1/+1 @creature#upto9 eot ; grant indestructible @it eot
+
+[jou] Ajani, Mentor of Heroes
+hash: 204bd835
+loyalty +1: todo "Distribute three +1/+1 counters among one, two, or three target creatures you control."
+loyalty +1: search "top four cards, Aura, creature or planeswalker card to hand"
+loyalty -8: gain 100 @you
+
+[jou] Akroan Line Breaker
+hash: c6e212eb
+static: todo "Whenever you cast a spell that targets this creature, this creature gets +2/+0 and gains intimidate until end of turn."
+
+[jou] Akroan Mastiff
+hash: e68bb685
+act(mana,tap): tap @creature
+
+[jou] Armament of Nyx
+hash: 9884fe38
+kw: enchant(creature)
+static: todo "Enchanted creature has double strike as long as it's an enchantment. Otherwise, prevent all damage that would be dealt by enchanted creature."
+
+[jou] Armory of Iroas
+hash: 50ded6fc
+on attacks @attached: put +1/+1 1 @it
+kw: equip(mana)
+
+[jou] Aspect of Gorgon
+hash: abd19da4
+kw: enchant(creature)
+static: pt +1/+3 @attached
+static: grant deathtouch @attached
+
+[jou] Athreos, God of Passage
+hash: d96c4073
+kw: indestructible
+static: todo "As long as your devotion to white and black is less than seven, Athreos isn't a creature."
+on dies @creature.you.other: none "Return it to your hand unless target opponent pays 3 life."
+
+[jou] Bassara Tower Archer
+hash: d4fd1eb5
+kw: reach, hexproof
+
+[jou] Battlefield Thaumaturge
+hash: 4a92b6f9
+static: cheaper @spell.instant-or-sorcery.you
+static: todo "Whenever you cast a spell that targets this creature, this creature gains hexproof until end of turn."
+
+[jou] Bearer of the Heavens
+hash: 40c03d36
+dies: todo "Destroy all permanents at the beginning of the next end step."
+
+[jou] Bladetusk Boar
+hash: 3f1bf4f1
+static: todo "Intimidate"
+
+[jou] Blinding Flare
+hash: ada7f8e4
+static: cheaper @self
+spell: forbid block @creature#upto9 eot
+
+[jou] Bloodcrazed Hoplite
+hash: 61d2e406
+static: todo "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it."
+static: todo "Whenever a +1/+1 counter is put on this creature, remove a +1/+1 counter from target creature an opponent controls."
+
+[jou] Brain Maggot
+hash: 4d31c46d
+etb: none "Target opponent reveals their hand and you choose a nonland card from it. Exile that card until this creature leaves the battlefield."
+
+[jou] Cast into Darkness
+hash: a6e5487f
+kw: enchant(creature)
+static: pt -2/-0 @attached
+static: forbid block @attached
+
+[jou] Chariot of Victory
+hash: db20160b
+static: grant first-strike,trample,haste @attached
+kw: equip(mana)
+
+[jou] Cloaked Siren
+hash: 9e1de5be
+kw: flash, flying
+
+[jou] Colossal Heroics
+hash: 8c85c005
+static: cheaper @self
+spell: pt +2/+2 @creature#upto9 eot ; untap @it
+
+[jou] Consign to Dust
+hash: 198d01b2
+static: cheaper @self
+spell: destroy @artifact+enchantment#upto9
+
+[jou] Countermand
+hash: 7d5282c2
+spell: cancel @spell ; mill 4 @controller
+
+[jou] Cruel Feeding
+hash: 6b207137
+static: cheaper @self
+spell: pt +1/+0 @creature#upto9 eot ; grant lifelink @it eot
+
+[jou] Crystalline Nautilus
+hash: c6e750a0
+static: todo "Bestow {3}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)"
+static: todo "When this permanent becomes the target of a spell or ability, sacrifice it."
+static: todo "Enchanted creature gets +4/+4 and has 'When this creature becomes the target of a spell or ability, sacrifice it.'"
+
+[jou] Cyclops of Eternal Fury
+hash: de94021a
+static: grant haste @creature.you#all
+
+[jou] Dakra Mystic
+hash: 340dd9e8
+act(mana,tap): none "Each player reveals the top card of their library. You may put the revealed cards into their owners' graveyards. If you don't, each player draws a card."
+
+[jou] Daring Thief
+hash: 808993d4
+static: todo "Whenever this creature becomes untapped, you may exchange control of target nonland permanent you control and target permanent an opponent controls that shares a card type with it."
+
+[jou] Dawnbringer Charioteers
+hash: 8a2f84a8
+kw: flying, lifelink
+static: todo "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature."
+
+[jou] Deicide
+hash: 7e4fe20a
+spell: exile @enchantment ; none "If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles."
+
+[jou] Desecration Plague
+hash: 40cfc8e9
+spell: destroy @enchantment+land
+
+[jou] Deserter's Quarters
+hash: b183aa87
+static: none "You may choose not to untap this artifact during your untap step."
+act(mana,tap): todo "Tap target creature. It doesn't untap during its controller's untap step for as long as this artifact remains tapped."
+
+[jou] Desperate Stand
+hash: ef7e522a
+static: cheaper @self
+spell: pt +2/+0 @creature#upto9 eot ; grant first-strike,vigilance @it eot
+
+[jou] Dictate of Erebos
+hash: 013b18da
+kw: flash
+on dies @creature.you: sacrifice @creature.opp
+
+[jou] Dictate of Heliod
+hash: c524c6ba
+kw: flash
+static: pt +2/+2 @creature.you#all
+
+[jou] Dictate of Karametra
+hash: 9dd20ae7
+kw: flash
+static: none "Whenever a player taps a land for mana, that player adds one mana of any type that land produced."
+
+[jou] Dictate of the Twin Gods
+hash: 422204c7
+kw: flash
+static: todo "If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead."
+
+[jou] Disciple of Deceit
+hash: c6fca161
+static: none "Whenever this creature becomes untapped, you may discard a nonland card. If you do, search your library for a card with the same mana value as that card, reveal it, put it into your hand, then shuffle."
+
+[jou] Doomwake Giant
+hash: a39a1b45
+on enters @enchantment.you: pt -1/-1 @creature.opp#all eot
+
+[jou] Dreadbringer Lampads
+hash: 9e4ad5d0
+on enters @enchantment.you: todo "Target creature gains intimidate until end of turn."
+
+[jou] Eagle of the Watch
+hash: 06fe24f6
+kw: flying, vigilance
+
+[jou] Eidolon of Blossoms
+hash: 9c94f46e
+on enters @enchantment.you: draw 1 @you
+
+[jou] Eidolon of Rhetoric
+hash: 8d696f75
+static: todo "Each player can't cast more than one spell each turn."
+
+[jou] Eidolon of the Great Revel
+hash: 91018721
+on cast @spell.mv<=3: damage 2 @controller
+
+[jou] Extinguish All Hope
+hash: 649ed0ea
+spell: todo "Destroy all nonenchantment creatures."
+
+[jou] Feast of Dreams
+hash: 80bb0e84
+spell: todo "Destroy target enchanted creature or enchantment creature."
+
+[jou] Felhide Petrifier
+hash: a56d4d88
+kw: deathtouch
+static: grant deathtouch @creature.you.other.type=Minotaur#all
+
+[jou] Flamespeaker's Will
+hash: dbb372a8
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: todo "Whenever enchanted creature deals combat damage to a player, you may sacrifice this Aura. If you do, destroy target artifact."
+
+[jou] Fleetfeather Cockatrice
+hash: 8d2f4337
+kw: flash, flying, deathtouch
+act(mana): todo "{5}{G}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)"
+
+[jou] Flurry of Horns
+hash: 7e1acde7
+spell: token 2 2/3 R Minotaur with=haste
+
+[jou] Font of Fertility
+hash: 88545b2d
+act(mana,sac(@self)): search "basic land card onto the battlefield tapped"
+
+[jou] Font of Fortunes
+hash: 6117ff9a
+act(mana,sac(@self)): draw 2 @you
+
+[jou] Font of Ire
+hash: 7f71fa0d
+act(mana,sac(@self)): damage 5 @player+planeswalker
+
+[jou] Font of Return
+hash: 9d181f54
+act(mana,sac(@self)): regrow @card.creature.you.gy#upto3
+
+[jou] Font of Vigor
+hash: f511cb3b
+act(mana,sac(@self)): gain 7 @you
+
+[jou] Forgeborn Oreads
+hash: 859c706d
+on enters @enchantment.you: damage 1 @any
+
+[jou] Gluttonous Cyclops
+hash: 060560ed
+act(mana): todo "{5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)"
+
+[jou] Gnarled Scarhide
+hash: 03e28fbf
+static: todo "Bestow {3}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)"
+static: forbid block @self
+static: pt +2/+1 @attached
+static: forbid block @attached
+
+[jou] Godhunter Octopus
+hash: 4e931e7a
+static: todo "This creature can't attack unless defending player controls an enchantment or an enchanted permanent."
+
+[jou] Godsend
+hash: 4181e251
+static: pt +3/+3 @attached
+static: todo "Whenever equipped creature blocks or becomes blocked by one or more creatures, you may exile one of those creatures."
+static: none "Your opponents can't cast spells with the same name as a card exiled with Godsend."
+kw: equip(mana)
+
+[jou] Gold-Forged Sentinel
+hash: d41b671e
+kw: flying
+
+[jou] Golden Hind
+hash: 2304befb
+act(tap): mana G
+
+[jou] Goldenhide Ox
+hash: cc72cf53
+on enters @enchantment.you: todo "Target creature must be blocked this turn if able."
+
+[jou] Grim Guardian
+hash: eb7b7bd2
+on enters @enchantment.you: lose 1 @opp
+
+[jou] Hall of Triumph
+hash: e4c23f88
+static: todo "As Hall of Triumph enters, choose a color. Creatures you control of the chosen color get +1/+1."
+
+[jou] Harness by Force
+hash: 941442eb
+static: cheaper @self
+spell: control @creature#upto9 eot ; untap @it ; grant haste @it eot
+
+[jou] Harvestguard Alseids
+hash: 04c9d80c
+on enters @enchantment.you: prevent damage @creature eot
+
+[jou] Hour of Need
+hash: 346ab65f
+static: cheaper @self
+spell: todo "Exile any number of target creatures. For each creature exiled this way, its controller creates a 4/4 blue Sphinx creature token with flying."
+
+[jou] Hubris
+hash: 83c7a557
+spell: bounce @creature ; none "Also return all Auras attached to it to their owners' hands."
+
+[jou] Humbler of Mortals
+hash: 08447a18
+on enters @enchantment.you: grant trample @creature.you#all eot
+
+[jou] Hydra Broodmaster
+hash: 7534d686
+act(mana): todo "{X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)"
+static: todo "When this creature becomes monstrous, create X X/X green Hydra creature tokens."
+
+[jou] Hypnotic Siren
+hash: c63595c4
+static: todo "Bestow {5}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)"
+kw: flying
+static: control @attached
+static: pt +1/+1 @attached
+static: grant flying @attached
+
+[jou] Interpret the Signs
+hash: 23cab1bf
+spell: scry 3 ; none "Reveal the top card of your library. Draw cards equal to that card's mana value."
+
+[jou] Iroas, God of Victory
+hash: 16e3e508
+kw: indestructible
+static: todo "As long as your devotion to red and white is less than seven, Iroas isn't a creature."
+static: grant menace @creature.you#all
+static: prevent damage @creature.you.attacking#all
+
+[jou] Keranos, God of Storms
+hash: 7f51c7bc
+kw: indestructible
+static: todo "As long as your devotion to blue and red is less than seven, Keranos isn't a creature."
+static: todo "Reveal the first card you draw on each of your turns. Whenever you reveal a land card this way, draw a card. Whenever you reveal a nonland card this way, Keranos deals 3 damage to any target."
+
+[jou] King Macar, the Gold-Cursed
+hash: 144db0ee
+static: todo "Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token."
+
+[jou] Kiora's Dismissal
+hash: 88c54ab2
+static: cheaper @self
+spell: bounce @enchantment#upto9
+
+[jou] Knowledge and Power
+hash: 80f7c8d7
+on scry @you: may damage 2 @any
+
+[jou] Kruphix's Insight
+hash: ec4832f0
+spell: search "top six cards, up to three enchantment cards to hand, rest to graveyard"
+
+[jou] Kruphix, God of Horizons
+hash: 1cd41fe1
+kw: indestructible
+static: todo "As long as your devotion to green and blue is less than seven, Kruphix isn't a creature."
+static: none "You have no maximum hand size."
+static: none "If you would lose unspent mana, that mana becomes colorless instead."
+
+[jou] Lagonna-Band Trailblazer
+hash: dd040407
+static: todo "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it."
+
+[jou] Launch the Fleet
+hash: 84581a72
+static: cheaper @self
+spell: todo "Until end of turn, any number of target creatures each gain 'Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking.'"
+
+[jou] Leonin Iconoclast
+hash: c1603f3d
+static: todo "Whenever you cast a spell that targets this creature, destroy target enchantment creature an opponent controls."
+
+[jou] Lightning Diadem
+hash: 419ff105
+kw: enchant(creature)
+etb: damage 2 @any
+static: pt +2/+2 @attached
+
+[jou] Magma Spray
+hash: 4b475cbb
+spell: damage 2 @creature ; todo "If that creature would die this turn, exile it instead."
+
+[jou] Mana Confluence
+hash: e0fe7156
+act(tap,life(1)): mana any
+
+[jou] Market Festival
+hash: bee1e9c6
+kw: enchant(land)
+static: none "Whenever enchanted land is tapped for mana, its controller adds an additional two mana in any combination of colors."
+
+[jou] Master of the Feast
+hash: 45a940ff
+kw: flying
+upkeep: draw 1 @opp
+
+[jou] Mogis's Warhound
+hash: 822565ef
+static: todo "Bestow {2}{R} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)"
+static: todo "This creature attacks each combat if able."
+static: todo "Enchanted creature gets +2/+2 and attacks each combat if able."
+
+[jou] Mortal Obstinacy
+hash: 1658f589
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: todo "Whenever enchanted creature deals combat damage to a player, you may sacrifice this Aura. If you do, destroy target enchantment."
+
+[jou] Nature's Panoply
+hash: ace0d461
+static: cheaper @self
+spell: put +1/+1 1 @creature#upto9
+
+[jou] Nessian Game Warden
+hash: cf241708
+etb: search "top X cards where X is your Forests, creature card to hand"
+
+[jou] Nightmarish End
+hash: afc50f4c
+spell: todo "Target creature gets -X/-X until end of turn, where X is the number of cards in your hand."
+
+[jou] Nyx Infusion
+hash: a5711dfe
+kw: enchant(creature)
+static: todo "Enchanted creature gets +2/+2 as long as it's an enchantment. Otherwise, it gets -2/-2."
+
+[jou] Nyx Weaver
+hash: 8d89d7ce
+kw: reach
+upkeep: mill 2 @you
+act(mana,exile(@self)): regrow @card.you.gy
+
+[jou] Nyx-Fleece Ram
+hash: 28f77181
+upkeep: gain 1 @you
+
+[jou] Oakheart Dryads
+hash: cfa2146a
+on enters @enchantment.you: pt +1/+1 @creature eot
+
+[jou] Oppressive Rays
+hash: bfea406d
+kw: enchant(creature)
+static: todo "Enchanted creature can't attack or block unless its controller pays {3}."
+static: cheaper @attached
+
+[jou] Oreskos Swiftclaw
+hash: 811c9dc5
+vanilla
+
+[jou] Pensive Minotaur
+hash: 811c9dc5
+vanilla
+
+[jou] Phalanx Formation
+hash: 6d968338
+static: cheaper @self
+spell: grant double-strike @creature#upto9 eot
+
+[jou] Pharika's Chosen
+hash: 1eb0abfd
+kw: deathtouch
+
+[jou] Pharika, God of Affliction
+hash: 8249ab44
+kw: indestructible
+static: todo "As long as your devotion to black and green is less than seven, Pharika isn't a creature."
+act(mana): none "Exile target creature card from a graveyard. Its owner creates a 1/1 black and green Snake enchantment creature token with deathtouch."
+
+[jou] Pheres-Band Thunderhoof
+hash: 13fc332f
+static: todo "Whenever you cast a spell that targets this creature, put two +1/+1 counters on this creature."
+
+[jou] Pheres-Band Warchief
+hash: 222de4de
+kw: vigilance, trample
+static: pt +1/+1 @creature.you.other.type=Centaur#all
+static: grant vigilance,trample @creature.you.other.type=Centaur#all
+
+[jou] Pin to the Earth
+hash: 384e6ffc
+kw: enchant(creature)
+static: pt -6/-0 @attached
+
+[jou] Polymorphous Rush
+hash: 2dc96f04
+static: cheaper @self
+spell: todo "Choose a creature on the battlefield. Any number of target creatures you control each become a copy of that creature until end of turn."
+
+[jou] Prophetic Flamespeaker
+hash: f4b0ae3f
+kw: double-strike, trample
+hits: none "Exile the top card of your library. You may play it this turn."
+
+[jou] Pull from the Deep
+hash: a9ae7800
+spell: none "Return up to one target instant card and up to one target sorcery card from your graveyard to your hand. Exile Pull from the Deep."
+
+[jou] Quarry Colossus
+hash: 0e7a8ef4
+etb: tuck @creature
+
+[jou] Ravenous Leucrocota
+hash: e39c8c9f
+kw: vigilance
+act(mana): todo "{6}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)"
+
+[jou] Renowned Weaver
+hash: dd74dfbd
+act(mana,sac(@self)): token 1 1/3 G Enchantment,Spider with=reach
+
+[jou] Reprisal
+hash: b8ec9c42
+spell: destroy @creature.power>=4 ; none "It can't be regenerated."
+
+[jou] Returned Reveler
+hash: 363438df
+dies: mill 3 @player#all
+
+[jou] Revel of the Fallen God
+hash: f60ca7a8
+spell: token 4 2/2 RG Satyr with=haste
+
+[jou] Reviving Melody
+hash: 391cbd5e
+spell: choose 1+
+mode: regrow @card.creature.you.gy
+mode: none "Return target enchantment card from your graveyard to your hand."
+
+[jou] Riddle of Lightning
+hash: 7464f821
+spell: todo "Choose any target. Scry 3, then reveal the top card of your library. Riddle of Lightning deals damage equal to that card's mana value to that permanent or player."
+
+[jou] Riptide Chimera
+hash: 3e469222
+kw: flying
+upkeep: bounce @enchantment.you
+
+[jou] Rise of Eagles
+hash: 2ea0fd7f
+spell: token 2 2/2 U Enchantment,Bird with=flying ; scry 1
+
+[jou] Ritual of the Returned
+hash: c9ae0be5
+spell: none "Exile target creature card from your graveyard. Create a black Zombie creature token. Its power is equal to that card's power and its toughness is equal to that card's toughness."
+
+[jou] Rollick of Abandon
+hash: a6f17390
+spell: pt +2/-2 @creature#all eot
+
+[jou] Rotted Hulk
+hash: 811c9dc5
+vanilla
+
+[jou] Rouse the Mob
+hash: 678cf3cb
+static: cheaper @self
+spell: pt +2/+0 @creature#upto9 eot ; grant trample @it eot
+
+[jou] Sage of Hours
+hash: 5fcd5dcc
+static: todo "Whenever you cast a spell that targets this creature, put a +1/+1 counter on it."
+static: todo "Remove all +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one."
+
+[jou] Satyr Grovedancer
+hash: 0ebc62c9
+etb: put +1/+1 1 @creature
+
+[jou] Satyr Hoplite
+hash: 571bdc3f
+static: todo "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature."
+
+[jou] Scourge of Fleets
+hash: bfaafbbc
+etb: todo "Return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you control."
+
+[jou] Setessan Tactics
+hash: 6d1aa2ea
+static: cheaper @self
+spell: pt +1/+1 @creature#upto9 eot ; grant {act(tap): fight @self @creature.other} @it eot
+
+[jou] Sightless Brawler
+hash: ce177ff5
+static: todo "Bestow {4}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)"
+static: todo "This creature can't attack alone."
+static: todo "Enchanted creature gets +3/+2 and can't attack alone."
+
+[jou] Sigiled Skink
+hash: 2d3abcf4
+attacks: scry 1
+
+[jou] Sigiled Starfish
+hash: 4e266132
+act(tap): scry 1
+
+[jou] Silence the Believers
+hash: 176be5f7
+static: cheaper @self
+spell: exile @creature#upto9 ; none "Also exile all Auras attached to them."
+
+[jou] Skybind
+hash: 8a0feb3d
+on enters @enchantment.you: todo "Exile target nonenchantment permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[jou] Skyspear Cavalry
+hash: 4fb207d2
+kw: flying, double-strike
+
+[jou] Solidarity of Heroes
+hash: ac9a6dd5
+static: cheaper @self
+spell: todo "Choose any number of target creatures. Double the number of +1/+1 counters on each of them."
+
+[jou] Spawn of Thraxes
+hash: a75cd3b3
+kw: flying
+etb: damage count(@land.you.type=Mountain) @any
+
+[jou] Spirespine
+hash: f83caa27
+static: todo "Bestow {4}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)"
+static: todo "This creature blocks each combat if able."
+static: todo "Enchanted creature gets +4/+1 and blocks each combat if able."
+
+[jou] Spite of Mogis
+hash: 3015cead
+spell: damage count(@card.instant-or-sorcery.you.gy) @creature ; scry 1
+
+[jou] Spiteful Blow
+hash: 7d0f691a
+spell: destroy @creature ; destroy @land
+
+[jou] Squelching Leeches
+hash: ef670abf
+static: todo "Squelching Leeches's power and toughness are each equal to the number of Swamps you control."
+
+[jou] Starfall
+hash: 2528a504
+spell: damage 3 @creature ; todo "If that creature is an enchantment, Starfall deals 3 damage to that creature's controller."
+
+[jou] Stonewise Fortifier
+hash: d172ccad
+act(mana): todo "Prevent all damage that would be dealt to this creature by target creature this turn."
+
+[jou] Stormchaser Chimera
+hash: 40c63a61
+kw: flying
+act(mana): todo "Scry 1, then reveal the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value."
+
+[jou] Strength from the Fallen
+hash: 9a7a0d73
+on enters @enchantment.you: todo "Target creature gets +X/+X until end of turn, where X is the number of creature cards in your graveyard."
+
+[jou] Supply-Line Cranes
+hash: 5d476c48
+kw: flying
+etb: put +1/+1 1 @creature
+
+[jou] Swarmborn Giant
+hash: 75bf3b66
+on combat-damage @you: sacrifice @self
+act(mana): todo "{4}{G}{G}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)"
+static: todo "As long as this creature is monstrous, it has reach."
+
+[jou] Tethmos High Priest
+hash: fe896bfe
+static: todo "Whenever you cast a spell that targets this creature, return target creature card with mana value 2 or less from your graveyard to the battlefield."
+
+[jou] Thassa's Devourer
+hash: d8784821
+on enters @enchantment.you: mill 2 @player
+
+[jou] Thassa's Ire
+hash: 78213459
+act(mana): may choose 1
+mode: tap @creature
+mode: untap @creature
+
+[jou] Thoughtrender Lamia
+hash: 5f289ba9
+on enters @enchantment.you: discard 1 @opp
+
+[jou] Tormented Thoughts
+hash: 565d4961
+cost: sac(@creature.you)
+spell: discard power(@it) @player
+
+[jou] Triton Cavalry
+hash: 6a66c42d
+static: todo "Whenever you cast a spell that targets this creature, you may return target enchantment to its owner's hand."
+
+[jou] Triton Shorestalker
+hash: 6619b07a
+static: forbid be-blocked @self
+
+[jou] Twinflame
+hash: 4e46f7f9
+static: cheaper @self
+spell: todo "Choose any number of target creatures you control. For each of them, create a token that's a copy of that creature, except it has haste. Exile those tokens at the beginning of the next end step."
+
+[jou] Underworld Coinsmith
+hash: 2ab2d84f
+on enters @enchantment.you: gain 1 @you
+act(mana,life(1)): lose 1 @opp
+
+[jou] War-Wing Siren
+hash: eb3b346a
+kw: flying
+static: todo "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature."
+
+[jou] Whitewater Naiads
+hash: 8b6d3d2e
+on enters @enchantment.you: forbid be-blocked @creature eot
+
+[jou] Wildfire Cerberus
+hash: c362b27a
+act(mana): todo "{5}{R}{R}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)"
+static: todo "When this creature becomes monstrous, it deals 2 damage to each opponent and each creature they control."
+
+[jou] Worst Fears
+hash: d8e5c422
+spell: todo "You control target player during that player's next turn. Exile Worst Fears."

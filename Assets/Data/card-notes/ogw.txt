@@ -1,0 +1,871 @@
+[ogw] Abstruse Interference
+hash: f25f7ccf
+static: none "Devoid"
+spell: cancel @spell unless(mana) ; token 1 1/1 colorless Eldrazi,Scion {act(sac(@self)): mana C}
+
+[ogw] Affa Protector
+hash: c372b473
+kw: vigilance
+
+[ogw] Akoum Flameseeker
+hash: 9224aa86
+act(tap,tap(@creature.you.other.type=Ally)): discard 1 @you > draw 1 @you
+
+[ogw] Allied Reinforcements
+hash: ea40c579
+spell: token 2 2/2 W Knight,Ally
+
+[ogw] Ancient Crab
+hash: 811c9dc5
+vanilla
+
+[ogw] Baloth Null
+hash: fce52427
+etb: regrow @card.creature.you.gy#upto2
+
+[ogw] Baloth Pup
+hash: 1e7d0d1c
+static: if(counters(+1/+1,@self)>=1) grant trample @self
+
+[ogw] Bearer of Silence
+hash: e4c8af82
+static: none "Devoid"
+static: todo "When you cast this spell, you may pay {1}{C}. If you do, target opponent sacrifices a creature."
+kw: flying
+static: forbid block @self
+
+[ogw] Birthing Hulk
+hash: fe3f2fdf
+static: none "Devoid"
+etb: token 2 1/1 colorless Eldrazi,Scion {act(sac(@self)): mana C}
+act(mana): todo "Regenerate this creature."
+
+[ogw] Blinding Drone
+hash: d47cb08b
+static: none "Devoid"
+act(mana,tap): tap @creature
+
+[ogw] Bonds of Mortality
+hash: 83c9cfae
+etb: draw 1 @you
+act(mana): todo "Creatures your opponents control lose hexproof and indestructible until end of turn."
+
+[ogw] Bone Saw
+hash: 81c5ad31
+static: pt +1/+0 @attached
+kw: equip(mana)
+
+[ogw] Boulder Salvo
+hash: b674425a
+static: cheaper @self
+spell: damage 4 @creature
+
+[ogw] Brute Strength
+hash: c803d080
+spell: pt +3/+1 @creature eot ; grant trample @it eot
+
+[ogw] Call the Gatewatch
+hash: 87b81f10
+spell: search "planeswalker card to hand"
+
+[ogw] Canopy Gorger
+hash: 811c9dc5
+vanilla
+
+[ogw] Captain's Claws
+hash: 6bc9ca59
+static: pt +1/+0 @attached
+on attacks @attached: todo "Create a 1/1 white Kor Ally creature token that's tapped and attacking."
+kw: equip(mana)
+
+[ogw] Chandra, Flamecaller
+hash: 68232478
+loyalty +1: todo "Create two 3/1 red Elemental creature tokens with haste. Exile them at the beginning of the next end step."
+loyalty +0: none "Discard all the cards in your hand, then draw that many cards plus one."
+loyalty -X: damage X @creature#all
+
+[ogw] Chitinous Cloak
+hash: 82e9b8fa
+static: pt +2/+2 @attached
+static: grant menace @attached
+kw: equip(mana)
+
+[ogw] Cinder Barrens
+hash: 5faf2573
+static: enters-tapped
+act(tap): mana B|R
+
+[ogw] Cinder Hellion
+hash: 15360fe2
+kw: trample
+etb: damage 2 @opp+planeswalker
+
+[ogw] Cliffhaven Vampire
+hash: b431212f
+kw: flying
+on gain @you: lose 1 @opp
+
+[ogw] Comparative Analysis
+hash: 1c1827ff
+static: cheaper @self
+spell: draw 2 @player
+
+[ogw] Consuming Sinkhole
+hash: c4074737
+static: none "Devoid"
+spell: choose 1
+mode: exile @creature.land
+mode: damage 4 @player+planeswalker
+
+[ogw] Containment Membrane
+hash: 51e23a3d
+static: cheaper @self
+kw: enchant(creature)
+static: forbid untap @attached
+
+[ogw] Corpse Churn
+hash: d64f5cc2
+spell: mill 3 @you ; may regrow @card.creature.you.gy
+
+[ogw] Corrupted Crossroads
+hash: a84b1ec3
+act(tap): mana C
+act(tap,life(1)): mana any ; none "Spend this mana only to cast a spell with devoid."
+
+[ogw] Crumbling Vestige
+hash: 9337da6d
+static: enters-tapped
+etb: mana any
+act(tap): mana C
+
+[ogw] Crush of Tentacles
+hash: a10c3599
+static: cheaper @self
+spell: bounce @permanent.!land#all ; todo "If this spell's surge cost was paid, create an 8/8 blue Octopus creature token."
+
+[ogw] Cultivator Drone
+hash: 00c76def
+static: none "Devoid"
+act(tap): mana C ; none "Spend this mana only to cast a colorless spell, activate an ability of a colorless permanent, or pay a cost that contains {C}."
+
+[ogw] Cyclone Sire
+hash: 6f63d0db
+kw: flying
+dies: todo "You may put three +1/+1 counters on target land you control. If you do, that land becomes a 0/0 Elemental creature with haste that's still a land."
+
+[ogw] Dazzling Reflection
+hash: 4dd37195
+spell: gain power(@creature) @you ; todo "The next time that creature would deal damage this turn, prevent that damage."
+
+[ogw] Deceiver of Form
+hash: 53a013e7
+combat: none "Reveal the top card of your library. If a creature card is revealed this way, you may have creatures you control other than this creature become copies of that card until end of turn. You may put that card on the bottom of your library."
+
+[ogw] Deepfathom Skulker
+hash: 9ee08e5e
+static: none "Devoid"
+on combat-damage @opp: may draw 1 @you
+act(mana): forbid be-blocked @creature eot
+
+[ogw] Devour in Flames
+hash: b7789b3b
+cost: return(@land.you)
+spell: damage 5 @creature+planeswalker
+
+[ogw] Dimensional Infiltrator
+hash: 473ef3da
+static: none "Devoid"
+kw: flash, flying
+act(mana): none "Target opponent exiles the top card of their library. If it's a land card, you may return this creature to its owner's hand."
+
+[ogw] Drana's Chosen
+hash: 7fb9f940
+act(tap,tap(@creature.you.other.type=Ally)): token 1 2/2 B Zombie tapped
+
+[ogw] Dread Defiler
+hash: 9a469860
+static: none "Devoid"
+act(mana,exile(@card.creature.you.gy)): todo "Target opponent loses life equal to the exiled card's power."
+
+[ogw] Eldrazi Aggressor
+hash: 727c4d75
+static: none "Devoid"
+static: none "This creature has haste as long as you control another colorless creature."
+
+[ogw] Eldrazi Displacer
+hash: 6bd0aed0
+static: none "Devoid"
+act(mana): blink @creature.other ; tap @it
+
+[ogw] Eldrazi Mimic
+hash: e037ee75
+static: todo "Whenever another colorless creature you control enters, you may have this creature's base power and toughness become equal to that creature's power and toughness until end of turn."
+
+[ogw] Eldrazi Obligator
+hash: 7f576d89
+static: none "Devoid"
+static: todo "When you cast this spell, you may pay {1}{C}. If you do, gain control of target creature until end of turn, untap that creature, and it gains haste until end of turn."
+kw: haste
+
+[ogw] Elemental Uprising
+hash: b19570b1
+spell: todo "Target land you control becomes a 4/4 Elemental creature with haste until end of turn. It's still a land. It must be blocked this turn if able."
+
+[ogw] Embodiment of Fury
+hash: abfb9f01
+kw: trample
+static: grant trample @creature.land.you#all
+on enters @land.you: todo "You may have target land you control become a 3/3 Elemental creature with haste until end of turn. It's still a land."
+
+[ogw] Embodiment of Insight
+hash: 43715b69
+kw: vigilance
+static: grant vigilance @creature.land.you#all
+on enters @land.you: todo "You may have target land you control become a 3/3 Elemental creature with haste until end of turn. It's still a land."
+
+[ogw] Endbringer
+hash: aba30dad
+static: todo "Untap this creature during each other player's untap step."
+act(tap): damage 1 @any
+act(mana,tap): forbid attack @creature eot ; forbid block @it eot
+act(mana,tap): draw 1 @you
+
+[ogw] Essence Depleter
+hash: 9a1127aa
+static: none "Devoid"
+act(mana): lose 1 @opp ; gain 1 @you
+
+[ogw] Expedite
+hash: 33b2917e
+spell: grant haste @creature eot ; draw 1 @you
+
+[ogw] Expedition Raptor
+hash: 52a99159
+kw: flying
+etb: put +1/+1 1 @creature.other#upto2
+
+[ogw] Fall of the Titans
+hash: 09cd8f43
+static: cheaper @self
+spell: damage X @any#upto2
+
+[ogw] Flayer Drone
+hash: 318dabfb
+static: none "Devoid"
+kw: first-strike
+static: todo "Whenever another colorless creature you control enters, target opponent loses 1 life."
+
+[ogw] Flaying Tendrils
+hash: 2c560adb
+static: none "Devoid"
+spell: pt -2/-2 @creature#all eot ; todo "If a creature would die this turn, exile it instead."
+
+[ogw] General Tazri
+hash: b7f14983
+etb: may search "Ally creature card to hand"
+act(mana): todo "Ally creatures you control get +X/+X until end of turn, where X is the number of colors among those creatures."
+
+[ogw] Gift of Tusks
+hash: 15c107a7
+spell: lose-abilities @creature eot ; base 3/3 @it eot ; add-type Elephant @it eot
+
+[ogw] Gladehart Cavalry
+hash: 1ed508d5
+etb: put +1/+1 1 @creature.other#upto6
+static: todo "Whenever a creature you control with a +1/+1 counter on it dies, you gain 2 life."
+
+[ogw] Goblin Dark-Dwellers
+hash: e108bec3
+kw: menace
+etb: none "You may cast target instant or sorcery card with mana value 3 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead."
+
+[ogw] Goblin Freerunner
+hash: 8d9c31e0
+static: cheaper @self
+kw: menace
+
+[ogw] Grasp of Darkness
+hash: 5642747a
+spell: pt -4/-4 @creature eot
+
+[ogw] Gravity Negator
+hash: d9d527db
+static: none "Devoid"
+kw: flying
+attacks: may grant flying @creature.other eot
+
+[ogw] Grip of the Roil
+hash: 4f179a6f
+static: cheaper @self
+spell: tap @creature ; forbid untap @it next-turn ; draw 1 @you
+
+[ogw] Harvester Troll
+hash: e3c35282
+etb: may sacrifice @creature+land.you > put +1/+1 2 @self
+
+[ogw] Havoc Sower
+hash: 9bcf76cc
+static: none "Devoid"
+act(mana): pt +2/+1 @self eot
+
+[ogw] Hedron Alignment
+hash: 6eb61e05
+kw: hexproof
+upkeep: none "You may reveal your hand. If you do, you win the game if you own a card named Hedron Alignment in exile, in your hand, in your graveyard, and on the battlefield."
+act(mana): scry 1
+
+[ogw] Hedron Crawler
+hash: 5d7bc73b
+act(tap): mana C
+
+[ogw] Hissing Quagmire
+hash: 4f60063b
+static: enters-tapped
+act(tap): mana B|G
+act(mana): todo "Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land."
+
+[ogw] Holdout Settlement
+hash: 6729df7d
+act(tap): mana C
+act(tap,tap(@creature.you)): mana any
+
+[ogw] Immobilizer Eldrazi
+hash: d70c2747
+static: none "Devoid"
+act(mana): todo "Each creature with toughness greater than its power can't block this turn."
+
+[ogw] Immolating Glare
+hash: 703fde37
+spell: destroy @creature.attacking
+
+[ogw] Inverter of Truth
+hash: a1f9b2b6
+static: none "Devoid"
+kw: flying
+etb: none "Exile all cards from your library face down, then shuffle all cards from your graveyard into your library."
+
+[ogw] Iona's Blessing
+hash: 37ff942a
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant vigilance @attached
+static: todo "Enchanted creature can block an additional creature each combat."
+
+[ogw] Isolation Zone
+hash: 60260801
+etb: exile @creature+enchantment.opp while-source
+
+[ogw] Joraga Auxiliary
+hash: 6c8811aa
+act(mana): put +1/+1 1 @creature.other#upto2
+
+[ogw] Jori En, Ruin Diver
+hash: fa19b7eb
+on cast @spell.you.second: draw 1 @you
+
+[ogw] Jwar Isle Avenger
+hash: a82efee6
+static: cheaper @self
+kw: flying
+
+[ogw] Kalitas, Traitor of Ghet
+hash: 275975e1
+kw: lifelink
+static: todo "If a nontoken creature an opponent controls would die, instead exile that card and create a 2/2 black Zombie creature token."
+act(mana): todo "Sacrifice another Vampire or Zombie: Put two +1/+1 counters on Kalitas."
+
+[ogw] Kazuul's Toll Collector
+hash: bd9568aa
+act(mana) sorcery: attach @artifact.equipment.you @self
+
+[ogw] Kor Scythemaster
+hash: a6d31ed7
+static: grant first-strike @self.attacking
+
+[ogw] Kor Sky Climber
+hash: 04629ff0
+act(mana): grant flying @self eot
+
+[ogw] Kozilek's Pathfinder
+hash: 69672308
+act(mana): todo "Target creature can't block this creature this turn."
+
+[ogw] Kozilek's Return
+hash: 8b5e29a8
+static: none "Devoid"
+spell: damage 2 @creature#all
+static: todo "Whenever you cast an Eldrazi creature spell with mana value 7 or greater, you may exile this card from your graveyard. If you do, this card deals 5 damage to each creature."
+
+[ogw] Kozilek's Shrieker
+hash: 98459770
+static: none "Devoid"
+act(mana): pt +1/+0 @self eot ; grant menace @self eot
+
+[ogw] Kozilek's Translator
+hash: e9328152
+static: none "Devoid"
+act(life(1)) once: mana C
+
+[ogw] Kozilek, the Great Distortion
+hash: 189c5272
+static: none "When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference."
+kw: menace
+static: none "Discard a card with mana value X: Counter target spell with mana value X."
+
+[ogw] Lead by Example
+hash: d89ff790
+spell: put +1/+1 1 @creature#upto2
+
+[ogw] Linvala, the Preserver
+hash: e7070ef2
+kw: flying
+etb: if(!life(@you)>=life(@opp)) gain 5 @you
+etb: if(!count(@creature.you)>=count(@creature.opp)) token 1 3/3 W Angel with=flying
+
+[ogw] Loam Larva
+hash: 83771269
+etb: may search "basic land card to top of library"
+
+[ogw] Makindi Aeronaut
+hash: d41b671e
+kw: flying
+
+[ogw] Malakir Soothsayer
+hash: 40214563
+act(tap,tap(@creature.you.other.type=Ally)): draw 1 @you ; lose 1 @you
+
+[ogw] Matter Reshaper
+hash: 5fa72e86
+dies: none "Reveal the top card of your library. You may put that card onto the battlefield if it's a permanent card with mana value 3 or less. Otherwise, put that card into your hand."
+
+[ogw] Maw of Kozilek
+hash: b603d1ac
+static: none "Devoid"
+act(mana): pt +2/-2 @self eot
+
+[ogw] Meandering River
+hash: a1688263
+static: enters-tapped
+act(tap): mana W|U
+
+[ogw] Mighty Leap
+hash: 8a36f2b4
+spell: pt +2/+2 @creature eot ; grant flying @it eot
+
+[ogw] Mina and Denn, Wildborn
+hash: e0c06b64
+static: none "You may play an additional land on each of your turns."
+act(mana,return(@land.you)): grant trample @creature eot
+
+[ogw] Mindmelter
+hash: 68d38cb9
+static: none "Devoid"
+static: forbid be-blocked @self
+act(mana) sorcery: none "Target opponent exiles a card from their hand."
+
+[ogw] Mirrorpool
+hash: 91daa436
+static: enters-tapped
+act(tap): mana C
+act(mana,tap,sac(@self)): todo "Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+act(mana,tap,sac(@self)): copy @creature.you
+
+[ogw] Munda's Vanguard
+hash: 81540165
+act(tap,tap(@creature.you.other.type=Ally)): put +1/+1 1 @creature.you#all
+
+[ogw] Natural State
+hash: 0899f53d
+spell: destroy @artifact+enchantment.mv<=3
+
+[ogw] Needle Spires
+hash: d64e25c9
+static: enters-tapped
+act(tap): mana R|W
+act(mana): todo "Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land."
+
+[ogw] Netcaster Spider
+hash: 8ce20f1c
+kw: reach
+static: todo "Whenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn."
+
+[ogw] Nissa's Judgment
+hash: d5d50dec
+spell: put +1/+1 1 @creature#upto2 ; todo "Choose up to one target creature an opponent controls. Each creature you control with a +1/+1 counter on it deals damage equal to its power to that creature."
+
+[ogw] Nissa, Voice of Zendikar
+hash: 56898c03
+loyalty +1: token 1 0/1 G Plant
+loyalty -2: put +1/+1 1 @creature.you#all
+loyalty -7: gain count(@land.you) @you ; draw count(@land.you) @you
+
+[ogw] Null Caller
+hash: 1b6add82
+act(mana,exile(@card.creature.you.gy)): token 1 2/2 B Zombie tapped
+
+[ogw] Oath of Chandra
+hash: 8c41697e
+etb: damage 3 @creature.opp
+static: todo "At the beginning of each end step, if a planeswalker entered the battlefield under your control this turn, Oath of Chandra deals 2 damage to each opponent."
+
+[ogw] Oath of Gideon
+hash: 34417d6d
+etb: token 2 1/1 W Kor,Ally
+static: none "Each planeswalker you control enters with an additional loyalty counter on it."
+
+[ogw] Oath of Jace
+hash: de12addb
+etb: draw 3 @you ; discard 2 @you
+upkeep: scry count(@planeswalker.you)
+
+[ogw] Oath of Nissa
+hash: ce48447e
+etb: search "top three cards, creature, land or planeswalker card to hand"
+static: none "You may spend mana as though it were mana of any color to cast planeswalker spells."
+
+[ogw] Oblivion Strike
+hash: 02ca0d7a
+static: none "Devoid"
+spell: exile @creature
+
+[ogw] Ondu War Cleric
+hash: 627a3189
+act(tap,tap(@creature.you.other.type=Ally)): gain 2 @you
+
+[ogw] Overwhelming Denial
+hash: 696e6676
+static: cheaper @self
+static: forbid be-countered @self
+spell: cancel @spell
+
+[ogw] Press into Service
+hash: 4eb187f3
+spell: put +1/+1 1 @creature#upto2 ; control @creature eot ; untap @it ; grant haste @it eot
+
+[ogw] Prophet of Distortion
+hash: b1717788
+static: none "Devoid"
+act(mana): draw 1 @you
+
+[ogw] Pulse of Murasa
+hash: f23741be
+spell: none "Return target creature or land card from a graveyard to its owner's hand." ; gain 6 @you
+
+[ogw] Pyromancer's Assault
+hash: 3bd7677f
+on cast @spell.you.second: damage 2 @any
+
+[ogw] Reality Hemorrhage
+hash: 27c80e67
+static: none "Devoid"
+spell: damage 2 @any
+
+[ogw] Reality Smasher
+hash: 51848625
+kw: trample, haste
+static: todo "Whenever this creature becomes the target of a spell an opponent controls, counter that spell unless its controller discards a card."
+
+[ogw] Reaver Drone
+hash: eec66757
+static: none "Devoid"
+upkeep: todo "You lose 1 life unless you control another colorless creature."
+
+[ogw] Reckless Bushwhacker
+hash: 042027db
+static: cheaper @self
+kw: haste
+etb: todo "If its surge cost was paid, other creatures you control get +1/+0 and gain haste until end of turn."
+
+[ogw] Reflector Mage
+hash: 16caa375
+etb: bounce @creature.opp ; none "That creature's owner can't cast spells with the same name as that creature until your next turn."
+
+[ogw] Relentless Hunter
+hash: 9f33bce3
+act(mana): pt +1/+1 @self eot ; grant trample @self eot
+
+[ogw] Relief Captain
+hash: 76491aad
+etb: put +1/+1 1 @creature.other#upto3
+
+[ogw] Remorseless Punishment
+hash: ecfbbc6c
+spell: todo "Target opponent loses 5 life unless that player discards two cards or sacrifices a creature or planeswalker of their choice. Repeat this process once."
+
+[ogw] Roiling Waters
+hash: 1d60d08c
+spell: bounce @creature.opp#upto2 ; draw 2 @player
+
+[ogw] Ruin in Their Wake
+hash: 1523bf23
+static: none "Devoid"
+spell: search "basic land card, onto the battlefield tapped if you control Wastes, otherwise to hand"
+
+[ogw] Ruins of Oran-Rief
+hash: c8502830
+static: enters-tapped
+act(tap): mana C
+act(tap): todo "Put a +1/+1 counter on target colorless creature that entered this turn."
+
+[ogw] Saddleback Lagac
+hash: bdbe8f14
+etb: put +1/+1 1 @creature.other#upto2
+
+[ogw] Scion Summoner
+hash: aa5597d9
+static: none "Devoid"
+etb: token 1 1/1 colorless Eldrazi,Scion {act(sac(@self)): mana C}
+
+[ogw] Sea Gate Wreckage
+hash: dd7597c2
+act(tap): mana C
+act(mana,tap): none "Draw a card. Activate only if you have no cards in hand."
+
+[ogw] Searing Light
+hash: 5136e382
+spell: todo "Destroy target attacking or blocking creature with power 2 or less."
+
+[ogw] Seed Guardian
+hash: ab7ffedd
+kw: reach
+dies: todo "Create an X/X green Elemental creature token, where X is the number of creature cards in your graveyard."
+
+[ogw] Seer's Lantern
+hash: 55b812ce
+act(tap): mana C
+act(mana,tap): scry 1
+
+[ogw] Shoulder to Shoulder
+hash: 353d8ee7
+spell: put +1/+1 1 @creature#upto2 ; draw 1 @you
+
+[ogw] Sifter of Skulls
+hash: d0059550
+static: none "Devoid"
+on dies @creature.you.other.!token: token 1 1/1 colorless Eldrazi,Scion {act(sac(@self)): mana C}
+
+[ogw] Sky Scourer
+hash: 4a290f38
+static: none "Devoid"
+kw: flying
+static: todo "Whenever you cast a colorless spell, this creature gets +1/+0 until end of turn."
+
+[ogw] Slaughter Drone
+hash: ada80d6a
+static: none "Devoid"
+act(mana): grant deathtouch @self eot
+
+[ogw] Slip Through Space
+hash: c164907d
+static: none "Devoid"
+spell: forbid be-blocked @creature eot ; draw 1 @you
+
+[ogw] Sparkmage's Gambit
+hash: 789fbd07
+spell: damage 1 @creature#upto2 ; forbid block @it eot
+
+[ogw] Spatial Contortion
+hash: 88b35e58
+spell: pt +3/-3 @creature eot
+
+[ogw] Spawnbinder Mage
+hash: 10e682fa
+act(tap,tap(@creature.you.other.type=Ally)): tap @creature
+
+[ogw] Stalking Drone
+hash: ddc0d3d1
+static: none "Devoid"
+act(mana) once: pt +1/+2 @self eot
+
+[ogw] Steppe Glider
+hash: 29de3f17
+kw: flying, vigilance
+act(mana): todo "Target creature with a +1/+1 counter on it gains flying and vigilance until end of turn."
+
+[ogw] Stone Haven Outfitter
+hash: 20a292ca
+static: todo "Equipped creatures you control get +1/+1."
+static: none "Whenever an equipped creature you control dies, draw a card."
+
+[ogw] Stoneforge Acolyte
+hash: cc94c0c9
+act(tap,tap(@creature.you.other.type=Ally)): search "top four cards, Equipment card to hand"
+
+[ogw] Stoneforge Masterwork
+hash: a91c1980
+static: todo "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it."
+kw: equip(mana)
+
+[ogw] Stormchaser Mage
+hash: 2f2c8120
+kw: flying, haste, prowess
+
+[ogw] Strider Harness
+hash: 241bccd8
+static: pt +1/+1 @attached
+static: grant haste @attached
+kw: equip(mana)
+
+[ogw] Submerged Boneyard
+hash: 02bec9a0
+static: enters-tapped
+act(tap): mana U|B
+
+[ogw] Sweep Away
+hash: 3ed81878
+spell: bounce @creature ; todo "If that creature is attacking, you may put it on top of its owner's library instead."
+
+[ogw] Sylvan Advocate
+hash: dbed69e5
+kw: vigilance
+static: if(count(@land.you)>=6) pt +2/+2 @self
+static: if(count(@land.you)>=6) pt +2/+2 @creature.land.you.other#all
+
+[ogw] Tar Snare
+hash: 0eae16dd
+spell: pt -3/-2 @creature eot
+
+[ogw] Tears of Valakut
+hash: 90742cad
+static: forbid be-countered @self
+spell: damage 5 @creature.has=flying
+
+[ogw] Thought Harvester
+hash: d5c2b835
+static: none "Devoid"
+kw: flying
+static: none "Whenever you cast a colorless spell, target opponent exiles the top card of their library."
+
+[ogw] Thought-Knot Seer
+hash: 2402a385
+etb: none "Target opponent reveals their hand. You choose a nonland card from it and exile that card."
+on leaves @self: draw 1 @opp
+
+[ogw] Timber Gorge
+hash: 6127a380
+static: enters-tapped
+act(tap): mana R|G
+
+[ogw] Tranquil Expanse
+hash: c003a745
+static: enters-tapped
+act(tap): mana G|W
+
+[ogw] Tyrant of Valakut
+hash: 7b3004d7
+static: cheaper @self
+kw: flying
+etb: todo "If its surge cost was paid, it deals 3 damage to any target."
+
+[ogw] Umara Entangler
+hash: 07698090
+kw: prowess
+
+[ogw] Unity of Purpose
+hash: d784d6b8
+spell: put +1/+1 1 @creature#upto2 ; todo "Untap each creature you control with a +1/+1 counter on it."
+
+[ogw] Unknown Shores
+hash: 8ab79d2a
+act(tap): mana C
+act(mana,tap): mana any
+
+[ogw] Unnatural Endurance
+hash: a3c3c881
+static: none "Devoid"
+spell: pt +2/+0 @creature eot ; todo "Regenerate it."
+
+[ogw] Vampire Envoy
+hash: f5c87502
+kw: flying
+static: todo "Whenever this creature becomes tapped, you gain 1 life."
+
+[ogw] Vile Redeemer
+hash: a478ff30
+static: none "Devoid"
+kw: flash
+static: todo "When you cast this spell, you may pay {C}. If you do, create a 1/1 colorless Eldrazi Scion creature token for each nontoken creature that died under your control this turn. Those tokens have 'Sacrifice this token: Add {C}.'"
+
+[ogw] Vines of the Recluse
+hash: 7f3d2560
+spell: pt +1/+2 @creature eot ; grant reach @it eot ; untap @it
+
+[ogw] Visions of Brutality
+hash: f1eacf4d
+static: none "Devoid"
+kw: enchant(creature)
+static: forbid block @attached
+static: todo "Whenever enchanted creature deals damage, its controller loses that much life."
+
+[ogw] Void Grafter
+hash: b7652a2a
+static: none "Devoid"
+kw: flash
+etb: grant hexproof @creature.you.other eot
+
+[ogw] Void Shatter
+hash: c6f2f0c9
+static: none "Devoid"
+spell: cancel @spell > exile @it
+
+[ogw] Walker of the Wastes
+hash: 697460ee
+kw: trample
+static: todo "This creature gets +1/+1 for each land you control named Wastes."
+
+[ogw] Wall of Resurgence
+hash: 6e8a9133
+kw: defender
+etb: todo "You may put three +1/+1 counters on target land you control. If you do, that land becomes a 0/0 Elemental creature with haste that's still a land."
+
+[ogw] Wandering Fumarole
+hash: 8e0891e5
+static: enters-tapped
+act(tap): mana U|R
+act(mana): todo "Until end of turn, this land becomes a 1/4 blue and red Elemental creature with '{0}: Switch this creature's power and toughness until end of turn.' It's still a land."
+
+[ogw] Warden of Geometries
+hash: 981bd371
+kw: vigilance
+act(tap): mana C
+
+[ogw] Warping Wail
+hash: 55ea70ba
+spell: choose 1
+mode: todo "Exile target creature with power or toughness 1 or less."
+mode: cancel @spell
+mode: token 1 1/1 colorless Eldrazi,Scion {act(sac(@self)): mana C}
+
+[ogw] Wastes
+hash: 57a0eea7
+act(tap): mana C
+
+[ogw] Weapons Trainer
+hash: 23a2687e
+static: if(count(@artifact.equipment.you)>=1) pt +1/+0 @creature.you.other#all
+
+[ogw] Witness the End
+hash: c72d6a84
+static: none "Devoid"
+spell: none "Target opponent exiles two cards from their hand." ; lose 2 @opp
+
+[ogw] World Breaker
+hash: b9bab764
+static: none "Devoid"
+static: todo "When you cast this spell, exile target artifact, enchantment, or land."
+kw: reach
+act(mana,sac(@land.you)): regrow @self
+
+[ogw] Zada's Commando
+hash: 6fb443f2
+kw: first-strike
+act(tap,tap(@creature.you.other.type=Ally)): damage 1 @opp+planeswalker
+
+[ogw] Zendikar Resurgent
+hash: 9379a095
+static: none "Whenever you tap a land for mana, add one mana of any type that land produced."
+on cast @spell.creature.you: draw 1 @you
+
+[ogw] Zulaport Chainmage
+hash: f94b79ed
+act(tap,tap(@creature.you.other.type=Ally)): lose 2 @opp
