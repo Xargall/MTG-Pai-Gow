@@ -24,6 +24,7 @@ namespace MtgPaiGow.Core
         // attack and defense per lane after this step; null = no creature there
         public (int attack, int defense)?[] Mine, Ai;
         public (bool mine, int lane, Card card)? Token; // a creature this step put into a lane
+        public readonly List<(bool mine, int lane, Card card)> Raised = new List<(bool, int, Card)>(); // back from the graveyard
         public Effect Effect; // set when this step is a card text instead of combat
     }
 
@@ -85,16 +86,18 @@ namespace MtgPaiGow.Core
         }
 
         private static Creature[] Lay(IReadOnlyList<Card> deck, Func<Card, IReadOnlyList<Ability>> notes) =>
-            deck.Select(c => Fights(c) ? new Creature
-                {
-                    Card = c,
-                    BaseAttack = Math.Max(0, Attack(c, deck, notes)) + EntersWith(c, notes),
-                    BaseDefense = Defense(c) + EntersWith(c, notes),
-                    Counters = EntersWith(c, notes),
-                    PrintedToxic = Read(c, notes).Where(a => a.Head == "kw").SelectMany(a => a.Cost.Split(new[] { ", " }, StringSplitOptions.None))
-                        .Sum(k => ToxicOf(KeywordName(k)))
-                } : null)
-                .Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
+            deck.Select(c => Fights(c) ? Enter(c, deck, notes) : null).Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
+
+        // A deck card as it comes onto the table.
+        private static Creature Enter(Card c, IReadOnlyList<Card> deck, Func<Card, IReadOnlyList<Ability>> notes) => new Creature
+        {
+            Card = c,
+            BaseAttack = Math.Max(0, Attack(c, deck, notes)) + EntersWith(c, notes),
+            BaseDefense = Defense(c) + EntersWith(c, notes),
+            Counters = EntersWith(c, notes),
+            PrintedToxic = Read(c, notes).Where(a => a.Head == "kw").SelectMany(a => a.Cost.Split(new[] { ", " }, StringSplitOptions.None))
+                .Sum(k => ToxicOf(KeywordName(k)))
+        };
 
         // Everything a round changes. Card effects will act on this and then call Settle, like combat does.
         private partial class Table

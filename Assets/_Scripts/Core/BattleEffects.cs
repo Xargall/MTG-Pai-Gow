@@ -48,7 +48,7 @@ namespace MtgPaiGow.Core
         private const string Unblockable = "Cannot be blocked", Tapped = "Tapped";
 
         private static readonly string[] Verbs =
-            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid" };
+            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid", "raise" };
         private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose", "tap", "bounce", "sacrifice" };
         private static readonly string[] Forbidden = { "attack", "block", "be-blocked" };
 
@@ -69,6 +69,9 @@ namespace MtgPaiGow.Core
             if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison") return false;
             if (s.Verb == "attach") return s.Args[0] == "@self" && s.Args[1] == "@it";
             if (s.Verb == "forbid" && !Forbidden.Contains(s.Args[0])) return false;
+            if (s.Verb == "raise") return s.Args[0] == "@self" || s.Args[0] == "@it" || FromGraveyard(s.Args[0]);
+            // artifacts, enchantments and other permanents can only be removed
+            if ((s.Verb == "destroy" || s.Verb == "exile") && RemovesPermanent(s.Args[0])) return s.Duration == null;
             // a sacrifice hits the opponent's side or the card itself; giving up an own creature for a bonus is left out
             if (s.Verb == "sacrifice" && !(s.Args[0] == "@self" ? !s.May : s.Args[0].Contains(".opp"))) return false;
             if (s.Verb == "grant" && !s.Args[0].Split(',').All(k => CanGrant(k))) return false;
@@ -90,8 +93,25 @@ namespace MtgPaiGow.Core
             return words.Skip(1).All(f => FilterSupported.IsMatch(f));
         }
 
+        private static string[] Nouns(string selector) => selector.Split('#')[0].Substring(1).Split('.')[0].Split('+');
+
+        // "@card.creature.you.gy": the only graveyard cards that exist are creatures destroyed this round.
+        private static bool FromGraveyard(string selector)
+        {
+            var words = selector.Split('#')[0].Substring(1).Split('.');
+            return words.Contains("gy") && Nouns(selector).Any(n => n == "card" || n == "creature" || n == "permanent")
+                   && words.Skip(1).All(w => w == "gy" || FilterSupported.IsMatch(w));
+        }
+
+        private static bool RemovesPermanent(string selector)
+        {
+            var words = selector.Split('#')[0].Substring(1).Split('.');
+            return Nouns(selector).Any(n => n == "artifact" || n == "enchantment" || n == "permanent")
+                   && words.Skip(1).All(w => FilterSupported.IsMatch(w));
+        }
+
         private static readonly Regex FilterSupported = new Regex(
-            @"^!?(you|opp|other|toxic|token|legendary|artifact|attacking|tapped|damaged|has=.+|type=.+|color=.+|(power|toughness|mv)(>=|<=).+)$");
+            @"^!?(you|opp|other|toxic|token|legendary|artifact|enchantment|creature|land|attacking|tapped|damaged|has=.+|type=.+|color=.+|(power|toughness|mv)(>=|<=).+)$");
 
         // Numbers, X, and what can be counted on a table of creatures.
         private static bool AmountSupported(string amount)
@@ -194,9 +214,8 @@ namespace MtgPaiGow.Core
 
         // "exile it, then return it": returning does nothing here, so the exile alone would lose the card.
         private static bool Usable(Ability a) =>
-            !a.Steps.Any(s => s.Verb == "raise")
             // "draw a card, lose 1 life": drawing does nothing here, so the price alone would only hurt
-            && (!a.Steps.Any(s => s.Verb == "draw") || a.Steps.Any(s => Standalone(s) && !(s.Verb == "lose" && s.Args[1] == "@you")))
+            (!a.Steps.Any(s => s.Verb == "draw") || a.Steps.Any(s => Standalone(s) && !(s.Verb == "lose" && s.Args[1] == "@you")))
             // after "on ...", "it" is what set the trigger off, so a step may start with it
             && (a.Steps.Any(Standalone) || a.Head == "on" && a.Steps.Any(Supported) || a.Modes.Any(Playable) && a.Steps.Any(s => s.Verb == "choose" && !s.Args[0].EndsWith("+")));
 
@@ -372,6 +391,68 @@ namespace MtgPaiGow.Core
                 _triggers.Enqueue(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Dead = dead, Spell = spell,
                                              About = about, All = Read(card, _notes).ToList() });
 
+            private readonly HashSet<(bool, int)> _fallen = new HashSet<(bool, int)>(); // deck creatures in the graveyard
+            private readonly HashSet<(bool, int)> _raised = new HashSet<(bool, int)>(); // once a round, so no loop of dying
+            private readonly HashSet<(bool, int)> _gone = new HashSet<(bool, int)>();   // destroyed non-creature permanents
+
+            private bool Removed(bool mine, int lane) => _gone.Contains((mine, lane));
+
+            // Own destroyed creatures that can come back: each to its own lane, so that has to be free.
+            private List<Target> Graveyard(string selector, Cast cast, List<Target> it)
+            {
+                var deck = Deck(cast.Mine);
+                var lanes = selector == "@self" ? new[] { cast.Lane }.Where(i => deck[i] == cast.Card)
+                    : selector == "@it" ? it.Where(t => t.Mine == cast.Mine && t.Lane >= 0).Select(t => t.Lane)
+                    : Enumerable.Range(0, deck.Count).Where(i =>
+                    {
+                        var dead = new Creature { Card = deck[i], BaseAttack = deck[i].Power ?? 0, BaseDefense = Defense(deck[i]) };
+                        return selector.Split('#')[0].Split('.').Skip(1).Where(f => f != "gy")
+                            .All(f => Passes(dead, f, cast.Mine, cast.Mine, deck[i] == cast.Card));
+                    });
+                return lanes.Where(i => _fallen.Contains((cast.Mine, i)) && !_raised.Contains((cast.Mine, i)) && Side(cast.Mine)[i] == null)
+                    .Select(i => new Target(cast.Mine, i)).ToList();
+            }
+
+            // As many as the text allows, the strongest first; nobody is asked.
+            private List<Target> Raise(string selector, Cast cast, List<Target> it)
+            {
+                var found = Graveyard(selector, cast, it).OrderByDescending(t => (Deck(t.Mine)[t.Lane].Power ?? 0) + Defense(Deck(t.Mine)[t.Lane]));
+                return found.Take(Most(selector)).ToList();
+            }
+
+            private static int Most(string selector)
+            {
+                var count = selector.Split('#');
+                if (count.Length == 1) return 1;
+                return count[1] == "all" ? int.MaxValue : int.Parse(Regex.Matches(count[1], @"\d+").Cast<Match>().Last().Value);
+            }
+
+            // "Destroy target artifact": the opponent's permanents whose text does something here, then creatures of that
+            // kind, the strongest first; nobody is asked. Destroying anything else would change nothing.
+            private List<Target> Removal(string selector, Cast cast)
+            {
+                bool side = !cast.Mine;
+                var nouns = Nouns(selector);
+                var found = new List<(Target target, int worth)>();
+                var deck = Deck(side);
+                for (int lane = 0; lane < Math.Max(deck.Count, Side(side).Length); lane++)
+                {
+                    var creature = Side(side)[lane];
+                    var card = creature?.Card;
+                    if (card == null)
+                    {
+                        if (lane >= deck.Count || Fights(deck[lane]) || !Stays(deck[lane]) || Removed(side, lane) || !Works(deck[lane], _notes)) continue;
+                        card = deck[lane];
+                    }
+                    var thing = creature ?? new Creature { Card = card };
+                    bool kind = nouns.Any(n => n == "permanent" || card.FrontType.IndexOf(n, StringComparison.OrdinalIgnoreCase) >= 0);
+                    if (!kind || !selector.Split('#')[0].Split('.').Skip(1).All(f => Passes(thing, f, side, cast.Mine, card == cast.Card))) continue;
+                    if (creature != null && creature.Has("Hexproof")) continue;
+                    found.Add((new Target(side, lane), creature == null ? int.MaxValue : Worth(creature)));
+                }
+                return found.OrderByDescending(f => f.worth).Take(Most(selector)).Select(f => f.target).ToList();
+            }
+
             private readonly HashSet<Creature> _attackers = new HashSet<Creature>();
             private readonly HashSet<(bool, int, Card)> _used = new HashSet<(bool, int, Card)>(); // activated, this round
 
@@ -409,7 +490,7 @@ namespace MtgPaiGow.Core
                 for (int lane = 0; lane < Deck(mine).Count; lane++)
                 {
                     var card = Deck(mine)[lane];
-                    if (!card.FrontType.Contains("Saga") || Fights(card) && Own(mine, lane, card) == null) continue;
+                    if (!card.FrontType.Contains("Saga") || Removed(mine, lane) || Fights(card) && Own(mine, lane, card) == null) continue;
                     if (Chapter(card, mine, lane)) return true;
                 }
                 return false;
@@ -519,6 +600,7 @@ namespace MtgPaiGow.Core
                 var creature = Side(mine)[lane];
                 Side(mine)[lane] = null;
                 step.Fallen.Add((mine, lane));
+                if (Deck(mine)[lane] == creature.Card) _fallen.Add((mine, lane));
                 foreach (var ability in TextOf(creature.Card, _notes, OnDeath)) Queue(creature.Card, mine, lane, ability, creature);
                 Watch("dies", (a, watching, at, watcher) => IsSubject(a.Watched, creature.Card, mine, creature, watching, at, watcher), null);
             }
@@ -617,7 +699,7 @@ namespace MtgPaiGow.Core
                     for (int lane = 0; lane < deck.Count; lane++)
                     {
                         var self = Own(mine, lane, deck[lane]);
-                        if (Fights(deck[lane]) && self == null) continue;
+                        if (Fights(deck[lane]) && self == null || Removed(mine, lane)) continue;
                         // equipment moves on, an aura stays with the creature it was cast on
                         var host = IsEquipment(deck[lane]) ? Host(mine, lane)
                             : _attached.TryGetValue((mine, lane), out var held) && (Mine.Contains(held) || His.Contains(held)) ? held : null;
@@ -730,7 +812,7 @@ namespace MtgPaiGow.Core
                 var deck = Deck(mine);
                 for (int lane = 0; lane < deck.Count; lane++)
                 {
-                    if (Stays(deck[lane]) && (!Fights(deck[lane]) || Own(mine, lane, deck[lane]) != null)) yield return (lane, deck[lane]);
+                    if (Stays(deck[lane]) && !Removed(mine, lane) && (!Fights(deck[lane]) || Own(mine, lane, deck[lane]) != null)) yield return (lane, deck[lane]);
                     var there = Side(mine)[lane]?.Card;
                     if (there != null && _tokenTexts.ContainsKey(there)) yield return (lane, there);
                 }
@@ -840,6 +922,8 @@ namespace MtgPaiGow.Core
                 var step = mode.Steps.First(Standalone);
                 if (Aimless(step)) return true;
                 var selector = step.Args[step.Verb == "fight" ? 0 : step.Args.Length - 1];
+                if (step.Verb == "raise") return Raise(selector, cast, new List<Target>()).Count > 0;
+                if ((step.Verb == "destroy" || step.Verb == "exile") && RemovesPermanent(selector)) return Removal(selector, cast).Count > 0;
                 return Find(selector, cast, new List<Target>(), out bool pick).Count > 0 || !pick;
             }
 
@@ -948,7 +1032,10 @@ namespace MtgPaiGow.Core
                     bool fight = step.Verb == "fight";
                     bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-")
                                 || step.Verb == "forbid" && step.Args[0] != "be-blocked";
-                    var targets = Pick(cast, step, step.Args[fight ? 0 : step.Args.Length - 1], it, amount, harm);
+                    var selector = step.Args[fight ? 0 : step.Args.Length - 1];
+                    var targets = step.Verb == "raise" ? Raise(selector, cast, it)
+                        : (step.Verb == "destroy" || step.Verb == "exile") && RemovesPermanent(selector) ? Removal(selector, cast)
+                        : Pick(cast, step, selector, it, amount, harm);
                     if (targets != null && targets.Count > 0 && fight)
                     {
                         var other = Pick(cast, step, step.Args[1], targets, amount, true);
@@ -1097,7 +1184,7 @@ namespace MtgPaiGow.Core
                 if (filter == "other") return !isSource;
                 if (filter == "toxic") return c.Toxic > 0;
                 if (filter == "token") return _tokenTexts.ContainsKey(card);
-                if (filter == "legendary" || filter == "artifact") return card.FrontType.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0;
+                if (filter == "legendary" || filter == "artifact" || filter == "enchantment" || filter == "creature" || filter == "land") return card.FrontType.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0;
                 if (filter == "attacking") return _attackers.Contains(c);
                 if (filter == "tapped") return c.Has(Tapped);
                 if (filter == "damaged") return c.Damage > 0;
@@ -1119,6 +1206,19 @@ namespace MtgPaiGow.Core
                     two.Damage += one.Attack; two.Poisoned |= one.Has("Deathtouch") && one.Attack > 0;
                     return;
                 }
+                if (step.Verb == "raise")
+                {
+                    foreach (var t in targets)
+                    {
+                        _raised.Add((t.Mine, t.Lane));
+                        _fallen.Remove((t.Mine, t.Lane));
+                        var card = Deck(t.Mine)[t.Lane];
+                        Side(t.Mine)[t.Lane] = Enter(card, Deck(t.Mine), _notes);
+                        record.Raised.Add((t.Mine, t.Lane, card));
+                        Entered(card, t.Mine, t.Lane);
+                    }
+                    return;
+                }
                 foreach (var t in targets)
                 {
                     bool temp = step.Duration == "eot";
@@ -1130,6 +1230,12 @@ namespace MtgPaiGow.Core
                         continue;
                     }
                     var c = At(t);
+                    if (c == null) // a non-creature permanent, only destroyed or exiled
+                    {
+                        _gone.Add((t.Mine, t.Lane));
+                        record.Fallen.Add((t.Mine, t.Lane));
+                        continue;
+                    }
                     if (step.Verb == "put" && step.Args[0] == "poison") continue;
                     if (step.Verb == "damage") c.Damage += amount;
                     else if (step.Verb == "destroy" && !c.Has("Indestructible")) Die(t.Mine, t.Lane, record);

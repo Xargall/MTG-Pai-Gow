@@ -404,7 +404,13 @@ namespace MtgPaiGow.Client
 
         private void LayToken(CombatStep step)
         {
-            if (!(step.Token is (bool mine, int lane, Card card))) return;
+            if (step.Token is (bool, int, Card) token) LayTile(token);
+            foreach (var raised in step.Raised) LayTile(raised);
+        }
+
+        private void LayTile((bool mine, int lane, Card card) at)
+        {
+            var (mine, lane, card) = at;
             var side = mine ? _mine : _ai;
             Destroy(side.Tiles[lane].gameObject);
             var tile = BattleTile.Create(side.Places[lane], card, new[] { card }, _theme, Notes);

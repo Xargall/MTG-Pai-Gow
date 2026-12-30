@@ -33,6 +33,30 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_ADestroyedCreatureComesBackToItsLane_OnlyOnce()
+        {
+            var notes = Notes(("Phoenix", "dies: raise @self"), ("Bolt", "spell: destroy @creature.opp#all"));
+            var phoenix = Creature(2, 2, "Phoenix");
+
+            var round = Battle.Fight(new[] { phoenix, Land, Land }, new[] { Spell("Bolt"), Land, Land }, true, notes);
+
+            Assert.AreEqual(phoenix, round.Steps.SelectMany(s => s.Raised).Single().card);
+            Assert.AreEqual(Outcome.Win, round.Outcome);
+        }
+
+        [Test]
+        public void Fight_ADestroyedArtifactStopsWorking()
+        {
+            var notes = Notes(("Banner", "static: pt +3/+3 @creature.you#all"), ("Smash", "spell: destroy @artifact.opp"));
+            var banner = new Card("b", "Banner", "fra", "Reality Fracture", Rarity.Common, "Artifact", "", null, null);
+
+            var round = Battle.Fight(new[] { Creature(1, 1), Spell("Smash"), Land }, new[] { Creature(0, 9, "wall"), banner, Land }, false, notes);
+
+            var smashed = round.Steps.First(s => s.Effect?.Step.Verb == "destroy");
+            Assert.AreEqual((0, 9), smashed.Ai[0]);
+        }
+
+        [Test]
         public void Fight_ASagaReadsOneChapterATurn_ThenLeaves()
         {
             var notes = Notes(("Tale", "chapter 1: damage 1 @opp\nchapter 2,3: gain 1 @you"));
