@@ -1,0 +1,1255 @@
+# War of the Spark (war), 265 cards. Translated 2026-12-30, unproofread.
+
+[war] Ahn-Crop Invader
+hash: eae93df7
+static: if(your-turn) grant first-strike @self
+act(mana,sac(@creature.you.other)): pt +2/+0 @self eot
+
+[war] Aid the Fallen
+hash: 49e1f88e
+spell: choose 1+
+mode: regrow @card.creature.gy.you
+mode: regrow @card.planeswalker.gy.you
+
+[war] Ajani's Pridemate
+hash: 8d29a936
+on gain @you: put +1/+1 1 @self
+
+[war] Ajani, the Greathearted
+hash: aaab41b3
+static: grant vigilance @creature.you#all
+loyalty +1: gain 3 @you
+loyalty -2: put +1/+1 1 @creature.you#all ; put loyalty 1 @planeswalker.you.other#all
+
+[war] Angrath's Rampage
+hash: d3c30f73
+spell: choose 1
+mode: sacrifice @artifact.opp
+mode: sacrifice @creature.opp
+mode: sacrifice @planeswalker.opp
+
+[war] Angrath, Captain of Chaos
+hash: 9c50f915
+static: grant menace @creature.you#all
+loyalty -2: amass Zombies 2
+
+[war] Arboreal Grazer
+hash: ecf1f08a
+kw: reach
+etb: none "You may put a land card from your hand onto the battlefield tapped."
+
+[war] Arlinn's Wolf
+hash: dddbc306
+static: todo "This creature can't be blocked by creatures with power 2 or less."
+
+[war] Arlinn, Voice of the Pack
+hash: 986bf4e9
+static: todo "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it."
+loyalty -2: token 1 2/2 G Wolf
+
+[war] Ashiok's Skulker
+hash: 43981aad
+act(mana): forbid be-blocked @self eot
+
+[war] Ashiok, Dream Render
+hash: c44054c5
+static: none "Spells and abilities your opponents control can't cause their controller to search their library."
+loyalty -1: mill 4 @player ; exile @card.gy.opp#all
+
+[war] Augur of Bolas
+hash: 6b31e94a
+etb: search "the top three cards of your library, you may reveal an instant or sorcery card from among them and put it into your hand, put the rest on the bottom"
+
+[war] Aven Eternal
+hash: b1f4a0ea
+kw: flying
+etb: amass Zombies 1
+
+[war] Awakening of Vitu-Ghazi
+hash: a776a726
+spell: put +1/+1 9 @land.you ; todo "It becomes a legendary 0/0 Elemental creature with haste named Vitu-Ghazi. It's still a land."
+
+[war] Band Together
+hash: 9c5c3278
+spell: todo "Up to two target creatures you control each deal damage equal to their power to another target creature."
+
+[war] Banehound
+hash: 285ad322
+kw: lifelink, haste
+
+[war] Battlefield Promotion
+hash: 86ffdd58
+spell: put +1/+1 1 @creature ; grant first-strike @it eot ; gain 2 @you
+
+[war] Bioessence Hydra
+hash: 89072a91
+kw: trample
+etb: put +1/+1 counters(loyalty,@planeswalker.you#all) @self
+static: todo "Whenever one or more loyalty counters are put on planeswalkers you control, put that many +1/+1 counters on this creature."
+
+[war] Blast Zone
+hash: 1faad223
+etb: put charge 1 @self
+act(tap): mana C
+act(mana(X),tap): put charge X @self
+act(mana,tap,sac(@self)): todo "Destroy each nonland permanent with mana value equal to the number of charge counters on this land."
+
+[war] Bleeding Edge
+hash: bffbfb53
+spell: pt -2/-2 @creature#upto1 eot ; amass Zombies 2
+
+[war] Blindblast
+hash: d416d350
+spell: damage 1 @creature ; forbid block @it eot ; draw 1 @you
+
+[war] Bloom Hulk
+hash: 0111ce46
+etb: proliferate
+
+[war] Bolas's Citadel
+hash: 10e01948
+static: none "You may look at the top card of your library any time."
+static: none "You may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost."
+act(tap,sac(@permanent.!land.you#10)): lose 10 @opp
+
+[war] Bolt Bend
+hash: 00934395
+static: if(count(@creature.you.power>=4)>=1) cheaper @self
+spell: none "Change the target of target spell or ability with a single target."
+
+[war] Bond of Discipline
+hash: d9c3ee2b
+spell: tap @creature.opp#all ; grant lifelink @creature.you#all eot
+
+[war] Bond of Flourishing
+hash: bb4f3c38
+spell: search "the top three cards of your library, you may reveal a permanent card from among them and put it into your hand, put the rest on the bottom" ; gain 3 @you
+
+[war] Bond of Insight
+hash: fe28472f
+spell: mill 4 @player#all ; regrow @card.instant-or-sorcery.gy.you#upto2 ; exile @self
+
+[war] Bond of Passion
+hash: 51941eb7
+spell: control @creature eot ; untap @it ; grant haste @it eot ; damage 2 @any.other
+
+[war] Bond of Revival
+hash: 9b2b86c2
+spell: raise @card.creature.gy.you ; grant haste @it next-turn
+
+[war] Bulwark Giant
+hash: 52801f52
+etb: gain 5 @you
+
+[war] Burning Prophet
+hash: b38ab7ee
+on cast @spell.you.!creature: pt +1/+0 @self eot ; scry 1
+
+[war] Callous Dismissal
+hash: 66bf1683
+spell: bounce @permanent.!land ; amass Zombies 1
+
+[war] Casualties of War
+hash: c95840a5
+spell: choose 1+
+mode: destroy @artifact
+mode: destroy @creature
+mode: destroy @enchantment
+mode: destroy @land
+mode: destroy @planeswalker
+
+[war] Centaur Nurturer
+hash: d4b65386
+etb: gain 3 @you
+act(tap): mana any
+
+[war] Chainwhip Cyclops
+hash: 0f8f6fad
+act(mana): forbid block @creature eot
+
+[war] Challenger Troll
+hash: 23ddfddd
+static: todo "Each creature you control with power 4 or greater can't be blocked by more than one creature."
+
+[war] Chandra's Pyrohelix
+hash: d7313738
+spell: todo "Chandra's Pyrohelix deals 2 damage divided as you choose among one or two targets."
+
+[war] Chandra's Triumph
+hash: ce2cce24
+spell: damage 3 @creature+planeswalker.opp ; if(count(@planeswalker.you.type=Chandra)>=1) instead damage 5 @creature+planeswalker.opp
+
+[war] Chandra, Fire Artisan
+hash: f2bdaf84
+static: todo "Whenever one or more loyalty counters are removed from Chandra, she deals that much damage to target opponent or planeswalker."
+loyalty +1: none "Exile the top card of your library. You may play it this turn."
+loyalty -7: none "Exile the top seven cards of your library. You may play them this turn."
+
+[war] Charity Extractor
+hash: 8f3f9b53
+kw: lifelink
+
+[war] Charmed Stray
+hash: a6ac9599
+kw: lifelink
+etb: todo "Put a +1/+1 counter on each other creature you control named Charmed Stray."
+
+[war] Command the Dreadhorde
+hash: b31fa63f
+spell: none "Choose any number of target creature and/or planeswalker cards in graveyards. Command the Dreadhorde deals damage to you equal to the total mana value of those cards. Put them onto the battlefield under your control."
+
+[war] Commence the Endgame
+hash: 09459143
+static: forbid be-countered @self
+spell: draw 2 @you ; amass Zombies count(@card.hand.you)
+
+[war] Contentious Plan
+hash: 78d4ee0f
+spell: proliferate ; draw 1 @you
+
+[war] Courage in Crisis
+hash: 34fdbb1b
+spell: put +1/+1 1 @creature ; proliferate
+
+[war] Cruel Celebrant
+hash: d0eeddf9
+on dies @creature+planeswalker.you: lose 1 @opp ; gain 1 @you
+
+[war] Crush Dissent
+hash: 084a1326
+spell: cancel @spell unless(mana) ; amass Zombies 2
+
+[war] Cyclops Electromancer
+hash: abe233aa
+etb: damage count(@card.instant-or-sorcery.gy.you) @creature.opp
+
+[war] Davriel's Shadowfugue
+hash: 52166d04
+spell: discard 2 @player ; lose 2 @it
+
+[war] Davriel, Rogue Shadowmage
+hash: 90fe0310
+static: todo "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, Davriel deals 2 damage to them."
+loyalty -1: discard 1 @player
+
+[war] Deathsprout
+hash: b3b7e645
+spell: destroy @creature ; search "a basic land card, put it onto the battlefield tapped, then shuffle"
+
+[war] Defiant Strike
+hash: 4d8ee53c
+spell: pt +1/+0 @creature eot ; draw 1 @you
+
+[war] Deliver Unto Evil
+hash: 20cb6fe2
+spell: none "Choose up to four target cards in your graveyard. If you control a Bolas planeswalker, return those cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your graveyard and put the rest into your hand." ; exile @self
+
+[war] Demolish
+hash: c07f35c0
+spell: destroy @artifact+land
+
+[war] Despark
+hash: 2fac9fca
+spell: exile @permanent.mv>=4
+
+[war] Desperate Lunge
+hash: a89ba874
+spell: pt +2/+2 @creature eot ; grant flying @it eot ; gain 2 @you
+
+[war] Devouring Hellion
+hash: e5e3f2e2
+etb: todo "As this creature enters, you may sacrifice any number of creatures and/or planeswalkers. If you do, it enters with twice that many +1/+1 counters on it."
+
+[war] Divine Arrow
+hash: 8fdad98e
+spell: todo "Divine Arrow deals 4 damage to target attacking or blocking creature."
+
+[war] Domri's Ambush
+hash: 755f8d51
+spell: put +1/+1 1 @creature.you ; todo "Then that creature deals damage equal to its power to target creature or planeswalker you don't control."
+
+[war] Domri, Anarch of Bolas
+hash: 8461de21
+static: pt +1/+0 @creature.you#all
+loyalty +1: mana R|G ; none "Creature spells you cast this turn can't be countered."
+loyalty -2: fight @creature.you @creature.opp
+
+[war] Dovin's Veto
+hash: a2cdbcbb
+static: forbid be-countered @self
+spell: cancel @spell.!creature
+
+[war] Dovin, Hand of Control
+hash: 4d34a383
+static: none "Artifact, instant, and sorcery spells your opponents cast cost {1} more to cast."
+loyalty -1: todo "Until your next turn, prevent all damage that would be dealt to and dealt by target permanent an opponent controls."
+
+[war] Dreadhorde Arcanist
+hash: 57ef120e
+kw: trample
+attacks: none "You may cast target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead."
+
+[war] Dreadhorde Butcher
+hash: 40ec8316
+kw: haste
+hits: put +1/+1 1 @self
+dies: damage power(@self) @any
+
+[war] Dreadhorde Invasion
+hash: e811c41b
+upkeep: lose 1 @you ; amass Zombies 1
+on attacks @creature.you.token.type=Zombie.power>=6: grant lifelink @it eot
+
+[war] Dreadhorde Twins
+hash: 7550eb01
+etb: amass Zombies 2
+static: grant trample @creature.you.token.type=Zombie#all
+
+[war] Dreadmalkin
+hash: 40f7ec12
+kw: menace
+act(mana,sac(@creature+planeswalker.you.other)): put +1/+1 2 @self
+
+[war] Duskmantle Operative
+hash: 3c9704df
+static: todo "This creature can't be blocked by creatures with power 4 or greater."
+
+[war] Elite Guardmage
+hash: 5cc43b4f
+kw: flying
+etb: gain 3 @you ; draw 1 @you
+
+[war] Emergence Zone
+hash: a61b1c7b
+act(tap): mana C
+act(mana,tap,sac(@self)): none "You may cast spells this turn as though they had flash."
+
+[war] Enforcer Griffin
+hash: d41b671e
+kw: flying
+
+[war] Enter the God-Eternals
+hash: c50f4e8a
+spell: damage 4 @creature ; gain damage-dealt @you ; mill 4 @player ; amass Zombies 4
+
+[war] Erratic Visionary
+hash: d80adb54
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[war] Eternal Skylord
+hash: 3f70833d
+etb: amass Zombies 2
+static: grant flying @creature.you.token.type=Zombie#all
+
+[war] Eternal Taskmaster
+hash: c84a6945
+static: enters-tapped
+attacks: none "You may pay {2}{B}. If you do, return target creature card from your graveyard to your hand."
+
+[war] Evolution Sage
+hash: 08722687
+on enters @land.you: proliferate
+
+[war] Fblthp, the Lost
+hash: b953bd47
+etb: draw 1 @you ; none "If it entered from your library or was cast from your library, draw two cards instead."
+static: todo "When Fblthp becomes the target of a spell, shuffle Fblthp into its owner's library."
+
+[war] Feather, the Redeemed
+hash: 8f4ac0e2
+kw: flying
+static: none "Whenever you cast an instant or sorcery spell that targets a creature you control, exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step."
+
+[war] Finale of Devastation
+hash: 607e09c7
+spell: search "your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield, then shuffle" ; none "If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn."
+
+[war] Finale of Eternity
+hash: 337e37eb
+spell: destroy @creature.toughness<=X#upto3 ; none "If X is 10 or more, return all creature cards from your graveyard to the battlefield."
+
+[war] Finale of Glory
+hash: 34522593
+spell: token X 2/2 W Soldier with=vigilance ; none "If X is 10 or more, also create X 4/4 white Angel creature tokens with flying and vigilance."
+
+[war] Finale of Promise
+hash: 262d13c7
+spell: none "You may cast up to one target instant card and/or up to one target sorcery card from your graveyard each with mana value X or less without paying their mana costs. If a spell cast this way would be put into your graveyard, exile it instead. If X is 10 or more, copy each of those spells twice. You may choose new targets for the copies."
+
+[war] Finale of Revelation
+hash: 89580891
+spell: draw X @you ; none "If X is 10 or more, instead shuffle your graveyard into your library, draw X cards, untap up to five lands, and you have no maximum hand size for the rest of the game." ; exile @self
+
+[war] Firemind Vessel
+hash: c0c73da0
+static: enters-tapped
+act(tap): mana any ; mana any
+
+[war] Flux Channeler
+hash: e6fda78d
+on cast @spell.you.!creature: proliferate
+
+[war] Forced Landing
+hash: c8615697
+spell: tuck @creature.has=flying
+
+[war] Forest
+hash: d9e1e56c
+vanilla
+
+[war] Gateway Plaza
+hash: 031cdc95
+static: enters-tapped
+etb: none "Sacrifice it unless you pay {1}."
+act(tap): mana any
+
+[war] Giant Growth
+hash: 34c9bb10
+spell: pt +3/+3 @creature eot
+
+[war] Gideon Blackblade
+hash: 8b37bd67
+static: todo "During your turn, Gideon Blackblade is a 4/4 Human Soldier creature with indestructible that's still a planeswalker."
+static: if(your-turn) prevent damage @self
+loyalty +1: choose 1
+mode: grant vigilance @creature.you.other#upto1 eot
+mode: grant lifelink @creature.you.other#upto1 eot
+mode: grant indestructible @creature.you.other#upto1 eot
+loyalty -6: exile @permanent.!land
+
+[war] Gideon's Battle Cry
+hash: 1369e205
+spell: put +1/+1 1 @creature.you#all ; search "your library and/or graveyard for a card named Gideon, the Oathsworn, reveal it, put it into your hand, then shuffle"
+
+[war] Gideon's Company
+hash: 138b18d7
+on gain @you: put +1/+1 2 @self
+act(mana): put loyalty 1 @planeswalker.type=Gideon
+
+[war] Gideon's Sacrifice
+hash: 9c99ba2f
+spell: todo "Choose a creature or planeswalker you control. All damage that would be dealt this turn to you and permanents you control is dealt to the chosen permanent instead."
+
+[war] Gideon's Triumph
+hash: e4141b7e
+spell: todo "Target opponent sacrifices a creature of their choice that attacked or blocked this turn. If you control a Gideon planeswalker, that player sacrifices two of those creatures of their choice instead."
+
+[war] Gideon, the Oathsworn
+hash: d2111402
+static: todo "Whenever you attack with two or more non-Gideon creatures, put a +1/+1 counter on each of those creatures."
+loyalty +2: todo "Until end of turn, Gideon becomes a 5/5 white Soldier creature that's still a planeswalker. Prevent all damage that would be dealt to him this turn."
+loyalty -9: exile @self ; exile @creature.opp#all
+
+[war] Gleaming Overseer
+hash: 5924672e
+etb: amass Zombies 1
+static: grant hexproof,menace @creature.you.token.type=Zombie#all
+
+[war] Goblin Assailant
+hash: 811c9dc5
+vanilla
+
+[war] Goblin Assault Team
+hash: 3e6d9298
+kw: haste
+dies: put +1/+1 1 @creature.you
+
+[war] God-Eternal Bontu
+hash: 4de4d73e
+kw: menace
+etb: todo "Sacrifice any number of other permanents, then draw that many cards."
+static: none "When God-Eternal Bontu dies or is put into exile from the battlefield, you may put her into her owner's library third from the top."
+
+[war] God-Eternal Kefnet
+hash: 0166f3f2
+kw: flying
+static: none "You may reveal the first card you draw each turn as you draw it. Whenever you reveal an instant or sorcery card this way, copy that card and you may cast the copy. That copy costs {2} less to cast."
+static: none "When God-Eternal Kefnet dies or is put into exile from the battlefield, you may put it into its owner's library third from the top."
+
+[war] God-Eternal Oketra
+hash: fb96879f
+kw: double-strike
+on cast @spell.you.creature: token 1 4/4 B Zombie,Warrior with=vigilance
+static: none "When God-Eternal Oketra dies or is put into exile from the battlefield, you may put it into its owner's library third from the top."
+
+[war] God-Eternal Rhonas
+hash: 42977aa1
+kw: deathtouch
+etb: mult 2 power @creature.you.other#all eot ; grant vigilance @it eot
+static: none "When God-Eternal Rhonas dies or is put into exile from the battlefield, you may put it into its owner's library third from the top."
+
+[war] God-Pharaoh's Statue
+hash: 6417de71
+static: cheaper @spell.opp
+endstep: lose 1 @opp
+
+[war] Grateful Apparition
+hash: e5abaa8d
+kw: flying
+hits: proliferate
+
+[war] Grim Initiate
+hash: 4b041a5b
+kw: first-strike
+dies: amass Zombies 1
+
+[war] Guild Globe
+hash: 939893a0
+etb: draw 1 @you
+act(mana,tap,sac(@self)): mana any ; mana any
+
+[war] Guildpact Informant
+hash: e5abaa8d
+kw: flying
+hits: proliferate
+
+[war] Heartfire
+hash: d0babea9
+cost: sac(@creature+planeswalker.you)
+spell: damage 4 @any
+
+[war] Heartwarming Redemption
+hash: 5650685b
+spell: todo "Discard all the cards in your hand, then draw that many cards plus one. You gain life equal to the number of cards in your hand."
+
+[war] Herald of the Dreadhorde
+hash: d4d5cabc
+dies: amass Zombies 2
+
+[war] Honor the God-Pharaoh
+hash: c57683b6
+cost: discard(1)
+spell: draw 2 @you ; amass Zombies 1
+
+[war] Huatli's Raptor
+hash: 3ca8b7c0
+kw: vigilance
+etb: proliferate
+
+[war] Huatli, the Sun's Heart
+hash: 0f47d92f
+static: todo "Each creature you control assigns combat damage equal to its toughness rather than its power."
+loyalty -3: todo "You gain life equal to the greatest toughness among creatures you control."
+
+[war] Ignite the Beacon
+hash: f49e2b60
+spell: search "up to two planeswalker cards, reveal them, put them into your hand, then shuffle"
+
+[war] Ilharg, the Raze-Boar
+hash: 91e5081c
+kw: trample
+attacks: none "You may put a creature card from your hand onto the battlefield tapped and attacking. Return that creature to your hand at the beginning of the next end step."
+static: none "When Ilharg dies or is put into exile from the battlefield, you may put it into its owner's library third from the top."
+
+[war] Interplanar Beacon
+hash: 722a11a2
+on cast @spell.you.planeswalker: gain 1 @you
+act(tap): mana C
+act(mana,tap): mana any ; mana any ; none "Spend this mana only to cast planeswalker spells."
+
+[war] Invade the City
+hash: 027fcba1
+spell: amass Zombies count(@card.instant-or-sorcery.gy.you)
+
+[war] Invading Manticore
+hash: d7371e04
+etb: amass Zombies 2
+
+[war] Iron Bully
+hash: e7cc6058
+kw: menace
+etb: put +1/+1 1 @creature
+
+[war] Ironclad Krovod
+hash: 811c9dc5
+vanilla
+
+[war] Island
+hash: 36abfcc6
+vanilla
+
+[war] Jace's Projection
+hash: 0fa20eb6
+static: none "Whenever you draw a card, put a +1/+1 counter on this creature."
+act(mana): put loyalty 1 @planeswalker.type=Jace
+
+[war] Jace's Ruse
+hash: 44eac3ec
+spell: bounce @creature#upto2 ; search "your library and/or graveyard for a card named Jace, Arcane Strategist, reveal it, put it into your hand, then shuffle"
+
+[war] Jace's Triumph
+hash: 5e48febb
+spell: draw 2 @you ; if(count(@planeswalker.you.type=Jace)>=1) instead draw 3 @you
+
+[war] Jace, Arcane Strategist
+hash: 518b107c
+static: none "Whenever you draw your second card each turn, put a +1/+1 counter on target creature you control."
+loyalty +1: draw 1 @you
+loyalty -7: forbid be-blocked @creature.you#all eot
+
+[war] Jace, Wielder of Mysteries
+hash: 97669c77
+static: none "If you would draw a card while your library has no cards in it, you win the game instead."
+loyalty +1: mill 2 @player ; draw 1 @you
+loyalty -8: draw 7 @you ; none "Then if your library has no cards in it, you win the game."
+
+[war] Jaya's Greeting
+hash: 675c5cab
+spell: damage 3 @creature ; scry 1
+
+[war] Jaya, Venerated Firemage
+hash: 468e10b8
+static: todo "If another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead."
+loyalty -2: damage 2 @any
+
+[war] Jiang Yanggu, Wildcrafter
+hash: 21a4cfdc
+static: none "Each creature you control with a +1/+1 counter on it has '{T}: Add one mana of any color.'"
+loyalty -1: put +1/+1 1 @creature
+
+[war] Karn's Bastion
+hash: 2ccc4f14
+act(tap): mana C
+act(mana,tap): proliferate
+
+[war] Karn, the Great Creator
+hash: 35f8f5e7
+static: forbid activate @artifact.opp#all
+loyalty +1: todo "Until your next turn, up to one target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value."
+loyalty -2: none "You may reveal an artifact card you own from outside the game or choose a face-up artifact card you own in exile. Put that card into your hand."
+
+[war] Kasmina's Transmutation
+hash: 2f1f06e8
+kw: enchant(creature)
+static: lose-abilities @attached
+static: base 1/1 @attached
+
+[war] Kasmina, Enigmatic Mentor
+hash: ed348cf0
+static: cheaper @spell.opp
+loyalty -2: token 1 2/2 U Wizard ; draw 1 @you ; discard 1 @you
+
+[war] Kaya's Ghostform
+hash: 95b3fc2e
+kw: enchant(creature+planeswalker)
+on dies @attached: raise @it
+static: none "When enchanted permanent is put into exile, return that card to the battlefield under your control."
+
+[war] Kaya, Bane of the Dead
+hash: 3882c192
+static: none "Your opponents and permanents your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof."
+loyalty -3: exile @creature
+
+[war] Kiora's Dambreaker
+hash: 0111ce46
+etb: proliferate
+
+[war] Kiora, Behemoth Beckoner
+hash: 935bde47
+on enters @creature.you.power>=4: draw 1 @you
+loyalty -1: untap @permanent
+
+[war] Kraul Stinger
+hash: f4d41ef0
+kw: deathtouch
+
+[war] Krenko, Tin Street Kingpin
+hash: 3dba0909
+attacks: put +1/+1 1 @self ; token power(@self) 1/1 R Goblin
+
+[war] Kronch Wrangler
+hash: 603664ec
+kw: trample
+on enters @creature.you.power>=4: put +1/+1 1 @self
+
+[war] Law-Rune Enforcer
+hash: 2aba2440
+act(mana,tap): tap @creature.mv>=2
+
+[war] Lazotep Behemoth
+hash: 811c9dc5
+vanilla
+
+[war] Lazotep Plating
+hash: 1fefd432
+spell: amass Zombies 1 ; grant hexproof @you eot ; grant hexproof @permanent.you#all eot
+
+[war] Lazotep Reaver
+hash: b9fbee1f
+etb: amass Zombies 1
+
+[war] Leyline Prowler
+hash: f6ad190c
+kw: deathtouch, lifelink
+act(tap): mana any
+
+[war] Liliana's Triumph
+hash: 87d5c3b1
+spell: sacrifice @creature.opp ; if(count(@planeswalker.you.type=Liliana)>=1) discard 1 @opp
+
+[war] Liliana, Dreadhorde General
+hash: 6dac2ed7
+on dies @creature.you: draw 1 @you
+loyalty +1: token 1 2/2 B Zombie
+loyalty -4: sacrifice @creature.you#2 ; sacrifice @creature.opp#2
+loyalty -9: todo "Each opponent chooses a permanent they control of each permanent type and sacrifices the rest."
+
+[war] Living Twister
+hash: 70f5c5d5
+act(mana,discard(1)): damage 2 @any
+act(mana): bounce @land.you.tapped
+
+[war] Loxodon Sergeant
+hash: 1e01ba45
+kw: vigilance
+etb: grant vigilance @creature.you.other#all eot
+
+[war] Makeshift Battalion
+hash: eec6f2b4
+attacks: if(count(@creature.you.other.attacking)>=2) put +1/+1 1 @self
+
+[war] Mana Geode
+hash: 5567fc06
+etb: scry 1
+act(tap): mana any
+
+[war] Martyr for the Cause
+hash: d5ef11ce
+dies: proliferate
+
+[war] Massacre Girl
+hash: c36ed268
+kw: menace
+etb: pt -1/-1 @creature.other#all eot ; todo "Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn."
+
+[war] Mayhem Devil
+hash: dd26e576
+static: todo "Whenever a player sacrifices a permanent, this creature deals 1 damage to any target."
+
+[war] Merfolk Skydiver
+hash: 5d11e9ae
+kw: flying
+etb: put +1/+1 1 @creature.you
+act(mana): proliferate
+
+[war] Mizzium Tank
+hash: 0f09d23c
+kw: trample, crew(1)
+on cast @spell.!creature.you: todo "This Vehicle becomes an artifact creature until end of turn." ; pt +1/+1 @self eot
+
+[war] Mobilized District
+hash: 3d496069
+act(tap): mana C
+act(mana): todo "This land becomes a 3/3 Citizen creature with vigilance until end of turn. It's still a land."
+static: cheaper @self
+
+[war] Mountain
+hash: ac35e901
+vanilla
+
+[war] Mowu, Loyal Companion
+hash: 800f0e5a
+kw: vigilance, trample
+static: todo "If one or more +1/+1 counters would be put on Mowu, that many plus one +1/+1 counters are put on it instead."
+
+[war] Naga Eternal
+hash: 811c9dc5
+vanilla
+
+[war] Nahiri's Stoneblades
+hash: 2b7faacf
+spell: pt +2/+0 @creature#upto2 eot
+
+[war] Nahiri, Storm of Stone
+hash: 3230a5bc
+static: if(your-turn) grant first-strike @creature.you#all
+static: if(your-turn) cheaper @ability.you
+loyalty -X: damage X @creature.tapped
+
+[war] Narset's Reversal
+hash: 26c95311
+spell: none "Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy."
+
+[war] Narset, Parter of Veils
+hash: 3e9149da
+static: none "Each opponent can't draw more than one card each turn."
+loyalty -2: search "Look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[war] Neheb, Dreadhorde Champion
+hash: 3620c5d7
+kw: trample
+hits: none "You may discard any number of cards. If you do, draw that many cards and add that much {R}. Until end of turn, you don't lose this mana as steps and phases end."
+
+[war] Neoform
+hash: 32501795
+cost: sac(@creature)
+spell: search "Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield with an additional +1/+1 counter on it, then shuffle."
+
+[war] New Horizons
+hash: d1b6de54
+kw: enchant(land)
+etb: put +1/+1 1 @creature.you
+static: grant {act(tap): mana any} @attached
+
+[war] Nicol Bolas, Dragon-God
+hash: d47e72e3
+static: none "Nicol Bolas has all loyalty abilities of all other planeswalkers on the battlefield."
+loyalty +1: draw 1 @you ; todo "Each opponent exiles a card from their hand or a permanent they control."
+loyalty -3: destroy @creature+planeswalker
+loyalty -8: todo "Each opponent who doesn't control a legendary creature or planeswalker loses the game."
+
+[war] Nissa's Triumph
+hash: 1375f286
+spell: search "up to two basic Forest cards" ; if(count(@planeswalker.you.type=Nissa)>=1) instead search "up to three land cards"
+
+[war] Nissa, Who Shakes the World
+hash: ffe725f0
+static: none "Whenever you tap a Forest for mana, add an additional {G}."
+loyalty +1: put +1/+1 3 @land.you.!creature#upto1 ; untap @it ; todo "It becomes a 0/0 Elemental creature with vigilance and haste that's still a land."
+loyalty -8: emblem {static: grant indestructible @land.you#all} ; search "Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle."
+
+[war] Niv-Mizzet Reborn
+hash: 676b67bf
+kw: flying
+etb: search "Reveal the top ten cards of your library. For each color pair, choose a card that's exactly those colors from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order."
+
+[war] No Escape
+hash: 2828a60e
+spell: cancel @spell > exile @it ; scry 1
+
+[war] Oath of Kaya
+hash: aa903655
+etb: damage 3 @any ; gain 3 @you
+static: none "Whenever an opponent attacks a planeswalker you control with one or more creatures, Oath of Kaya deals 2 damage to that player and you gain 2 life."
+
+[war] Ob Nixilis's Cruelty
+hash: b08128b7
+spell: pt -5/-5 @creature eot ; todo "If that creature would die this turn, exile it instead."
+
+[war] Ob Nixilis, the Hate-Twisted
+hash: 638aa89e
+static: none "Whenever an opponent draws a card, Ob Nixilis deals 1 damage to that player."
+loyalty -2: destroy @creature ; draw 2 @controller
+
+[war] Orzhov Guildgate
+hash: 69961efa
+static: enters-tapped
+act(tap): mana W|B
+
+[war] Paradise Druid
+hash: 32673622
+static: if(count(@self.tapped)=0) grant hexproof @self
+act(tap): mana any
+
+[war] Parhelion II
+hash: f328926b
+kw: flying, first-strike, vigilance, crew(4)
+attacks: token 2 4/4 W Angel with=flying,vigilance ; todo "The tokens are attacking."
+
+[war] Plains
+hash: ae3f65fc
+vanilla
+
+[war] Planewide Celebration
+hash: 4b5924a1
+spell: choose 4 ; todo "You may choose the same mode more than once."
+mode: token 1 2/2 WUBRG Citizen
+mode: regrow @permanent.gy
+mode: proliferate
+mode: gain 4 @you
+
+[war] Pledge of Unity
+hash: 718703cf
+spell: put +1/+1 1 @creature.you#all ; gain count(@creature.you) @you
+
+[war] Pollenbright Druid
+hash: 958f5313
+etb: choose 1
+mode: put +1/+1 1 @creature
+mode: proliferate
+
+[war] Pouncing Lynx
+hash: c47d65b9
+static: if(your-turn) grant first-strike @self
+
+[war] Price of Betrayal
+hash: 275fa5cf
+spell: todo "Remove up to five counters from target artifact, creature, planeswalker, or opponent."
+
+[war] Primordial Wurm
+hash: 811c9dc5
+vanilla
+
+[war] Prismite
+hash: fae19525
+act(mana): mana any
+
+[war] Prison Realm
+hash: 695dcbbe
+etb: exile @creature+planeswalker.opp while-source
+etb: scry 1
+
+[war] Raging Kronch
+hash: e7100b5c
+static: todo "This creature can't attack alone."
+
+[war] Ral's Outburst
+hash: 7653b781
+spell: damage 3 @any ; search "Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard."
+
+[war] Ral, Storm Conduit
+hash: d1114fa5
+on cast @spell.instant-or-sorcery.you: damage 1 @opp+planeswalker
+loyalty +2: scry 1
+loyalty -2: todo "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+
+[war] Rally of Wings
+hash: 6ad60613
+spell: untap @creature.you#all ; pt +2/+2 @creature.you.has=flying#all eot
+
+[war] Ravnica at War
+hash: 487bac5b
+spell: todo "Exile all multicolored permanents."
+
+[war] Relentless Advance
+hash: bb2f4f4d
+spell: amass Zombies 3
+
+[war] Rescuer Sphinx
+hash: 1ae060bf
+kw: flying
+etb: may bounce @permanent.!land.you.other > put +1/+1 1 @self
+
+[war] Return to Nature
+hash: 35d912fd
+spell: choose 1
+mode: destroy @artifact
+mode: destroy @enchantment
+mode: none "Exile target card from a graveyard."
+
+[war] Rising Populace
+hash: 15e1bbeb
+on dies @creature+planeswalker.you.other: put +1/+1 1 @self
+
+[war] Roalesk, Apex Hybrid
+hash: 8ea0bdc6
+kw: flying, trample
+etb: put +1/+1 2 @creature.you.other
+dies: proliferate ; proliferate
+
+[war] Role Reversal
+hash: d88d78ed
+spell: todo "Exchange control of two target permanents that share a permanent type."
+
+[war] Rubblebelt Rioters
+hash: fee7b384
+kw: haste
+attacks: todo "It gets +X/+0 until end of turn, where X is the greatest power among creatures you control."
+
+[war] Saheeli's Silverwing
+hash: b791f3fe
+kw: flying
+etb: search "Look at the top card of target opponent's library."
+
+[war] Saheeli, Sublime Artificer
+hash: b2dce362
+on cast @spell.!creature.you: token 1 1/1 colorless Servo
+loyalty -2: todo "Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types."
+
+[war] Samut's Sprint
+hash: 80cad5fd
+spell: pt +2/+1 @creature eot ; grant haste @it eot ; scry 1
+
+[war] Samut, Tyrant Smasher
+hash: 9c0ebe79
+static: grant haste @creature.you#all
+loyalty -1: pt +2/+1 @creature eot ; grant haste @it eot ; scry 1
+
+[war] Sarkhan the Masterless
+hash: 9ff9dd9e
+static: none "Whenever a creature attacks you or a planeswalker you control, each Dragon you control deals 1 damage to that creature."
+loyalty +1: todo "Until end of turn, each planeswalker you control becomes a 4/4 red Dragon creature and gains flying."
+loyalty -3: token 1 4/4 R Dragon with=flying
+
+[war] Sarkhan's Catharsis
+hash: c7136fa9
+spell: damage 5 @player+planeswalker
+
+[war] Shriekdiver
+hash: 511c81d6
+kw: flying
+act(mana): grant haste @self eot
+
+[war] Silent Submersible
+hash: 38b6e7aa
+hits: draw 1 @you
+kw: crew(2)
+
+[war] Simic Guildgate
+hash: e6e89b53
+static: enters-tapped
+act(tap): mana G|U
+
+[war] Single Combat
+hash: b5c57266
+spell: todo "Each player chooses a creature or planeswalker they control, then sacrifices the rest. Players can't cast creature or planeswalker spells until the end of your next turn."
+
+[war] Sky Theater Strix
+hash: fd6d5ac6
+kw: flying
+on cast @spell.!creature.you: pt +1/+0 @self eot
+
+[war] Snarespinner
+hash: bd44d65a
+kw: reach
+static: todo "Whenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn."
+
+[war] Solar Blaze
+hash: ac6a2d33
+spell: todo "Each creature deals damage to itself equal to its power."
+
+[war] Sorin's Thirst
+hash: 9801cbe6
+spell: damage 2 @creature ; gain 2 @you
+
+[war] Sorin, Vengeful Bloodlord
+hash: 824ba93d
+static: if(your-turn) grant lifelink @creature+planeswalker.you#all
+loyalty +2: damage 1 @player+planeswalker
+loyalty -X: raise @card.creature.mv=X.gy ; add-type Vampire @it
+
+[war] Soul Diviner
+hash: 6f469fdc
+act(tap): none "Additional cost: remove a counter from an artifact, creature, land, or planeswalker you control." ; draw 1 @you
+
+[war] Spark Double
+hash: 0ebf5d99
+static: todo "You may have this creature enter as a copy of a creature or planeswalker you control, except it enters with an additional +1/+1 counter on it if it's a creature, it enters with an additional loyalty counter on it if it's a planeswalker, and it isn't legendary."
+
+[war] Spark Harvest
+hash: 221ce315
+cost: sac(@creature)|mana
+spell: destroy @creature+planeswalker
+
+[war] Spark Reaper
+hash: 80965d90
+act(mana,sac(@creature+planeswalker)): gain 1 @you ; draw 1 @you
+
+[war] Spellgorger Weird
+hash: 54c48d4b
+on cast @spell.!creature.you: put +1/+1 1 @self
+
+[war] Spellkeeper Weird
+hash: 0152dda6
+act(mana,tap,sac(@self)): regrow @card.instant-or-sorcery.gy
+
+[war] Steady Aim
+hash: 825aae7c
+spell: untap @creature ; pt +1/+4 @it eot ; grant reach @it eot
+
+[war] Stealth Mission
+hash: d95f5524
+spell: put +1/+1 2 @creature.you ; forbid be-blocked @it eot
+
+[war] Storm the Citadel
+hash: 74268207
+spell: pt +2/+2 @creature.you#all eot ; grant {hits: destroy @artifact+enchantment.opp} @creature.you#all eot
+
+[war] Storrev, Devkarin Lich
+hash: 60c5e406
+kw: trample
+hits: regrow @card.creature.gy
+
+[war] Sunblade Angel
+hash: 5ac5593c
+kw: flying, first-strike, vigilance, lifelink
+
+[war] Swamp
+hash: d9159cf1
+vanilla
+
+[war] Tamiyo's Epiphany
+hash: 3f0209a2
+spell: scry 4 ; draw 2 @you
+
+[war] Tamiyo, Collector of Tales
+hash: 37c92bf2
+static: none "Spells and abilities your opponents control can't cause you to discard cards or sacrifice permanents."
+loyalty +1: search "Choose a nonland card name, then reveal the top four cards of your library. Put all cards with the chosen name from among them into your hand and the rest into your graveyard."
+loyalty -3: regrow @card.gy
+
+[war] Teferi's Time Twist
+hash: 203baed5
+spell: exile @permanent.you ; todo "Return that card to the battlefield under its owner's control at the beginning of the next end step. If it enters as a creature, it enters with an additional +1/+1 counter on it."
+
+[war] Teferi, Time Raveler
+hash: 0928466f
+static: none "Each opponent can cast spells only any time they could cast a sorcery."
+loyalty +1: none "Until your next turn, you may cast sorcery spells as though they had flash."
+loyalty -3: bounce @artifact+creature+enchantment#upto1 ; draw 1 @you
+
+[war] Tenth District Legionnaire
+hash: d54bf665
+kw: haste
+static: todo "Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature, then scry 1."
+
+[war] Teyo's Lightshield
+hash: 31f4b8b3
+etb: put +1/+1 1 @creature.you
+
+[war] Teyo, the Shieldmage
+hash: 254f1a51
+static: grant hexproof @you
+loyalty -2: token 1 0/3 W Wall with=defender
+
+[war] Tezzeret, Master of the Bridge
+hash: 2f6edc2e
+static: cheaper @spell.you
+loyalty +2: damage count(@artifact.you) @opp ; gain count(@artifact.you) @you
+loyalty -3: regrow @card.artifact.gy
+loyalty -8: todo "Exile the top ten cards of your library. Put all artifact cards from among them onto the battlefield."
+
+[war] The Elderspell
+hash: bb147c98
+spell: todo "Destroy any number of target planeswalkers. Choose a planeswalker you control. Put two loyalty counters on it for each planeswalker destroyed this way."
+
+[war] The Wanderer
+hash: a17ee93a
+static: none "Prevent all noncombat damage that would be dealt to you and other permanents you control."
+loyalty -2: exile @creature.power>=4
+
+[war] Thunder Drake
+hash: 78534932
+kw: flying
+static: todo "Whenever you cast your second spell each turn, put a +1/+1 counter on this creature."
+
+[war] Thundering Ceratok
+hash: dc2ffd45
+kw: trample
+etb: grant trample @creature.you.other#all eot
+
+[war] Tibalt's Rager
+hash: ae2dda28
+dies: damage 1 @any
+act(mana): pt +2/+0 @self eot
+
+[war] Tibalt, Rakish Instigator
+hash: ad3b9371
+static: none "Your opponents can't gain life."
+loyalty -2: token 1 1/1 R Devil {dies: damage 1 @any}
+
+[war] Time Wipe
+hash: cbbf80c6
+spell: bounce @creature.you ; destroy @creature#all
+
+[war] Tithebearer Giant
+hash: c1f088d1
+etb: draw 1 @you ; lose 1 @you
+
+[war] Toll of the Invasion
+hash: ed13141e
+spell: discard 1 @opp ; amass Zombies 1
+
+[war] Tolsimir, Friend to Wolves
+hash: 962fea7c
+etb: token 1 3/3 GW Wolf "Voja, Friend to Elves"
+on enters @creature.you.type=Wolf: gain 3 @you ; fight @it @creature.opp#upto1
+
+[war] Tomik, Distinguished Advokist
+hash: db1c006e
+kw: flying
+static: none "Lands on the battlefield and land cards in graveyards can't be the targets of spells or abilities your opponents control."
+static: none "Your opponents can't play land cards from graveyards."
+
+[war] Topple the Statue
+hash: 9f838262
+spell: tap @permanent ; if(count(@it.artifact)>=1) destroy @it ; draw 1 @you
+
+[war] Totally Lost
+hash: cd4b4b4a
+spell: tuck @permanent.!land
+
+[war] Trusted Pegasus
+hash: e9dc2366
+kw: flying
+attacks: grant flying @creature.attacking.!has=flying eot
+
+[war] Turret Ogre
+hash: 5a700ad1
+kw: reach
+etb: if(count(@creature.you.other.power>=4)>=1) damage 2 @opp
+
+[war] Tyrant's Scorn
+hash: 8c690694
+spell: choose 1
+mode: destroy @creature.mv<=3
+mode: bounce @creature
+
+[war] Ugin's Conjurant
+hash: 36794153
+etb: put +1/+1 X @self
+static: todo "If damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from this creature."
+
+[war] Ugin, the Ineffable
+hash: df53f153
+static: cheaper @spell.you.!color=W|U|B|R|G
+loyalty +1: search "Exile the top card of your library face down and look at it." ; token 1 2/2 colorless Spirit ; none "When that token leaves the battlefield, put the exiled card into your hand."
+loyalty -3: destroy @permanent.color=W|U|B|R|G
+
+[war] Unlikely Aid
+hash: c23f9746
+spell: pt +2/+0 @creature eot ; grant indestructible @it eot
+
+[war] Vampire Opportunist
+hash: b01dbc02
+act(mana): lose 2 @opp ; gain 2 @you
+
+[war] Vivien's Arkbow
+hash: b1dcc947
+act(mana(X),tap,discard(1)): search "Look at the top X cards of your library. You may put a creature card with mana value X or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+
+[war] Vivien's Grizzly
+hash: ace7ccbf
+act(mana): search "Look at the top card of your library. If it's a creature or planeswalker card, you may reveal it and put it into your hand. If you don't put the card into your hand, put it on the bottom of your library."
+
+[war] Vivien, Champion of the Wilds
+hash: 7b7a1be7
+static: none "You may cast creature spells as though they had flash."
+loyalty +1: grant reach,vigilance @creature#upto1 next-turn
+loyalty -2: search "Look at the top three cards of your library. Exile one face down and put the rest on the bottom of your library in any order. For as long as it remains exiled, you may cast it if it's a creature spell."
+
+[war] Vizier of the Scorpion
+hash: 77a8c466
+etb: amass Zombies 1
+static: grant deathtouch @creature.you.token.type=Zombie#all
+
+[war] Vraska's Finisher
+hash: 44b5a2eb
+etb: destroy @creature+planeswalker.opp.damaged
+
+[war] Vraska, Swarm's Eminence
+hash: bba6a61f
+static: none "Whenever a creature you control with deathtouch deals damage to a player or planeswalker, put a +1/+1 counter on that creature."
+loyalty -2: token 1 1/1 B Assassin with=deathtouch ; none "The token has: Whenever this token deals damage to a planeswalker, destroy that planeswalker."
+
+[war] Wall of Runes
+hash: fde0fd4c
+kw: defender
+etb: scry 1
+
+[war] Wanderer's Strike
+hash: ef8a0e4a
+spell: exile @creature ; proliferate
+
+[war] War Screecher
+hash: 668c1e4c
+kw: flying
+act(mana,tap): pt +1/+1 @creature.you.other#all eot
+
+[war] Wardscale Crocodile
+hash: bbd67d07
+kw: hexproof
+
+[war] Widespread Brutality
+hash: c599a747
+spell: amass Zombies 2 ; damage power(@it) @creature.!type=Army#all
