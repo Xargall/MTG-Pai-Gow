@@ -131,6 +131,7 @@ battle.fx.grant = grants {0}
 battle.fx.recruit = recruit
 battle.fx.amass = amass {0}
 battle.fx.token = token
+battle.fx.proliferate = proliferate
 battle.fx.eot = (until end of turn)
 battle.kw.Hexproof = Hexproof
 battle.kw.Indestructible = Indestructible

@@ -54,6 +54,7 @@ namespace MtgPaiGow.Core
             if (s.Verb == "recruit") return true;
             if (s.Verb == "amass") return AmountSupported(s.Args[1]);
             if (s.Verb == "prepare") return s.Args[0] == "@self";
+            if (s.Verb == "proliferate") return true;
             // shortcut: "tapped" tokens come in untapped, build with tapping.
             if (s.Verb == "token") // not Treasure, Food or Heartwood: "1 Treasure" has no power and toughness
                 return s.Args.Length >= 4 && AmountSupported(s.Args[0])
@@ -137,7 +138,7 @@ namespace MtgPaiGow.Core
         private static bool Makes(NoteStep s) => s.Verb == "recruit" || s.Verb == "amass" || s.Verb == "token";
 
         // Steps without a target to look for.
-        private static bool Aimless(NoteStep s) => Makes(s) || s.Verb == "prepare";
+        private static bool Aimless(NoteStep s) => Makes(s) || s.Verb == "prepare" || s.Verb == "proliferate";
 
         private static bool OnIt(NoteStep s) => s.Args.Length > 0 && s.Args[s.Args.Length - 1].StartsWith("@it");
 
@@ -353,9 +354,15 @@ namespace MtgPaiGow.Core
             {
                 var side = Side(mine);
                 if (lane < 0) lane = Enumerable.Range(0, side.Length).OrderByDescending(i => Worth(side[i])).First();
-                side[lane].BaseAttack += counters;
-                side[lane].BaseDefense += counters;
+                AddCounters(side[lane], counters);
                 return new Target(mine, lane);
+            }
+
+            private static void AddCounters(Creature c, int n)
+            {
+                c.BaseAttack += n;
+                c.BaseDefense += n;
+                c.Counters += n;
             }
 
             private Card Token(Card source, string name, string typeLine, int power, int toughness, string colors = "", string keywords = "") =>
@@ -371,7 +378,10 @@ namespace MtgPaiGow.Core
                     int army = Array.FindIndex(Side(cast.Mine), c => c != null && c.Card.TypeLine.Contains("Army"));
                     if (army >= 0) return Grow(cast.Mine, amount, army);
                     // the Army comes with its counters, so it is made with them as its size
-                    return Put(Token(cast.Card, "Goblin Army", "Token Creature — Goblin Army", amount, amount), null, cast.Mine, amount, record);
+                    var kind = step.Args[0].TrimEnd('s'); // "Zombies" -> "Zombie Army"
+                    var target = Put(Token(cast.Card, kind + " Army", "Token Creature — " + kind + " Army", amount, amount), null, cast.Mine, amount, record);
+                    if (record.Token != null) At(target).Counters = amount;
+                    return target;
                 }
 
                 // token N P/T COLOR Types ["Name"] [with=kw,kw] [{ability}]
@@ -518,6 +528,26 @@ namespace MtgPaiGow.Core
                     if (step.Verb == "prepare")
                     {
                         Prepare(cast);
+                        continue;
+                    }
+                    if (step.Verb == "proliferate")
+                    {
+                        // one more counter wherever its owner would want one (the only sensible choice, so nobody is asked)
+                        var chosen = new[] { cast.Mine, !cast.Mine }
+                            .SelectMany(side => Enumerable.Range(0, Side(side).Length).Select(i => new Target(side, i)))
+                            .Where(t => At(t) != null && (t.Mine == cast.Mine ? At(t).Counters > 0 : At(t).Counters < 0)).ToList();
+                        if (chosen.Count == 0) continue;
+                        if (first && paid > 0) { if (cast.Mine) Round.PlayerLife -= paid; else Round.AiLife -= paid; }
+                        first = false;
+                        happened = true;
+                        it = chosen;
+                        foreach (var t in chosen) AddCounters(At(t), Math.Sign(At(t).Counters));
+                        var spread = new CombatStep
+                        {
+                            PlayerAttacks = cast.Mine,
+                            Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Step = step, Amount = 1, Targets = chosen }
+                        };
+                        if (Settle(spread)) return;
                         continue;
                     }
                     if (Makes(step))
@@ -708,9 +738,7 @@ namespace MtgPaiGow.Core
                     }
                     else if (step.Verb == "put")
                     {
-                        int n = step.Args[0] == "+1/+1" ? amount : -amount;
-                        c.BaseAttack += n;
-                        c.BaseDefense += n;
+                        AddCounters(c, step.Args[0] == "+1/+1" ? amount : -amount);
                     }
                     else if (step.Verb == "grant")
                         foreach (var k in step.Args[0].Split(',')) (temp ? c.TempGranted : c.Granted).Add(KeywordName(k));

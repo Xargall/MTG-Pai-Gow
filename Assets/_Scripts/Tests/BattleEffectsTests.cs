@@ -184,6 +184,18 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Fight_ProliferateAddsToOwnCounters_AndTheArmyIsNamedAfterItsKind()
+        {
+            var notes = Notes(("Raise", "spell: amass Zombies 2"), ("Spread", "spell: proliferate"));
+
+            var round = Battle.Fight(new[] { Spell("Raise"), Spell("Spread"), Creature(1, 1) }, Lands, true, notes);
+
+            Assert.AreEqual("Zombie Army", round.Steps[0].Token.Value.card.Name);
+            Assert.AreEqual((3, 3), round.Steps[1].Mine[0]);
+            Assert.AreEqual((1, 1), round.Steps[1].Mine[2]); // no counter, nothing to add to
+        }
+
+        [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {
             var notes = Notes(("Kill", "spell: destroy @creature"));

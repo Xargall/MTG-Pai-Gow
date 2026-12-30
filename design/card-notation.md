@@ -123,6 +123,7 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `raise S` | from graveyard or exile to the battlefield | none |
 | `regrow S` | from graveyard to hand | none |
 | `recruit` | 1/1 Human Soldier token (no hand here, so nothing is drawn or discarded) | built |
+| `proliferate` | one more counter on own creatures with +1/+1 and on opposing ones with -1/-1 | built |
 | `amass TYPE N` | N +1/+1 counters on the Army, a new Army token first if there is none | built |
 | `token N P/T COLOR Types ["Name"] [with=kw,kw] [{ability}]` | creature token; COLOR = letters `WUBRG` or `colorless`; the `{ability}` works for the token | built (`tapped` is ignored) |
 | `token N Treasure` / `Food` / `Heartwood` | the predefined artifact tokens | none |

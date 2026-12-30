@@ -67,6 +67,7 @@ namespace MtgPaiGow.Core
             public int StaticAttack, StaticDefense; // as long as their source stays
             public int Attack => Math.Max(0, BaseAttack + TempAttack + StaticAttack);
             public int Defense => BaseDefense + TempDefense + StaticDefense;
+            public int Counters;  // +1/+1 counters, negative for -1/-1; already part of the base values
             public bool Poisoned; // deathtouch: any damage is lethal
             public bool Falls => Defense <= 0 || (!Has("Indestructible") && (Poisoned || Damage >= Defense));
             public bool Has(string ability) => Card.Has(ability) || Granted.Contains(ability) || TempGranted.Contains(ability);
@@ -80,7 +81,8 @@ namespace MtgPaiGow.Core
                 {
                     Card = c,
                     BaseAttack = Math.Max(0, Attack(c, deck, notes)) + EntersWith(c, notes),
-                    BaseDefense = Defense(c) + EntersWith(c, notes)
+                    BaseDefense = Defense(c) + EntersWith(c, notes),
+                    Counters = EntersWith(c, notes)
                 } : null)
                 .Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
 

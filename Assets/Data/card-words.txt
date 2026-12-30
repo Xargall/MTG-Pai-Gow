@@ -78,6 +78,7 @@ verb search Q none
 verb empower N none
 verb mana MANA none
 verb cheaper S none
+verb proliferate - built
 verb recruit - built
 verb amass TYPE,N built
 verb todo Q S3
