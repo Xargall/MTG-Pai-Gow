@@ -15,6 +15,7 @@ namespace MtgPaiGow.Tests
         [TestCase("war")]
         [TestCase("tdm")]
         [TestCase("one")]
+        [TestCase("fdn")]
         public void Check_PilotFile_HasNoErrors(string set)
         {
             var errors = Notes().Check(File.ReadAllText($"Assets/Data/card-notes/{set}.txt"));
