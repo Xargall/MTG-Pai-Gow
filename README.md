@@ -1,61 +1,61 @@
 # MTG Pack Battler
 
-Booster öffnen, Karten sammeln, gegen die KI antreten: eine Sammel-App im Stil von *Pokémon TCG Pocket* mit
-Magic-Karten. Ein privates Lernprojekt mit Unity, kein offizielles Produkt.
+Open boosters, collect cards, battle the AI: a collection game in the style of *Pokémon TCG Pocket* with
+Magic: The Gathering cards. A private learning project made with Unity, not an official product.
 
 <p align="center">
-  <img src="production/qa/evidence/home-pocket.png" width="30%" alt="Home mit drei Boostern, Wunderwahl und Shop">
-  <img src="production/qa/evidence/collection-categories.png" width="30%" alt="Sammlung mit der Rubrik Promos">
-  <img src="production/qa/evidence/shop-set-arrows.png" width="30%" alt="Punktetausch mit fehlenden Karten">
+  <img src="production/qa/evidence/home-pocket.png" width="30%" alt="Home screen with three boosters, Wonder Pick and shop">
+  <img src="production/qa/evidence/collection-categories.png" width="30%" alt="Collection showing the Promos category">
+  <img src="production/qa/evidence/shop-set-arrows.png" width="30%" alt="Points shop with missing cards">
 </p>
 
-## Was drin ist
+## Features
 
-- **Booster öffnen** mit Aufreiß-Animation, aus 170 Magic-Sets. Die Kartendaten kommen live von
+- **Booster opening** with a tear animation, from 170 Magic sets. Card data is loaded live from
   [Scryfall](https://scryfall.com).
-- **Sammlung** mit Fortschritt je Set und Seltenheit, dazu Rubriken für Promos, Secret Lair, Bonusbögen und Extras.
-- **Wunderwahl:** eine Karte aus einem fremden Pack ziehen, manchmal ist es ein Angebot mit Sonderkarten.
-- **Punktetausch:** Doppelte Karten bringen Punkte, mit denen du fehlende Karten kaufst.
-- **Kampf** gegen eine KI: vier Mini-Decks mit je drei Karten, vier Runden. Alle drei Siege gibt es ein Promo-Pack.
-- **Deutsch und Englisch** in der Oberfläche. Die Karten selbst sind meist englisch.
+- **Collection** with progress per set and rarity, plus categories for Promos, Secret Lair, Bonus sheets and Extras.
+- **Wonder Pick:** draw one card out of someone else's pack; sometimes the offer holds special cards.
+- **Points shop:** duplicates earn points that buy the cards you are missing.
+- **Battle** against an AI: four mini decks of three cards each, four rounds. Every third win earns a promo pack.
+- **English and German** user interface. The cards themselves are mostly English.
 
-Die Kartentexte wirken im Kampf bisher in acht Sets (`fra`, `fin`, `hob`, `sos`, `war`, `tdm`, `one`, `fdn`),
-und das vereinfacht und noch nicht Korrektur gelesen.
+So far card texts take effect in battle for eight sets (`fra`, `fin`, `hob`, `sos`, `war`, `tdm`, `one`, `fdn`),
+in a simplified form that has not been proofread yet.
 
-## Selbst starten
+## Running it
 
-Du brauchst **Unity 6000.3.27f1** (6.3 LTS), **Git LFS** und beim Spielen eine Internetverbindung.
+You need **Unity 6000.3.27f1** (6.3 LTS), **Git LFS** and an internet connection while playing.
 
 ```bash
 git lfs install
-git clone <Adresse dieses Repositorys>
+git clone <address of this repository>
 ```
 
-Den Ordner in Unity Hub öffnen, die Szene unter `Assets/Scenes/` laden und Play drücken. Im Editor und in
-Entwickler-Builds sind Packs und Energie unbegrenzt. Im fertigen Spiel gibt es alle 6 Stunden ein Pack.
+Open the folder in Unity Hub, load `Assets/Scenes/SampleScene.unity` and press Play. In the editor and in development
+builds, packs and energy are unlimited. In the finished game you get one pack every 6 hours.
 
-## Aufbau
+## Layout
 
-| Ordner | Inhalt |
+| Folder | Contents |
 |---|---|
-| `Assets/_Scripts/Core/` | Reine Spiellogik ohne Unity, dadurch einfach testbar |
-| `Assets/_Scripts/Unity/` | Oberfläche und Animationen, im Code aufgebaut |
-| `Assets/_Scripts/Tests/` | EditMode-Tests (NUnit), in Unity über den Test Runner |
-| `Assets/Data/` | Set-Liste, Übersetzungen, Kartenregeln |
-| `design/` | Entwurfsdokumente |
+| `Assets/_Scripts/Core/` | Pure game logic without Unity, which keeps it easy to test |
+| `Assets/_Scripts/Unity/` | User interface and animations, built in code |
+| `Assets/_Scripts/Tests/` | EditMode tests (NUnit), run with Unity's Test Runner |
+| `Assets/Data/` | Set list, translations, card rules |
+| `design/` | Design documents |
 
-## Stand
+## Status
 
-In Arbeit. Gedacht für den PC, eine Android-Version (APK) ist geplant.
+Work in progress. Made for PC; an Android version (APK) is planned.
 
-## Rechtliches
+## Legal
 
 MTG Pack Battler is unofficial Fan Content permitted under the
 [Fan Content Policy](https://company.wizards.com/en/legal/fancontentpolicy). Not approved/endorsed by Wizards.
 Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
 
-Kartendaten und -bilder kommen von Scryfall, das nicht mit diesem Projekt verbunden ist.
+Card data and images come from Scryfall, which is not affiliated with this project.
 
-**Verwendete freie Inhalte:** [Phosphor Icons](Assets/Art/Phosphor/) (MIT), Material Design Icons von Pictogrammers,
-UI-Rahmen und Sounds von [Kenney](https://kenney.nl) (CC0), Tischtextur von NeuroVectoring (CC0), Schrift Cinzel
-(SIL OFL). Alle Sounds und ihre Urheber stehen in [Assets/Audio/README.md](Assets/Audio/README.md).
+**Free assets used:** [Phosphor Icons](Assets/Art/Phosphor/) (MIT), Material Design Icons by Pictogrammers,
+UI borders and sounds by [Kenney](https://kenney.nl) (CC0), table texture by NeuroVectoring (CC0), Cinzel font
+(SIL OFL). All sounds and their authors are listed in [Assets/Audio/README.md](Assets/Audio/README.md).
