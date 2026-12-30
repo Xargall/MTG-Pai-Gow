@@ -27,6 +27,36 @@ namespace MtgPaiGow.Core.Tests
 
         private static Card[] Lands => new[] { Land, Land, Land };
 
+        private static Card Printed(string name, string type, string text) =>
+            new Card(name, name, "fra", "Reality Fracture", Rarity.Common, type, "", type == "Creature" ? 1 : (int?)null, type == "Creature" ? 1 : (int?)null, oracleText: text);
+
+        private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
+
+        [Test]
+        public void Fight_AnActivatedAbilityIsUsedOnceARound_UnlessItCostsFiveOrMore()
+        {
+            var notes = Notes(("Pump", "act(mana): pt +1/+0 @self eot"));
+
+            var cheap = Battle.Fight(new[] { Printed("Pump", "Creature", "{1}: +1/+0"), Land, Land }, Lands, true, notes);
+            var dear = Battle.Fight(new[] { Printed("Pump", "Creature", "{4}{R}: +1/+0"), Land, Land }, Lands, true, notes);
+
+            CollectionAssert.AreEqual(new[] { 3, 2, 1, 0 }, AiLifeAfterEachHit(cheap));
+            CollectionAssert.AreEqual(new[] { 4, 3, 2, 1, 0 }, AiLifeAfterEachHit(dear));
+        }
+
+        [Test]
+        public void Fight_ActivatedAbilities_PayLife_AndOnlyANonCreatureSpendsItself()
+        {
+            var notes = Notes(("Zealot", "act(life(1),sac(@self)): damage 1 @opp"), ("Bomb", "act(sac(@self)): damage 1 @opp"),
+                              ("Altar", "act(tap,life(1)): damage 1 @opp"));
+
+            var creature = Battle.Fight(new[] { Printed("Zealot", "Creature", ""), Land, Land }, Lands, true, notes);
+            var artifacts = Battle.Fight(new[] { Printed("Bomb", "Artifact", ""), Printed("Altar", "Artifact", ""), Land }, Lands, true, notes);
+
+            Assert.AreEqual(Battle.Life, creature.PlayerLife);
+            Assert.AreEqual((Battle.Life - 1, Battle.Life - 2), (artifacts.PlayerLife, artifacts.AiLife));
+        }
+
         [Test]
         public void Fight_ALandThatEntersTriggers()
         {

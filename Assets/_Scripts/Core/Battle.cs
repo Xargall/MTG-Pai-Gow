@@ -194,7 +194,8 @@ namespace MtgPaiGow.Core
                 bool playerTurn = turn % 2 == 0 == playerStarts;
                 if (turn > 0) table.NewTurn(); // the first turn shares its trigger limit with the opening
                 var before = table.Standing();
-                if (table.At("upkeep", playerTurn) || table.Retry(playerTurn) || table.At("combat", playerTurn)) break;
+                if (table.At("upkeep", playerTurn) || table.Retry(playerTurn) || table.At("combat", playerTurn)
+                    || table.Activate(playerTurn)) break;
                 bool attacked = table.Combat(playerTurn);
                 if (table.Drain() || table.At("endstep", playerTurn)) break;
                 // a turn without an attack still counts if a text moved the round on

@@ -118,9 +118,10 @@ Each step is one commit with tests; the game stays playable after each.
    A turn without an attack still counts for the round if a text changed life, poison or a creature. Where "draw a card"
    comes with a price and nothing else, the price is not paid either. "on" events built (2026-12-30): something enters (lands too, at their lane's turn in the opening; tokens), a creature
    dies, the equipped creature attacks, somebody gains life. At most 3 times each per turn. Not built: scry, surveil,
-   damaged, leaves, lose-life. Next: playtest, then activated
-   abilities (author, 2026-12-30: each creature once per turn, free, before it attacks; costs of 5 mana or more drop out),
-   then sagas and the todo list.
+   damaged, leaves, lose-life. Activated abilities built (2026-12-30), rule approved by the author: every card on the table uses one ability once
+   per ROUND, free, on its owner's turn before the attack; 5 mana or more drops out. Life costs are paid (3 must remain);
+   only a non-creature may sacrifice itself; other costs (discard, sacrificing others) cannot be paid. Mana and draw
+   abilities do nothing. Next: playtest, then sagas and the todo list.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.
    Known gap: a 0/0 creature that enters with counters is removed before its "enters" effect.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

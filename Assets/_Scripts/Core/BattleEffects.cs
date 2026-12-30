@@ -128,6 +128,46 @@ namespace MtgPaiGow.Core
             return false;
         }
 
+        private const int TooExpensive = 5; // activated abilities of this much mana or more are not played (author, 2026-12-30)
+
+        // Activated abilities are free (author, 2026-12-30) except for life. Nothing can be discarded or sacrificed; only a
+        // card that is no creature may spend itself. Gives what can be used, with the life it costs.
+        private static IEnumerable<(Ability ability, int life)> Activated(Card card, Func<Card, IReadOnlyList<Ability>> notes, int life)
+        {
+            var printed = ManaCosts(card);
+            int withMana = 0;
+            foreach (var ability in Read(card, notes).Where(a => a.Head == "act"))
+            {
+                var parts = ability.Cost.Split(',');
+                // the notation only says "mana", how much is on the card: the n-th ability with mana is its n-th such line
+                if (parts.Any(p => p.StartsWith("mana")) && withMana < printed.Count && printed[withMana++] >= TooExpensive) continue;
+                int paid = 0;
+                bool payable = parts.All(p =>
+                {
+                    var m = Regex.Match(p, @"^life\((\d+)\)$");
+                    if (m.Success) paid += int.Parse(m.Groups[1].Value);
+                    return m.Success || p == "tap" || p.StartsWith("mana") || p == "sac(@self)" && !Fights(card);
+                });
+                if (payable && (paid == 0 || life - paid >= LifeToKeep) && Usable(ability)) yield return (ability, paid);
+            }
+        }
+
+        // The mana value of every cost with mana in it, in the order of the printed text: "{2}{R}, {T}: ..." is 3.
+        private static List<int> ManaCosts(Card card)
+        {
+            var costs = new List<int>();
+            foreach (var line in (card.OracleText ?? "").Split(new[] { "\n//\n" }, StringSplitOptions.None)[0].Split('\n'))
+            {
+                int colon = line.IndexOf(':');
+                if (colon < 0 || line.IndexOf('"') >= 0 && line.IndexOf('"') < colon) continue;
+                var symbols = Regex.Matches(line.Substring(0, colon), @"\{([^}]+)\}").Cast<Match>()
+                    .Select(m => m.Groups[1].Value).Where(v => v != "T" && v != "Q" && v != "E").ToList();
+                if (symbols.Count == 0) continue;
+                costs.Add(symbols.Sum(v => v == "X" ? X : int.TryParse(v.Split('/')[0], out var n) ? n : 1));
+            }
+            return costs;
+        }
+
         // The front face; the back only matters when a card is "prepared".
         private static IReadOnlyList<Ability> Read(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
             notes?.Invoke(card)?.Where(a => !a.Back).ToList() ?? (IReadOnlyList<Ability>)new Ability[0];
@@ -225,6 +265,7 @@ namespace MtgPaiGow.Core
             TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || (OnCast(a) || OnEvent(a)) && Stays(card)
                                          || Timed(a) && Stays(card)
                                          || Fights(card) && (OnDeath(a) || a.Head == "attacks" || a.Head == "hits")).Any()
+            || Stays(card) && Activated(card, notes, Life).Any()
             || Stays(card) && !Fights(card) && !IsEquipment(card) && !IsAura(card)
                && Read(card, notes).Any(a => a.Steps.Any(s => IsLasting(a, s) && s.Args[1].EndsWith("#all")))
             || (IsEquipment(card) || IsAura(card)) && Read(card, notes).Any(a => a.Head == "static" && a.Steps.Any(s => IsBonus(s) && s.Args[1] == "@attached"));
@@ -285,6 +326,7 @@ namespace MtgPaiGow.Core
                 public Creature Dead; // a "dies" trigger remembers what it was
                 public Card Spell;    // a cast trigger: what was cast
                 public Target? About; // "on enters / dies / attacks": who set it off, "it" in the text
+                public int Price;     // life an activated ability costs
                 public Ability Ability;
                 public List<Ability> All;
             }
@@ -320,6 +362,30 @@ namespace MtgPaiGow.Core
                                Target? about = null) =>
                 _triggers.Enqueue(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Dead = dead, Spell = spell,
                                              About = about, All = Read(card, _notes).ToList() });
+
+            private readonly HashSet<(bool, int, Card)> _used = new HashSet<(bool, int, Card)>(); // activated, this round
+
+            // Every card on the table uses one activated ability a round, on its owner's turn before the attack. One that
+            // finds nothing to do is tried again next turn. True = the round stops here.
+            // shortcut: of several abilities the first that does something is taken, ask the player once it matters.
+            public bool Activate(bool mine)
+            {
+                foreach (var (lane, card) in Permanents(mine).ToList())
+                {
+                    if (_used.Contains((mine, lane, card))) continue;
+                    if (Fights(card) && Side(mine)[lane]?.Card != card) continue; // fell to an ability before it
+                    foreach (var (ability, price) in Activated(card, _notes, mine ? Round.PlayerLife : Round.AiLife))
+                    {
+                        int before = Round.Steps.Count;
+                        Resolve(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Price = price, All = Read(card, _notes).ToList() });
+                        if (Drain()) return true;
+                        if (Round.Steps.Count == before) continue;
+                        _used.Add((mine, lane, card));
+                        break;
+                    }
+                }
+                return false;
+            }
 
             // "once each turn", and never more than a few times a turn
             private bool Fire(bool mine, int lane, Ability ability)
@@ -733,6 +799,7 @@ namespace MtgPaiGow.Core
                 var cost = cast.All.FirstOrDefault(a => a.Head == "cost");
                 int paid = 0;
                 if (cost != null && !Payable(cost.Cost, cast.Mine ? Round.PlayerLife : Round.AiLife, out paid)) return;
+                paid += cast.Price;
 
                 var it = new List<Target>();
                 if (cast.About is Target about) it.Add(about);
