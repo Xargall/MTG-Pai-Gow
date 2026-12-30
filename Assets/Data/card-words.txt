@@ -78,6 +78,8 @@ verb search Q none
 verb empower N none
 verb mana MANA none
 verb cheaper S none
+verb recruit - built
+verb amass TYPE,N built
 verb todo Q S3
 verb none Q none
 noun any - S1
@@ -130,6 +132,7 @@ amount toughness S S1
 amount mv S S1
 amount counters K,S S1
 amount life S S1
+cond story - built
 cond your-turn - S2
 cond kicked - S1
 cond from-gy - S2
@@ -169,6 +172,7 @@ kw trample - built
 kw defender - built
 kw crew N built
 kw menace - built
+kw storied - built
 kw hexproof - S1
 kw indestructible - S1
 kw kicker COST S1

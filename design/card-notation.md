@@ -122,6 +122,8 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `tuck S` | put into the library (like exile) | S2 |
 | `raise S` | from graveyard or exile to the battlefield | none |
 | `regrow S` | from graveyard to hand | none |
+| `recruit` | 1/1 Human Soldier token (no hand here, so nothing is drawn or discarded) | built |
+| `amass TYPE N` | N +1/+1 counters on the Army, a new Army token first if there is none | built |
 | `token N P/T COLOR Types ["Name"] [with=kw,kw] [{ability}]` | creature token; COLOR = letters `WUBRG` or `colorless` | S2 |
 | `token N Treasure` / `Food` / `Heartwood` | the predefined artifact tokens | none |
 | `copy S` | token that is a copy | S3 |
@@ -249,6 +251,7 @@ Catalogue names in lowercase, spaces become `-`. A new set adds its keywords to 
 | Keyword | Status |
 |---|---|
 | `flying`, `reach`, `first-strike`, `double-strike`, `deathtouch`, `lifelink`, `trample`, `defender`, `crew(N)` | built |
+| `storied` (condition `story`) | two or more artifacts, legendaries or Sagas in the deck; static `pt` bonuses only | built |
 | `menace`, `hexproof`, `indestructible`, `kicker(cost)`, `tiered` | S1 |
 | `prowess`, `equip(cost)`, `enchant(what)`, `flashback(cost)`, `job-select` | S2 |
 | `vigilance`, `exhaust`, `saga(N)` (N = last chapter) | S3 |

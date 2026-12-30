@@ -79,6 +79,7 @@ namespace MtgPaiGow.Client
         // Starts here and not in Build: the picture may only be loaded once the tile is known to stay.
         private async void Start()
         {
+            if (Card.ImageUrl == "") return; // tokens have no picture
             try
             {
                 var art = await ImageLoader.LoadAsync(ArtUrl(Card));

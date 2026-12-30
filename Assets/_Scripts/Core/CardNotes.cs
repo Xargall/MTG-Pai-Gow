@@ -22,6 +22,7 @@ namespace MtgPaiGow.Core
     {
         public string Head;
         public string Cost;
+        public string Event, Watched; // "on attacks @creature.you": the event and whom it watches
         public readonly List<NoteStep> Steps = new List<NoteStep>();
         public readonly List<Ability> Modes = new List<Ability>();
     }
@@ -151,6 +152,7 @@ namespace MtgPaiGow.Core
 
             var (headName, inner) = Call(head[0]);
             var ability = new Ability { Head = headName, Cost = inner };
+            if (headName == "on") { ability.Event = head[1]; ability.Watched = head[2]; }
             var step = new List<string>();
             bool dependent = false;
             foreach (var t in tokens.Skip(colon + 1).Append(";"))

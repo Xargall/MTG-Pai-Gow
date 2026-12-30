@@ -23,6 +23,7 @@ namespace MtgPaiGow.Core
         public int PlayerLife, AiLife;
         // attack and defense per lane after this step; null = no creature there
         public (int attack, int defense)?[] Mine, Ai;
+        public (bool mine, int lane, Card card)? Token; // a creature this step put into a lane
         public Effect Effect; // set when this step is a card text instead of combat
     }
 
@@ -63,8 +64,9 @@ namespace MtgPaiGow.Core
             public int BaseAttack, BaseDefense, Damage;
             public int TempAttack, TempDefense; // until end of turn
             public readonly HashSet<string> Granted = new HashSet<string>(), TempGranted = new HashSet<string>();
-            public int Attack => Math.Max(0, BaseAttack + TempAttack);
-            public int Defense => BaseDefense + TempDefense;
+            public int StaticAttack, StaticDefense; // as long as their source stays
+            public int Attack => Math.Max(0, BaseAttack + TempAttack + StaticAttack);
+            public int Defense => BaseDefense + TempDefense + StaticDefense;
             public bool Poisoned; // deathtouch: any damage is lethal
             public bool Falls => Defense <= 0 || (!Has("Indestructible") && (Poisoned || Damage >= Defense));
             public bool Has(string ability) => Card.Has(ability) || Granted.Contains(ability) || TempGranted.Contains(ability);
@@ -92,6 +94,10 @@ namespace MtgPaiGow.Core
             {
                 Mine = Lay(player, notes);
                 His = Lay(ai, notes);
+                _mineDeck = player;
+                _hisDeck = ai;
+                _notes = notes;
+                Refresh();
             }
 
             public Creature[] Side(bool mine) => mine ? Mine : His;
@@ -99,8 +105,14 @@ namespace MtgPaiGow.Core
             /// <summary>After something happened: the dead leave and the step is recorded. True = the round is decided.</summary>
             public bool Settle(CombatStep step)
             {
-                Bury(Mine, true, step);
-                Bury(His, false, step);
+                int fallen;
+                do // a fallen source takes its bonus with it, which can fell more
+                {
+                    fallen = step.Fallen.Count;
+                    Refresh();
+                    Bury(Mine, true, step);
+                    Bury(His, false, step);
+                } while (step.Fallen.Count > fallen);
                 step.Mine = Stats(Mine);
                 step.Ai = Stats(His);
                 step.PlayerLife = Round.PlayerLife = Math.Max(0, Round.PlayerLife);
@@ -121,6 +133,10 @@ namespace MtgPaiGow.Core
             {
                 Creature[] attackers = Side(playerAttacks), blockers = Side(!playerAttacks);
                 var lanes = Enumerable.Range(0, attackers.Length).Where(i => Attacks(attackers[i], i < blockers.Length ? blockers[i] : null, blockers)).ToList();
+                if (lanes.Count == 0) return false;
+                var declared = (Creature[])attackers.Clone();
+                if (AttackTriggers(playerAttacks, lanes)) return true;
+                lanes.RemoveAll(i => attackers[i] != declared[i]); // fell to a trigger, maybe replaced by a token
                 var blocked = lanes.Where(i => Blocks(i < blockers.Length ? blockers[i] : null, attackers[i], blockers)).ToList();
                 foreach (bool first in new[] { true, false })
                 {
@@ -137,7 +153,7 @@ namespace MtgPaiGow.Core
                     }
                     if (Settle(step)) break;
                 }
-                return lanes.Count > 0;
+                return true;
             }
         }
 
@@ -158,9 +174,9 @@ namespace MtgPaiGow.Core
                 bool playerTurn = turn % 2 == 0 == playerStarts;
                 if (table.Retry(playerTurn)) break;
                 idle = table.Combat(playerTurn) ? 0 : idle + 1;
-                if (table.Round.PlayerLife == 0 || table.Round.AiLife == 0) break;
+                if (table.Drain()) break;
                 table.EndTurn();
-                if (turn == 1) table.EndOpening();
+                if (turn == 1 && table.EndOpening()) break;
             }
             return table.Round;
         }
@@ -213,12 +229,6 @@ namespace MtgPaiGow.Core
 
         private static (int, int)?[] Stats(Creature[] side) =>
             side.Select(c => c == null ? ((int, int)?)null : (c.Attack, c.Defense)).ToArray();
-
-        private static void Bury(Creature[] side, bool mine, CombatStep step)
-        {
-            for (int i = 0; i < side.Length; i++)
-                if (side[i] != null && side[i].Falls) { side[i] = null; step.Fallen.Add((mine, i)); }
-        }
 
         /// <summary>More round wins take the match, equal wins are a draw.</summary>
         public static Outcome Judge(IReadOnlyCollection<Round> rounds)

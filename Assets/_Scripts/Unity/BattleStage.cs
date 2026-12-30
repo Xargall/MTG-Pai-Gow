@@ -209,6 +209,7 @@ namespace MtgPaiGow.Client
         private async void ShowDetail(Card card)
         {
             if (_playing != null) { _skip = true; return; }
+            if (card.ImageUrl == "") return; // tokens have no picture
             try
             {
                 var texture = await ImageLoader.LoadAsync(card.ImageUrl);
@@ -313,7 +314,12 @@ namespace MtgPaiGow.Client
             Tray.anchoredPosition = new Vector2(0, -900);
             LayBoth(show);
             foreach (var cover in _covers) cover.SetActive(false);
-            foreach (var (mine, lane) in show.Round.Steps.SelectMany(s => s.Fallen)) (mine ? _mine : _ai).Tiles[lane].Fade(0.3f);
+            foreach (var step in show.Round.Steps) // in order: a token can take the place of a fallen creature
+            {
+                LayToken(step);
+                ShowStats(step);
+                foreach (var (mine, lane) in step.Fallen) (mine ? _mine : _ai).Tiles[lane].Fade(0.3f);
+            }
             SetLife(show.Round.PlayerLife, show.Round.AiLife);
             ShowEnd(show);
         }
@@ -390,6 +396,17 @@ namespace MtgPaiGow.Client
         private void LayBoth(Show show)
         {
             for (int s = 0; s < Battle.CardsPerDeck; s++) { Lay(_mine, s, show.Mine); Lay(_ai, s, show.Ai); }
+        }
+
+        private void LayToken(CombatStep step)
+        {
+            if (!(step.Token is (bool mine, int lane, Card card))) return;
+            var side = mine ? _mine : _ai;
+            Destroy(side.Tiles[lane].gameObject);
+            var tile = BattleTile.Create(side.Places[lane], card, new[] { card }, _theme, Notes);
+            tile.transform.SetSiblingIndex(1);
+            tile.Tapped += ShowDetail;
+            side.Tiles[lane] = tile;
         }
 
         private IEnumerator Run(Show show, Action done)
@@ -530,6 +547,7 @@ namespace MtgPaiGow.Client
             _fx.Ring(Point(owner.Places[effect.Lane]), style.Color, 2.4f);
             Sound(SfxPlayer.Rare);
             yield return Wait(0.8f);
+            LayToken(step);
             foreach (var target in effect.Targets)
             {
                 var at = Point(Spot(target));

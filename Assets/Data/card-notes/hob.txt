@@ -29,12 +29,11 @@ spell: grant hexproof,indestructible @artifact+creature.you eot
 [hob] Celebrate the Mountain-king
 hash: ?
 etb: exile @permanent.opp.!land#upto1 while-source
-etb: todo "Recruit."
+etb: recruit
 
 [hob] Dáin, Lord of the Iron Hills
 hash: ?
-kw: vigilance
-static: todo "Storied"
+kw: vigilance, storied
 static: todo "As long as you have an enduring story, creatures can't attack you unless their controller pays {1} for each of those creatures."
 
 [hob] Dwarven Provisioner
@@ -60,12 +59,12 @@ spell: bounce @creature.you ; if(kicked) instead bounce @creature.you#upto9 ; to
 [hob] Esgaroth Garrison
 hash: ?
 static: todo "Esgaroth Garrison's power is equal to the number of creatures you control."
-etb: todo "Recruit."
+etb: recruit
 
 [hob] Fíli the Pathfinder
 hash: ?
-static: todo "Storied"
-static: todo "As long as you have an enduring story, creatures you control get +1/+1."
+kw: storied
+static: if(story) pt +1/+1 @creature.you#all
 etb: token 1 2/2 R Dwarf
 on enters @creature.you.other.type=Dwarf.!token: token 1 2/2 R Dwarf
 
@@ -81,13 +80,13 @@ etb: todo "Create a colorless Equipment artifact token named Axe with 'Equipped 
 
 [hob] Kíli the Resourceful
 hash: ?
-static: todo "Storied"
+kw: storied
 static: none "As long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn."
 static: none "Whenever another Dwarf or Equipment you control enters, draw a card. This ability triggers only once each turn."
 
 [hob] Lake-town Lookout
 hash: ?
-dies: todo "Recruit."
+dies: recruit
 
 [hob] Lake-town Toymaker
 hash: ?
@@ -106,18 +105,18 @@ kw: flashback(mana)
 [hob] The Mountain-king's Return
 hash: ?
 kw: saga(3)
-chapter 1: todo "Recruit."
+chapter 1: recruit
 chapter 2: raise @card.creature.gy.you.mv<=3
 chapter 3: put +1/+1 1 @creature#upto1
 
 [hob] Ori, Keeper of Songs
 hash: ?
-static: todo "Storied"
-static: todo "As long as you have an enduring story, Ori gets +1/+0 and has vigilance."
+kw: storied
+static: if(story) pt +1/+0 @self
 
 [hob] The Queen of Dale
 hash: ?
-on cast @spell.opp.!creature once: todo "You recruit."
+on cast @spell.opp.!creature once: recruit
 
 [hob] Roads Go Ever, Ever On
 hash: ?
@@ -215,7 +214,7 @@ act(mana): tuck @self ; draw 3 @you
 
 [hob] Great Gilded Boat
 hash: ?
-on attacks @creature.you once: todo "Recruit."
+on attacks @creature.you once: recruit
 kw: crew(2)
 
 [hob] Lakeshore Apothecary
@@ -232,7 +231,7 @@ spell: todo "Exile two target creatures and/or lands you control, then return th
 [hob] Long Lake Nuisance
 hash: ?
 kw: flying
-etb: todo "Recruit."
+etb: recruit
 
 [hob] The Lord of the Eagles
 hash: ?
@@ -334,7 +333,7 @@ act(life(2)) once: pt +2/+2 @self eot
 hash: ?
 kw: saga(4)
 chapter 1: none "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card."
-chapter 2: todo "Amass Goblins 1."
+chapter 2: amass Goblins 1
 chapter 3,4: lose 1 @opp ; gain 1 @you
 
 [hob] Dreaded Bat-Cloud
@@ -348,7 +347,7 @@ dies: pt -1/-1 @creature.opp eot
 
 [hob] Gathering of Darkness
 hash: ?
-spell: regrow @card.creature.gy.you#upto1 ; todo "Amass Goblins 3."
+spell: regrow @card.creature.gy.you#upto1 ; amass Goblins 3
 
 [hob] Gnashing of Teeth
 hash: ?
@@ -382,7 +381,7 @@ on dies @creature.other: scry 1
 hash: ?
 static: todo "Each creature you control with a +1/+1 counter on it has menace."
 //
-spell: todo "Amass Goblins 2."
+spell: amass Goblins 2
 
 [hob] Head of the Hunt
 hash: ?
@@ -406,7 +405,7 @@ attacks: if(count(@creature.you.power>=4)>=1) pt +2/+2 @self eot
 
 [hob] Rage into the Valley
 hash: ?
-spell: draw 1 @you ; lose 1 @you ; todo "Amass Goblins 2."
+spell: draw 1 @you ; lose 1 @you ; amass Goblins 2
 
 [hob] Ravening Warg
 hash: ?
@@ -422,7 +421,7 @@ mode: pt +2/+2 @creature eot ; grant lifelink @it eot
 [hob] Rhovanion Rampager
 hash: ?
 attacks: may sacrifice @creature.you.other > put +1/+1 power(@it) @self
-dies: todo "Amass Goblins X, where X is this creature's power."
+dies: amass Goblins power(@self)
 
 [hob] The Sackville-Bagginses
 hash: ?
@@ -444,17 +443,17 @@ spell: none "Put onto the battlefield under your control all creature cards in y
 
 [hob] Balin, Loremaster
 hash: ?
-static: todo "Storied"
+kw: storied
 static: none "Whenever Balin or another Dwarf you control enters, you may discard your hand. Draw X cards, where X is the number of cards discarded this way. If you have an enduring story, Balin deals X damage to each opponent."
 
 [hob] Bombur, Gentle Dreamer
 hash: ?
-static: todo "Storied"
+kw: storied
 static: todo "Bombur doesn't untap during your untap step unless you have an enduring story."
 
 [hob] Bothersome Noisemaker
 hash: ?
-on cast @spell.you.!creature: todo "Amass Goblins 1."
+on cast @spell.you.!creature: amass Goblins 1
 
 [hob] Burn, Burn, Tree and Fern
 hash: ?
@@ -510,7 +509,7 @@ spell: damage 1 @creature.opp#all
 [hob] Goblin-town Flunkies
 hash: ?
 kw: haste
-etb: todo "Amass Goblins 1."
+etb: amass Goblins 1
 
 [hob] Gundabad Opportunist
 hash: ?
@@ -533,12 +532,12 @@ chapter 1,2,3,4: token 1 Treasure ; if(count(@permanent.you.type=Treasure)>=4) s
 
 [hob] Misty Mountains Raider
 hash: ?
-on attacks @creature.you once: todo "Amass Goblins 2."
+on attacks @creature.you once: amass Goblins 2
 
 [hob] Óin the Brave
 hash: ?
-static: todo "Storied"
-static: todo "As long as you have an enduring story, Óin gets +1/+0 and has haste."
+kw: storied
+static: if(story) pt +1/+0 @self
 act(mana,tap,discard(1)): draw 1 @you
 
 [hob] Pinecone Strike
@@ -586,7 +585,7 @@ etb: attach @permanent.you.equipment#upto9 @creature.you ; todo "When one or mor
 
 [hob] Tidings of War
 hash: ?
-spell: todo "Amass Goblins 1. If this spell was cast from a graveyard, amass Goblins 3 instead."
+spell: amass Goblins 1 ; none "If this spell was cast from a graveyard, amass Goblins 3 instead."
 kw: flashback(mana)
 
 [hob] Attercop
@@ -737,12 +736,12 @@ static: none "Whenever you draw your second card each turn, put a +1/+1 counter 
 hash: ?
 static: none "You may cast this spell as though it had flash if you control a Human."
 static: pt +1/+1 @creature.you.other#all
-etb: todo "Recruit."
-attacks: todo "Recruit."
+etb: recruit
+attacks: recruit
 
 [hob] Bifur, Melodic Rider
 hash: ?
-static: todo "Storied"
+kw: storied
 etb: put +1/+1 1 @creature
 attacks: put +1/+1 1 @creature
 static: todo "As long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time."
@@ -792,11 +791,11 @@ act(mana) sorcery: none "Return this card from your graveyard to the battlefield
 
 [hob] Fearsome Goblin Pair
 hash: ?
-dies: todo "Amass Goblins 4."
+dies: amass Goblins 4
 
 [hob] Goblin Plate Mail
 hash: ?
-etb: todo "Amass Goblins 1, then attach this Equipment to the amassed Army."
+etb: amass Goblins 1 ; todo "Attach this Equipment to the amassed Army."
 static: pt +1/+0 @attached
 static: grant menace @attached
 kw: equip(mana)
@@ -821,7 +820,7 @@ attacks: grant first-strike @creature.attacking eot
 [hob] Patient Instructor
 hash: ?
 kw: vigilance
-etb: todo "Recruit."
+etb: recruit
 
 [hob] Silvan Reveler
 hash: ?
@@ -836,8 +835,7 @@ static: none "Whenever you cast a spell, if mana from a Treasure was spent to ca
 
 [hob] Thorin Oakenshield
 hash: ?
-kw: trample
-static: todo "Storied"
+kw: trample, storied
 static: todo "As long as you have an enduring story, artifacts and creatures you control have ward {1}."
 
 [hob] Thranduil, Sindarin Liege // Silvan Rally

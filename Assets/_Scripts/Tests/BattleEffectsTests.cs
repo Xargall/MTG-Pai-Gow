@@ -22,6 +22,78 @@ namespace MtgPaiGow.Core.Tests
             return card => parsed.TryGetValue(card.SetCode + "|" + card.Name, out var a) ? a : null;
         }
 
+        private static Card Legend(int power, int toughness, string name) =>
+            new Card(name, name, "fra", "Reality Fracture", Rarity.Common, "Legendary Creature", "", power, toughness);
+
+        private static Card[] Lands => new[] { Land, Land, Land };
+
+        [Test]
+        public void Fight_RecruitPutsASoldierIntoAFreeLane_OrACounterWhenFull()
+        {
+            var notes = Notes(("Call", "etb: recruit"), ("Cry", "spell: recruit"));
+
+            var free = Battle.Fight(new[] { Creature(2, 2, "Call"), Land, Land }, Lands, true, notes);
+            Assert.AreEqual((true, 1), (free.Steps[0].Token.Value.mine, free.Steps[0].Token.Value.lane));
+            Assert.AreEqual((1, 1), free.Steps[0].Mine[1]);
+
+            var full = Battle.Fight(new[] { Creature(2, 2, "Call"), Creature(1, 1), Creature(5, 5) }, Lands, true, notes);
+            Assert.IsNull(full.Steps[0].Token);
+            Assert.AreEqual((6, 6), full.Steps[0].Mine[2]);
+        }
+
+        [Test]
+        public void Fight_AmassGrowsOneArmy()
+        {
+            var notes = Notes(("Two", "spell: amass Goblins 2"), ("Three", "spell: amass Goblins 3"));
+
+            var round = Battle.Fight(new[] { Spell("Two"), Spell("Three"), Land }, Lands, true, notes);
+
+            Assert.AreEqual((2, 2), round.Steps[0].Mine[0]);
+            Assert.AreEqual((5, 5), round.Steps[1].Mine[0]);
+            Assert.IsNull(round.Steps[1].Token);
+        }
+
+        [Test]
+        public void Fight_ADyingCreatureTriggers_WithThePowerItHad_ButNotWhenExiled()
+        {
+            var notes = Notes(("Pair", "dies: amass Goblins power(@self)"), ("Kill", "spell: destroy @creature.opp"), ("Banish", "spell: exile @creature.opp"));
+            var mine = new[] { Creature(3, 1, "Pair"), Land, Land };
+
+            var killed = Battle.Fight(mine, new[] { Spell("Kill"), Land, Land }, false, notes);
+            Assert.AreEqual("amass", killed.Steps[1].Effect.Verb);
+            Assert.AreEqual((3, 3), killed.Steps[1].Mine[0]);
+
+            var exiled = Battle.Fight(mine, new[] { Spell("Banish"), Land, Land }, false, notes);
+            Assert.AreEqual(1, exiled.Steps.Count);
+        }
+
+        [Test]
+        public void Fight_AttackTriggersComeBeforeTheDamage()
+        {
+            var notes = Notes(("Raider", "on attacks @creature.you once: amass Goblins 2"), ("Lancer", "attacks: damage 1 @opp"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Raider"), Creature(1, 1, "Lancer"), Land }, Lands, true, notes);
+
+            CollectionAssert.AreEqual(new[] { "amass", "damage" }, round.Steps.Take(2).Select(s => s.Effect.Verb));
+            Assert.AreEqual(2, round.Steps[2].AiLife); // 5 - 1 from the trigger - 2 from the attack; the Army waits
+        }
+
+        [Test]
+        public void Fight_StoriedNeedsTwoInTheDeck_AndEndsWithItsSource()
+        {
+            var notes = Notes(("Lord", "static: if(story) pt +1/+1 @creature.you#all"), ("Kill", "spell: destroy @creature.power>=2"));
+            var lord = Legend(1, 1, "Lord");
+
+            var alone = Battle.Fight(new[] { lord, Creature(1, 1), Land }, Lands, true, notes);
+            Assert.AreEqual(3, alone.Steps[0].AiLife);
+
+            var told = Battle.Fight(new[] { lord, Legend(1, 1, "Friend"), Land }, Lands, true, notes);
+            Assert.AreEqual(1, told.Steps[0].AiLife);
+
+            var ended = Battle.Fight(new[] { lord, Legend(0, 1, "Friend"), Land }, new[] { Spell("Kill"), Land, Land }, false, notes);
+            Assert.AreEqual((0, 1), ended.Steps[0].Mine[1]);
+        }
+
         [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {
