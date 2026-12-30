@@ -130,6 +130,7 @@ battle.fx.put = Marke {0}
 battle.fx.grant = verleiht {0}
 battle.fx.recruit = rekrutiert
 battle.fx.amass = Heer {0}
+battle.fx.token = Token
 battle.fx.eot = (bis Zugende)
 battle.kw.Hexproof = Fluchsicher
 battle.kw.Indestructible = Unzerstörbar

@@ -118,6 +118,31 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Fight_TokensFillTheFreeLanes_TheRestBecomesCounters()
+        {
+            var notes = Notes(("Host", "spell: token 3 2/2 W Knight with=flying"));
+
+            var round = Battle.Fight(new[] { Spell("Host"), Creature(1, 1), Land }, Lands, true, notes);
+
+            Assert.AreEqual("Knight", round.Steps[0].Token.Value.card.Name);
+            Assert.IsTrue(round.Steps[0].Token.Value.card.Has("Flying"));
+            Assert.AreEqual((2, 2), round.Steps[1].Mine[2]);
+            // no lane left: the third one strengthens the last token
+            Assert.IsNull(round.Steps[2].Token);
+            Assert.AreEqual((3, 3), round.Steps[2].Mine[2]);
+        }
+
+        [Test]
+        public void Fight_ATokenBringsItsAbility()
+        {
+            var notes = Notes(("School", "spell: token 1 0/1 B Wizard {on cast @spell.you.!creature: damage 1 @opp}"), ("Heal", "spell: gain 1 @you"));
+
+            var round = Battle.Fight(new[] { Spell("School"), Spell("Heal"), Land }, Lands, true, notes);
+
+            CollectionAssert.AreEqual(new[] { "token", "damage", "gain" }, round.Steps.Select(s => s.Effect.Verb));
+        }
+
+        [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {
             var notes = Notes(("Kill", "spell: destroy @creature"));

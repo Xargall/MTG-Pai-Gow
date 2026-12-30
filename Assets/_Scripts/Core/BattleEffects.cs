@@ -53,6 +53,10 @@ namespace MtgPaiGow.Core
             if (s.Condition != null && !ConditionSupported(s.Condition)) return false;
             if (s.Verb == "recruit") return true;
             if (s.Verb == "amass") return AmountSupported(s.Args[1]);
+            // shortcut: "tapped" tokens come in untapped, build with tapping.
+            if (s.Verb == "token") // not Treasure, Food or Heartwood: "1 Treasure" has no power and toughness
+                return s.Args.Length >= 4 && AmountSupported(s.Args[0])
+                       && s.Args.Where(a => a.StartsWith("with=")).All(a => a.Substring(5).Split(',').All(k => Grantable.Contains(KeywordName(k))));
             if (!Verbs.Contains(s.Verb) || (s.Duration != null && s.Duration != "eot")) return false;
             if (s.Verb == "fight") return SelectorSupported(s.Args[0]) && SelectorSupported(s.Args[1]);
             if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1") return false;
@@ -127,6 +131,8 @@ namespace MtgPaiGow.Core
 
         // "it" is what an earlier step was about; a step that only means "it" cannot start a card.
         private static bool Standalone(NoteStep s) => Supported(s) && !OnIt(s);
+
+        private static bool Makes(NoteStep s) => s.Verb == "recruit" || s.Verb == "amass" || s.Verb == "token";
 
         private static bool OnIt(NoteStep s) => s.Args.Length > 0 && s.Args[s.Args.Length - 1].StartsWith("@it");
 
@@ -210,7 +216,8 @@ namespace MtgPaiGow.Core
             private readonly Func<Card, IReadOnlyList<Ability>> _notes;
             private readonly Queue<Cast> _triggers = new Queue<Cast>();
             private readonly HashSet<(bool, int, Ability)> _fired = new HashSet<(bool, int, Ability)>(); // "once"
-            private int _tokens;
+            private readonly Dictionary<Card, Ability[]> _tokenTexts = new Dictionary<Card, Ability[]>(); // every token made
+            private readonly Card[] _lastToken = new Card[2];
 
             private bool Over => Round.Pending != null || Round.PlayerLife == 0 || Round.AiLife == 0;
 
@@ -245,33 +252,26 @@ namespace MtgPaiGow.Core
                     if (side[i] != null && side[i].Falls) Die(mine, i, step);
             }
 
-            // Every permanent of the decks watches, except the card being cast. True = the round stops here.
+            // Every permanent watches, except the card being cast. True = the round stops here.
             private bool CastTriggers(Card spell, bool caster)
             {
                 foreach (bool mine in new[] { PlayerStarts, !PlayerStarts })
-                {
-                    var deck = Deck(mine);
-                    for (int lane = 0; lane < deck.Count; lane++)
+                    foreach (var (lane, card) in Permanents(mine))
                     {
-                        var card = deck[lane];
-                        if (card == spell || !Stays(card) || Fights(card) && Own(mine, lane, card) == null) continue;
+                        if (card == spell) continue;
                         foreach (var ability in TextOf(card, _notes, OnCast))
                             if (Watches(ability.Watched, spell, mine == caster) && (!ability.Once || _fired.Add((mine, lane, ability))))
                                 Queue(card, mine, lane, ability);
                     }
-                }
                 return Drain();
             }
 
             private bool AttackTriggers(bool mine, List<int> attacking)
             {
-                var deck = Deck(mine);
-                for (int lane = 0; lane < deck.Count; lane++)
+                foreach (var (lane, card) in Permanents(mine))
                 {
-                    var card = deck[lane];
-                    bool alive = Own(mine, lane, card) != null;
-                    if (Fights(card) && !alive) continue;
-                    foreach (var ability in TextOf(card, _notes, a => OnAnyAttack(a) || a.Head == "attacks" && alive && attacking.Contains(lane)))
+                    bool attacks = attacking.Contains(lane) && Own(mine, lane, card) != null;
+                    foreach (var ability in TextOf(card, _notes, a => OnAnyAttack(a) || a.Head == "attacks" && attacks))
                         Queue(card, mine, lane, ability);
                 }
                 return Drain();
@@ -304,31 +304,69 @@ namespace MtgPaiGow.Core
             private static int[] Bonus(string text) =>
                 text.Split('/').Select(v => (v[0] == '-' ? -1 : 1) * (v.Substring(1) == "X" ? X : int.Parse(v.Substring(1)))).ToArray();
 
-            // Recruit and amass. A token takes the first lane without an own creature; with no lane free its strength
-            // becomes +1/+1 counters on the last token made, otherwise on the best own creature (plan section 3).
+            // Recruit, amass and token. A token takes the first lane without an own creature; with no lane free it becomes
+            // a +1/+1 counter on the last token made, otherwise on the best own creature (plan section 3).
+            private Target Put(Card token, Ability text, bool mine, int counters, CombatStep record)
+            {
+                var side = Side(mine);
+                int free = Array.IndexOf(side, null);
+                if (free < 0) return Grow(mine, counters, side.Select(c => c.Card).ToList().IndexOf(_lastToken[mine ? 0 : 1]));
+                _tokenTexts[token] = text == null ? new Ability[0] : new[] { text };
+                _lastToken[mine ? 0 : 1] = token;
+                side[free] = new Creature { Card = token, BaseAttack = token.Power ?? 0, BaseDefense = token.Toughness ?? 0 };
+                record.Token = (mine, free, token);
+                return new Target(mine, free);
+            }
+
+            private Target Grow(bool mine, int counters, int lane)
+            {
+                var side = Side(mine);
+                if (lane < 0) lane = Enumerable.Range(0, side.Length).OrderByDescending(i => Worth(side[i])).First();
+                side[lane].BaseAttack += counters;
+                side[lane].BaseDefense += counters;
+                return new Target(mine, lane);
+            }
+
+            private Card Token(Card source, string name, string typeLine, int power, int toughness, string colors = "", string keywords = "") =>
+                new Card("token-" + (_tokenTexts.Count + 1), name, source.SetCode, source.SetName, Rarity.Common, typeLine, "",
+                         power, toughness, colors, keywords);
+
             private Target Reinforce(Cast cast, NoteStep step, int amount, CombatStep record)
             {
-                bool army = step.Verb == "amass";
-                var side = Side(cast.Mine);
-                int lane = army ? Array.FindIndex(side, c => c != null && c.Card.TypeLine.Contains("Army")) : -1;
-                if (lane < 0)
+                if (step.Verb == "recruit")
+                    return Put(Token(cast.Card, "Human Soldier", "Token Creature — Human Soldier", 1, 1), null, cast.Mine, 1, record);
+                if (step.Verb == "amass")
                 {
-                    int free = Array.IndexOf(side, null);
-                    if (free >= 0)
-                    {
-                        var token = new Card("token-" + ++_tokens, army ? "Goblin Army" : "Human Soldier", cast.Card.SetCode, cast.Card.SetName,
-                            Rarity.Common, army ? "Token Creature — Goblin Army" : "Token Creature — Human Soldier", "", army ? 0 : 1, army ? 0 : 1);
-                        int size = army ? amount : 1;
-                        side[free] = new Creature { Card = token, BaseAttack = size, BaseDefense = size };
-                        record.Token = (cast.Mine, free, token);
-                        return new Target(cast.Mine, free);
-                    }
-                    lane = Enumerable.Range(0, side.Length).OrderByDescending(i => side[i].Card.Id == "token-" + _tokens)
-                        .ThenByDescending(i => Worth(side[i])).First();
+                    int army = Array.FindIndex(Side(cast.Mine), c => c != null && c.Card.TypeLine.Contains("Army"));
+                    if (army >= 0) return Grow(cast.Mine, amount, army);
+                    // the Army comes with its counters, so it is made with them as its size
+                    return Put(Token(cast.Card, "Goblin Army", "Token Creature — Goblin Army", amount, amount), null, cast.Mine, amount, record);
                 }
-                side[lane].BaseAttack += amount;
-                side[lane].BaseDefense += amount;
-                return new Target(cast.Mine, lane);
+
+                // token N P/T COLOR Types ["Name"] [with=kw,kw] [{ability}]
+                var size = step.Args[1].Split('/').Select(v => v == "X" ? X : int.Parse(v)).ToArray();
+                var types = step.Args[3].Split(',');
+                bool IsCardType(string t) => t == "Legendary" || t == "Artifact" || t == "Land";
+                var subtypes = string.Join(" ", types.Where(t => !IsCardType(t)));
+                var quoted = step.Args.FirstOrDefault(a => a.StartsWith("\""));
+                var with = step.Args.FirstOrDefault(a => a.StartsWith("with="));
+                var made = Token(cast.Card, quoted?.Trim('"') ?? subtypes,
+                    "Token " + string.Join("", types.Where(IsCardType).Select(t => t + " ")) + "Creature — " + subtypes,
+                    size[0], size[1], step.Args[2] == "colorless" ? "" : step.Args[2],
+                    with == null ? "" : string.Join(",", with.Substring(5).Split(',').Select(KeywordName)));
+                return Put(made, step.Given, cast.Mine, 1, record);
+            }
+
+            // Deck cards that stay on the table (with creatures only while they stand), and the tokens.
+            private IEnumerable<(int lane, Card card)> Permanents(bool mine)
+            {
+                var deck = Deck(mine);
+                for (int lane = 0; lane < deck.Count; lane++)
+                {
+                    if (Stays(deck[lane]) && (!Fights(deck[lane]) || Own(mine, lane, deck[lane]) != null)) yield return (lane, deck[lane]);
+                    var there = Side(mine)[lane]?.Card;
+                    if (there != null && _tokenTexts.ContainsKey(there)) yield return (lane, there);
+                }
             }
 
             /// <summary>The starting side's lanes first, then the other side's. True = the round stops here.</summary>
@@ -421,7 +459,7 @@ namespace MtgPaiGow.Core
             private bool HasTarget(Cast cast, Ability mode)
             {
                 var step = mode.Steps.First(Standalone);
-                if (step.Verb == "recruit" || step.Verb == "amass") return true;
+                if (Makes(step)) return true;
                 var selector = step.Args[step.Verb == "fight" ? 0 : step.Args.Length - 1];
                 return Find(selector, cast, new List<Target>(), out bool pick).Count > 0 || !pick;
             }
@@ -446,17 +484,25 @@ namespace MtgPaiGow.Core
                     var next = i + 1 < steps.Count ? steps[i + 1] : null;
                     if (next != null && next.Instead && Supported(next) && Holds(next.Condition, cast, it)) { happened = before; continue; }
 
-                    if (step.Verb == "recruit" || step.Verb == "amass")
+                    if (Makes(step))
                     {
-                        int size = step.Verb == "amass" ? Value(step.Args[1], cast, it) : 1;
+                        // recruit: one soldier; amass N: one Army of size N; token N: N tokens, one after the other
+                        int size = step.Verb == "recruit" ? 1 : Value(step.Args[step.Verb == "amass" ? 1 : 0], cast, it);
                         if (size <= 0) continue;
                         if (first && paid > 0) { if (cast.Mine) Round.PlayerLife -= paid; else Round.AiLife -= paid; }
                         first = false;
                         happened = true;
-                        var made = new CombatStep { PlayerAttacks = cast.Mine };
-                        it = new List<Target> { Reinforce(cast, step, size, made) };
-                        made.Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Step = step, Amount = size, Targets = it };
-                        if (Settle(made)) return;
+                        var into = new List<Target>();
+                        for (int n = step.Verb == "token" ? size : 1; n > 0; n--)
+                        {
+                            var made = new CombatStep { PlayerAttacks = cast.Mine };
+                            var target = Reinforce(cast, step, size, made);
+                            into.Add(target);
+                            made.Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Step = step,
+                                                       Amount = step.Verb == "amass" ? size : 1, Targets = new List<Target> { target } };
+                            if (Settle(made)) return;
+                        }
+                        it = into.Distinct().ToList();
                         continue;
                     }
 

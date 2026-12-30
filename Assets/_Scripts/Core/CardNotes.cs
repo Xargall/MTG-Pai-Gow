@@ -14,6 +14,7 @@ namespace MtgPaiGow.Core
         public string Condition;  // inside if(...), null = none
         public bool Instead;      // replaces the step before
         public bool Then;         // follows ">": only if the step before happened
+        public Ability Given;     // "token ... { ability }": the text the token comes with
     }
 
     /// <summary>One line of a card: when it happens ("spell", "etb", ...) and what it does. Also "cost" and "kw" lines
@@ -215,6 +216,8 @@ namespace MtgPaiGow.Core
                 else Argument(arg, t[i++]);
             }
             var result = new NoteStep { Verb = verb, Args = t.GetRange(first, i - first).ToArray(), Condition = condition, Instead = instead };
+            var last = result.Args.LastOrDefault();
+            if (verb == "token" && last.StartsWith("{")) result.Given = Ability(last.Substring(1, last.Length - 2));
             if (i < t.Count && _words.ContainsKey("duration " + t[i])) result.Duration = t[i];
             for (; i < t.Count; i++)
                 Require(_words.ContainsKey("duration " + t[i]) || _words.ContainsKey("extra " + t[i]), $"unexpected '{t[i]}'");

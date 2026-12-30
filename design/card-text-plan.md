@@ -105,6 +105,7 @@ Each step is one commit with tests; the game stays playable after each.
    Recruit, amass, storied and the "attacks" / "dies" triggers built (2026-12-30). Author's rulings: recruit always makes
    its 1/1 token (we have no hand); storied needs only 2 artifacts, legendaries or Sagas in the three-card deck.
    Cast triggers built (2026-12-30): every card but a land is cast once, in the opening, before its own effect.
+   Creature tokens built (2026-12-30), with the ability they come with; Treasure, Food and Heartwood stay without effect.
    **4b done (2026-12-29):** the fight stops at each target, gold frames, one sentence per effect. Screenshots: production/qa/evidence/card-texts/.
 5. The "Im Kampf" panel and the icons.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.

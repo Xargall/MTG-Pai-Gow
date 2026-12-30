@@ -96,7 +96,7 @@ namespace MtgPaiGow.Core
                 His = Lay(ai, notes);
                 _mineDeck = player;
                 _hisDeck = ai;
-                _notes = notes;
+                _notes = card => _tokenTexts.TryGetValue(card, out var text) ? text : notes?.Invoke(card);
                 Refresh();
             }
 

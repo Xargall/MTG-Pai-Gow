@@ -52,7 +52,7 @@ verb bounce S S2
 verb tuck S S2
 verb raise S none
 verb regrow S none
-verb token TOKEN S2
+verb token TOKEN built
 verb copy S S3
 verb tap S S2
 verb untap S S2
