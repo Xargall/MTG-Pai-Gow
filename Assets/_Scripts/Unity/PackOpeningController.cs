@@ -33,6 +33,8 @@ namespace MtgPaiGow.Client
 
         private const int PackChoices = 15; // packs shown in the carousel, like in Pokémon TCG Pocket
         private const float TitleHeight = 64f;
+        private List<Pack> _offers;   // the Wonder Pick rows; they stay until one is picked, or switching tabs would reroll them
+        private SetData _offersSet;
         private const int WonderPicks = 4;  // rows on the Wonder Pick screen
 
         // One loaded set: its cards, its own pack generator and the key art for its carousel.
@@ -467,8 +469,16 @@ namespace MtgPaiGow.Client
             _menu.SetBarVisible(true);
             _menu.SetTab(2);
 
-            var picks = new List<Pack>();
-            for (int i = 0; i < WonderPicks; i++) picks.Add(_generator.OpenWonderPick());
+            // shortcut: the offers live until the app closes, so a restart rerolls them; save them if that gets abused
+            if (_offers == null || _offersSet != _current)
+            {
+                var special = CollectionSections().Where(s => s.key == _current.code + "+").SelectMany(s => s.cards).ToList();
+                _offersSet = _current;
+                _offers = new List<Pack>();
+                for (int i = 0; i < WonderPicks; i++)
+                    _offers.Add(SpecialSets.PromoOffer(_current.code, special, _random) ?? _generator.OpenWonderPick());
+            }
+            var picks = _offers;
             bool canPick = _pacing.HasEnergy(DateTime.UtcNow);
             _wonder.Show(picks, _collection, reveal.Theme, cardPrefab, reveal.FoilFor, canPick, row => StartCoroutine(WonderRoutine(row)));
             SetStatus(() => (Loc.Get("status.wonder"), Loc.Get(canPick ? "wonder.pickRow" : "wonder.noEnergy")));
@@ -477,6 +487,7 @@ namespace MtgPaiGow.Client
         private IEnumerator WonderRoutine(int row)
         {
             if (!_pacing.TrySpendEnergy(DateTime.UtcNow)) yield break;
+            _offers = null; // used up: the next visit brings new rows
             _menu.RefreshPacing(DateTime.UtcNow);
             _menu.SetBarVisible(false); // no tab switch in the middle of a pick
             SetStatus("status.wonder", "wonder.present");

@@ -1,6 +1,6 @@
 # Special cards: promos, Secret Lair, bonus sheets
 
-**Status:** Approved 2026-12-30; steps 1 and 2 built. Numbers marked (guess) are not decided.
+**Status:** Approved 2026-12-30; steps 1 to 3 built. Numbers marked (guess) are not decided.
 
 ## Overview
 
@@ -23,7 +23,8 @@ a small promo pack for every third battle won, and a points shop.
 - Every printing is its own card (a promo with new art is a different card from the booster one).
 - Cards of a main set that are in no booster (`OutsideBoosters`) count as special cards of that set.
 - The 3 wins count in total, not in a row.
-- The promo Wonder Pick works like a normal one: 5 cards, pick one, 1 energy.
+- The promo Wonder Pick works like a normal one: 5 cards, pick one, 1 energy. It uses the special cards of the selected set,
+  each of the 4 rows rolls for itself, and the rows stay until one is picked (in this app session).
 - The shop does not sell cards you already own.
 - Special cards are collect-only at first; using them in battle is a later step.
 

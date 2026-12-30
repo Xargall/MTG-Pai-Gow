@@ -12,9 +12,21 @@ namespace MtgPaiGow.Core
         /// <summary>Won battles that earn one promo pack, and the cards in it.</summary>
         public const int WinsPerPack = 3, CardsPerPack = 3;
 
+        /// <summary>One Wonder Pick offer in this many holds special cards, and how many cards an offer has.</summary>
+        public const int PromoOfferOneIn = 5, CardsPerOffer = 5;
+
         /// <summary>A promo pack: different random cards of the pool. Usage: <c>var cards = SpecialSets.PromoPack(pool, random);</c></summary>
-        public static List<Card> PromoPack(IReadOnlyList<Card> pool, System.Random random) =>
-            pool.OrderBy(_ => random.Next()).Take(CardsPerPack).ToList();
+        public static List<Card> PromoPack(IReadOnlyList<Card> pool, System.Random random, int count = CardsPerPack) =>
+            pool.OrderBy(_ => random.Next()).Take(count).ToList();
+
+        /// <summary>
+        /// Rolls whether a Wonder Pick offer is a promo one; null if not, or if the pool cannot fill it.
+        /// Usage: <c>var offer = SpecialSets.PromoOffer("fdn", pool, random) ?? generator.OpenWonderPick();</c>
+        /// </summary>
+        public static Pack PromoOffer(string setCode, IReadOnlyList<Card> pool, System.Random random) =>
+            pool.Count >= CardsPerOffer && random.Next(PromoOfferOneIn) == 0
+                ? new Pack(setCode, PromoPack(pool, random, CardsPerOffer), isPromo: true)
+                : null;
 
         /// <summary>
         /// Scryfall search for the special cards of a set, or null when there are none. Usage:

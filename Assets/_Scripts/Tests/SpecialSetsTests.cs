@@ -27,6 +27,28 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void PromoOffer_ComesAboutOneTimeInFive_AndNeedsFiveCards()
+        {
+            var pool = new System.Collections.Generic.List<Card>();
+            for (int i = 0; i < 5; i++)
+                pool.Add(new Card("id" + i, "c" + i, "sld", "Secret Lair", Rarity.Rare, "Creature", "", 1, 1));
+            var random = new System.Random(1);
+
+            int offers = 0;
+            for (int i = 0; i < 1000; i++)
+                if (SpecialSets.PromoOffer("fra", pool, random) is Pack offer)
+                {
+                    offers++;
+                    Assert.IsTrue(offer.IsPromo);
+                    Assert.AreEqual(5, offer.Cards.Count);
+                }
+
+            Assert.That(offers, Is.InRange(150, 250));
+            pool.RemoveAt(0);
+            for (int i = 0; i < 50; i++) Assert.IsNull(SpecialSets.PromoOffer("fra", pool, random));
+        }
+
+        [Test]
         public void Query_TakesOwnPromos_AndTheTimeWindowUpToTheNextMainSet() =>
             Assert.AreEqual("(e:paaa or ((e:sld or e:slu or e:slp or e:judge) date>=2024-01-01 date<2024-04-01)) game:paper -t:token",
                             SpecialSets.Query("aaa", Sets));

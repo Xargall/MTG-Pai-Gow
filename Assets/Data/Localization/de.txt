@@ -30,6 +30,7 @@ wonder.receive = Du erhältst
 wonder.noNew = Keine neuen Karten
 wonder.oneNew = 1 neue Karte
 wonder.manyNew = {0} neue Karten
+wonder.promo = Promo-Pack
 wonder.cost = 1 Energie
 
 

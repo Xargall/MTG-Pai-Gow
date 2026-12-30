@@ -229,8 +229,10 @@ namespace MtgPaiGow.Client
             labelRect.offsetMin = new Vector2(24, -50); labelRect.offsetMax = new Vector2(-24, -4);
             var text = label.GetComponent<TextMeshProUGUI>();
             UiStyle.StyleText(text, theme.titleFont, UiStyle.Caption, UiStyle.Text, TextAlignmentOptions.Left);
-            LocalizedText.Bind(text, () => newCount == 0 ? Loc.Get("wonder.noNew") : newCount == 1 ? Loc.Get("wonder.oneNew") : Loc.Get("wonder.manyNew", newCount));
-            text.color = isBest ? UiStyle.Accent : newCount == 0 ? UiStyle.TextDim : UiStyle.Text;
+            LocalizedText.Bind(text, () => (pick.IsPromo ? Loc.Get("wonder.promo") + " · " : "")
+                + (newCount == 0 ? Loc.Get("wonder.noNew") : newCount == 1 ? Loc.Get("wonder.oneNew") : Loc.Get("wonder.manyNew", newCount)));
+            text.color = isBest || pick.IsPromo ? UiStyle.Accent : newCount == 0 ? UiStyle.TextDim : UiStyle.Text;
+            if (pick.IsPromo) panel.Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Accent, UiStyle.CornerRadius, 4f, 20f, 0.4f); // gold rim
 
             // what the pick costs, right-aligned in the same line as the header text
             var cost = new GameObject("Cost", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));

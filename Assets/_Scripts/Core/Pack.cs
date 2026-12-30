@@ -7,8 +7,12 @@ namespace MtgPaiGow.Core
         public string SetCode { get; }
         public IReadOnlyList<Card> Cards { get; }
 
-        public Pack(string setCode, IReadOnlyList<Card> cards)
+        /// <summary>True for a Wonder Pick offer made of special cards only.</summary>
+        public bool IsPromo { get; }
+
+        public Pack(string setCode, IReadOnlyList<Card> cards, bool isPromo = false)
         {
+            IsPromo = isPromo;
             SetCode = setCode;
             Cards = cards;
         }
