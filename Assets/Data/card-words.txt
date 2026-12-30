@@ -103,6 +103,7 @@ noun spell - S3
 noun ability - S3
 filter instant-or-sorcery - built
 filter at-creature - built
+filter toxic - built
 filter second - built
 filter you - S1
 filter opp - S1

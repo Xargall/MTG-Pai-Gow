@@ -80,7 +80,7 @@ namespace MtgPaiGow.Core
             var words = parts[0].Substring(1).Split('.');
             var nouns = words[0].Split('+');
             if (!nouns.Any(n => n == "any" || n == "you" || n == "opp" || n == "player" || n == "self" || n == "it" || n == "creature")) return false;
-            return words.Skip(1).All(f => f == "you" || f == "opp" || f == "other" || f.StartsWith("has=")
+            return words.Skip(1).All(f => f == "you" || f == "opp" || f == "other" || f == "toxic" || f.StartsWith("has=")
                                           || f.StartsWith("power>=") || f.StartsWith("power<=")
                                           || f.StartsWith("toughness>=") || f.StartsWith("toughness<="));
         }
@@ -711,6 +711,7 @@ namespace MtgPaiGow.Core
                 if (c == "kicked" || c == "was-cast") return !not; // costs are paid, cards are cast
                 if (c == "your-turn") return (cast.Mine == PlayerStarts) != not; // the opening is the starter's turn
                 if (c == "story") return HasStory(Deck(cast.Mine)) != not;
+                if (c == "corrupted") return Corrupted(cast.Mine) != not;
                 if (c == "increment")
                 {
                     var self = Own(cast.Mine, cast.Lane, cast.Card);
@@ -779,6 +780,7 @@ namespace MtgPaiGow.Core
                 if (filter == "you") return side == mine;
                 if (filter == "opp") return side != mine;
                 if (filter == "other") return !isSource;
+                if (filter == "toxic") return c.Toxic > 0;
                 if (filter.StartsWith("has=")) return c.Has(KeywordName(filter.Substring(4)));
                 int value = filter.StartsWith("power") ? c.Attack : c.Defense;
                 var bound = filter.Substring(filter.IndexOf('=') + 1);

@@ -1,0 +1,1386 @@
+# Phyrexia: All Will Be One (one), 271 cards. Translated 2026-12-30, unproofread.
+
+[one] Adaptive Sporesinger
+hash: 9fa0a68b
+kw: vigilance
+etb: choose 1
+mode: pt +2/+2 @creature eot ; grant vigilance @it eot
+mode: proliferate
+
+[one] Against All Odds
+hash: c5c26e06
+spell: choose 1+
+mode: exile @artifact+creature.you ; raise @it
+mode: raise @artifact+creature.gy.mv<=3
+
+[one] All Will Be One
+hash: 5589a6a9
+static: todo "Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls."
+
+[one] Ambulatory Edifice
+hash: 2e539c2e
+etb: may lose 2 @you > pt -1/-1 @creature eot
+
+[one] Annex Sentry
+hash: 4896a6ac
+kw: toxic(1)
+etb: exile @artifact+creature.opp.mv<=3 while-source
+
+[one] Annihilating Glare
+hash: bddf312d
+cost: mana|sac(@artifact+creature.you)
+spell: destroy @creature+planeswalker
+
+[one] Anoint with Affliction
+hash: de2503d6
+spell: exile @creature.mv<=3 ; if(corrupted) instead exile @creature
+
+[one] Apostle of Invasion
+hash: 183ef1f5
+kw: flying
+static: if(corrupted) grant double-strike @self
+
+[one] Archfiend of the Dross
+hash: d9cb302f
+kw: flying
+etb: todo "This creature enters with four oil counters on it."
+upkeep: todo "Remove an oil counter from this creature. Then if it has no oil counters on it, you lose the game."
+on dies @creature.opp: lose 2 @controller
+
+[one] Argentum Masticore
+hash: 2939c7e0
+kw: first-strike
+static: todo "protection from multicolored"
+upkeep: todo "Sacrifice this creature unless you discard a card. When you discard a card this way, destroy target nonland permanent an opponent controls with mana value less than or equal to the mana value of the discarded card."
+
+[one] Armored Scrapgorger
+hash: 9145e5c7
+static: todo "This creature gets +3/+0 as long as it has three or more oil counters on it."
+act(tap): mana any
+static: todo "Whenever this creature becomes tapped, exile target card from a graveyard and put an oil counter on this creature."
+
+[one] Aspirant's Ascent
+hash: 97cbfb42
+spell: pt +1/+3 @creature eot ; grant flying,toxic(1) @it eot
+
+[one] Atmosphere Surgeon
+hash: d6c9cc57
+on cast @spell.you.!creature: todo "Put an oil counter on this creature."
+static: todo "Remove an oil counter from this creature: Target creature gains flying until end of turn. Activate only as a sorcery."
+
+[one] Atraxa's Skitterfang
+hash: fa08b9c4
+etb: todo "This creature enters with three oil counters on it."
+combat: todo "You may remove an oil counter from this creature. When you do, target creature you control gains your choice of flying, vigilance, deathtouch, or lifelink until end of turn."
+
+[one] Atraxa, Grand Unifier
+hash: 0fa3abdb
+kw: flying, vigilance, deathtouch, lifelink
+etb: search "top ten cards, one of each card type to hand"
+
+[one] Awaken the Sleeper
+hash: 80d8b97f
+spell: control @creature eot ; untap @it ; grant haste @it eot ; todo "If it's equipped, you may destroy all Equipment attached to that creature."
+
+[one] Axiom Engraver
+hash: 532cb580
+etb: todo "This creature enters with two oil counters on it."
+static: todo "{T}, Remove an oil counter from this creature, Discard a card: Draw a card."
+
+[one] Barbed Batterfist
+hash: d4ecf2db
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: pt +1/-1 @attached
+kw: equip(mana)
+
+[one] Basilica Shepherd
+hash: 1d5c25c6
+kw: flying
+etb: token 2 1/1 colorless Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+
+[one] Basilica Skullbomb
+hash: 7aed6e81
+act(mana,sac(@self)): draw 1 @you
+act(mana,sac(@self)) sorcery: pt +2/+2 @creature.you eot ; grant flying @it eot ; draw 1 @you
+
+[one] Bilious Skulldweller
+hash: 876602d8
+kw: deathtouch, toxic(1)
+
+[one] Black Sun's Twilight
+hash: f92ba4ae
+spell: pt -X/-X @creature#upto1 eot ; if(X>=5) raise @creature.gy.mv<=X tapped
+
+[one] Blackcleave Cliffs
+hash: 9d319831
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana B|R
+
+[one] Blade of Shared Souls
+hash: 0d47692e
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: todo "Whenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, you may have that creature become a copy of another target creature you control."
+kw: equip(mana)
+
+[one] Bladed Ambassador
+hash: 822a6bb0
+etb: todo "This creature enters with an oil counter on it."
+static: todo "{1}, Remove an oil counter from this creature: This creature gains indestructible until end of turn."
+
+[one] Bladegraft Aspirant
+hash: 35f8e258
+kw: menace
+static: cheaper @spell.you.equipment
+static: none "Activated abilities of Equipment you control that target this creature cost {1} less to activate."
+
+[one] Bladehold War-Whip
+hash: 86378f7b
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: none "Equip abilities you activate of other Equipment cost {1} less to activate."
+static: grant double-strike @attached
+kw: equip(mana)
+
+[one] Blazing Crescendo
+hash: 900db62d
+spell: pt +3/+1 @creature eot ; none "Exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[one] Blightbelly Rat
+hash: 5ebf351e
+kw: toxic(1)
+dies: proliferate
+
+[one] Bloated Contaminator
+hash: 1e6e583d
+kw: trample, toxic(1)
+hits: proliferate
+
+[one] Blue Sun's Twilight
+hash: 43abd3bc
+spell: control @creature.mv<=X ; if(X>=5) copy @it
+
+[one] Bonepicker Skirge
+hash: 4e1c0280
+kw: flying
+static: if(corrupted) grant deathtouch,lifelink @self
+
+[one] Branchblight Stalker
+hash: debbfcc2
+kw: toxic(2)
+
+[one] Bring the Ending
+hash: 76abaae4
+spell: cancel @spell unless(mana) ; if(corrupted) instead cancel @spell
+
+[one] Cacophony Scamp
+hash: 4c951844
+hits: may sacrifice @self > proliferate
+dies: damage power(@self) @any
+
+[one] Cankerbloom
+hash: b087725d
+act(mana,sac(@self)): choose 1
+mode: destroy @artifact
+mode: destroy @enchantment
+mode: proliferate
+
+[one] Capricious Hellraiser
+hash: dc50fed6
+static: if(count(@card.you.gy)>=9) cheaper @self
+kw: flying
+etb: none "Exile three cards at random from your graveyard. Choose a noncreature, nonland card from among them and copy it. You may cast the copy without paying its mana cost."
+
+[one] Carnivorous Canopy
+hash: 8a1aeec7
+spell: todo "Destroy target artifact, enchantment, or creature with flying. If that permanent's mana value was 3 or less, proliferate."
+
+[one] Cephalopod Sentry
+hash: af4dd3b4
+kw: flying
+static: todo "Cephalopod Sentry's power is equal to the number of artifacts you control."
+
+[one] Charforger
+hash: c5cc7538
+etb: token 1 1/1 R Phyrexian,Goblin
+on dies @creature+artifact.you.other: todo "Put an oil counter on this creature."
+static: todo "Remove three oil counters from this creature: Exile the top card of your library. You may play that card this turn."
+
+[one] Charge of the Mites
+hash: 3074d957
+spell: choose 1
+mode: damage count(@creature.you) @creature+planeswalker
+mode: token 2 1/1 colorless Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+
+[one] Chimney Rabble
+hash: b45190ac
+kw: haste
+etb: token 1 1/1 R Phyrexian,Goblin
+
+[one] Chittering Skitterling
+hash: cc11e0eb
+act(sac(@artifact+creature.you)) once: if(corrupted) draw 1 @you
+
+[one] Chrome Prowler
+hash: 4bca7efe
+kw: flash
+etb: tap @creature.opp
+
+[one] Churning Reservoir
+hash: 5a9804ee
+upkeep: todo "Put an oil counter on another target nontoken artifact or creature you control."
+static: todo "{2}, {T}: Create a 1/1 red Phyrexian Goblin creature token. Activate only if an oil counter was removed from a permanent you controlled this turn or a permanent with an oil counter on it was put into a graveyard this turn."
+
+[one] Cinderslash Ravager
+hash: b5803117
+static: cheaper @self
+kw: vigilance
+etb: damage 1 @creature.opp#all
+
+[one] Compleat Devotion
+hash: 6bad0457
+spell: pt +2/+2 @creature.you eot ; if(count(@it.toxic)>=1) draw 1 @you
+
+[one] Conduit of Worlds
+hash: 2ec31592
+static: none "You may play lands from your graveyard."
+act(tap) sorcery: none "Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn."
+
+[one] Contagious Vorrac
+hash: a0560090
+etb: search "top four cards, a land to hand" ; todo "If you didn't put a card into your hand this way, proliferate."
+
+[one] Copper Longlegs
+hash: 97214c73
+kw: reach
+act(mana,sac(@self)): proliferate
+
+[one] Copperline Gorge
+hash: e0ecac2e
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana R|G
+
+[one] Crawling Chorus
+hash: 61bd4c64
+kw: toxic(1)
+dies: token 1 1/1 colorless Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+
+[one] Cruel Grimnarch
+hash: 17ab9c1e
+kw: deathtouch
+etb: discard 1 @opp ; todo "For each opponent who can't, you gain 4 life."
+
+[one] Cutthroat Centurion
+hash: 12fbae21
+act(sac(@artifact+creature.you.other)) once: pt +2/+2 @self eot
+
+[one] Darkslick Shores
+hash: 0d2913f2
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana U|B
+
+[one] Distorted Curiosity
+hash: 1f34c6fb
+static: if(corrupted) cheaper @self
+spell: draw 2 @you
+
+[one] Dragonwing Glider
+hash: 288225f5
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: pt +2/+2 @attached
+static: grant flying,haste @attached
+kw: equip(mana)
+
+[one] Drivnod, Carnage Dominus
+hash: 982c365d
+static: todo "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+act(mana,exile(@creature.you.gy#3)): todo "Put an indestructible counter on Drivnod."
+
+[one] Dross Skullbomb
+hash: eb93aca0
+act(mana,sac(@self)): draw 1 @you
+act(mana,sac(@self)) sorcery: regrow @creature.you.gy ; draw 1 @you
+
+[one] Drown in Ichor
+hash: a8bb69f9
+spell: pt -4/-4 @creature eot ; proliferate
+
+[one] Duelist of Deep Faith
+hash: 7bba5789
+kw: toxic(1)
+static: if(your-turn) grant first-strike @self
+
+[one] Dune Mover
+hash: 1aaee9d9
+kw: toxic(1)
+etb: may search "basic land card, put it on top of the library"
+
+[one] Duress
+hash: 970192be
+spell: discard 1 @opp
+
+[one] Elesh Norn, Mother of Machines
+hash: efcbc2a0
+kw: vigilance
+static: todo "If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+static: todo "Permanents entering don't cause abilities of permanents your opponents control to trigger."
+
+[one] Encroaching Mycosynth
+hash: 5f57ba0e
+static: add-type Artifact @permanent.you.!land#all
+
+[one] Escaped Experiment
+hash: 44736365
+attacks: todo "Target creature an opponent controls gets -X/-0 until end of turn, where X is the number of artifacts you control."
+
+[one] Evolved Spinoderm
+hash: 64bad49a
+etb: todo "This creature enters with four oil counters on it."
+static: todo "This creature has trample as long as it has two or fewer oil counters on it. Otherwise, it has hexproof."
+upkeep: todo "Remove an oil counter from this creature. Then if it has no oil counters on it, sacrifice it."
+
+[one] Evolving Adaptive
+hash: da5cbf17
+etb: todo "This creature enters with an oil counter on it."
+static: todo "This creature gets +1/+1 for each oil counter on it."
+on enters @creature.you.other: todo "If that creature has greater power or toughness than this creature, put an oil counter on this creature."
+
+[one] Expand the Sphere
+hash: 29dd15a2
+spell: todo "Look at the top six cards of your library. Put up to two land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order. If you put fewer than two lands onto the battlefield this way, proliferate a number of times equal to the difference."
+
+[one] Experimental Augury
+hash: 95d2a1e5
+spell: search "top three cards, one to hand" ; proliferate
+
+[one] Exuberant Fuseling
+hash: d395e20c
+kw: trample
+static: todo "This creature gets +1/+0 for each oil counter on it."
+etb: todo "Put an oil counter on this creature."
+on dies @creature+artifact.you.other: todo "Put an oil counter on this creature."
+
+[one] Eye of Malcator
+hash: e382f99d
+etb: scry 2
+on enters @artifact.you.other: todo "This artifact becomes a 4/4 Phyrexian Eye artifact creature until end of turn."
+
+[one] Ezuri, Stalker of Spheres
+hash: 26061c01
+etb: may proliferate > proliferate
+static: none "Whenever you proliferate, draw a card."
+
+[one] Feed the Infection
+hash: d974b207
+spell: draw 3 @you ; lose 3 @you ; if(corrupted) lose 3 @opp
+
+[one] Flensing Raptor
+hash: d0efc0a3
+kw: flying, toxic(1)
+etb: pt +1/+1 @creature.you.other.toxic eot ; grant flying @it eot
+
+[one] Fleshless Gladiator
+hash: 67b4e25b
+static: none "{2}{B}: Return this card from your graveyard to the battlefield tapped. You lose 1 life. Activate only if an opponent has three or more poison counters."
+
+[one] Font of Progress
+hash: f44cec4e
+etb: none "This artifact enters with two oil counters on it."
+act(mana,tap): none "Target player mills X cards, where X is the number of oil counters on this artifact."
+
+[one] Forest
+hash: d9e1e56c
+vanilla
+
+[one] Forgehammer Centurion
+hash: d2ac178f
+on dies @creature+artifact.you.other: todo "Put an oil counter on this creature."
+attacks: todo "You may remove two oil counters from it. When you do, target creature can't block this turn."
+
+[one] Free from Flesh
+hash: d526fa6e
+spell: pt +2/+2 @creature eot ; todo "Put two oil counters on it."
+
+[one] Furnace Punisher
+hash: d07b8e67
+kw: menace
+upkeep each: todo "This creature deals 2 damage to that player unless they control two or more basic lands."
+
+[one] Furnace Skullbomb
+hash: badf5e82
+act(mana,sac(@self)): draw 1 @you
+act(mana,sac(@self)) sorcery: todo "Put two oil counters on target artifact or creature you control." ; draw 1 @you
+
+[one] Furnace Strider
+hash: f3fc488a
+etb: todo "This creature enters with two oil counters on it."
+static: none "Remove an oil counter from this creature: Target creature you control gains haste until end of turn."
+
+[one] Geth, Thane of Contracts
+hash: c2fb2c99
+static: pt -1/-1 @creature.you.other#all
+act(mana,tap) sorcery: raise @creature.you.gy
+
+[one] Gitaxian Anatomist
+hash: 59172689
+etb: may tap @self > proliferate
+
+[one] Gitaxian Raptor
+hash: bcde4c55
+kw: flying
+etb: todo "This creature enters with three oil counters on it."
+static: todo "Remove an oil counter from this creature: This creature gets +1/-1 until end of turn."
+
+[one] Gleeful Demolition
+hash: 5f3048db
+spell: destroy @artifact ; if(count(@it.you)>=1) token 3 1/1 R Phyrexian,Goblin
+
+[one] Glissa Sunslayer
+hash: f1df6ada
+kw: first-strike, deathtouch
+hits: choose 1
+mode: draw 1 @you ; lose 1 @you
+mode: destroy @enchantment
+mode: todo "Remove up to three counters from target permanent."
+
+[one] Glistener Seer
+hash: ae6a6f17
+etb: todo "This creature enters with three oil counters on it."
+static: none "{T}, Remove an oil counter from this creature: Scry 1."
+
+[one] Goldwarden's Helm
+hash: 52621252
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: pt +0/+1 @attached
+kw: equip(mana)
+
+[one] Goliath Hatchery
+hash: 34aba36d
+etb: token 2 3/3 G Phyrexian,Beast with=toxic(1)
+upkeep: none "If an opponent has three or more poison counters, choose a creature you control, then draw cards equal to its total toxic value."
+
+[one] Graaz, Unstoppable Juggernaut
+hash: 13e2e137
+static: todo "Juggernauts you control attack each combat if able."
+static: todo "Juggernauts you control can't be blocked by Walls."
+static: base 5/3 @creature.you.other#all ; add-type Juggernaut @creature.you.other#all
+
+[one] Green Sun's Twilight
+hash: 79d05dca
+spell: todo "Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order."
+
+[one] Gulping Scraptrap
+hash: 09fb800a
+etb+dies: proliferate
+
+[one] Hazardous Blast
+hash: 9c247d93
+spell: damage 1 @creature.opp#all ; forbid block @creature.opp#all eot
+
+[one] Hexgold Halberd
+hash: 82d1d165
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: if(your-turn) grant first-strike,trample @attached
+kw: equip(mana)
+
+[one] Hexgold Hoverwings
+hash: ee73ab1a
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: grant flying @attached
+static: todo "Creatures you control that are equipped get +1/+0."
+kw: equip(mana)
+
+[one] Hexgold Slash
+hash: cbdaf113
+spell: damage 2 @creature ; if(count(@it.toxic)>=1) instead damage 4 @it
+
+[one] Ichor Synthesizer
+hash: b486022e
+on cast @spell.you.!creature: todo "Put an oil counter on this creature."
+static: todo "As long as this creature has four or more oil counters on it, it gets +2/+0 and can't be blocked."
+
+[one] Ichormoon Gauntlet
+hash: 2075dc03
+static: none "Planeswalkers you control have '[0]: Proliferate' and '[−12]: Take an extra turn after this one.'"
+on cast @spell.you.!creature: todo "Choose a counter on target permanent. Put an additional counter of that kind on that permanent."
+
+[one] Ichorplate Golem
+hash: f11257d6
+on enters @creature.you: todo "If it has one or more oil counters on it, put an oil counter on it."
+static: todo "Creatures you control with oil counters on them get +1/+1."
+
+[one] Ichorspit Basilisk
+hash: 876602d8
+kw: deathtouch, toxic(1)
+
+[one] Incisor Glider
+hash: 6e26d474
+kw: flying
+attacks: if(corrupted) pt +1/+1 @creature.you#all eot
+
+[one] Incubation Sac
+hash: d913ad27
+etb: todo "This artifact enters with three oil counters on it."
+static: todo "{4}, {T}, Remove an oil counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only as a sorcery."
+
+[one] Indoctrination Attendant
+hash: 54673201
+kw: toxic(1)
+etb: may bounce @permanent.you.other > token 1 1/1 colorless Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+
+[one] Infectious Bite
+hash: 46f16144
+spell: damage power(@creature.you) @creature.opp ; put poison 1 @opp
+
+[one] Infectious Inquiry
+hash: 424dbd3e
+spell: draw 2 @you ; lose 2 @you ; put poison 1 @opp
+
+[one] Infested Fleshcutter
+hash: 1ff54946
+static: pt +2/+0 @attached
+on attacks @attached: token 1 1/1 colorless Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+kw: equip(mana)
+
+[one] Island
+hash: 36abfcc6
+vanilla
+
+[one] Jace, the Perfected Mind
+hash: 81918c7f
+static: none "Compleated"
+loyalty +1: pt -3/-0 @creature#upto1 next-turn
+loyalty -2: mill 3 @player ; none "Then if a graveyard has twenty or more cards in it, you draw three cards. Otherwise, you draw a card."
+loyalty -X: none "Target player mills three times X cards."
+
+[one] Jawbone Duelist
+hash: b9bf2f3a
+kw: double-strike, toxic(1)
+
+[one] Jor Kadeen, First Goldwarden
+hash: 7f5bf64b
+kw: trample
+attacks: todo "It gets +X/+X until end of turn, where X is the number of equipped creatures you control. Then if Jor Kadeen's power is 4 or greater, draw a card."
+
+[one] Kaito, Dancing Shadow
+hash: 84fd5f79
+static: none "Whenever one or more creatures you control deal combat damage to a player, you may return one of them to its owner's hand. If you do, you may activate loyalty abilities of Kaito twice this turn rather than only once."
+loyalty +1: forbid attack @creature#upto1 next-turn ; forbid block @it next-turn
+loyalty +0: draw 1 @you
+loyalty -2: token 1 2/2 colorless Drone with=deathtouch {on leaves @self: lose 2 @opp ; gain 2 @you}
+
+[one] Karumonix, the Rat King
+hash: cfb3807e
+kw: toxic(1)
+static: grant toxic(1) @creature.you.other.type=Rat#all
+etb: search "top five cards, any number of Rats to hand"
+
+[one] Kaya, Intangible Slayer
+hash: bca71302
+kw: hexproof
+loyalty +2: lose 3 @opp ; gain 3 @you
+loyalty +0: draw 2 @you ; none "Then each opponent may scry 1."
+loyalty -3: exile @creature+enchantment ; todo "If it wasn't an Aura, create a token that's a copy of it, except it's a 1/1 white Spirit creature with flying in addition to its other types."
+
+[one] Kemba, Kha Enduring
+hash: 83e19fcd
+on enters @creature.you.type=Cat: attach @artifact.equipment.you#upto1 @it
+static: todo "Equipped creatures you control get +1/+1."
+act(mana): token 1 2/2 W Cat
+
+[one] Kethek, Crucible Goliath
+hash: a054db95
+endstep: may sacrifice @creature.you.other > todo "Reveal cards from the top of your library until you reveal a nonlegendary creature card with lesser mana value, put it onto the battlefield, then put the rest on the bottom of your library in a random order."
+
+[one] Kinzu of the Bleak Coven
+hash: f8bebe25
+kw: flying
+on dies @creature.you.other.!token: todo "You may pay 2 life and exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and has toxic 1."
+
+[one] Koth, Fire of Resistance
+hash: 38685b4d
+loyalty +2: search "basic Mountain card to hand"
+loyalty -3: damage count(@land.you.type=Mountain) @creature
+loyalty -7: emblem {on enters @land.you.type=Mountain: damage 4 @any}
+
+[one] Kuldotha Cackler
+hash: dbb2837b
+kw: trample
+attacks: todo "It gets +X/+0 until end of turn, where X is the number of permanents you control with oil counters on them."
+
+[one] Lattice-Blade Mantis
+hash: 5de83e1d
+etb: todo "This creature enters with two oil counters on it."
+attacks: todo "You may remove an oil counter from it. If you do, untap it and it gets +1/+1 until end of turn."
+
+[one] Leonin Lightbringer
+hash: 28ec4b87
+kw: ward(mana)
+static: todo "As long as this creature is equipped, it gets +1/+1."
+
+[one] Lukka, Bound to Ruin
+hash: 339c2092
+static: none "Compleated"
+loyalty +1: mana RG
+loyalty -1: token 1 3/3 G Phyrexian,Beast with=toxic(1)
+loyalty -4: todo "Lukka deals X damage divided as you choose among any number of target creatures and/or planeswalkers, where X is the greatest power among creatures you control as you activate this ability."
+
+[one] Magmatic Sprinter
+hash: 6da3b913
+kw: haste
+etb: todo "Put two oil counters on target artifact or creature you control."
+endstep: todo "Return this creature to its owner's hand unless you remove two oil counters from it."
+
+[one] Malcator's Watcher
+hash: 0e03ea1d
+kw: flying, vigilance
+dies: draw 1 @you
+
+[one] Malcator, Purity Overseer
+hash: ea6ae438
+etb: token 1 3/3 colorless Phyrexian,Golem
+endstep: todo "If three or more artifacts entered the battlefield under your control this turn, create a 3/3 colorless Phyrexian Golem artifact creature token."
+
+[one] Mandible Justiciar
+hash: 1e20126d
+kw: lifelink
+on enters @artifact.you.other: pt +1/+1 @self eot
+
+[one] Maze Skullbomb
+hash: c379bd09
+act(mana,sac(@self)): draw 1 @you
+act(mana,sac(@self)) sorcery: pt +3/+3 @creature.you eot ; grant trample @it eot ; draw 1 @you
+
+[one] Maze's Mantle
+hash: 4e76a94d
+kw: flash, enchant(creature)
+etb: if(count(@attached.toxic)>=1) grant hexproof @attached eot
+static: pt +2/+2 @attached
+
+[one] Meldweb Curator
+hash: d9cb1357
+etb: none "Put up to one target instant or sorcery card from your graveyard on top of your library."
+
+[one] Meldweb Strider
+hash: 4d734c25
+kw: vigilance, crew(3)
+etb: todo "This Vehicle enters with an oil counter on it."
+static: todo "Remove an oil counter from this Vehicle: It becomes an artifact creature until end of turn."
+
+[one] Melira, the Living Cure
+hash: 9ad827e6
+static: todo "If you would get one or more poison counters, instead you get one poison counter and you can't get additional poison counters this turn."
+act(exile(@self)): none "Choose another target creature or artifact. When it's put into a graveyard this turn, return that card to the battlefield under its owner's control."
+
+[one] Mercurial Spelldancer
+hash: f75e0844
+static: forbid be-blocked @self
+on cast @spell.you.!creature: todo "Put an oil counter on this creature."
+hits: todo "You may remove two oil counters from it. If you do, when you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+
+[one] Mesmerizing Dose
+hash: a48cacc5
+kw: enchant(creature)
+etb: tap @attached ; proliferate
+static: forbid untap @attached
+
+[one] Migloz, Maze Crusher
+hash: 703b4b1b
+etb: todo "Migloz enters with five oil counters on it."
+static: todo "{1}, Remove an oil counter from Migloz: It gains vigilance and menace until end of turn."
+static: todo "{2}, Remove two oil counters from Migloz: It gets +2/+2 until end of turn."
+static: todo "{3}, Remove three oil counters from Migloz: Destroy target artifact or enchantment."
+
+[one] Mindsplice Apparatus
+hash: c64af55f
+kw: flash
+upkeep: todo "Put an oil counter on this artifact."
+static: cheaper @spell.instant-or-sorcery.you
+
+[one] Minor Misstep
+hash: f26ca2e9
+spell: cancel @spell.mv<=1
+
+[one] Mirran Bardiche
+hash: 275b8f71
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: pt +2/+1 @attached
+static: grant vigilance @attached
+kw: equip(mana)
+
+[one] Mirran Safehouse
+hash: 6ff75f66
+static: none "As long as this artifact is on the battlefield, it has all activated abilities of all land cards in all graveyards."
+
+[one] Mirrex
+hash: fd730964
+act(tap): mana C
+act(tap): mana any
+act(mana,tap): token 1 1/1 colorless Artifact,Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+
+[one] Mite Overseer
+hash: 360430d4
+kw: first-strike
+static: if(your-turn) pt +1/+0 @creature.token.you#all
+static: if(your-turn) grant first-strike @creature.token.you#all
+act(mana): token 1 1/1 colorless Artifact,Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+
+[one] Molten Rebuke
+hash: d907cffe
+spell: choose 1+
+mode: damage 5 @creature+planeswalker
+mode: destroy @artifact.equipment
+
+[one] Mondrak, Glory Dominus
+hash: ce853a45
+static: todo "If one or more tokens would be created under your control, twice that many of those tokens are created instead."
+act(mana,sac(@artifact+creature.you.other#2)): todo "Put an indestructible counter on Mondrak."
+
+[one] Monument to Perfection
+hash: c1a9da82
+act(mana,tap): search "a basic, Sphere, or Locus land card"
+act(mana): todo "This artifact becomes a 9/9 Phyrexian Construct artifact creature, loses all abilities, and gains indestructible and toxic 9. Activate only if there are nine or more lands with different names among the basic, Sphere, and Locus lands you control."
+
+[one] Mountain
+hash: ac35e901
+vanilla
+
+[one] Myr Convert
+hash: 2391f9dd
+kw: toxic(1)
+act(tap,life(2)): mana any
+
+[one] Myr Custodian
+hash: db500e3e
+etb: scry 2 ; none "Then each opponent may scry 1."
+
+[one] Myr Kinsmith
+hash: f8206f27
+etb: may search "a Myr card"
+
+[one] Nahiri's Sacrifice
+hash: f21461ee
+cost: sac(@artifact+creature.you.mv=X)
+spell: todo "Nahiri's Sacrifice deals X damage divided as you choose among any number of target creatures."
+
+[one] Nahiri, the Unforgiving
+hash: f061bca7
+static: none "Compleated"
+loyalty +1: todo "Until your next turn, up to one target creature attacks a player each combat if able."
+loyalty +1: discard 1 @you ; draw 1 @you
+loyalty +0: none "Exile target creature or Equipment card with mana value less than Nahiri's loyalty from your graveyard. Create a token that's a copy of it. That token gains haste. Exile it at the beginning of the next end step."
+
+[one] Necrogen Communion
+hash: 351cf014
+kw: enchant(creature)
+static: grant toxic(2) @attached
+on dies @attached: raise @it
+
+[one] Necrogen Rotpriest
+hash: 2211b406
+kw: toxic(2)
+static: todo "Whenever a creature you control with toxic deals combat damage to a player, that player gets an additional poison counter."
+act(mana): todo "Target creature you control with toxic gains deathtouch until end of turn."
+
+[one] Necrosquito
+hash: 28be753b
+kw: flying
+static: todo "This creature enters with two oil counters on it."
+static: todo "This creature gets +1/+1 for each oil counter on it."
+on dies @artifact+creature.you.other: todo "Put an oil counter on this creature."
+
+[one] Nimraiser Paladin
+hash: 989ce258
+kw: toxic(2)
+etb: regrow @card.creature.mv<=3.gy
+
+[one] Nissa, Ascended Animist
+hash: 66e6e088
+static: none "Compleated"
+loyalty +1: todo "Create an X/X green Phyrexian Horror creature token, where X is Nissa's loyalty."
+loyalty -1: destroy @artifact+enchantment
+loyalty -7: todo "Until end of turn, creatures you control get +1/+1 for each Forest you control and gain trample."
+
+[one] Norn's Wellspring
+hash: d2949289
+on dies @creature.you: scry 1 ; todo "Put an oil counter on this artifact."
+act(mana,tap): none "Remove two oil counters from this artifact: Draw a card."
+
+[one] Noxious Assault
+hash: 7e5ee058
+spell: pt +2/+2 @creature.you#all eot ; todo "Whenever a creature blocks this turn, its controller gets a poison counter."
+
+[one] Offer Immortality
+hash: e693729b
+spell: grant deathtouch,indestructible @creature eot
+
+[one] Oil-Gorger Troll
+hash: 2b3c8b69
+etb: gain 3 @you ; none "Then if you control a permanent with an oil counter on it, draw a card."
+
+[one] Orthodoxy Enforcer
+hash: 42e7e763
+kw: vigilance
+static: if(count(@artifact.you)>=2) pt +2/+0 @self
+
+[one] Ossification
+hash: 42f16a32
+kw: enchant(basic-land)
+etb: exile @creature+planeswalker.opp while-source
+
+[one] Ovika, Enigma Goliath
+hash: 80d3196a
+kw: flying, ward(mana,life(3))
+on cast @spell.!creature.you: token mv(@it) 1/1 R Phyrexian,Goblin ; grant haste @it eot
+
+[one] Oxidda Finisher
+hash: cde2b008
+kw: affinity(Equipment), trample
+
+[one] Paladin of Predation
+hash: 5a8f37cf
+kw: toxic(6)
+static: todo "This creature can't be blocked by creatures with power 2 or less."
+
+[one] Pestilent Syphoner
+hash: 55ee6436
+kw: flying, toxic(1)
+
+[one] Phyrexian Arena
+hash: 0db80b57
+upkeep: draw 1 @you ; lose 1 @you
+
+[one] Phyrexian Atlas
+hash: b84ac177
+act(tap): mana any
+static: todo "Corrupted — Whenever this artifact becomes tapped, each opponent who has three or more poison counters loses 1 life."
+
+[one] Phyrexian Obliterator
+hash: 8ee988bb
+kw: trample
+on damaged @self: todo "That source's controller sacrifices that many permanents of their choice."
+
+[one] Phyrexian Vindicator
+hash: e62711d4
+kw: flying
+static: prevent damage @self
+static: todo "When damage is prevented this way, this creature deals that much damage to any other target."
+
+[one] Plague Nurse
+hash: 3505c92d
+kw: toxic(2)
+act(mana) once: todo "Each other creature you control with toxic gains toxic 1 until end of turn."
+
+[one] Plains
+hash: ae3f65fc
+vanilla
+
+[one] Planar Disruption
+hash: be3e5f9b
+kw: enchant(artifact+creature+planeswalker)
+static: forbid attack @attached
+static: forbid block @attached
+static: forbid activate @attached
+
+[one] Plated Onslaught
+hash: c009eb9b
+kw: affinity(artifact)
+spell: pt +2/+1 @creature.you#all eot
+
+[one] Porcelain Zealot
+hash: 8940cc5b
+combat: pt +1/+1 @creature.you eot ; todo "If that creature has toxic, instead it gets +2/+2 until end of turn."
+
+[one] Predation Steward
+hash: ee12c2d5
+static: todo "This creature enters with two oil counters on it."
+act(mana,tap) sorcery: todo "Remove an oil counter from this creature: Target creature gets +2/+2 until end of turn."
+
+[one] Prologue to Phyresis
+hash: 01f98886
+spell: put poison 1 @opp ; draw 1 @you
+
+[one] Prophetic Prism
+hash: 5121d87a
+etb: draw 1 @you
+act(mana,tap): mana any
+
+[one] Prosthetic Injector
+hash: 4597bbb0
+static: pt +0/+2 @attached
+static: grant toxic(1) @attached
+kw: equip(mana)
+
+[one] Quicksilver Fisher
+hash: ac5b741f
+kw: flying
+etb: draw 1 @you ; discard 1 @you
+
+[one] Ravenous Necrotitan
+hash: a3d01677
+etb: if(!corrupted) sacrifice @creature.you
+
+[one] Razorverge Thicket
+hash: 153f464b
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana G|W
+
+[one] Rebel Salvo
+hash: 1fef2d13
+kw: affinity(Equipment)
+spell: damage 5 @creature+planeswalker ; todo "That permanent loses indestructible until end of turn."
+
+[one] Red Sun's Twilight
+hash: de3aac8d
+spell: todo "Destroy up to X target artifacts. If X is 5 or more, for each artifact destroyed this way, create a token that's a copy of it. Those tokens gain haste. Exile them at the beginning of the next end step."
+
+[one] Reject Imperfection
+hash: f0399ad7
+spell: cancel @spell ; if(mv(@it)<=3) proliferate
+
+[one] Resistance Reunited
+hash: 7b79453b
+spell: pt +2/+2 @creature eot ; todo "Equipped creatures you control gain indestructible until end of turn."
+
+[one] Resistance Skywarden
+hash: b1757a63
+kw: reach, menace
+
+[one] Rhuk, Hexgold Nabber
+hash: 1ea5a8ae
+kw: trample, haste
+static: todo "Whenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature to Rhuk."
+
+[one] Ria Ivor, Bane of Bladehold
+hash: 152cd932
+attacks: pt +1/+0 @creature.attacking.other#all eot
+combat: todo "The next time target creature would deal combat damage to one or more players this combat, prevent that damage. If damage is prevented this way, create that many 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 that can't block."
+
+[one] Ribskiff
+hash: 82a00171
+kw: toxic(2), crew(3)
+etb: draw 1 @you
+
+[one] Rustvine Cultivator
+hash: 0a4a3fb7
+act(tap): todo "Put an oil counter on this creature."
+act(tap): none "Remove an oil counter from this creature: Untap target land."
+
+[one] Ruthless Predation
+hash: ed0fdc4d
+spell: pt +1/+2 @creature.you eot ; fight @it @creature.opp
+
+[one] Sawblade Scamp
+hash: bf4be760
+kw: haste
+on cast @spell.!creature.you: todo "Put an oil counter on this creature."
+act(tap): todo "Remove an oil counter from this creature: It deals 1 damage to each opponent."
+
+[one] Scheming Aspirant
+hash: 8615f380
+static: todo "Whenever you proliferate, each opponent loses 2 life and you gain 2 life."
+
+[one] Seachrome Coast
+hash: 5269136d
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana W|U
+
+[one] Serum Snare
+hash: fff9fb84
+spell: bounce @permanent.!land ; if(mv(@it)<=3) proliferate
+
+[one] Serum Sovereign
+hash: f6af84e7
+kw: flying
+on cast @spell.!creature.you: todo "Put an oil counter on this creature."
+act(mana): none "Remove an oil counter from this creature: Draw a card, then scry 2."
+
+[one] Serum-Core Chimera
+hash: cac87447
+kw: flying
+on cast @spell.!creature.you: todo "Put an oil counter on this creature."
+static: todo "Remove three oil counters from this creature: Draw a card. Then you may discard a nonland card. When you discard a card this way, this creature deals 3 damage to target creature or planeswalker. Activate only as a sorcery."
+
+[one] Sheoldred's Edict
+hash: 2a019da5
+spell: choose 1
+mode: sacrifice @creature.!token.opp
+mode: sacrifice @creature.token.opp
+mode: sacrifice @planeswalker.opp
+
+[one] Sheoldred's Headcleaver
+hash: 6cf2d2f3
+kw: menace, toxic(2)
+
+[one] Shrapnel Slinger
+hash: 356dfd6f
+etb: may sacrifice @creature.you > destroy @artifact.opp
+
+[one] Sinew Dancer
+hash: de72e021
+act(mana,tap): tap @creature
+act(mana,tap): if(corrupted) tap @creature
+
+[one] Skrelv's Hive
+hash: 7b60e6d9
+upkeep: lose 1 @you ; token 1 1/1 colorless Artifact,Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+static: todo "Corrupted — As long as an opponent has three or more poison counters, creatures you control with toxic have lifelink."
+
+[one] Skrelv, Defector Mite
+hash: 60009ee4
+kw: toxic(1)
+static: forbid block @self
+act(mana,tap): todo "Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn."
+
+[one] Skyscythe Engulfer
+hash: e87856f8
+kw: reach, trample
+static: todo "This creature can't be blocked by creatures with flying."
+
+[one] Slaughter Singer
+hash: 481cd150
+kw: toxic(2)
+static: todo "Whenever another creature you control with toxic attacks, it gets +1/+1 until end of turn."
+
+[one] Slobad, Iron Goblin
+hash: ceba04c7
+act(tap,sac(@artifact.you)): mana R
+
+[one] Solphim, Mayhem Dominus
+hash: cdddf1b8
+static: todo "If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals double that damage to that player or permanent instead."
+act(mana,discard(2)): todo "Put an indestructible counter on Solphim."
+
+[one] Soulless Jailer
+hash: f6d7dfc4
+static: none "Permanent cards in graveyards can't enter the battlefield."
+static: none "Players can't cast noncreature spells from graveyards or exile."
+
+[one] Staff of Compleation
+hash: 9d0a9b10
+act(tap,life(1)): destroy @permanent.you
+act(tap,life(2)): mana any
+act(tap,life(3)): proliferate
+act(tap,life(4)): draw 1 @you
+act(mana): untap @self
+
+[one] Stinging Hivemaster
+hash: 61bd4c64
+kw: toxic(1)
+dies: token 1 1/1 colorless Artifact,Phyrexian,Mite with=toxic(1) {static: forbid block @self}
+
+[one] Surgical Skullbomb
+hash: 5be27e4b
+act(mana,sac(@self)): draw 1 @you
+act(mana,sac(@self)) sorcery: bounce @creature ; draw 1 @you
+
+[one] Swamp
+hash: d9159cf1
+vanilla
+
+[one] Swooping Lookout
+hash: 06fe24f6
+kw: flying, vigilance
+
+[one] Sword of Forge and Frontier
+hash: 82d987bd
+static: pt +2/+2 @attached
+static: todo "Equipped creature has protection from red and from green."
+static: none "Whenever equipped creature deals combat damage to a player, exile the top two cards of your library. You may play those cards this turn. You may play an additional land this turn."
+kw: equip(mana)
+
+[one] Sylvok Battle-Chair
+hash: 72acd5a5
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: pt +4/+4 @attached
+static: grant trample @attached
+kw: equip(mana)
+
+[one] Tablet of Compleation
+hash: dceb2c64
+act(tap): todo "Put an oil counter on this artifact."
+act(tap): mana C
+act(mana,tap): draw 1 @you
+
+[one] Tainted Observer
+hash: a7342275
+kw: flying, toxic(1)
+on enters @creature.you.other: may proliferate
+
+[one] Tamiyo's Immobilizer
+hash: 076400b2
+static: todo "This artifact enters with four oil counters on it."
+act(tap): todo "Remove an oil counter from this artifact: Tap target artifact or creature."
+
+[one] Tamiyo's Logbook
+hash: 53162436
+act(mana,tap): draw 1 @you
+static: cheaper @self
+
+[one] Tekuthal, Inquiry Dominus
+hash: 0bebfb0c
+kw: flying
+static: todo "If you would proliferate, proliferate twice instead."
+act(mana): todo "Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal."
+
+[one] Terramorphic Expanse
+hash: dd06d615
+act(tap,sac(@self)): search "a basic land card, put it onto the battlefield tapped"
+
+[one] Testament Bearer
+hash: a7c8e76b
+dies: none "Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard."
+
+[one] The Autonomous Furnace
+hash: 44e5f102
+static: enters-tapped
+act(tap): mana R
+act(mana,tap,sac(@self)): draw 1 @you
+
+[one] The Dross Pits
+hash: beb30c02
+static: enters-tapped
+act(tap): mana B
+act(mana,tap,sac(@self)): draw 1 @you
+
+[one] The Eternal Wanderer
+hash: 5a35778f
+static: none "No more than one creature can attack The Eternal Wanderer each combat."
+loyalty +1: todo "Exile up to one target artifact or creature. Return that card to the battlefield under its owner's control at the beginning of that player's next end step."
+loyalty +0: token 1 2/2 W Samurai with=double-strike
+loyalty -4: todo "For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way."
+
+[one] The Fair Basilica
+hash: 07717406
+static: enters-tapped
+act(tap): mana W
+act(mana,tap,sac(@self)): draw 1 @you
+
+[one] The Filigree Sylex
+hash: f59dde77
+act(tap): todo "Put an oil counter on The Filigree Sylex."
+act(tap,sac(@self)): todo "Destroy each nonland permanent with mana value equal to the number of oil counters on The Filigree Sylex."
+act(tap,sac(@self)): todo "Remove ten oil counters from among permanents you control: It deals 10 damage to any target."
+
+[one] The Hunter Maze
+hash: 8a5dea66
+static: enters-tapped
+act(tap): mana G
+act(mana,tap,sac(@self)): draw 1 @you
+
+[one] The Monumental Facade
+hash: fbddea39
+static: todo "This land enters with two oil counters on it."
+act(tap): mana C
+act(tap) sorcery: todo "Remove an oil counter from this land: Put an oil counter on target artifact or creature you control."
+
+[one] The Mycosynth Gardens
+hash: dba0092f
+act(tap): mana C
+act(mana,tap): mana any
+act(mana(X),tap): todo "This land becomes a copy of target nontoken artifact you control with mana value X."
+
+[one] The Seedcore
+hash: 00addc0c
+act(tap): mana C
+act(tap): mana any
+act(tap): if(corrupted) pt +2/+1 @creature.power=1.toughness=1 eot
+
+[one] The Surgical Bay
+hash: fb6ab97a
+static: enters-tapped
+act(tap): mana U
+act(mana,tap,sac(@self)): draw 1 @you
+
+[one] Thirsting Roots
+hash: 238f550e
+spell: choose 1
+mode: search "a basic land card"
+mode: proliferate
+
+[one] Thrill of Possibility
+hash: f90da310
+cost: discard(1)
+spell: draw 2 @you
+
+[one] Thrummingbird
+hash: 14d1afc3
+kw: flying
+hits: proliferate
+
+[one] Thrun, Breaker of Silence
+hash: 188a76ea
+static: forbid be-countered @self
+kw: trample
+static: todo "Thrun can't be the target of nongreen spells your opponents control or abilities from nongreen sources your opponents control."
+static: if(your-turn) grant indestructible @self
+
+[one] Titanic Growth
+hash: d08960be
+spell: pt +4/+4 @creature eot
+
+[one] Transplant Theorist
+hash: 7c2fb91a
+on enters @artifact.you: may draw 1 @you > discard 1 @you
+act(mana): none "Put target card from your graveyard on the bottom of your library."
+
+[one] Trawler Drake
+hash: a9b2387b
+kw: flying
+static: todo "This creature enters with an oil counter on it."
+static: todo "This creature gets +1/+1 for each oil counter on it."
+on cast @spell.!creature.you: todo "Put an oil counter on this creature."
+
+[one] Tyrranax Atrocity
+hash: e9c58a36
+kw: haste, toxic(3)
+
+[one] Tyrranax Rex
+hash: 88de8d33
+static: forbid be-countered @self
+kw: trample, ward(mana), haste
+kw: toxic(4)
+
+[one] Tyvar's Stand
+hash: f0c4b232
+spell: pt +X/+X @creature.you eot ; grant hexproof,indestructible @it eot
+
+[one] Tyvar, Jubilant Brawler
+hash: 647d3cd3
+static: none "You may activate abilities of creatures you control as though those creatures had haste."
+loyalty +1: untap @creature#upto1
+loyalty -2: mill 3 @you ; may raise @card.creature.mv<=2.gy
+
+[one] Unctus's Retrofitter
+hash: 7f250749
+kw: toxic(1)
+etb: todo "Up to one target artifact you control becomes an artifact creature with base power and toughness 4/4 for as long as this creature remains on the battlefield."
+
+[one] Unctus, Grand Metatect
+hash: f0f313f4
+static: todo "Other blue creatures you control have 'Whenever this creature becomes tapped, draw a card, then discard a card.'"
+static: pt +1/+1 @creature.artifact.you.other#all
+act(mana) sorcery: todo "Until end of turn, target creature you control becomes a blue artifact in addition to its other colors and types."
+
+[one] Unnatural Restoration
+hash: 6536a064
+spell: regrow @card.gy ; proliferate
+
+[one] Urabrask's Anointer
+hash: f18e3d2b
+etb: todo "It deals X damage to any target, where X is the number of permanents you control with oil counters on them."
+
+[one] Urabrask's Forge
+hash: 95176567
+combat: todo "Put an oil counter on this artifact, then create an X/1 red Phyrexian Horror creature token with trample and haste, where X is the number of oil counters on this artifact. Sacrifice that token at the beginning of the next end step."
+
+[one] Vanish into Eternity
+hash: cff29ae5
+static: cheaper @self
+spell: exile @permanent.!land
+
+[one] Vat Emergence
+hash: ffdea848
+spell: raise @card.creature.gy ; proliferate
+
+[one] Vat of Rebirth
+hash: 7b0071a9
+on dies @artifact+creature.you.other: todo "Put an oil counter on this artifact."
+act(mana,tap) sorcery: none "Remove four oil counters from this artifact: Return target creature card from your graveyard to the battlefield."
+
+[one] Veil of Assimilation
+hash: b587149e
+on enters @artifact.you: pt +1/+1 @creature.you eot ; grant vigilance @it eot
+
+[one] Venerated Rotpriest
+hash: 0e7204b5
+kw: toxic(1)
+static: todo "Whenever a creature you control becomes the target of a spell, target opponent gets a poison counter."
+
+[one] Venomous Brutalizer
+hash: 31c3e349
+kw: toxic(3)
+etb: may proliferate
+
+[one] Venser, Corpse Puppet
+hash: bdea33a0
+kw: lifelink, toxic(1)
+static: todo "Whenever you proliferate, choose one — If you don't control a creature named The Hollow Sentinel, create The Hollow Sentinel, a legendary 3/3 colorless Phyrexian Golem artifact creature token; or target artifact creature you control gains flying and lifelink until end of turn."
+
+[one] Vindictive Flamestoker
+hash: 387db662
+on cast @spell.!creature.you: todo "Put an oil counter on this creature."
+act(mana,sac(@self)): none "Discard your hand, then draw four cards. This ability costs {1} less to activate for each oil counter on this creature."
+
+[one] Viral Spawning
+hash: e65115df
+spell: token 1 3/3 G Phyrexian,Beast with=toxic(1)
+static: todo "Corrupted — As long as an opponent has three or more poison counters and this card is in your graveyard, it has flashback {2}{G}."
+
+[one] Vivisection Evangelist
+hash: 8c2f7577
+kw: vigilance
+etb: if(corrupted) destroy @creature+planeswalker.opp
+
+[one] Vivisurgeon's Insight
+hash: 9fdb1d3d
+spell: draw 3 @you ; proliferate
+
+[one] Voidwing Hybrid
+hash: bc0030c3
+kw: flying, toxic(1)
+static: none "When you proliferate, return this card from your graveyard to your hand."
+
+[one] Volt Charge
+hash: 70910752
+spell: damage 3 @any ; proliferate
+
+[one] Vraan, Executioner Thane
+hash: 47ddb350
+on dies @creature.you.other once: lose 2 @opp ; gain 2 @you
+
+[one] Vraska's Fall
+hash: ff3c4a88
+spell: sacrifice @creature+planeswalker.opp ; put poison 1 @opp
+
+[one] Vraska, Betrayal's Sting
+hash: d2b1314c
+static: none "Compleated"
+loyalty +0: draw 1 @you ; lose 1 @you ; proliferate
+loyalty -2: todo "Target creature becomes a Treasure artifact with '{T}, Sacrifice this artifact: Add one mana of any color' and loses all other card types and abilities."
+loyalty -9: todo "If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference."
+
+[one] Vulshok Splitter
+hash: 6080b07f
+etb: token 1 2/2 R Rebel ; attach @self @it
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[one] Watchful Blisterzoa
+hash: 6994dd39
+kw: flying
+static: todo "This creature enters with an oil counter on it."
+dies: none "Draw cards equal to the number of oil counters on it."
+
+[one] Whisper of the Dross
+hash: c6993c63
+spell: pt -1/-1 @creature eot ; proliferate
+
+[one] White Sun's Twilight
+hash: e43f5142
+spell: gain X @you ; token X 1/1 colorless Artifact,Phyrexian,Mite with=toxic(1) {static: forbid block @self} ; todo "If X is 5 or more, destroy all other creatures."
+
+[one] Zealot's Conviction
+hash: 1f700488
+kw: flash, enchant(creature)
+static: pt +1/+1 @attached
+static: if(corrupted) pt +1/+0 @attached
+static: if(corrupted) grant first-strike @attached
+
+[one] Zenith Chronicler
+hash: 909fe698
+static: none "Whenever a player casts their first multicolored spell each turn, each other player draws a card."
+
+[one] Zopandrel, Hunger Dominus
+hash: 7d8016c8
+kw: reach
+combat each: mult 2 pt @creature.you#all eot
+act(mana,sac(@creature.you.other#2)): todo "Put an indestructible counter on Zopandrel."

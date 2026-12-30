@@ -223,6 +223,16 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Fight_ACorruptedSpellChecksThePoisonWhenItResolves()
+        {
+            var notes = Notes(("Drop", "spell: put poison 1 @opp"), ("Feed", "spell: if(corrupted) lose 3 @opp"));
+
+            var round = Battle.Fight(new[] { Spell("Drop"), Spell("Feed"), Land }, Lands, true, notes);
+
+            Assert.AreEqual(2, round.Steps[1].AiLife);
+        }
+
+        [Test]
         public void Fight_CorruptedAndEquipment()
         {
             var notes = Notes(("Hunter", "static: if(corrupted) grant flying @self"), ("Blade", "static: pt +2/+1 @attached"),
@@ -370,8 +380,8 @@ namespace MtgPaiGow.Core.Tests
         {
             var words = new CardNotes(File.ReadAllText("Assets/Data/card-words.txt"));
             var random = new System.Random(1);
-            var all = new[] { "fra", "fin", "hob", "sos", "war", "tdm" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
-            Assert.AreEqual(1602, all.Count); // every distinct card of fra, fin, hob, sos, war and tdm
+            var all = new[] { "fra", "fin", "hob", "sos", "war", "tdm", "one" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
+            Assert.AreEqual(1873, all.Count); // every distinct card of the seven translated sets
             var notes = all.ToDictionary(p => p.Key, p => p.Value);
             Card Any()
             {
