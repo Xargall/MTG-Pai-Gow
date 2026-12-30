@@ -1331,7 +1331,7 @@ on cast @spell.you.creature: todo "That creature enters with X additional +1/+1 
 [sos] Wilt in the Heat
 hash: 2dbc64ad
 static: cheaper @self
-spell: damage 5 @creature ; todo "If that creature would die this turn, exile it instead."
+spell: damage 5 @creature ; none "If that creature would die this turn, exile it instead."
 
 [sos] Wisdom of Ages
 hash: f7164454

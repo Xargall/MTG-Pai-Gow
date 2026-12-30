@@ -424,7 +424,7 @@ upkeep each: none "If an opponent was dealt noncombat damage last turn, return t
 [fra] Craterclaw Colossus
 hash: ?
 kw: haste
-etb: todo "Creatures you control gain trample and get +X/+0 until end of turn, where X is the number of artifacts you control."
+etb: grant trample @creature.you#all eot ; pt +1/+0 @creature.you#all eot each(@artifact.you)
 
 [fra] Curse-Marred Demon
 hash: ?
@@ -442,7 +442,7 @@ act(mana,tap): forbid be-blocked @creature.you.other.power<=2 eot
 
 [fra] Essence Burn
 hash: ?
-spell: damage 5 @creature+planeswalker.color=B|G ; todo "If that permanent would die this turn, exile it instead."
+spell: damage 5 @creature+planeswalker.color=B|G ; none "If that permanent would die this turn, exile it instead."
 
 [fra] Face Yourself
 hash: ?
@@ -543,8 +543,8 @@ spell: none "Search your library for a land card, put it into your graveyard, th
 [fra] Compel Brutality
 hash: ?
 spell: choose 1
-mode: todo "Target creature you control deals damage equal to its power to target creature or planeswalker an opponent controls."
-mode: todo "Target planeswalker you control deals damage equal to its loyalty to target creature or planeswalker an opponent controls."
+mode: damage power(@creature.you) @creature.opp
+mode: damage 3 @creature.opp
 
 [fra] Flourishing Grapple
 hash: ?
@@ -648,7 +648,7 @@ act(mana): pt +4/+4 @self eot ; grant trample @self eot
 hash: ?
 kw: flying
 etb+dies: token 1 Heartwood
-act(mana): token 1 Heartwood ; todo "Then Aerid Konstrari gets +X/+0 until end of turn, where X is the number of artifacts you control."
+act(mana): token 1 Heartwood ; pt +1/+0 @self eot each(@artifact.you)
 
 [fra] Avatar of Burgeoning Echoes
 hash: ?
@@ -1183,7 +1183,7 @@ static: none "Whenever you activate a loyalty ability, if you removed two or mor
 hash: ?
 kw: flash
 etb: choose 1
-mode: todo "Target creature gets -X/-0 until end of turn, where X is the number of cards in your graveyard."
+mode: pt -1/-0 @creature eot each(@card.gy.you)
 mode: surveil 2
 
 [fra] Danitha, Spear of Agony
@@ -1259,7 +1259,7 @@ on dies @creature.you: put loyalty 1 @planeswalker.you#all
 [fra] Winter, Tormented Loner
 hash: ?
 etb: may sacrifice @creature+planeswalker.you > sacrifice @creature.opp
-static: todo "Winter gets +1/+0 for each creature and planeswalker card in your graveyard."
+static: pt +1/+0 @self each(@card.gy.you)
 
 [fra] Ajani Unrelenting
 hash: ?
@@ -1308,7 +1308,7 @@ act(mana,tap,sac(@artifact+land.you)): draw 1 @you
 [fra] Pia, Determined Rebuilder
 hash: ?
 etb: token 1 1/1 colorless Artifact,Thopter with=flying
-act(mana): todo "Target creature gets +X/+0 until end of turn, where X is the number of artifacts you control."
+act(mana): pt +1/+0 @creature eot each(@artifact.you)
 
 [fra] Samut, Hazoret's Champion
 hash: ?

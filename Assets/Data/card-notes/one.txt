@@ -329,7 +329,7 @@ static: add-type Artifact @permanent.you.!land#all
 
 [one] Escaped Experiment
 hash: 44736365
-attacks: todo "Target creature an opponent controls gets -X/-0 until end of turn, where X is the number of artifacts you control."
+attacks: pt -1/-0 @creature.opp eot each(@artifact.you)
 
 [one] Evolved Spinoderm
 hash: 64bad49a
@@ -778,7 +778,7 @@ on dies @attached: raise @it
 hash: 2211b406
 kw: toxic(2)
 static: todo "Whenever a creature you control with toxic deals combat damage to a player, that player gets an additional poison counter."
-act(mana): todo "Target creature you control with toxic gains deathtouch until end of turn."
+act(mana): grant deathtouch @creature.you.toxic eot
 
 [one] Necrosquito
 hash: 28be753b
@@ -1022,7 +1022,7 @@ act(mana,tap): if(corrupted) tap @creature
 [one] Skrelv's Hive
 hash: 7b60e6d9
 upkeep: lose 1 @you ; token 1 1/1 colorless Artifact,Phyrexian,Mite with=toxic(1) {static: forbid block @self}
-static: todo "Corrupted — As long as an opponent has three or more poison counters, creatures you control with toxic have lifelink."
+static: if(corrupted) grant lifelink @creature.you.toxic#all
 
 [one] Skrelv, Defector Mite
 hash: 60009ee4

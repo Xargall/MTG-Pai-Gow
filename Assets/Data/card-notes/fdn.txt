@@ -631,7 +631,7 @@ static: todo "Remove three incubation counters from this creature: Create a 2/2 
 [fdn] Drakuseth, Maw of Flames
 hash: 3772d32b
 kw: flying
-attacks: damage 4 @any ; todo "Drakuseth deals 3 damage to each of up to two other targets."
+attacks: damage 4 @any ; damage 3 @any#upto2
 
 [fdn] Dread Summons
 hash: 3c3d6734
@@ -711,8 +711,8 @@ kw: flash, prowess
 hash: d23ed99f
 kw: lifelink
 static: todo "Hexproof from instants"
-static: todo "As long as your life total is greater than your starting life total, Elenda gets +1/+1 and has menace."
-static: todo "Elenda gets an additional +5/+5 as long as your life total is at least 10 greater than your starting life total."
+static: if(life(@you)>=6) pt +1/+1 @self ; if(life(@you)>=6) grant menace @self
+static: if(life(@you)>=15) pt +5/+5 @self
 
 [fdn] Elfsworn Giant
 hash: de8376a1
@@ -721,7 +721,7 @@ on enters @land.you: token 1 1/1 G Elf,Warrior
 
 [fdn] Elspeth's Smite
 hash: 08e84937
-spell: todo "Elspeth's Smite deals 3 damage to target attacking or blocking creature. If that creature would die this turn, exile it instead."
+spell: damage 3 @creature
 
 [fdn] Elvish Archdruid
 hash: edd9be88
@@ -831,7 +831,7 @@ etb: may search "creature card with mana value 6 or greater"
 
 [fdn] Fiery Annihilation
 hash: 31e2ac06
-spell: damage 5 @creature ; todo "Exile up to one target Equipment attached to that creature. If that creature would die this turn, exile it instead."
+spell: damage 5 @creature ; none "Exile up to one target Equipment attached to that creature. If that creature would die this turn, exile it instead."
 
 [fdn] Finale of Revelation
 hash: 89580891
@@ -1251,7 +1251,7 @@ spell: pt +3/+3 @creature.you#all eot ; todo "Each of them must be blocked this 
 
 [fdn] Joust Through
 hash: 64c9231a
-spell: todo "Joust Through deals 3 damage to target attacking or blocking creature." ; gain 1 @you
+spell: damage 3 @creature ; gain 1 @you
 
 [fdn] Juggernaut
 hash: 5d96b6ca
@@ -1566,7 +1566,7 @@ etb: if(kicked) raise @card.creature.you.gy
 
 [fdn] Obliterating Bolt
 hash: c9912758
-spell: damage 4 @creature+planeswalker ; todo "If that creature or planeswalker would die this turn, exile it instead."
+spell: damage 4 @creature+planeswalker ; none "If that creature or planeswalker would die this turn, exile it instead."
 
 [fdn] Offer Immortality
 hash: e693729b
@@ -1855,7 +1855,7 @@ act(mana): todo "Exile target card from a graveyard. If it was a creature card, 
 
 [fdn] Scorching Dragonfire
 hash: 74918121
-spell: damage 3 @creature+planeswalker ; todo "If that creature or planeswalker would die this turn, exile it instead."
+spell: damage 3 @creature+planeswalker ; none "If that creature or planeswalker would die this turn, exile it instead."
 
 [fdn] Scoured Barrens
 hash: ec9ece0b

@@ -352,7 +352,7 @@ spell: regrow @card.creature.gy.you#upto1 ; amass Goblins 3
 [hob] Gnashing of Teeth
 hash: ?
 spell: choose 1
-mode: pt -5/-5 @creature eot ; todo "If that creature would die this turn, exile it instead."
+mode: pt -5/-5 @creature eot ; none "If that creature would die this turn, exile it instead."
 mode: pt -1/-1 @creature.opp#all eot
 
 [hob] Gollum, Riddle Master
@@ -494,7 +494,7 @@ spell: none "Look at the top two cards of your library and exile them face down.
 [hob] Gandalf, Spark Starter
 hash: ?
 kw: reach
-etb: todo "He deals 3 damage divided as you choose among one, two, or three targets."
+etb: damage 1 @any#upto3
 
 [hob] Getaway Barrel
 hash: ?
@@ -543,7 +543,7 @@ act(mana,tap,discard(1)): draw 1 @you
 [hob] Pinecone Strike
 hash: ?
 spell: choose 1+
-mode: damage 3 @creature ; todo "If that creature would die this turn, exile it instead."
+mode: damage 3 @creature ; none "If that creature would die this turn, exile it instead."
 mode: destroy @artifact.token
 
 [hob] Ragged Short Spear
@@ -947,7 +947,7 @@ act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature.you.type=Elf
 hash: ?
 static: enters-tapped
 act(tap): mana B|R
-act(mana,tap,sac(@self)) sorcery: todo "Put two +1/+1 counters on target Goblin or Orc you control."
+act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature.you.type=Goblin
 
 [hob] Hobbit Hole
 hash: ?
@@ -976,7 +976,7 @@ static: none "This ability costs {1} less to activate for each Equipment you con
 hash: ?
 static: enters-tapped
 act(tap): mana B|G
-act(mana,tap,sac(@self)) sorcery: todo "Put two +1/+1 counters on target Bear, Spider, or Wolf you control."
+act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature.you.type=Spider
 
 [hob] Plains
 hash: ?

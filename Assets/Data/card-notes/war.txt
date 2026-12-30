@@ -173,7 +173,7 @@ static: todo "Each creature you control with power 4 or greater can't be blocked
 
 [war] Chandra's Pyrohelix
 hash: d7313738
-spell: todo "Chandra's Pyrohelix deals 2 damage divided as you choose among one or two targets."
+spell: damage 1 @any#upto2
 
 [war] Chandra's Triumph
 hash: ce2cce24
@@ -262,11 +262,11 @@ etb: todo "As this creature enters, you may sacrifice any number of creatures an
 
 [war] Divine Arrow
 hash: 8fdad98e
-spell: todo "Divine Arrow deals 4 damage to target attacking or blocking creature."
+spell: damage 4 @creature
 
 [war] Domri's Ambush
 hash: 755f8d51
-spell: put +1/+1 1 @creature.you ; todo "Then that creature deals damage equal to its power to target creature or planeswalker you don't control."
+spell: put +1/+1 1 @creature.you ; damage power(@it) @creature+planeswalker.opp
 
 [war] Domri, Anarch of Bolas
 hash: 8461de21
@@ -824,7 +824,7 @@ static: none "Whenever an opponent attacks a planeswalker you control with one o
 
 [war] Ob Nixilis's Cruelty
 hash: b08128b7
-spell: pt -5/-5 @creature eot ; todo "If that creature would die this turn, exile it instead."
+spell: pt -5/-5 @creature eot ; none "If that creature would die this turn, exile it instead."
 
 [war] Ob Nixilis, the Hate-Twisted
 hash: 638aa89e

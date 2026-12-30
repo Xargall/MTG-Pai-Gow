@@ -68,7 +68,7 @@ act(mana,tap): tap @creature
 [tdm] Armament Dragon
 hash: 958e6b9b
 kw: flying
-etb: todo "Distribute three +1/+1 counters among one, two, or three target creatures you control."
+etb: put +1/+1 1 @creature.you#upto3
 
 [tdm] Attuned Hunter
 hash: 99099466
@@ -205,7 +205,7 @@ on enters @creature.type=Dragon.you: bounce @self
 [tdm] Craterhoof Behemoth
 hash: f0f35e79
 kw: haste
-etb: grant trample @creature.you#all eot ; todo "Creatures you control get +X/+X until end of turn, where X is the number of creatures you control."
+etb: grant trample @creature.you#all eot ; pt +1/+1 @creature.you#all eot each(@creature.you)
 
 [tdm] Cruel Truths
 hash: 3c851b1b
@@ -452,7 +452,7 @@ act(tap): mana G|U|R
 hash: bcf215ad
 spell: choose 1
 mode: token 2 1/1 R Goblin
-mode: todo "Target creature gets +X/+X until end of turn, where X is the number of creatures you control."
+mode: pt +1/+1 @creature eot each(@creature.you)
 
 [tdm] Frostcliff Siege
 hash: 6957023e
@@ -707,7 +707,7 @@ attacks: todo "For each opponent, create a tapped token that's a copy of the exi
 [tdm] Marshal of the Lost
 hash: 9fc13136
 kw: deathtouch
-on attacks @creature.you once: todo "Target creature gets +X/+X until end of turn, where X is the number of attacking creatures."
+on attacks @creature.you once: pt +1/+1 @creature eot each(@creature.you.attacking)
 
 [tdm] Meticulous Artisan
 hash: 0b50b992
@@ -750,7 +750,7 @@ static: none "Renew — {2}{U}, Exile this card from your graveyard: Put a +1/+1
 
 [tdm] Narset's Rebuke
 hash: 7dd8ce8c
-spell: damage 5 @creature ; mana URW ; todo "If that creature would die this turn, exile it instead."
+spell: damage 5 @creature ; mana URW ; none "If that creature would die this turn, exile it instead."
 
 [tdm] Narset, Jeskai Waymaster
 hash: 2f2090ab
@@ -789,7 +789,7 @@ act(tap): mana B|G|U
 [tdm] Osseous Exhale
 hash: b8b7bae6
 static: none "As an additional cost to cast this spell, you may behold a Dragon."
-spell: todo "Osseous Exhale deals 5 damage to target attacking or blocking creature." ; todo "If a Dragon was beheld, you gain 2 life."
+spell: damage 5 @creature ; todo "If a Dragon was beheld, you gain 2 life."
 
 [tdm] Overwhelming Surge
 hash: 7e57c2d0
@@ -875,7 +875,7 @@ act(mana,discard(1),sac(@self)): draw 2 @you
 hash: 0ed62fe0
 kw: saga(3)
 chapter 1: token 3 1/1 W Spirit
-chapter 2: todo "Distribute three +1/+1 counters among one, two, or three target creatures you control."
+chapter 2: put +1/+1 1 @creature.you#upto3
 chapter 3: grant trample,lifelink @creature.you#all eot
 
 [tdm] Riling Dawnbreaker // Signaling Roar
@@ -1181,7 +1181,7 @@ act(tap): mana U|R
 
 [tdm] Synchronized Charge
 hash: 116f486e
-spell: todo "Distribute two +1/+1 counters among one or two target creatures you control. Creatures you control with counters on them gain vigilance and trample until end of turn."
+spell: put +1/+1 1 @creature.you#upto2
 static: none "Harmonize {4}{G}"
 
 [tdm] Taigam, Master Opportunist
@@ -1262,7 +1262,7 @@ static: none "Whenever this creature becomes tapped, look at the top card of you
 
 [tdm] Twin Bolt
 hash: e1b4b742
-spell: todo "Twin Bolt deals 2 damage divided as you choose among one or two targets."
+spell: damage 1 @any#upto2
 
 [tdm] Twinmaw Stormbrood // Charring Bite
 hash: 876340f1

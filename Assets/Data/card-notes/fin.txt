@@ -261,7 +261,7 @@ chapter 1,2,3,4: pt +1/+0 @creature.you.other#all eot
 hash: ?
 kw: saga(5), indestructible
 chapter 1,2,3,4: token 3 2/2 W Knight
-chapter 5: pt +2/+2 @creature.you.other#all eot ; todo "Put an indestructible counter on each of them."
+chapter 5: pt +2/+2 @creature.you.other#all eot ; grant indestructible @creature.you.other#all
 
 [fin] Summon: Primal Garuda
 hash: ?
@@ -452,7 +452,7 @@ kw: equip(mana)
 
 [fin] Sahagin
 hash: ?
-on cast @spell.you.!creature: todo "If at least four mana was spent to cast it, put a +1/+1 counter on this creature and it can't be blocked this turn."
+on cast @spell.you.!creature: if(spent>=4) put +1/+1 1 @self ; if(spent>=4) forbid be-blocked @self eot
 
 [fin] Scorpion Sentinel
 hash: ?
@@ -502,8 +502,8 @@ spell: draw 4 @you
 
 [fin] Ultros, Obnoxious Octopus
 hash: ?
-on cast @spell.you.!creature: todo "If at least four mana was spent to cast it, tap target creature an opponent controls and put a stun counter on it."
-on cast @spell.you.!creature: todo "If at least eight mana was spent to cast it, put eight +1/+1 counters on Ultros."
+on cast @spell.you.!creature: if(spent>=4) tap @creature.opp
+on cast @spell.you.!creature: if(spent>=8) put +1/+1 8 @self
 
 [fin] Valkyrie Aerial Unit
 hash: ?
@@ -766,7 +766,7 @@ attacks: todo "Whenever Barret Wallace attacks, it deals damage equal to the num
 
 [fin] Blazing Bomb
 hash: ?
-static: todo "Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on this creature."
+on cast @spell.you.!creature: if(spent>=4) put +1/+1 1 @self
 act(tap,sac(@self)) sorcery: damage power(@self) @creature
 
 [fin] Call the Mountain Chocobo
@@ -955,7 +955,7 @@ chapter 3,4: mana R
 [fin] Suplex
 hash: ?
 spell: choose 1
-mode: damage 3 @creature ; todo "If that creature would die this turn, exile it instead."
+mode: damage 3 @creature ; none "If that creature would die this turn, exile it instead."
 mode: exile @artifact
 
 [fin] Triple Triad
@@ -1057,7 +1057,7 @@ static: todo "Prevent all combat damage that would be dealt to Diamond Weapon."
 hash: ?
 static: cheaper @spell.you.color=G
 static: todo "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead."
-act(mana,tap): todo "Distribute two +1/+1 counters among one or two target creatures you control."
+act(mana,tap): put +1/+1 1 @creature.you#upto2
 
 [fin] Esper Origins // Summon: Esper Maduin
 hash: ?
@@ -1084,7 +1084,7 @@ act(tap): mana G
 [fin] Gran Pulse Ochu
 hash: ?
 kw: deathtouch
-act(mana): todo "Until end of turn, this creature gets +1/+1 for each permanent card in your graveyard."
+act(mana): pt +1/+1 @self eot each(@card.gy.you)
 
 [fin] Gysahl Greens
 hash: ?
@@ -1162,7 +1162,7 @@ hash: ?
 kw: saga(3), reach, trample
 chapter 1: mill 5 @you
 chapter 2: raise @card.land.gy.you#all tapped
-chapter 3: todo "Until end of turn, another target creature you control gains trample and gets +X/+X, where X is the number of lands you control."
+chapter 3: pt +1/+1 @creature.you.other eot each(@land.you) ; grant trample @it eot
 
 [fin] Summoner's Grimoire
 hash: ?
@@ -1236,7 +1236,7 @@ kw: cycling(mana)
 [fin] Cloud of Darkness
 hash: ?
 kw: flying
-etb: todo "When Cloud of Darkness enters, target creature an opponent controls gets -X/-X until end of turn, where X is the number of permanent cards in your graveyard."
+etb: pt -1/-1 @creature.opp eot each(@card.gy.you)
 
 [fin] Emet-Selch, Unsundered // Hades, Sorcerer of Eld
 hash: ?
@@ -1262,7 +1262,7 @@ etb: gain 3 @you
 endstep: if(count(@permanent.gy.you)>=6) transform @self
 //
 kw: trample
-static: todo "Neo Exdeath's power is equal to the number of permanent cards in your graveyard."
+static: pt +1/+0 @self each(@card.gy.you)
 
 [fin] Garland, Knight of Cornelia // Chaos, the Endless
 hash: ?
@@ -1358,7 +1358,7 @@ etb: tap @permanent.!land.opp#upto1 ; todo "Put X stun counters on each of those
 
 [fin] Rinoa Heartilly
 hash: ?
-etb: todo "Create Angelo, a legendary 1/1 green and white Dog creature token."
+etb: token 1 1/1 GW Dog "Angelo"
 attacks: pt +1/+1 @creature.you.other eot each(@creature.you)
 
 [fin] Rufus Shinra
@@ -1428,7 +1428,7 @@ on cast @spell.!creature.you: put +1/+1 1 @self ; damage 1 @opp
 hash: ?
 static: none "Lands you control enter untapped."
 combat: if(count(@land.you.type=Town)>=5) token 1 2/2 WUBRG Elemental
-act(mana): todo "Other creatures you control get +X/+X until end of turn, where X is the number of Towns you control."
+act(mana): pt +1/+1 @creature.you.other eot each(@land.you.type=Town)
 
 [fin] Yuna, Hope of Spira
 hash: ?
