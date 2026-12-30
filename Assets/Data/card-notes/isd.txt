@@ -1,0 +1,1240 @@
+[isd] Abattoir Ghoul
+hash: f86eb5e9
+kw: first-strike
+static: todo "Whenever a creature dealt damage by this creature this turn dies, you gain life equal to that creature's toughness."
+
+[isd] Abbey Griffin
+hash: 06fe24f6
+kw: flying, vigilance
+
+[isd] Altar's Reap
+hash: 434a6a36
+cost: sac(@creature.you)
+spell: draw 2 @you
+
+[isd] Ambush Viper
+hash: 134df0f4
+kw: flash, deathtouch
+
+[isd] Ancient Grudge
+hash: 13612b9c
+spell: destroy @artifact
+kw: flashback(mana)
+
+[isd] Angel of Flight Alabaster
+hash: 351f9c00
+kw: flying
+upkeep: regrow @card.type=Spirit.gy.you
+
+[isd] Angelic Overseer
+hash: 9dea3b04
+kw: flying
+static: if(count(@creature.you.type=Human)>=1) grant hexproof,indestructible @self
+
+[isd] Armored Skaab
+hash: 2122c44a
+etb: mill 4 @you
+
+[isd] Army of the Damned
+hash: 35ca0e4d
+spell: token 13 2/2 B Zombie tapped
+kw: flashback(mana)
+
+[isd] Ashmouth Hound
+hash: 1a253947
+static: todo "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature."
+
+[isd] Avacyn's Pilgrim
+hash: 35870ceb
+act(tap): mana W
+
+[isd] Avacynian Priest
+hash: 01cfe7a4
+act(mana,tap): tap @creature.!type=Human
+
+[isd] Back from the Brink
+hash: 0633cbc3
+static: none "Exile a creature card from your graveyard and pay its mana cost: Create a token that's a copy of that card. Activate only as a sorcery."
+
+[isd] Balefire Dragon
+hash: 498a99e6
+kw: flying
+hits: damage damage-dealt @creature.opp#all
+
+[isd] Battleground Geist
+hash: 6f2d415d
+kw: flying
+static: pt +1/+0 @creature.you.other.type=Spirit#all
+
+[isd] Bitterheart Witch
+hash: faea7f68
+kw: deathtouch
+dies: todo "When this creature dies, you may search your library for a Curse card, put it onto the battlefield attached to target player, then shuffle."
+
+[isd] Blasphemous Act
+hash: 7aa33c9e
+static: cheaper @self
+spell: damage 13 @creature#all
+
+[isd] Blazing Torch
+hash: 28988df9
+static: todo "Equipped creature can't be blocked by Vampires or Zombies."
+static: todo "Equipped creature has '{T}, Sacrifice Blazing Torch: Blazing Torch deals 2 damage to any target.'"
+kw: equip(mana)
+
+[isd] Bloodcrazed Neonate
+hash: 86cb4b70
+static: todo "This creature attacks each combat if able."
+hits: put +1/+1 1 @self
+
+[isd] Bloodgift Demon
+hash: 7cb3b6f3
+kw: flying
+upkeep: draw 1 @player ; lose 1 @it
+
+[isd] Bloodline Keeper // Lord of Lineage
+hash: 51a427b6
+kw: flying
+act(tap): token 1 2/2 B Vampire with=flying
+act(mana): if(count(@creature.you.type=Vampire)>=5) transform @self
+//
+kw: flying
+static: pt +2/+2 @creature.you.other.type=Vampire#all
+act(tap): token 1 2/2 B Vampire with=flying
+
+[isd] Bonds of Faith
+hash: 4a35f191
+kw: enchant(creature)
+static: if(count(@attached.type=Human)>=1) pt +2/+2 @attached
+static: if(count(@attached.type=Human)=0) forbid attack @attached
+static: if(count(@attached.type=Human)=0) forbid block @attached
+
+[isd] Boneyard Wurm
+hash: 23be449e
+static: pt +1/+1 @self each(@card.creature.gy.you)
+
+[isd] Brain Weevil
+hash: 661ccc64
+static: todo "Intimidate"
+act(sac(@self)) sorcery: discard 2 @player
+
+[isd] Bramblecrush
+hash: 49f10604
+spell: destroy @permanent.!creature
+
+[isd] Brimstone Volley
+hash: 4b79800c
+spell: damage 3 @any ; if(died) instead damage 5 @any
+
+[isd] Bump in the Night
+hash: 2851eb1e
+spell: lose 3 @opp
+kw: flashback(mana)
+
+[isd] Burning Vengeance
+hash: 010569c3
+static: todo "Whenever you cast a spell from your graveyard, this enchantment deals 2 damage to any target."
+
+[isd] Butcher's Cleaver
+hash: 091198ea
+static: pt +3/+0 @attached
+static: if(count(@attached.type=Human)>=1) grant lifelink @attached
+kw: equip(mana)
+
+[isd] Cackling Counterpart
+hash: e529d021
+spell: copy @creature.you
+kw: flashback(mana)
+
+[isd] Caravan Vigil
+hash: 4fe082fd
+spell: none "Search your library for a basic land card, reveal it, put it into your hand, then shuffle. Morbid - You may put that card onto the battlefield instead of putting it into your hand if a creature died this turn."
+
+[isd] Cellar Door
+hash: 439fdacb
+act(mana,tap): todo "Target player puts the bottom card of their library into their graveyard. If it's a creature card, you create a 2/2 black Zombie creature token."
+
+[isd] Champion of the Parish
+hash: 2c6adc75
+on enters @creature.you.other.type=Human: put +1/+1 1 @self
+
+[isd] Chapel Geist
+hash: d41b671e
+kw: flying
+
+[isd] Charmbreaker Devils
+hash: 10960759
+upkeep: regrow @card.instant-or-sorcery.gy.you
+on cast @spell.instant-or-sorcery.you: pt +4/+0 @self eot
+
+[isd] Civilized Scholar // Homicidal Brute
+hash: 8a0755eb
+act(tap): draw 1 @you ; discard 1 @you ; todo "If a creature card is discarded this way, untap this creature, then transform it."
+//
+endstep: todo "At the beginning of your end step, if this creature didn't attack this turn, tap this creature, then transform it."
+
+[isd] Claustrophobia
+hash: 196f75dd
+kw: enchant(creature)
+etb: tap @attached
+static: forbid untap @attached
+
+[isd] Clifftop Retreat
+hash: dfb40219
+static: none "This land enters tapped unless you control a Mountain or a Plains."
+act(tap): mana R|W
+
+[isd] Cloistered Youth // Unholy Fiend
+hash: ceac5e62
+upkeep: may transform @self
+//
+endstep: lose 1 @you
+
+[isd] Cobbled Wings
+hash: 6f5ec885
+static: grant flying @attached
+kw: equip(mana)
+
+[isd] Corpse Lunge
+hash: e3ea62db
+spell: todo "As an additional cost to cast this spell, exile a creature card from your graveyard. Corpse Lunge deals damage equal to the exiled card's power to target creature."
+
+[isd] Creeping Renaissance
+hash: 43e63ed4
+spell: none "Choose a permanent type. Return all cards of the chosen type from your graveyard to your hand."
+kw: flashback(mana)
+
+[isd] Creepy Doll
+hash: 43a3beb5
+kw: indestructible
+static: todo "Whenever this creature deals combat damage to a creature, flip a coin. If you win the flip, destroy that creature."
+
+[isd] Crossway Vampire
+hash: 2f672672
+etb: forbid block @creature eot
+
+[isd] Curiosity
+hash: 66c9b902
+kw: enchant(creature)
+static: none "Whenever enchanted creature deals damage to an opponent, you may draw a card."
+
+[isd] Curse of Death's Hold
+hash: f073ab4b
+kw: enchant(player)
+static: pt -1/-1 @creature.opp#all
+
+[isd] Curse of Oblivion
+hash: 2d7c1a48
+kw: enchant(player)
+static: none "At the beginning of enchanted player's upkeep, that player exiles two cards from their graveyard."
+
+[isd] Curse of Stalked Prey
+hash: af84444b
+kw: enchant(player)
+static: todo "Whenever a creature deals combat damage to enchanted player, put a +1/+1 counter on that creature."
+
+[isd] Curse of the Bloody Tome
+hash: 526f48a0
+kw: enchant(player)
+static: none "At the beginning of enchanted player's upkeep, that player mills two cards."
+
+[isd] Curse of the Nightly Hunt
+hash: c4d64eea
+kw: enchant(player)
+static: todo "Creatures enchanted player controls attack each combat if able."
+
+[isd] Curse of the Pierced Heart
+hash: 74d75808
+kw: enchant(player)
+static: todo "At the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a planeswalker that player controls."
+
+[isd] Darkthicket Wolf
+hash: 4b9fc860
+act(mana) once: pt +2/+2 @self eot
+
+[isd] Daybreak Ranger // Nightfall Predator
+hash: ad4e83e6
+act(tap): damage 2 @creature.has=flying
+upkeep each: todo "At the beginning of each upkeep, if no spells were cast last turn, transform this creature."
+//
+act(mana,tap): fight @self @creature
+upkeep each: todo "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+
+[isd] Dead Weight
+hash: 7824acfa
+kw: enchant(creature)
+static: pt -2/-2 @attached
+
+[isd] Dearly Departed
+hash: 67a21b5b
+kw: flying
+static: none "As long as this creature is in your graveyard, each Human creature you control enters with an additional +1/+1 counter on it."
+
+[isd] Delver of Secrets // Insectile Aberration
+hash: b3971d27
+upkeep: todo "At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If an instant or sorcery card is revealed this way, transform this creature."
+//
+kw: flying
+
+[isd] Demonmail Hauberk
+hash: 7ffa6ba8
+static: todo "Equipped creature gets +4/+2. Equip—Sacrifice a creature."
+
+[isd] Deranged Assistant
+hash: 2f719b62
+static: none "{T}, Mill a card: Add {C}."
+
+[isd] Desperate Ravings
+hash: 95ff9796
+spell: draw 2 @you ; discard 1 @you
+kw: flashback(mana)
+
+[isd] Devil's Play
+hash: b1d57600
+spell: damage X @any
+kw: flashback(mana)
+
+[isd] Diregraf Ghoul
+hash: 7a47acb1
+static: enters-tapped
+
+[isd] Disciple of Griselbrand
+hash: ad096fe1
+act(mana,sac(@creature.you)): todo "You gain life equal to the sacrificed creature's toughness."
+
+[isd] Dissipate
+hash: f7545403
+spell: cancel @spell > exile @it
+
+[isd] Divine Reckoning
+hash: 57e0e9d9
+spell: todo "Each player chooses a creature they control. Destroy the rest."
+kw: flashback(mana)
+
+[isd] Doomed Traveler
+hash: 343367f0
+dies: token 1 1/1 W Spirit with=flying
+
+[isd] Dream Twist
+hash: aceaac4c
+spell: mill 3 @player
+kw: flashback(mana)
+
+[isd] Elder Cathar
+hash: 119c72e5
+dies: put +1/+1 1 @creature.you ; if(count(@it.type=Human)>=1) instead put +1/+1 2 @it
+
+[isd] Elder of Laurels
+hash: 247660ca
+act(mana): pt +1/+1 @creature eot each(@creature.you)
+
+[isd] Elite Inquisitor
+hash: 1849f0c4
+kw: first-strike, vigilance
+static: todo "Protection from Vampires, from Werewolves, and from Zombies"
+
+[isd] Endless Ranks of the Dead
+hash: 592898c2
+upkeep: todo "At the beginning of your upkeep, create X 2/2 black Zombie creature tokens, where X is half the number of Zombies you control, rounded down."
+
+[isd] Essence of the Wild
+hash: b4ab49c3
+static: todo "Creatures you control enter as a copy of this creature."
+
+[isd] Evil Twin
+hash: 5e52be9c
+etb: todo "You may have this creature enter as a copy of any creature on the battlefield, except it has '{U}{B}, {T}: Destroy target creature with the same name as this creature.'"
+
+[isd] Falkenrath Marauders
+hash: 3d94571c
+kw: flying, haste
+hits: put +1/+1 2 @self
+
+[isd] Falkenrath Noble
+hash: c24feb9c
+kw: flying
+on dies @creature: lose 1 @player ; gain 1 @you
+
+[isd] Feeling of Dread
+hash: 9b45f2d4
+spell: tap @creature#upto2
+kw: flashback(mana)
+
+[isd] Feral Ridgewolf
+hash: c62db813
+kw: trample
+act(mana): pt +2/+0 @self eot
+
+[isd] Festerhide Boar
+hash: 45579b91
+kw: trample
+etb: if(died) put +1/+1 2 @self
+
+[isd] Fiend Hunter
+hash: 1a4c82af
+etb: may exile @creature.other while-source
+
+[isd] Forbidden Alchemy
+hash: 2f68e3a0
+spell: none "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard."
+kw: flashback(mana)
+
+[isd] Forest
+hash: d9e1e56c
+vanilla
+
+[isd] Fortress Crab
+hash: 811c9dc5
+vanilla
+
+[isd] Frightful Delusion
+hash: 98363cb6
+spell: cancel @spell unless(mana) ; discard 1 @controller
+
+[isd] Full Moon's Rise
+hash: 2f728264
+static: pt +1/+0 @creature.you.type=Werewolf#all
+static: grant trample @creature.you.type=Werewolf#all
+act(sac(@self)): todo "Regenerate all Werewolf creatures you control."
+
+[isd] Furor of the Bitten
+hash: 8d2b4d64
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: todo "Enchanted creature attacks each combat if able."
+
+[isd] Gallows Warden
+hash: 7ebb1757
+kw: flying
+static: pt +0/+1 @creature.you.other.type=Spirit#all
+
+[isd] Galvanic Juggernaut
+hash: 063eabe8
+static: todo "This creature attacks each combat if able."
+static: forbid untap @self
+on dies @creature.other: untap @self
+
+[isd] Garruk Relentless // Garruk, the Veil-Cursed
+hash: c1a143c2
+static: none "When Garruk has two or fewer loyalty counters on him, transform him."
+loyalty +0: damage 3 @creature ; damage power(@it) @self
+loyalty +0: token 1 2/2 G Wolf
+//
+loyalty +1: token 1 1/1 B Wolf with=deathtouch
+loyalty -1: sacrifice @creature.you > search "creature card"
+loyalty -3: grant trample @creature.you#all eot ; pt +1/+1 @creature.you#all eot each(@card.creature.gy.you)
+
+[isd] Gatstaf Shepherd // Gatstaf Howler
+hash: b4fc9e51
+upkeep each: todo "At the beginning of each upkeep, if no spells were cast last turn, transform this creature."
+//
+static: todo "Intimidate"
+upkeep each: todo "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+
+[isd] Gavony Township
+hash: 7bb19d31
+act(tap): mana C
+act(mana,tap): put +1/+1 1 @creature.you#all
+
+[isd] Geist of Saint Traft
+hash: 2c84a934
+kw: hexproof
+attacks: todo "Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat."
+
+[isd] Geist-Honored Monk
+hash: 95851102
+kw: vigilance
+static: pt +1/+1 @self each(@creature.you)
+etb: token 2 1/1 W Spirit with=flying
+
+[isd] Geistcatcher's Rig
+hash: 4a71d3c1
+etb: may damage 4 @creature.has=flying
+
+[isd] Geistflame
+hash: f88844cf
+spell: damage 1 @any
+kw: flashback(mana)
+
+[isd] Ghost Quarter
+hash: 34090c09
+act(tap): mana C
+act(tap,sac(@self)): todo "Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle."
+
+[isd] Ghostly Possession
+hash: 1071e94e
+kw: enchant(creature)
+static: grant flying @attached
+static: todo "Prevent all combat damage that would be dealt to and dealt by enchanted creature."
+
+[isd] Ghoulcaller's Bell
+hash: 3182fc63
+act(tap): mill 1 @player#all
+
+[isd] Ghoulcaller's Chant
+hash: 8ddbd69c
+spell: choose 1
+mode: regrow @card.creature.gy.you
+mode: regrow @card.type=Zombie.gy.you#2
+
+[isd] Ghoulraiser
+hash: e9509319
+etb: regrow @card.type=Zombie.gy.you
+
+[isd] Gnaw to the Bone
+hash: c5d1d447
+spell: none "You gain 2 life for each creature card in your graveyard."
+kw: flashback(mana)
+
+[isd] Grasp of Phantoms
+hash: c6691b9c
+spell: tuck @creature
+kw: flashback(mana)
+
+[isd] Grave Bramble
+hash: 5d676a98
+kw: defender
+static: todo "Protection from Zombies"
+
+[isd] Graveyard Shovel
+hash: 2d660fcb
+act(mana,tap): none "Target player exiles a card from their graveyard. If it's a creature card, you gain 2 life."
+
+[isd] Grimgrin, Corpse-Born
+hash: af21de11
+static: enters-tapped ; forbid untap @self
+act(sac(@creature.you.other)): untap @self ; put +1/+1 1 @self
+attacks: destroy @creature.opp ; put +1/+1 1 @self
+
+[isd] Grimoire of the Dead
+hash: c35bc0f0
+static: none "{1}, {T}, Discard a card: Put a study counter on Grimoire of the Dead."
+static: none "{T}, Remove three study counters from Grimoire of the Dead and sacrifice it: Put all creature cards from all graveyards onto the battlefield under your control. They're black Zombies in addition to their other colors and types."
+
+[isd] Grizzled Outcasts // Krallenhorde Wantons
+hash: a24a1a71
+upkeep each: todo "At the beginning of each upkeep, if no spells were cast last turn, transform this creature."
+//
+upkeep each: todo "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+
+[isd] Gruesome Deformity
+hash: 1cd926aa
+kw: enchant(creature)
+static: todo "Enchanted creature has intimidate."
+
+[isd] Gutter Grime
+hash: fdb163bf
+static: todo "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with 'This token's power and toughness are each equal to the number of slime counters on Gutter Grime.'"
+
+[isd] Hamlet Captain
+hash: 366ecb14
+attacks: pt +1/+1 @creature.you.other.type=Human#all eot
+static: todo "Whenever this creature blocks, other Humans you control get +1/+1 until end of turn."
+
+[isd] Hanweir Watchkeep // Bane of Hanweir
+hash: 95c52dd8
+kw: defender
+upkeep each: todo "At the beginning of each upkeep, if no spells were cast last turn, transform this creature."
+//
+static: todo "This creature attacks each combat if able."
+upkeep each: todo "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+
+[isd] Harvest Pyre
+hash: 2d8138b2
+spell: todo "As an additional cost to cast this spell, exile X cards from your graveyard. Harvest Pyre deals X damage to target creature."
+
+[isd] Heartless Summoning
+hash: 086fd668
+static: cheaper @spell.creature.you
+static: pt -1/-1 @creature.you#all
+
+[isd] Heretic's Punishment
+hash: f383fadd
+act(mana): todo "Choose any target, then mill three cards. This enchantment deals damage to that permanent or player equal to the greatest mana value among the milled cards."
+
+[isd] Hinterland Harbor
+hash: 0df71ff0
+static: none "This land enters tapped unless you control a Forest or an Island."
+act(tap): mana G|U
+
+[isd] Hollowhenge Scavenger
+hash: 724e441d
+etb: if(died) gain 5 @you
+
+[isd] Hysterical Blindness
+hash: ebcb43a9
+spell: pt -4/-0 @creature.opp#all eot
+
+[isd] Infernal Plunge
+hash: d4e5d530
+cost: sac(@creature.you)
+spell: mana RRR
+
+[isd] Inquisitor's Flail
+hash: e7240dcf
+static: todo "If equipped creature would deal combat damage, it deals double that damage instead."
+static: todo "If another creature would deal combat damage to equipped creature, it deals double that damage to equipped creature instead."
+kw: equip(mana)
+
+[isd] Instigator Gang // Wildblood Pack
+hash: 1b748e5e
+static: pt +1/+0 @creature.you.attacking#all
+upkeep each: todo "At the beginning of each upkeep, if no spells were cast last turn, transform this creature."
+//
+kw: trample
+static: pt +3/+0 @creature.you.attacking#all
+upkeep each: todo "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+
+[isd] Intangible Virtue
+hash: cf1e266c
+static: pt +1/+1 @creature.you.token#all
+static: grant vigilance @creature.you.token#all
+
+[isd] Into the Maw of Hell
+hash: fabd9abe
+spell: destroy @land ; damage 13 @creature
+
+[isd] Invisible Stalker
+hash: 50789f4c
+kw: hexproof
+static: forbid be-blocked @self
+
+[isd] Island
+hash: 36abfcc6
+vanilla
+
+[isd] Isolated Chapel
+hash: 0bab38b6
+static: none "This land enters tapped unless you control a Plains or a Swamp."
+act(tap): mana W|B
+
+[isd] Kessig Cagebreakers
+hash: 0a593a80
+attacks: todo "Whenever this creature attacks, create a 2/2 green Wolf creature token that's tapped and attacking for each creature card in your graveyard."
+
+[isd] Kessig Wolf
+hash: 15b7964e
+act(mana): grant first-strike @self eot
+
+[isd] Kessig Wolf Run
+hash: 23119329
+act(tap): mana C
+act(mana(X),tap): pt +X/+0 @creature eot ; grant trample @it eot
+
+[isd] Kindercatch
+hash: 811c9dc5
+vanilla
+
+[isd] Kruin Outlaw // Terror of Kruin Pass
+hash: 53d36cf0
+kw: first-strike
+upkeep each: todo "If no spells were cast last turn, transform this creature."
+//
+kw: double-strike
+static: grant menace @creature.you.type=Werewolf#all
+upkeep each: todo "If a player cast two or more spells last turn, transform this creature."
+
+[isd] Laboratory Maniac
+hash: 40a70be8
+static: none "If you would draw a card while your library has no cards in it, you win the game instead."
+
+[isd] Lantern Spirit
+hash: 8fc14449
+kw: flying
+act(mana): bounce @self
+
+[isd] Liliana of the Veil
+hash: e2428f87
+loyalty +1: discard 1 @player#all
+loyalty -2: sacrifice @creature.opp
+loyalty -6: todo "Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice."
+
+[isd] Lost in the Mist
+hash: 21cc8250
+spell: cancel @spell ; bounce @permanent
+
+[isd] Ludevic's Test Subject // Ludevic's Abomination
+hash: 65d504e6
+kw: defender
+act(mana): todo "Put a hatchling counter on this creature. Then if there are five or more hatchling counters on it, remove all of them and transform it."
+//
+kw: trample
+
+[isd] Lumberknot
+hash: 9649c70d
+kw: hexproof
+on dies @creature.other: put +1/+1 1 @self
+
+[isd] Make a Wish
+hash: 0c9bc069
+spell: none "Return two cards at random from your graveyard to your hand."
+
+[isd] Makeshift Mauler
+hash: f27b03df
+cost: exile(@card.creature.gy.you)
+
+[isd] Manor Gargoyle
+hash: 75aaf172
+kw: defender
+static: if(count(@self.has=defender)>=1) grant indestructible @self
+act(mana): todo "Until end of turn, this creature loses defender and gains flying."
+
+[isd] Manor Skeleton
+hash: b4bc8d74
+kw: haste
+act(mana): todo "Regenerate this creature."
+
+[isd] Markov Patrician
+hash: c7416cdb
+kw: lifelink
+
+[isd] Mask of Avacyn
+hash: 3151d0ca
+static: pt +1/+2 @attached ; grant hexproof @attached
+kw: equip(mana)
+
+[isd] Mausoleum Guard
+hash: 774a0720
+dies: token 2 1/1 W Spirit with=flying
+
+[isd] Maw of the Mire
+hash: ff0e2ed3
+spell: destroy @land ; gain 4 @you
+
+[isd] Mayor of Avabruck // Howlpack Alpha
+hash: 29d7fd6f
+static: pt +1/+1 @creature.you.other.type=Human#all
+upkeep each: todo "If no spells were cast last turn, transform this creature."
+//
+static: pt +1/+1 @creature.you.other.type=Werewolf#all
+static: pt +1/+1 @creature.you.other.type=Wolf#all
+endstep: token 1 2/2 G Wolf
+upkeep each: todo "If a player cast two or more spells last turn, transform this creature."
+
+[isd] Memory's Journey
+hash: a8a4514f
+spell: none "Target player shuffles up to three target cards from their graveyard into their library."
+kw: flashback(mana)
+
+[isd] Mentor of the Meek
+hash: b2095d1e
+on enters @creature.you.other.power<=2: may draw 1 @you
+
+[isd] Midnight Haunting
+hash: c90b52fe
+spell: token 2 1/1 W Spirit with=flying
+
+[isd] Mikaeus, the Lunarch
+hash: 945cbfcb
+etb: put +1/+1 X @self
+act(tap): put +1/+1 1 @self
+act(tap,remove(+1/+1,1)): put +1/+1 1 @creature.you.other#all
+
+[isd] Mindshrieker
+hash: ccf5d0bf
+kw: flying
+act(mana): todo "Target player mills a card. This creature gets +X/+X until end of turn, where X is the milled card's mana value."
+
+[isd] Mirror-Mad Phantasm
+hash: b18d44f8
+kw: flying
+act(mana): todo "This creature's owner shuffles it into their library. If that player does, they reveal cards from the top of that library until a card named Mirror-Mad Phantasm is revealed. The player puts that card onto the battlefield and all other cards revealed this way into their graveyard."
+
+[isd] Moan of the Unhallowed
+hash: 7ca28d3c
+spell: token 2 2/2 B Zombie
+kw: flashback(mana)
+
+[isd] Moldgraf Monstrosity
+hash: 8fce81fb
+kw: trample
+dies: exile @self ; none "Then return two creature cards at random from your graveyard to the battlefield."
+
+[isd] Moment of Heroism
+hash: fe54ed1d
+spell: pt +2/+2 @creature eot ; grant lifelink @it eot
+
+[isd] Moon Heron
+hash: d41b671e
+kw: flying
+
+[isd] Moonmist
+hash: fef3ed23
+spell: transform @creature.type=Human#all ; todo "Prevent all combat damage that would be dealt this turn by creatures other than Werewolves and Wolves."
+
+[isd] Moorland Haunt
+hash: f71a2c31
+act(tap): mana C
+act(mana,tap,exile(@card.creature.gy.you)): token 1 1/1 W Spirit with=flying
+
+[isd] Morkrut Banshee
+hash: 08df65fd
+etb: if(died) pt -4/-4 @creature eot
+
+[isd] Mountain
+hash: ac35e901
+vanilla
+
+[isd] Mulch
+hash: 8a25b9bb
+spell: search "reveal the top four cards of your library; put all land cards revealed this way into your hand and the rest into your graveyard"
+
+[isd] Murder of Crows
+hash: cd69442a
+kw: flying
+on dies @creature.other: may draw 1 @you > discard 1 @you
+
+[isd] Naturalize
+hash: 36643a5e
+spell: destroy @artifact+enchantment
+
+[isd] Nephalia Drownyard
+hash: 8ce4dc05
+act(tap): mana C
+act(mana,tap): mill 3 @player
+
+[isd] Nevermore
+hash: 23fdf0a4
+static: todo "As this enchantment enters, choose a nonland card name. Spells with the chosen name can't be cast."
+
+[isd] Night Revelers
+hash: a0d05a13
+static: if(count(@creature.opp.type=Human)>=1) grant haste @self
+
+[isd] Night Terrors
+hash: d5208560
+spell: none "Target player reveals their hand. You choose a nonland card from it. Exile that card."
+
+[isd] Nightbird's Clutches
+hash: 4bc2bdc1
+spell: forbid block @creature#upto2 eot
+kw: flashback(mana)
+
+[isd] Olivia Voldaren
+hash: 67722f71
+kw: flying
+act(mana): damage 1 @creature.other ; add-type Vampire @it ; put +1/+1 1 @self
+act(mana): control @creature.type=Vampire while-source
+
+[isd] One-Eyed Scarecrow
+hash: 46452ce9
+kw: defender
+static: pt -1/-0 @creature.opp.has=flying#all
+
+[isd] Orchard Spirit
+hash: 4f8e4743
+static: todo "This creature can't be blocked except by creatures with flying or reach."
+
+[isd] Parallel Lives
+hash: 0e3dd27d
+static: todo "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead."
+
+[isd] Paraselene
+hash: c60e9adc
+spell: gain count(@enchantment) @you ; destroy @enchantment#all
+
+[isd] Past in Flames
+hash: c38797f1
+spell: none "Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost."
+kw: flashback(mana)
+
+[isd] Pitchburn Devils
+hash: 8fa43295
+dies: damage 3 @any
+
+[isd] Plains
+hash: ae3f65fc
+vanilla
+
+[isd] Prey Upon
+hash: 9dac5a56
+spell: fight @creature.you @creature.opp
+
+[isd] Purify the Grave
+hash: 3e4565ef
+spell: exile @card.gy
+kw: flashback(mana)
+
+[isd] Rage Thrower
+hash: 52c28966
+on dies @creature.other: damage 2 @player+planeswalker
+
+[isd] Rakish Heir
+hash: e511b6e6
+static: grant {hits: put +1/+1 1 @self} @creature.you.type=Vampire#all
+
+[isd] Rally the Peasants
+hash: bb2dcf4c
+spell: pt +2/+0 @creature.you#all eot
+kw: flashback(mana)
+
+[isd] Ranger's Guile
+hash: 3a52f5c1
+spell: pt +1/+1 @creature.you eot ; grant hexproof @it eot
+
+[isd] Reaper from the Abyss
+hash: d90be866
+kw: flying
+endstep each: if(died) destroy @creature.!type=Demon
+
+[isd] Rebuke
+hash: 703fde37
+spell: destroy @creature.attacking
+
+[isd] Reckless Waif // Merciless Predator
+hash: a24a1a71
+upkeep each: todo "If no spells were cast last turn, transform this creature."
+//
+upkeep each: todo "If a player cast two or more spells last turn, transform this creature."
+
+[isd] Riot Devils
+hash: 811c9dc5
+vanilla
+
+[isd] Rolling Temblor
+hash: 0fbb3f54
+spell: damage 2 @creature.!has=flying#all
+kw: flashback(mana)
+
+[isd] Rooftop Storm
+hash: 5c1adbe4
+static: cheaper @spell.you.creature.type=Zombie#all
+
+[isd] Rotting Fensnake
+hash: 811c9dc5
+vanilla
+
+[isd] Runechanter's Pike
+hash: 4f1548bb
+static: grant first-strike @attached
+static: pt +1/+0 @attached each(@card.gy.you.instant-or-sorcery)
+kw: equip(mana)
+
+[isd] Runic Repetition
+hash: fb92ce48
+spell: none "Return target card with flashback you own from exile to your hand."
+
+[isd] Scourge of Geier Reach
+hash: 0318e715
+static: pt +1/+1 @self each(@creature.opp)
+
+[isd] Screeching Bat // Stalking Vampire
+hash: 9f48e584
+kw: flying
+upkeep: may transform @self
+//
+upkeep: may transform @self
+
+[isd] Selfless Cathar
+hash: 54e08a2b
+act(mana,sac(@self)): pt +1/+1 @creature.you#all eot
+
+[isd] Selhoff Occultist
+hash: c42ba9c4
+on dies @creature: mill 1 @player
+
+[isd] Sensory Deprivation
+hash: 3f8f324b
+kw: enchant(creature)
+static: pt -3/-0 @attached
+
+[isd] Sever the Bloodline
+hash: b07d08aa
+spell: exile @creature ; todo "Exile all other creatures with the same name as that creature."
+kw: flashback(mana)
+
+[isd] Sharpened Pitchfork
+hash: 03af96c9
+static: grant first-strike @attached
+static: if(count(@attached.type=Human)>=1) pt +1/+1 @attached
+kw: equip(mana)
+
+[isd] Shimmering Grotto
+hash: 8ab79d2a
+act(tap): mana C
+act(mana,tap): mana any
+
+[isd] Silent Departure
+hash: 9486a9bc
+spell: bounce @creature
+kw: flashback(mana)
+
+[isd] Silver-Inlaid Dagger
+hash: 86854957
+static: pt +2/+0 @attached
+static: if(count(@attached.type=Human)>=1) pt +1/+0 @attached
+kw: equip(mana)
+
+[isd] Silverchase Fox
+hash: 11bf55ee
+act(mana,sac(@self)): exile @enchantment
+
+[isd] Skaab Goliath
+hash: d3145ee2
+cost: exile(@card.creature.gy.you#2)
+kw: trample
+
+[isd] Skaab Ruinator
+hash: 66e026d5
+cost: exile(@card.creature.gy.you#3)
+kw: flying
+static: none "You may cast this card from your graveyard."
+
+[isd] Skeletal Grimace
+hash: 4ce31de2
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: grant {act(mana): todo "Regenerate this creature."} @attached
+
+[isd] Skirsdag Cultist
+hash: 21928a3f
+act(mana,tap,sac(@creature.you)): damage 2 @any
+
+[isd] Skirsdag High Priest
+hash: e72d0354
+act(tap,tap(@creature.you#2)): if(died) token 1 5/5 B Demon with=flying
+
+[isd] Slayer of the Wicked
+hash: 543a75d0
+etb: choose 1
+mode: may destroy @creature.type=Vampire
+mode: may destroy @creature.type=Werewolf
+mode: may destroy @creature.type=Zombie
+
+[isd] Smite the Monstrous
+hash: d19946bf
+spell: destroy @creature.power>=4
+
+[isd] Snapcaster Mage
+hash: c0b9777d
+kw: flash
+etb: none "Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost."
+
+[isd] Somberwald Spider
+hash: 3fd9eaff
+kw: reach
+etb: if(died) put +1/+1 2 @self
+
+[isd] Spare from Evil
+hash: 8ca4cbc7
+spell: todo "Creatures you control gain protection from non-Human creatures until end of turn."
+
+[isd] Spectral Flight
+hash: 399e0912
+kw: enchant(creature)
+static: pt +2/+2 @attached ; grant flying @attached
+
+[isd] Spectral Rider
+hash: 3f1bf4f1
+static: todo "Intimidate"
+
+[isd] Spider Spawning
+hash: 7e29561c
+spell: token count(@card.creature.gy.you) 1/2 G Spider with=reach
+kw: flashback(mana)
+
+[isd] Spidery Grasp
+hash: 523b551b
+spell: untap @creature ; pt +2/+4 @it eot ; grant reach @it eot
+
+[isd] Splinterfright
+hash: 8ee50f47
+kw: trample
+static: pt +1/+1 @self each(@card.creature.gy.you)
+upkeep: mill 2 @you
+
+[isd] Stensia Bloodhall
+hash: 3ea8fe20
+act(tap): mana C
+act(mana,tap): damage 2 @player+planeswalker
+
+[isd] Stitched Drake
+hash: b3dedf64
+cost: exile(@card.creature.gy.you)
+kw: flying
+
+[isd] Stitcher's Apprentice
+hash: f1558684
+act(mana,tap): token 1 2/2 U Homunculus ; sacrifice @creature.you
+
+[isd] Stony Silence
+hash: 1f9b1d85
+static: forbid activate @artifact#all
+
+[isd] Stromkirk Noble
+hash: adda7804
+static: todo "This creature can't be blocked by Humans."
+hits: put +1/+1 1 @self
+
+[isd] Stromkirk Patrol
+hash: a551b060
+hits: put +1/+1 1 @self
+
+[isd] Sturmgeist
+hash: df11af21
+kw: flying
+static: pt +1/+1 @self each(@card.hand.you)
+hits: draw 1 @you
+
+[isd] Sulfur Falls
+hash: e300d36b
+static: none "This land enters tapped unless you control an Island or a Mountain."
+act(tap): mana U|R
+
+[isd] Swamp
+hash: d9159cf1
+vanilla
+
+[isd] Think Twice
+hash: e9809ff2
+spell: draw 1 @you
+kw: flashback(mana)
+
+[isd] Thraben Purebloods
+hash: 811c9dc5
+vanilla
+
+[isd] Thraben Sentry // Thraben Militia
+hash: 7b83843a
+kw: vigilance
+on dies @creature.you.other: may transform @self
+//
+kw: trample
+
+[isd] Tormented Pariah // Rampaging Werewolf
+hash: a24a1a71
+upkeep each: todo "If no spells were cast last turn, transform this creature."
+//
+upkeep each: todo "If a player cast two or more spells last turn, transform this creature."
+
+[isd] Traitorous Blood
+hash: 0015cb6b
+spell: control @creature eot ; untap @it ; grant trample,haste @it eot
+
+[isd] Travel Preparations
+hash: 05ab3b09
+spell: put +1/+1 1 @creature#upto2
+kw: flashback(mana)
+
+[isd] Traveler's Amulet
+hash: 784dec52
+act(mana,sac(@self)): search "a basic land card, reveal it, put it into your hand, then shuffle"
+
+[isd] Tree of Redemption
+hash: dadd6b0f
+kw: defender
+act(tap): todo "Exchange your life total with this creature's toughness."
+
+[isd] Trepanation Blade
+hash: f53c7b2f
+on attacks @attached: todo "Defending player reveals cards from the top of their library until they reveal a land card. The creature gets +1/+0 until end of turn for each card revealed this way. That player puts the revealed cards into their graveyard."
+kw: equip(mana)
+
+[isd] Tribute to Hunger
+hash: eb5741fe
+spell: sacrifice @creature.opp ; gain toughness(@it) @you
+
+[isd] Typhoid Rats
+hash: 1eb0abfd
+kw: deathtouch
+
+[isd] Ulvenwald Mystics // Ulvenwald Primordials
+hash: 55753963
+upkeep each: todo "If no spells were cast last turn, transform this creature."
+//
+act(mana): todo "Regenerate this creature."
+upkeep each: todo "If a player cast two or more spells last turn, transform this creature."
+
+[isd] Unbreathing Horde
+hash: da89a1fd
+etb: put +1/+1 count(@creature.you.other.type=Zombie) @self ; put +1/+1 count(@card.gy.you.type=Zombie) @self
+static: todo "If this creature would be dealt damage, prevent that damage and remove a +1/+1 counter from it."
+
+[isd] Unburial Rites
+hash: 91660aa4
+spell: raise @card.creature.you.gy
+kw: flashback(mana)
+
+[isd] Undead Alchemist
+hash: 6e89f759
+static: todo "If a Zombie you control would deal combat damage to a player, instead that player mills that many cards."
+static: none "Whenever a creature card is put into an opponent's graveyard from their library, exile that card and create a 2/2 black Zombie creature token."
+
+[isd] Unruly Mob
+hash: fc9d9561
+on dies @creature.you.other: put +1/+1 1 @self
+
+[isd] Urgent Exorcism
+hash: c8762799
+spell: choose 1
+mode: destroy @creature.type=Spirit
+mode: destroy @enchantment
+
+[isd] Vampire Interloper
+hash: a83ad52d
+kw: flying
+static: forbid block @self
+
+[isd] Vampiric Fury
+hash: 6571c630
+spell: pt +2/+0 @creature.you.type=Vampire#all eot ; grant first-strike @it eot
+
+[isd] Victim of Night
+hash: 560544e4
+spell: destroy @creature.!type=Vampire.!type=Werewolf.!type=Zombie
+
+[isd] Village Bell-Ringer
+hash: ede52188
+kw: flash
+etb: untap @creature.you#all
+
+[isd] Village Cannibals
+hash: 554e5d68
+on dies @creature.other.type=Human: put +1/+1 1 @self
+
+[isd] Village Ironsmith // Ironfang
+hash: 75490571
+kw: first-strike
+upkeep each: todo "If no spells were cast last turn, transform this creature."
+//
+kw: first-strike
+upkeep each: todo "If a player cast two or more spells last turn, transform this creature."
+
+[isd] Villagers of Estwald // Howlpack of Estwald
+hash: a24a1a71
+upkeep each: todo "If no spells were cast last turn, transform this creature."
+//
+upkeep each: todo "If a player cast two or more spells last turn, transform this creature."
+
+[isd] Voiceless Spirit
+hash: 472e7572
+kw: flying, first-strike
+
+[isd] Walking Corpse
+hash: 811c9dc5
+vanilla
+
+[isd] Witchbane Orb
+hash: 9db0f766
+etb: todo "Destroy all Curses attached to you."
+static: grant hexproof @you
+
+[isd] Wooden Stake
+hash: fed85715
+static: pt +1/+0 @attached
+static: todo "Whenever equipped creature blocks or becomes blocked by a Vampire, destroy that creature. It can't be regenerated."
+kw: equip(mana)
+
+[isd] Woodland Cemetery
+hash: 31cf6012
+static: none "This land enters tapped unless you control a Swamp or a Forest."
+act(tap): mana B|G
+
+[isd] Woodland Sleuth
+hash: 059c2697
+etb: if(died) none "Return a creature card at random from your graveyard to your hand."
+
+[isd] Wreath of Geists
+hash: 26e11cc1
+kw: enchant(creature)
+static: pt +1/+1 @attached each(@card.creature.gy.you)
