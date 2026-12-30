@@ -198,6 +198,7 @@ namespace MtgPaiGow.Core
             for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
             {
                 bool playerTurn = turn % 2 == 0 == playerStarts;
+                table.TurnOf(playerTurn);
                 if (turn > 0) table.NewTurn(); // the first turn shares its trigger limit with the opening
                 var before = table.Standing();
                 if (table.At("upkeep", playerTurn) || table.Chapters(playerTurn) || table.Retry(playerTurn) || table.At("combat", playerTurn)

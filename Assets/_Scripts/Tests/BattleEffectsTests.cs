@@ -33,6 +33,18 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_ABonusDuringYourTurnEndsWithIt()
+        {
+            var notes = Notes(("Duelist", "static: if(your-turn) pt +2/+0 @self"), ("Banner", "static: if(count(@land.you)>=2) pt +0/+5 @self"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Duelist"), Land, Land }, Lands, true, notes);
+            var held = Battle.Fight(new[] { Creature(1, 1, "Banner"), Land, Land }, Lands, true, notes);
+
+            Assert.AreEqual((3, 1), round.Steps.First().Mine[0]);
+            Assert.AreEqual((1, 6), held.Steps.First().Mine[0]);
+        }
+
+        [Test]
         public void Fight_ABonusForEachCountsWhatIsOnTheTable()
         {
             var notes = Notes(("Ranger", "static: pt +1/+1 @self each(@land.you)"));

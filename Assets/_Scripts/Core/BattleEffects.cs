@@ -108,7 +108,8 @@ namespace MtgPaiGow.Core
         private static bool CountSupported(string selector)
         {
             var words = selector.Split('#')[0].Substring(1).Split('.');
-            return Nouns(selector).All(n => n == "creature" || n == "artifact" || n == "enchantment" || n == "land" || n == "permanent" || n == "card")
+            return Nouns(selector).All(n => n == "creature" || n == "artifact" || n == "enchantment" || n == "land" || n == "permanent" || n == "card"
+                                         || n == "planeswalker")
                    && words.Skip(1).All(w => w == "gy" || FilterSupported.IsMatch(w));
         }
 
@@ -126,12 +127,13 @@ namespace MtgPaiGow.Core
         private static bool AmountSupported(string amount)
         {
             if (amount == "X" || amount == "half-start" || amount == "spent" || amount == "life-gained" || int.TryParse(amount, out _)) return true;
+            if (amount.StartsWith("counters(+1/+1,")) return amount.EndsWith("@self)") || amount.EndsWith("@it)");
             var m = Regex.Match(amount, @"^(count|power|toughness|life)\((@.+)\)$");
             if (!m.Success) return false;
             var selector = m.Groups[2].Value;
             if (m.Groups[1].Value == "life") return selector == "@you" || selector == "@opp";
             if (m.Groups[1].Value != "count") return selector == "@self" || selector == "@it";
-            return SelectorSupported(selector) && selector.Substring(1).Split('.', '#')[0] == "creature"; // nothing else lies there
+            return CountSupported(selector);
         }
 
         private static readonly Regex Comparison = new Regex(@"^(.+?\)|[^()<>=]+)(>=|<=|=)([^<>=]+)$");
@@ -309,9 +311,9 @@ namespace MtgPaiGow.Core
 
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
 
-        private static bool IsBonus(NoteStep s) =>
-            s.Verb == "pt" && (s.Each == null || CountSupported(s.Each)) || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant)
-                           || s.Verb == "forbid" && Forbidden.Contains(s.Args[0]);
+        private static bool IsBonus(NoteStep s) => (s.Condition == null || ConditionSupported(s.Condition)) &&
+           (s.Verb == "pt" && (s.Each == null || CountSupported(s.Each)) || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant)
+                           || s.Verb == "forbid" && Forbidden.Contains(s.Args[0]));
 
         private static bool IsAura(Card card) => card.FrontType.Contains("Aura");
 
@@ -562,6 +564,16 @@ namespace MtgPaiGow.Core
 
             public void NewTurn() => _fired.Clear();
 
+            private bool _turn; // whose turn it is, for "during your turn"
+
+            public void TurnOf(bool mine)
+            {
+                _turn = mine;
+                Refresh();
+                Bury(Mine, true, new CombatStep()); // a bonus that ended may have been holding a creature up
+                Bury(His, false, new CombatStep());
+            }
+
             // Queues every "on <event>" of the table that the test accepts.
             private void Watch(string happening, Func<Ability, bool, int, Card, bool> accepts, Target? about)
             {
@@ -739,9 +751,7 @@ namespace MtgPaiGow.Core
                         foreach (var step in Read(deck[lane], _notes).Where(a => a.Head == "static").SelectMany(a => a.Steps))
                         {
                             if (!IsBonus(step)) continue;
-                            bool on = step.Condition == "story" ? HasStory(deck) : step.Condition == "corrupted" ? Corrupted(mine)
-                                : step.Condition == null;
-                            if (!on) continue;
+                            if (!Holds(step.Condition, new Cast { Card = deck[lane], Mine = mine, Lane = lane }, new List<Target>())) continue;
                             var targets = step.Args[1] == "@self" ? new[] { self } : step.Args[1] == "@attached" ? new[] { host }
                                 : step.Args[1].EndsWith("#all") && SelectorSupported(step.Args[1])
                                     ? Find(step.Args[1], new Cast { Card = deck[lane], Mine = mine, Lane = lane }, new List<Target>(), out _)
@@ -1137,7 +1147,7 @@ namespace MtgPaiGow.Core
                 bool not = condition.StartsWith("!");
                 var c = condition.TrimStart('!');
                 if (c == "kicked" || c == "was-cast") return !not; // costs are paid, cards are cast
-                if (c == "your-turn") return (cast.Mine == PlayerStarts) != not; // the opening is the starter's turn
+                if (c == "your-turn") return (cast.Mine == _turn) != not;
                 if (c == "story") return HasStory(Deck(cast.Mine)) != not;
                 if (c == "corrupted") return Corrupted(cast.Mine) != not;
                 if (c == "increment")
@@ -1161,10 +1171,15 @@ namespace MtgPaiGow.Core
                 if (int.TryParse(amount, out int number)) return number;
                 int open = amount.IndexOf('(');
                 string name = amount.Substring(0, open), selector = amount.Substring(open + 1, amount.Length - open - 2);
+                if (name == "count") return Count(selector, cast.Mine, cast.Card);
+                if (name == "counters")
+                {
+                    var on = Find(selector.Substring(selector.IndexOf(',') + 1), cast, it, out _).Where(t => t.Lane >= 0).ToList();
+                    return on.Count == 0 ? 0 : Math.Max(0, At(on[0]).Counters);
+                }
                 if (name == "life") return (selector == "@you") == cast.Mine ? Round.PlayerLife : Round.AiLife;
                 if (selector == "@self" && cast.Dead != null) return name == "power" ? cast.Dead.Attack : cast.Dead.Defense;
                 var found = Find(selector, cast, it, out _).Where(t => t.Lane >= 0).ToList();
-                if (name == "count") return found.Count;
                 if (found.Count == 0) return 0;
                 return name == "power" ? At(found[0]).Attack : At(found[0]).Defense;
             }
