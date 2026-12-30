@@ -127,6 +127,23 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Fight_MenaceCanOnlyBeBlocked_WithASecondBlockerBesideIt()
+        {
+            var menace = With("Menace", 2, 2);
+
+            var alone = Battle.Fight(Deck(menace), Deck(Creature(0, 5)), true);
+            Assert.AreEqual(Battle.Life - 2, alone.Steps[0].AiLife);
+
+            var helped = Battle.Fight(Deck(menace, Land), Deck(Creature(0, 5), Creature(0, 5)), true);
+            Assert.AreEqual(Outcome.Draw, helped.Outcome);
+            Assert.AreEqual(0, helped.Steps.Count);
+
+            // a ground creature is no help against a flying menace
+            var flying = Battle.Fight(Deck(With("Flying,Menace", 2, 2), Land), Deck(With("Reach", 0, 5), Creature(0, 5)), true);
+            Assert.AreEqual(Battle.Life - 2, flying.Steps[0].AiLife);
+        }
+
+        [Test]
         public void Fight_LifelinkGainsTheDamage_AndAnEndlessFightIsADraw()
         {
             var healer = With("Lifelink", 1, 1);
@@ -168,7 +185,7 @@ namespace MtgPaiGow.Core.Tests
                 }
             }
 
-            Assert.AreEqual("239a8d8e", CardNotes.Hash(log.ToString()));
+            Assert.AreEqual("5484f529", CardNotes.Hash(log.ToString()));
         }
 
         [Test]

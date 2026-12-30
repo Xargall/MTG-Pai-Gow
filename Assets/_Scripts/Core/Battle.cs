@@ -37,15 +37,15 @@ namespace MtgPaiGow.Core
 
     // The rules of the Pai Gow battle (story 002, design/research/pai-gow-rules.md). Pure functions: the screen keeps
     // the state and asks here. A mini-deck is an ordered list: card i lies in lane i.
-    // shortcut: card text is not read (only keywords and power/toughness), a creature always blocks its own lane, and
-    // haste, vigilance and menace do nothing; needs a real rules engine or per-card effects.
+    // shortcut: card text is not read (only keywords and power/toughness), a creature only ever blocks its own lane, and
+    // haste and vigilance do nothing; needs a real rules engine or per-card effects.
     public static partial class Battle
     {
         public const int Decks = 4, CardsPerDeck = 3, Life = 5, MaxTurns = 20;
 
         /// <summary>The keywords that count in a fight.</summary>
         public static readonly IReadOnlyList<string> Abilities =
-            new[] { "Flying", "Reach", "First strike", "Double strike", "Trample", "Deathtouch", "Lifelink", "Defender" };
+            new[] { "Flying", "Reach", "First strike", "Double strike", "Trample", "Deathtouch", "Lifelink", "Defender", "Menace" };
 
         /// <summary>Creatures and everything else with printed values (vehicles).</summary>
         public static bool Fights(Card card) => card.Power != null || card.FrontType.Contains("Creature");
@@ -120,8 +120,8 @@ namespace MtgPaiGow.Core
             public bool Combat(bool playerAttacks)
             {
                 Creature[] attackers = Side(playerAttacks), blockers = Side(!playerAttacks);
-                var lanes = Enumerable.Range(0, attackers.Length).Where(i => Attacks(attackers[i], i < blockers.Length ? blockers[i] : null)).ToList();
-                var blocked = lanes.Where(i => Blocks(i < blockers.Length ? blockers[i] : null, attackers[i])).ToList();
+                var lanes = Enumerable.Range(0, attackers.Length).Where(i => Attacks(attackers[i], i < blockers.Length ? blockers[i] : null, blockers)).ToList();
+                var blocked = lanes.Where(i => Blocks(i < blockers.Length ? blockers[i] : null, attackers[i], blockers)).ToList();
                 foreach (bool first in new[] { true, false })
                 {
                     var step = new CombatStep { PlayerAttacks = playerAttacks };
@@ -165,14 +165,18 @@ namespace MtgPaiGow.Core
             return table.Round;
         }
 
-        private static bool Blocks(Creature blocker, Creature attacker) =>
+        private static bool CanBlock(Creature blocker, Creature attacker) =>
             blocker != null && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
 
+        // Menace, house rule for three lanes: the creature opposite needs a second one on its side that could block too.
+        private static bool Blocks(Creature blocker, Creature attacker, Creature[] defenders) =>
+            CanBlock(blocker, attacker) && (!attacker.Has("Menace") || defenders.Count(d => CanBlock(d, attacker)) >= 2);
+
         // A creature attacks when it hurts the opponent or fells its blocker; otherwise it stays back and guards its lane.
-        private static bool Attacks(Creature attacker, Creature opposite)
+        private static bool Attacks(Creature attacker, Creature opposite, Creature[] defenders)
         {
             if (attacker == null || attacker.Has("Defender")) return false;
-            if (!Blocks(opposite, attacker)) return attacker.Attack > 0;
+            if (!Blocks(opposite, attacker, defenders)) return attacker.Attack > 0;
             Creature a = attacker.Copy(), b = opposite.Copy();
             var hits = new List<Hit>();
             foreach (bool first in new[] { true, false })

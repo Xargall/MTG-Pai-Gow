@@ -168,7 +168,7 @@ kw lifelink - built
 kw trample - built
 kw defender - built
 kw crew N built
-kw menace - S1
+kw menace - built
 kw hexproof - S1
 kw indestructible - S1
 kw kicker COST S1

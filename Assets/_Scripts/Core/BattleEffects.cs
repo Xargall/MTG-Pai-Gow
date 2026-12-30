@@ -40,7 +40,7 @@ namespace MtgPaiGow.Core
     // Card texts in the battle (design/card-text-plan.md, stage 1): spells and "enters" effects, resolved one by one
     // before the first turn.
     // shortcut: only the verbs, amounts, filters and conditions below; a step with anything else is skipped, and a spell
-    // without a playable step keeps +1. "choose 1+" and menace are not built. Extend together with the coverage report.
+    // without a playable step keeps +1. "choose 1+" is not built. Extend together with the coverage report.
     public static partial class Battle
     {
         private const int X = 3, LifeToKeep = 3;
