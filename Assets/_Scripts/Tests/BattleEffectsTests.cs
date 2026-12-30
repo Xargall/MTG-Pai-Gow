@@ -33,6 +33,18 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_OilCountersMakeAndPayAbilities()
+        {
+            var notes = Notes(("Golem", "etb: put oil 2 @self\nstatic: pt +1/+0 @self each(counters(oil,@self))\nact(remove(oil,1)): damage 1 @opp"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Golem"), Land, Land }, Lands, true, notes);
+
+            var paid = round.Steps.First(s => s.Effect?.Step.Verb == "damage");
+            Assert.AreEqual((2, 1), paid.Mine[0]); // one oil spent, one left
+            Assert.AreEqual(Battle.Life - 1, paid.AiLife);
+        }
+
+        [Test]
         public void Fight_ABonusDuringYourTurnEndsWithIt()
         {
             var notes = Notes(("Duelist", "static: if(your-turn) pt +2/+0 @self"), ("Banner", "static: if(count(@land.you)>=2) pt +0/+5 @self"));

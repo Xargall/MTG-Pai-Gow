@@ -48,7 +48,7 @@ namespace MtgPaiGow.Core
         private const string Unblockable = "Cannot be blocked", Tapped = "Tapped";
 
         private static readonly string[] Verbs =
-            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid", "raise" };
+            { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach", "tap", "bounce", "sacrifice", "forbid", "raise", "remove" };
         private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose", "tap", "bounce", "sacrifice" };
         private static readonly string[] Forbidden = { "attack", "block", "be-blocked" };
 
@@ -66,7 +66,8 @@ namespace MtgPaiGow.Core
                        && s.Args.Where(a => a.StartsWith("with=")).All(a => a.Substring(5).Split(',').All(CanGrant));
             if (!Verbs.Contains(s.Verb) || (s.Duration != null && s.Duration != "eot")) return false;
             if (s.Verb == "fight") return SelectorSupported(s.Args[0]) && SelectorSupported(s.Args[1]);
-            if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison") return false;
+            if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison" && s.Args[0] != "oil") return false;
+            if (s.Verb == "remove" && (s.Args[0] != "oil" || s.Args[2] != "@self")) return false;
             if (s.Verb == "attach") return s.Args[0] == "@self" && s.Args[1] == "@it";
             if (s.Each != null && !CountSupported(s.Each)) return false;
             if (s.Verb == "forbid" && !Forbidden.Contains(s.Args[0])) return false;
@@ -82,7 +83,7 @@ namespace MtgPaiGow.Core
         }
 
         private static string AmountOf(NoteStep s) =>
-            s.Verb == "damage" || s.Verb == "gain" || s.Verb == "lose" ? s.Args[0] : s.Verb == "put" ? s.Args[1] : null;
+            s.Verb == "damage" || s.Verb == "gain" || s.Verb == "lose" ? s.Args[0] : s.Verb == "put" || s.Verb == "remove" ? s.Args[1] : null;
 
         private static bool SelectorSupported(string selector)
         {
@@ -107,6 +108,7 @@ namespace MtgPaiGow.Core
         // what "each(...)" can count: permanents on the table, and destroyed creatures in the graveyard
         private static bool CountSupported(string selector)
         {
+            if (selector.StartsWith("counters(")) return AmountSupported(selector);
             var words = selector.Split('#')[0].Substring(1).Split('.');
             return Nouns(selector).All(n => n == "creature" || n == "artifact" || n == "enchantment" || n == "land" || n == "permanent" || n == "card"
                                          || n == "planeswalker")
@@ -127,7 +129,7 @@ namespace MtgPaiGow.Core
         private static bool AmountSupported(string amount)
         {
             if (amount == "X" || amount == "half-start" || amount == "spent" || amount == "life-gained" || int.TryParse(amount, out _)) return true;
-            if (amount.StartsWith("counters(+1/+1,")) return amount.EndsWith("@self)") || amount.EndsWith("@it)");
+            if (amount.StartsWith("counters(+1/+1,") || amount.StartsWith("counters(oil,")) return amount.EndsWith("@self)") || amount.EndsWith("@it)");
             var m = Regex.Match(amount, @"^(count|power|toughness|life)\((@.+)\)$");
             if (!m.Success) return false;
             var selector = m.Groups[2].Value;
@@ -176,7 +178,7 @@ namespace MtgPaiGow.Core
             int withMana = 0;
             foreach (var ability in Read(card, notes).Where(a => a.Head == "act"))
             {
-                var parts = ability.Cost.Split(',');
+                var parts = Regex.Split(ability.Cost, @",(?![^()]*\))"); // not the comma in "remove(oil,1)"
                 // the notation only says "mana", how much is on the card: the n-th ability with mana is its n-th such line
                 if (parts.Any(p => p.StartsWith("mana")) && withMana < printed.Count && printed[withMana++] >= TooExpensive) continue;
                 int paid = 0;
@@ -184,10 +186,16 @@ namespace MtgPaiGow.Core
                 {
                     var m = Regex.Match(p, @"^life\((\d+)\)$");
                     if (m.Success) paid += int.Parse(m.Groups[1].Value);
-                    return m.Success || p == "tap" || p.StartsWith("mana") || p == "sac(@self)" && !Fights(card);
+                    return m.Success || p == "tap" || p.StartsWith("mana") || p == "sac(@self)" && !Fights(card) || OilCost(p) > 0 && Fights(card);
                 });
                 if (payable && (paid == 0 || life - paid >= LifeToKeep) && Usable(ability)) yield return (ability, paid);
             }
+        }
+
+        private static int OilCost(string cost)
+        {
+            var m = Regex.Match(cost, @"remove\(oil,(\d+)\)");
+            return m.Success ? int.Parse(m.Groups[1].Value) : 0;
         }
 
         // The mana value of every cost with mana in it, in the order of the printed text: "{2}{R}, {T}: ..." is 3.
@@ -331,11 +339,11 @@ namespace MtgPaiGow.Core
 
         // "enters with counters": part of the creature from the start, so a 0/0 survives until it has them.
         private static bool IsEntering(Ability ability, NoteStep s) =>
-            ability.Head == "etb" && s.Verb == "put" && s.Args[0] == "+1/+1" && s.Args[2] == "@self" && s.Condition == null
+            ability.Head == "etb" && s.Verb == "put" && (s.Args[0] == "+1/+1" || s.Args[0] == "oil") && s.Args[2] == "@self" && s.Condition == null
             && !s.Then && (s.Args[1] == "X" || int.TryParse(s.Args[1], out _));
 
-        private static int EntersWith(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
-            Read(card, notes).Sum(a => a.Steps.Where(s => IsEntering(a, s)).Sum(s => s.Args[1] == "X" ? X : int.Parse(s.Args[1])));
+        private static int EntersWith(Card card, Func<Card, IReadOnlyList<Ability>> notes, string kind = "+1/+1") =>
+            Read(card, notes).Sum(a => a.Steps.Where(s => IsEntering(a, s) && s.Args[0] == kind).Sum(s => s.Args[1] == "X" ? X : int.Parse(s.Args[1])));
 
         private static IEnumerable<string> Grantable => Abilities.Concat(new[] { "Hexproof", "Indestructible", "Prowess" });
 
@@ -466,6 +474,8 @@ namespace MtgPaiGow.Core
 
             private int Count(string selector, bool mine, Card source)
             {
+                if (selector.StartsWith("counters(oil,")) // only ever "each oil counter on it"
+                    return Mine.Concat(His).FirstOrDefault(c => c != null && c.Card == source)?.Oil ?? 0;
                 var words = selector.Split('#')[0].Substring(1).Split('.');
                 var nouns = Nouns(selector);
                 bool graveyard = words.Contains("gy");
@@ -542,10 +552,13 @@ namespace MtgPaiGow.Core
                     if (Fights(card) && Side(mine)[lane]?.Card != card) continue; // fell to an ability before it
                     foreach (var (ability, price) in Activated(card, _notes, mine ? Round.PlayerLife : Round.AiLife))
                     {
-                        int before = Round.Steps.Count;
+                        int before = Round.Steps.Count, oil = OilCost(ability.Cost);
+                        var payer = oil > 0 ? Side(mine)[lane] : null;
+                        if (oil > 0 && (payer == null || payer.Oil < oil)) continue;
+                        if (payer != null) payer.Oil -= oil;
                         Resolve(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Price = price, All = Read(card, _notes).ToList() });
                         if (Drain()) return true;
-                        if (Round.Steps.Count == before) continue;
+                        if (Round.Steps.Count == before) { if (payer != null) payer.Oil += oil; continue; }
                         _used.Add((mine, lane, card));
                         break;
                     }
@@ -1175,7 +1188,7 @@ namespace MtgPaiGow.Core
                 if (name == "counters")
                 {
                     var on = Find(selector.Substring(selector.IndexOf(',') + 1), cast, it, out _).Where(t => t.Lane >= 0).ToList();
-                    return on.Count == 0 ? 0 : Math.Max(0, At(on[0]).Counters);
+                    return on.Count == 0 ? 0 : selector.StartsWith("oil,") ? At(on[0]).Oil : Math.Max(0, At(on[0]).Counters);
                 }
                 if (name == "life") return (selector == "@you") == cast.Mine ? Round.PlayerLife : Round.AiLife;
                 if (selector == "@self" && cast.Dead != null) return name == "power" ? cast.Dead.Attack : cast.Dead.Defense;
@@ -1304,6 +1317,8 @@ namespace MtgPaiGow.Core
                         if (temp) { c.TempAttack += bonus[0]; c.TempDefense += bonus[1]; }
                         else { c.BaseAttack += bonus[0]; c.BaseDefense += bonus[1]; }
                     }
+                    else if (step.Verb == "remove") c.Oil = Math.Max(0, c.Oil - amount);
+                    else if (step.Verb == "put" && step.Args[0] == "oil") c.Oil += amount;
                     else if (step.Verb == "put")
                     {
                         AddCounters(c, step.Args[0] == "+1/+1" ? amount : -amount);

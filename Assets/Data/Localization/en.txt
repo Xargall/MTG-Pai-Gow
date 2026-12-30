@@ -167,4 +167,6 @@ battle.fx.sacrifice = sacrificed
 battle.fx.forbid.attack = can't attack
 battle.fx.forbid.block = can't block
 battle.fx.forbid.be-blocked = can't be blocked
+battle.fx.oil = {0} oil
+battle.fx.remove = {0} oil removed
 battle.fx.fight = fights

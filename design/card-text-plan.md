@@ -130,7 +130,9 @@ Each step is one commit with tests; the game stays playable after each.
    exiled: the opponent's ones whose text works here, then creatures of that kind, nobody is asked.
    "+1/+1 for each ..." built as `each(S)`: counts creatures, lands, artifacts and enchantments on the table and destroyed
    creatures (14 cards moved from todo; a "*" toughness stays 1, so "power and toughness equal to" gives one toughness more).
-   Next: playtest, then the other todo lines.
+   Conditional static bonuses work for every supported condition. Oil counters built for creatures (put, remove as an
+   activation cost, enters with, counted by conditions and each()); artifacts and lands with oil stay todo, and the count is
+   not shown on the tile. Next: playtest, then the other todo lines.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.
    Known gap: a 0/0 creature that enters with counters is removed before its "enters" effect.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

@@ -229,7 +229,11 @@ namespace MtgPaiGow.Core
             if (verb == "token" && last.StartsWith("{")) result.Given = Ability(last.Substring(1, last.Length - 2));
             if (i < t.Count && _words.ContainsKey("duration " + t[i])) result.Duration = t[i];
             for (; i < t.Count; i++)
-                if (t[i].StartsWith("each(") && verb == "pt") Selector(result.Each = Arg(Call(t[i]).inner, "each"));
+                if (t[i].StartsWith("each(") && verb == "pt")
+                {
+                    result.Each = Arg(Call(t[i]).inner, "each");
+                    if (result.Each.StartsWith("counters(")) Amount(result.Each); else Selector(result.Each);
+                }
                 else Require(_words.ContainsKey("duration " + t[i]) || _words.ContainsKey("extra " + t[i]), $"unexpected '{t[i]}'");
             return result;
         }
@@ -346,7 +350,7 @@ namespace MtgPaiGow.Core
 
         private void Costs(string costs, char separator)
         {
-            foreach (var cost in costs.Split(separator))
+            foreach (var cost in Regex.Split(costs, Regex.Escape(separator.ToString()) + @"(?![^()]*\))")) // not inside "remove(oil,1)"
             {
                 var (name, inner) = Call(cost);
                 var type = Word("cost", name);

@@ -167,4 +167,6 @@ battle.fx.sacrifice = geopfert
 battle.fx.forbid.attack = kann nicht angreifen
 battle.fx.forbid.block = kann nicht blocken
 battle.fx.forbid.be-blocked = kann nicht geblockt werden
+battle.fx.oil = {0} Ölmarken
+battle.fx.remove = {0} Ölmarken weg
 battle.fx.fight = kämpft

@@ -74,6 +74,7 @@ namespace MtgPaiGow.Core
             public int Attack => Math.Max(0, BaseAttack + TempAttack + StaticAttack);
             public int Defense => BaseDefense + TempDefense + StaticDefense;
             public int Counters;  // +1/+1 counters, negative for -1/-1; already part of the base values
+            public int Oil;       // oil counters (only kept on creatures)
             public bool Poisoned; // deathtouch: any damage is lethal
             public bool Falls => Defense <= 0 || (!Has("Indestructible") && (Poisoned || Damage >= Defense));
             public bool Has(string ability) => Card.Has(ability) || Granted.Contains(ability) || TempGranted.Contains(ability)
@@ -95,6 +96,7 @@ namespace MtgPaiGow.Core
             BaseAttack = Math.Max(0, Attack(c, deck, notes)) + EntersWith(c, notes),
             BaseDefense = Defense(c) + EntersWith(c, notes),
             Counters = EntersWith(c, notes),
+            Oil = EntersWith(c, notes, "oil"),
             PrintedToxic = Read(c, notes).Where(a => a.Head == "kw").SelectMany(a => a.Cost.Split(new[] { ", " }, StringSplitOptions.None))
                 .Sum(k => ToxicOf(KeywordName(k)))
         };

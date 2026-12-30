@@ -166,6 +166,7 @@ counter stun - S2
 counter lore - S3
 counter poison - built
 counter charge - S1
+counter oil - S1
 forbid untap - S2
 forbid attack - built
 forbid block - built
