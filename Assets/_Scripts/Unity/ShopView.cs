@@ -11,7 +11,7 @@ namespace MtgPaiGow.Client
     /// <summary>
     /// The points shop of one set, laid out like Pocket's: balance on top, the missing cards in three columns, a cross to close.
     /// Only the rows in view exist, so hundreds of cards do not mean hundreds of pictures in memory.
-    /// Usage: <c>ShopView.Open(canvas, theme, "fra", boosterCards, specialCards, collection, card => Save());</c>
+    /// The arrows change the set. Usage: <c>ShopView.Open(canvas, theme, sets, 0, collection, card => Save());</c>
     /// </summary>
     public class ShopView : MonoBehaviour
     {
@@ -19,6 +19,9 @@ namespace MtgPaiGow.Client
         private const float CardW = 300f, CardH = 419f, ColumnStep = 345f, RowHeight = 640f;
 
         private UiTheme _theme;
+        private IReadOnlyList<(string code, string name, IReadOnlyList<Card> booster, IReadOnlyList<Card> special)> _sets;
+        private int _index;
+        private TMP_Text _setName;
         private string _set;
         private IReadOnlyList<Card> _booster, _special, _shown;
         private Collection _collection;
@@ -32,20 +35,30 @@ namespace MtgPaiGow.Client
         private readonly Dictionary<int, GameObject> _cells = new Dictionary<int, GameObject>(); // by index in _shown
         private readonly List<int> _gone = new List<int>();
 
-        public static void Open(Transform canvas, UiTheme theme, string setCode, IReadOnlyList<Card> booster,
-                                IReadOnlyList<Card> special, Collection collection, Action<Card> bought)
+        public static void Open(Transform canvas, UiTheme theme,
+                                IReadOnlyList<(string code, string name, IReadOnlyList<Card> booster, IReadOnlyList<Card> special)> sets,
+                                int start, Collection collection, Action<Card> bought)
         {
             var go = new GameObject("Shop", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(ShopView));
             go.transform.SetParent(canvas, false);
             var view = go.GetComponent<ShopView>();
             view._theme = theme;
-            view._set = setCode;
-            view._booster = booster;
-            view._special = special;
+            view._sets = sets;
+            view._index = start;
             view._collection = collection;
             view._bought = bought;
             view.Build();
-            view.Rebuild();
+            view.Turn(0);
+        }
+
+        private void Turn(int step)
+        {
+            _index = (_index + step + _sets.Count) % _sets.Count;
+            var set = _sets[_index];
+            (_set, _booster, _special) = (set.code, set.booster, set.special);
+            _setName.text = set.name;
+            _content.anchoredPosition = Vector2.zero;
+            Rebuild();
         }
 
         private void Build()
@@ -59,13 +72,25 @@ namespace MtgPaiGow.Client
             title.rectTransform.anchoredPosition = new Vector2(0, -110);
             LocalizedText.Bind(title, () => Loc.Get("shop.title"));
             _points = MainMenu.AddText("Points", rect, UiStyle.H2, UiStyle.Accent, new Vector2(0.5f, 1f), new Vector2(900, 70));
-            _points.rectTransform.anchoredPosition = new Vector2(0, -210);
+            _points.rectTransform.anchoredPosition = new Vector2(0, -300);
+
+            _setName = MainMenu.AddText("Set", rect, UiStyle.H2, UiStyle.Text, new Vector2(0.5f, 1f), new Vector2(700, 80), _theme.titleFont);
+            _setName.rectTransform.anchoredPosition = new Vector2(0, -215);
+            _setName.enableAutoSizing = true; _setName.fontSizeMin = 24; _setName.fontSizeMax = UiStyle.H2;
+            foreach (int step in new[] { -1, 1 })
+            {
+                var arrow = MainMenu.AddButton(step < 0 ? "Previous" : "Next", rect, _theme, new Vector2(UiStyle.MinTouch, UiStyle.MinTouch), new Vector2(0.5f, 1f));
+                ((RectTransform)arrow.transform).anchoredPosition = new Vector2(step * 440, -215);
+                var sign = MainMenu.AddText("Label", (RectTransform)arrow.transform, UiStyle.H1, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(100, 100), _theme.titleFont);
+                sign.text = step < 0 ? "<" : ">";
+                arrow.onClick.AddListener(() => Turn(step));
+            }
 
             for (int i = 0; i < _tabs.Length; i++)
             {
                 bool special = i == 1;
                 var tab = Block(special ? "Special" : "Booster", rect, new Vector2(0.5f, 1f), new Vector2(440, UiStyle.MinTouch));
-                tab.anchoredPosition = new Vector2(special ? 230 : -230, -325);
+                tab.anchoredPosition = new Vector2(special ? 230 : -230, -410);
                 _tabs[i] = tab.gameObject.AddComponent<Image>();
                 _tabs[i].material = _theme.badgePill;
                 tab.gameObject.AddComponent<Button>().onClick.AddListener(() =>
@@ -81,7 +106,7 @@ namespace MtgPaiGow.Client
 
             _viewport = Block("Viewport", rect, Vector2.zero, Vector2.zero);
             _viewport.anchorMax = Vector2.one;
-            _viewport.offsetMin = new Vector2(0, 200); _viewport.offsetMax = new Vector2(0, -400);
+            _viewport.offsetMin = new Vector2(0, 200); _viewport.offsetMax = new Vector2(0, -485);
             _viewport.gameObject.AddComponent<Image>().color = Color.clear; // something to hit, so drags are received
             _viewport.gameObject.AddComponent<RectMask2D>();
             _content = Block("Content", _viewport, new Vector2(0, 1), Vector2.zero);

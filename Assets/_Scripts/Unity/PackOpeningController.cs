@@ -62,6 +62,7 @@ namespace MtgPaiGow.Client
         private bool _tapped, _skip; // _skip: "reveal all" was pressed, the rest of the pack is shown without ceremony
         private Button _skipButton;
         private TMP_Text _shopLabel;
+        private List<SetData> _homeSets; // the sets of the boosters on Home, left to right
         private MainMenu _menu;
         private TMP_Text _hint;
         private WonderPickView _wonder;
@@ -112,6 +113,8 @@ namespace MtgPaiGow.Client
                 _specialSource = new CachedCardSource(new ScryfallCardSource(special: true),
                     System.IO.Path.Combine(Application.persistentDataPath, "special"), TimeSpan.FromDays(30));
                 var codes = GameSettings.Sets;
+                // Home shows three boosters: fill up with these until the player has chosen that many
+                codes = codes.Concat(new[] { "fra", "hob", "fin" }.Except(codes)).Take(Math.Max(3, codes.Length)).ToArray();
                 foreach (var code in codes)
                 {
                     SetStatus(() => (Loc.Get("status.loadingSet", code), ""));
@@ -128,7 +131,7 @@ namespace MtgPaiGow.Client
                 }
                 if (_sets.Count == 0) throw new InvalidOperationException("No set could be loaded.");
                 _allCards = _sets.SelectMany(s => s.cards).ToList();
-                SelectSet(_sets[0]);
+                SelectSet(ByRecency()[0]);
                 // created before the menu, so the bottom bar is drawn above it
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
                 _wonder.transform.SetParent(statusText.canvas.transform, false);
@@ -147,6 +150,8 @@ namespace MtgPaiGow.Client
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
+                _menu.ShopSelected += () => OpenShop(ByRecency()[0]);
+                _menu.AllSetsSelected += ShowSetSelect;
                 _battle = BattleView.Create(_safeArea.transform, reveal.Theme, BattlePacks, AwardCards, CountBattleWin);
                 _battle.SetSets(SetCovers());
                 _screens.Register(AppScreen.Battle, _battle.gameObject);
@@ -251,10 +256,11 @@ namespace MtgPaiGow.Client
             _shopLabel.text = Loc.Get("shop.button", points);
         }
 
-        private void OpenShop() => ShopView.Open(statusText.canvas.transform, reveal.Theme, _current.code,
-            _current.cards.Where(_current.generator.InPacks).ToList(),
-            _current.cards.Where(c => !_current.generator.InPacks(c)).Concat(_current.specials).ToList(),
-            _collection, card =>
+        private void OpenShop(SetData set) => ShopView.Open(statusText.canvas.transform, reveal.Theme,
+            _sets.Select(s => (s.code, s.name,
+                (IReadOnlyList<Card>)s.cards.Where(s.generator.InPacks).ToList(),
+                (IReadOnlyList<Card>)s.cards.Where(c => !s.generator.InPacks(c)).Concat(s.specials).ToList())).ToList(),
+            _sets.IndexOf(set), _collection, card =>
             {
                 _newIds.Add(card.Id);
                 SaveCollection();
@@ -290,7 +296,7 @@ namespace MtgPaiGow.Client
             shop.GetComponent<SmoothPanel>().Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Accent, UiStyle.CornerRadius, 2f, 20f, 0.4f);
             _shopLabel = MainMenu.AddText("Label", (RectTransform)shop.transform, UiStyle.Body, UiStyle.Accent, new Vector2(0.5f, 0.5f), new Vector2(310, 100), theme.titleFont);
             Loc.LanguageChanged += RefreshShopLabel;
-            shop.onClick.AddListener(OpenShop);
+            shop.onClick.AddListener(() => OpenShop(_current));
 
             _screens.Register(AppScreen.PackCarousel, carousel.gameObject, button.gameObject, ratesButton.gameObject, shop.gameObject);
             shop.gameObject.SetActive(false);
@@ -302,7 +308,13 @@ namespace MtgPaiGow.Client
         private void OnHomeSetPressed(int index)
         {
             if (!_pacing.CanOpenPack(DateTime.UtcNow)) { ShowHome(); return; }
-            OnSetChosen(index);
+            OnSetChosen(_sets.IndexOf(_homeSets[index]));
+        }
+
+        private List<SetData> ByRecency()
+        {
+            var recent = GameSettings.Recent;
+            return _sets.OrderBy(s => Array.IndexOf(recent, s.code) is var at && at < 0 ? int.MaxValue : at).ToList(); // stable: the rest keeps its order
         }
 
         // Once per second: counts the timers down in the top bar and on the Home button (not per frame, the text would be rebuilt for nothing).
@@ -350,9 +362,12 @@ namespace MtgPaiGow.Client
             ClearGrid();
             _menu.SetBarVisible(true);
             _menu.SetTab(0);
-            _menu.ShowHome(SetCovers(), reveal.Theme);
+            // three boosters, the last opened in the middle
+            _homeSets = ByRecency().Take(3).ToList();
+            if (_homeSets.Count == 3) (_homeSets[0], _homeSets[1]) = (_homeSets[1], _homeSets[0]);
+            _menu.ShowHome(_homeSets.Select(s => (s.code, s.name, s.keyArt[0])).ToList(), reveal.Theme);
             _menu.RefreshPacing(DateTime.UtcNow);
-            SetStatus("tab.home"); // all sets are on this screen, so no single set name as the title
+            SetStatus(() => ("", "")); // no title, as on Pocket
         }
 
         private void ShowCollection()
@@ -418,6 +433,8 @@ namespace MtgPaiGow.Client
 
         private void OnSetChosen(int index)
         {
+            var code = _sets[index].code;
+            GameSettings.Recent = new[] { code }.Concat(GameSettings.Recent.Where(c => c != code)).ToArray();
             if (!ReferenceEquals(_current, _sets[index])) SelectSet(_sets[index]);
             ShowCarousel();
         }

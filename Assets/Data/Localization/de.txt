@@ -9,6 +9,9 @@ legal.missing = Impressum fehlt (Assets/Resources/Impressum.txt).
 
 tab.home = Home
 tab.collection = Sammlung
+home.allSets = Alle Sets
+home.energy = Energie {0}/{1}
+home.shop = Shop
 tab.wonder = Wunderwahl
 
 status.loadingSet = Lade Set {0} ...

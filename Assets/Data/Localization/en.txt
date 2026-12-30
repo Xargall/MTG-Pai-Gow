@@ -9,6 +9,9 @@ legal.missing = Legal notice missing (Assets/Resources/Impressum.txt).
 
 tab.home = Home
 tab.collection = Collection
+home.allSets = All sets
+home.energy = Energy {0}/{1}
+home.shop = Shop
 tab.wonder = Wonder Pick
 
 status.loadingSet = Loading set {0} ...

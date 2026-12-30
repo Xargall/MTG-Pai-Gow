@@ -22,6 +22,13 @@ namespace MtgPaiGow.Client
             set { PlayerPrefs.SetString("sets", string.Join(",", value)); PlayerPrefs.Save(); }
         }
 
+        /// <summary>Set codes in the order they were last opened, newest first: Home shows the first three.</summary>
+        public static string[] Recent
+        {
+            get => PlayerPrefs.GetString("recent", "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries);
+            set { PlayerPrefs.SetString("recent", string.Join(",", value)); PlayerPrefs.Save(); }
+        }
+
         // Every sound that is not music.
         public static bool Sounds
         {

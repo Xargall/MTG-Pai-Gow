@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using MtgPaiGow.Core;
 
 namespace MtgPaiGow.Client
 {
@@ -10,9 +11,9 @@ namespace MtgPaiGow.Client
     public class MainMenu : MonoBehaviour
     {
         public const float BarHeight = 150f;
-        private const float BoosterWidth = 350f, BoosterHeight = 625f; // a booster on Home: the 560 x 1000 pack at 0.625
+        private const float BoosterWidth = 310f, BoosterHeight = 554f; // a booster on Home: the 560 x 1000 pack, three side by side
 
-        public event Action HomeSelected, CollectionSelected, WonderSelected, BattleSelected;
+        public event Action HomeSelected, CollectionSelected, WonderSelected, BattleSelected, ShopSelected, AllSetsSelected;
         /// <summary>A booster on Home was tapped; the argument is the index of its set.</summary>
         public event Action<int> SetPressed;
 
@@ -21,10 +22,11 @@ namespace MtgPaiGow.Client
         private TMP_Text _homeLabel, _collectionLabel, _wonderLabel;
         private Image _homeMark, _collectionMark, _wonderMark, _homeIcon, _collectionIcon, _wonderIcon;
         private GameObject _bar, _home, _legal;
-        private RectTransform _boosterPanel, _boosterGrid;
+        private RectTransform _boosterRow;
+        private TMP_Text _stock, _energy;
+        private string _shownSets;
         private readonly System.Collections.Generic.List<Button> _boosters = new System.Collections.Generic.List<Button>();
         private TMP_Text _closeLabel, _legalBody;
-        private StateBadge _openState;
         private TopBar _topBar;
         private SettingsOverlay _settings;
         private PacingStore _pacing;
@@ -93,8 +95,10 @@ namespace MtgPaiGow.Client
                 booster.interactable = canOpen;
                 booster.GetComponent<CanvasGroup>().alpha = canOpen ? 1f : 0.45f; // no pack to open: the boosters wait, the countdown says why
             }
-            if (canOpen) _openState.Clear();
-            else _openState.Set(StateKind.DisabledCountdown, Loc.Get("pack.empty", TopBar.Countdown(_pacing.Packs.UntilNext(now))));
+            _stock.text = canOpen
+                ? Loc.Get("pack.stock", PacingStore.Unlimited ? PackStock.Max : _pacing.Packs.Current(now), PackStock.Max)
+                : Loc.Get("pack.empty", TopBar.Countdown(_pacing.Packs.UntilNext(now)));
+            _energy.text = Loc.Get("home.energy", PacingStore.Unlimited ? Energy.Max : _pacing.Energy.Current(now), Energy.Max);
         }
 
         public void SetBarVisible(bool visible) { _bar.SetActive(visible); _topBar.Root.SetActive(visible); }
@@ -108,31 +112,32 @@ namespace MtgPaiGow.Client
             Mark(_battleLabel, _battleMark, _battleIcon, tab == 3);
         }
 
-        // sets: the boosters shown on Home, one per set (cover art from the card). They are only rebuilt when a set was added.
-        // Two stand side by side, further ones below; the glass panel then grows and scrolls.
-        public void ShowHome(System.Collections.Generic.IReadOnlyList<(string code, string name, MtgPaiGow.Core.Card cover)> sets, UiTheme theme)
+        // The boosters in the middle of Home, at most three, left to right. They are only rebuilt when they changed.
+        public void ShowHome(System.Collections.Generic.IReadOnlyList<(string code, string name, Card cover)> sets, UiTheme theme)
         {
-            if (_boosters.Count != sets.Count)
+            var shown = "";
+            foreach (var set in sets) shown += set.code + " ";
+            if (shown != _shownSets)
             {
+                _shownSets = shown;
                 foreach (var booster in _boosters) Destroy(booster.gameObject);
                 _boosters.Clear();
                 for (int i = 0; i < sets.Count; i++)
                 {
                     int index = i;
                     var cell = new GameObject("Booster " + sets[i].code, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(CanvasGroup));
-                    cell.transform.SetParent(_boosterGrid, false); // the grid places and sizes it
+                    cell.transform.SetParent(_boosterRow, false);
                     var cellRect = (RectTransform)cell.transform;
+                    cellRect.sizeDelta = new Vector2(BoosterWidth, BoosterHeight);
+                    cellRect.anchoredPosition = new Vector2((i - (sets.Count - 1) / 2f) * (BoosterWidth + 18f), 0f);
                     cell.GetComponent<Image>().color = Color.clear; // the whole booster takes the tap
                     var button = cell.GetComponent<Button>();
                     button.transition = Selectable.Transition.None;
                     button.onClick.AddListener(() => SetPressed?.Invoke(index));
+                    // the foil colour follows the place, so the three always differ
                     SetSelectView.CreateBooster(cellRect, sets[i].code, sets[i].name, sets[i].cover, i, theme, BoosterWidth / 560f);
                     _boosters.Add(button);
                 }
-                // taller as soon as there is a second row, but cutting it off, so that it is visible that there is more
-                _boosterPanel.sizeDelta = new Vector2(1000, sets.Count > 2 ? 1100 : 760);
-                // the taller panel sits lower, to stay clear of the title above and the countdown below
-                _boosterPanel.anchorMin = _boosterPanel.anchorMax = new Vector2(0.5f, sets.Count > 2 ? 0.51f : 0.57f);
                 RefreshPacing(DateTime.UtcNow);
             }
             _home.SetActive(true);
@@ -140,6 +145,7 @@ namespace MtgPaiGow.Client
 
         public void HideHome() => _home.SetActive(false);
 
+        // Home after Pocket's: a panel with three boosters, the pack stock under them, then two tiles.
         private void BuildHome(UiTheme theme)
         {
             _home = new GameObject("Home", typeof(RectTransform));
@@ -148,45 +154,65 @@ namespace MtgPaiGow.Client
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = new Vector2(0, BarHeight); rect.offsetMax = Vector2.zero;
 
-            // As on Pocket's home screen: all sets stand as boosters on one glass panel; tapping one opens its packs.
-            var panelGo = new GameObject("Boosters", typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel));
-            panelGo.transform.SetParent(rect, false);
-            _boosterPanel = (RectTransform)panelGo.transform;
-            var panel = panelGo.GetComponent<SmoothPanel>();
+            var panel = Card("Boosters", rect, theme, new Vector2(1030, 880), new Vector2(0, -170));
+            _boosterRow = new GameObject("Row", typeof(RectTransform)).GetComponent<RectTransform>();
+            _boosterRow.SetParent(panel, false);
+            _boosterRow.anchorMin = _boosterRow.anchorMax = new Vector2(0.5f, 0.5f);
+
+            var all = AddButton("AllSets", panel, theme, new Vector2(330, UiStyle.MinTouch), new Vector2(1f, 1f));
+            ((RectTransform)all.transform).anchoredPosition = new Vector2(-190, -75);
+            Bound((RectTransform)all.transform, theme, UiStyle.Body, UiStyle.AccentText, 0.5f, () => Loc.Get("home.allSets"));
+            all.onClick.AddListener(() => AllSetsSelected?.Invoke());
+
+            _stock = AddText("Stock", panel, UiStyle.H2, UiStyle.Accent, new Vector2(0.5f, 0f), new Vector2(980, 70));
+            _stock.rectTransform.anchoredPosition = new Vector2(0, 75);
+
+            _energy = Tile(rect, theme, -260, theme.iconShuffle, "tab.wonder", () => WonderSelected?.Invoke());
+            var shop = Tile(rect, theme, 260, theme.iconCards, "home.shop", () => ShopSelected?.Invoke());
+            LocalizedText.Bind(shop, () => Loc.Get("shop.title"));
+        }
+
+        // A glass panel hanging from the top of the home screen.
+        private static RectTransform Card(string name, RectTransform parent, UiTheme theme, Vector2 size, Vector2 position)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel));
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
+            rect.sizeDelta = size;
+            rect.anchoredPosition = position;
+            var panel = go.GetComponent<SmoothPanel>();
             panel.material = theme.smoothPanel;
             panel.StyleGlass();
-            panel.raycastTarget = false;
+            return rect;
+        }
 
-            // ScrollRect (does the dragging) > viewport (RectMask2D clips) > grid, as on the collection screen
-            var viewGo = new GameObject("Viewport", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
-            viewGo.transform.SetParent(_boosterPanel, false);
-            var view = (RectTransform)viewGo.transform;
-            view.anchorMin = Vector2.zero; view.anchorMax = Vector2.one;
-            view.offsetMin = new Vector2(0, 12); view.offsetMax = new Vector2(0, -12); // inside the rounded border
-            viewGo.GetComponent<Image>().color = Color.clear; // something to hit, so drags between the boosters count too
+        // A square tile under the boosters: icon, name, one line of state (returned for the caller to fill).
+        private TMP_Text Tile(RectTransform parent, UiTheme theme, float x, Sprite icon, string key, Action onClick)
+        {
+            var rect = Card(key, parent, theme, new Vector2(500, 450), new Vector2(x, -1090));
+            rect.gameObject.AddComponent<Button>().onClick.AddListener(() => onClick());
+            var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            iconGo.transform.SetParent(rect, false);
+            var iconRect = (RectTransform)iconGo.transform;
+            iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.66f);
+            iconRect.sizeDelta = new Vector2(190, 190);
+            var image = iconGo.GetComponent<Image>();
+            image.sprite = icon;
+            image.color = UiStyle.Accent;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            Bound(rect, theme, UiStyle.H2, UiStyle.Text, 0.28f, () => Loc.Get(key));
+            var state = AddText("State", rect, UiStyle.Body, UiStyle.TextDim, new Vector2(0.5f, 0.12f), new Vector2(460, 60));
+            state.raycastTarget = false;
+            return state;
+        }
 
-            var gridGo = new GameObject("Grid", typeof(RectTransform), typeof(GridLayoutGroup), typeof(ContentSizeFitter));
-            gridGo.transform.SetParent(view, false);
-            _boosterGrid = (RectTransform)gridGo.transform;
-            _boosterGrid.anchorMin = new Vector2(0, 1); _boosterGrid.anchorMax = Vector2.one;
-            _boosterGrid.pivot = new Vector2(0.5f, 1f); // grows downwards from the top edge
-            _boosterGrid.offsetMin = _boosterGrid.offsetMax = Vector2.zero;
-            var grid = gridGo.GetComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(BoosterWidth, BoosterHeight);
-            grid.spacing = new Vector2(30, 30);
-            grid.padding = new RectOffset(0, 0, 55, 55);
-            grid.childAlignment = TextAnchor.UpperCenter;
-            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            grid.constraintCount = 2;
-            gridGo.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-            var scroll = viewGo.GetComponent<ScrollRect>();
-            scroll.horizontal = false;
-            scroll.scrollSensitivity = 40f;
-            scroll.viewport = view;
-            scroll.content = _boosterGrid;
-
-            _openState = StateBadge.Create(rect, new Vector2(0.5f, 0.17f), new Vector2(980, 70)); // the countdown, when there is no pack to open
+        private static void Bound(RectTransform parent, UiTheme theme, int size, Color color, float height, Func<string> text)
+        {
+            var label = AddText("Label", parent, size, color, new Vector2(0.5f, height), new Vector2(460, 80), theme.titleFont);
+            label.raycastTarget = false;
+            LocalizedText.Bind(label, text);
         }
 
         // The legal notice: a full-screen overlay (opened from the settings) with the text
