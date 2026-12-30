@@ -107,6 +107,8 @@ Each step is one commit with tests; the game stays playable after each.
    Cast triggers built (2026-12-30): every card but a land is cast once, in the opening, before its own effect.
    Creature tokens built (2026-12-30), with the ability they come with; Treasure, Food and Heartwood stay without effect.
    Phyrexia rules (author, 2026-12-30): own poison count, 3 loses the round; corrupted from 1 poison on.
+   Foundations (author, 2026-12-30): cards outside boosters stay in the data but not in packs; a separate system for
+   them (Secret Lair, promos) is still to be designed.
    Strixhaven rules (author, 2026-12-30): "mana spent" is the mana value; repartee counts when the spell's text can
    target a creature; infusion counts life gained since the round began; a prepared card casts its back face once.
    **4b done (2026-12-29):** the fight stops at each target, gold frames, one sentence per effect. Screenshots: production/qa/evidence/card-texts/.

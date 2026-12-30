@@ -42,7 +42,8 @@ namespace MtgPaiGow.Client
         public void Show(IReadOnlyList<Card> allCards, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
         {
             _foilFor = foilFor;
-            _allCards = allCards;
+            // cards no pack holds only show once owned, otherwise no set could ever be completed
+            _allCards = allCards.Where(c => !c.OutsideBoosters || collection.CountOf(c.Id) > 0).ToList();
             _collection = collection;
             _theme = theme;
             _newIds = newIds;

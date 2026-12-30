@@ -16,7 +16,7 @@ namespace MtgPaiGow.Client
     // (it fails to parse and is refetched).
     public class CachedCardSource : ICardSource
     {
-        private const int CacheVersion = 3;
+        private const int CacheVersion = 4; // 4 knows which cards are outside boosters
         private readonly ICardSource _inner;
         private readonly string _directory;
         private readonly TimeSpan _maxAge;
@@ -81,7 +81,7 @@ namespace MtgPaiGow.Client
                     // JsonUtility has no nullable numbers: "" stands for "no value".
                     power = c.Power?.ToString() ?? "", toughness = c.Toughness?.ToString() ?? "",
                     colors = c.Colors, keywords = c.Keywords,
-                    text = c.OracleText ?? "", manaValue = c.ManaValue
+                    text = c.OracleText ?? "", manaValue = c.ManaValue, outsideBoosters = c.OutsideBoosters
                 }).ToArray()
             };
             File.WriteAllText(path, JsonUtility.ToJson(file));
@@ -91,7 +91,7 @@ namespace MtgPaiGow.Client
             file.cards.Select(r => new Card(
                 r.id, r.name, r.setCode, r.setName, (Rarity)Enum.Parse(typeof(Rarity), r.rarity),
                 r.typeLine, r.imageUrl, ParseStat(r.power), ParseStat(r.toughness), r.colors, r.keywords,
-                file.version >= 3 ? r.text : null, r.manaValue)).ToList(); // version 3 brought the text
+                file.version >= 3 ? r.text : null, r.manaValue, r.outsideBoosters)).ToList(); // version 3 brought the text
 
         private static int? ParseStat(string value) => int.TryParse(value, out var n) ? n : (int?)null;
 
@@ -100,6 +100,7 @@ namespace MtgPaiGow.Client
         {
             public string id, name, setCode, setName, rarity, typeLine, imageUrl, power, toughness, colors, keywords, text;
             public int manaValue;
+            public bool outsideBoosters;
         }
 
         [Serializable]

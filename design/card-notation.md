@@ -123,6 +123,8 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `raise S` | from graveyard or exile to the battlefield | none |
 | `regrow S` | from graveyard to hand | none |
 | `recruit` | 1/1 Human Soldier token (no hand here, so nothing is drawn or discarded) | built |
+| `enchant(...)`, `static: ... @attached`, `forbid attack/block @attached` | good auras on the own side, harmful ones on the opponent's; fall with their creature | built |
+| `flashback(...)`, `prowess` | a flashback spell casts again at its owner's first turn; prowess +1/+1 per noncreature spell | built |
 | `kw: toxic(N)`, `put poison N`, `if(corrupted)` | 3 poison loses the round; corrupted = the opponent has 1 or more | built |
 | `static: ... @attached`, `attach @self @it` | equipment sits on the best own creature and moves on when it falls | built |
 | `mobilize N` | N damage straight to the opponent when the creature attacks (house rule) | built |

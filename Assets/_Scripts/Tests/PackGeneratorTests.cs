@@ -25,6 +25,20 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Open_LeavesOutCardsThatNoBoosterHolds()
+        {
+            var set = new System.Collections.Generic.List<Card>();
+            foreach (Rarity rarity in new[] { Rarity.Common, Rarity.Uncommon, Rarity.Rare })
+                for (int i = 0; i < 12; i++)
+                    set.Add(new Card(rarity + "-" + i, "c", "fdn", "Foundations", rarity, "Creature", "", 1, 1,
+                                     outsideBoosters: i >= 8));
+            var generator = new PackGenerator("fdn", set, new System.Random(1));
+
+            for (int n = 0; n < 200; n++)
+                foreach (var card in generator.Open().Cards) Assert.IsFalse(card.OutsideBoosters);
+        }
+
+        [Test]
         public void Pack_HasFourteenDistinctCards_WithSlotMinimums()
         {
             var generator = new PackGenerator("fra", FakeSet(), new Random(42));

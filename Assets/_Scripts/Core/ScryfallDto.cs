@@ -37,6 +37,7 @@ namespace MtgPaiGow.Core.Scryfall
         public string power;
         public string toughness;
         public string oracle_text;
+        public bool booster; // false for promos and other cards that no pack holds
         public float cmc; // mana value; a fraction only on a few joke cards
         public string[] colors;
         public string[] keywords;

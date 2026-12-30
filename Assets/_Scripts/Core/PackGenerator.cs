@@ -39,7 +39,13 @@ namespace MtgPaiGow.Core
         public PackGenerator(string setCode, IEnumerable<Card> setCards, Random random)
         {
             _setCode = setCode;
-            _all = setCards.ToList();
+            var set = setCards.ToList();
+            var inBoosters = set.Where(c => !c.OutsideBoosters).ToList();
+            // A set that was never sold in boosters (or too little of it) still gives packs, out of everything.
+            bool enough = inBoosters.Count(c => !c.IsLand && c.Rarity == Rarity.Common) >= CommonSlots
+                          && inBoosters.Count(c => !c.IsLand && c.Rarity == Rarity.Uncommon) >= UncommonSlots
+                          && inBoosters.Any(c => !c.IsLand && c.Rarity == Rarity.Rare);
+            _all = enough ? inBoosters : set;
             _random = random;
 
             // Spell pools exclude lands; lands only come from the land slot or a wildcard.

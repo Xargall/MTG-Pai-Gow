@@ -44,6 +44,7 @@ namespace MtgPaiGow.Core
     public static partial class Battle
     {
         private const int X = 3, LifeToKeep = 3;
+        private const string NoAttack = "Cannot attack", NoBlock = "Cannot block"; // from "forbid", like a keyword
 
         private static readonly string[] Verbs = { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach" };
         private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose" };
@@ -79,7 +80,7 @@ namespace MtgPaiGow.Core
             if (parts.Length > 1 && parts[1] != "all") return false;
             var words = parts[0].Substring(1).Split('.');
             var nouns = words[0].Split('+');
-            if (!nouns.Any(n => n == "any" || n == "you" || n == "opp" || n == "player" || n == "self" || n == "it" || n == "creature")) return false;
+            if (!nouns.Any(n => n == "any" || n == "you" || n == "opp" || n == "player" || n == "self" || n == "it" || n == "creature" || n == "attached")) return false;
             return words.Skip(1).All(f => f == "you" || f == "opp" || f == "other" || f == "toxic" || f.StartsWith("has=")
                                           || f.StartsWith("power>=") || f.StartsWith("power<=")
                                           || f.StartsWith("toughness>=") || f.StartsWith("toughness<="));
@@ -195,12 +196,23 @@ namespace MtgPaiGow.Core
         public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
             TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || OnCast(a) && Stays(card)
                                          || Fights(card) && (OnDeath(a) || a.Head == "attacks")).Any()
-            || IsEquipment(card) && Read(card, notes).Any(a => a.Head == "static" && a.Steps.Any(s => IsBonus(s) && s.Args[1] == "@attached"));
+            || (IsEquipment(card) || IsAura(card)) && Read(card, notes).Any(a => a.Head == "static" && a.Steps.Any(s => IsBonus(s) && s.Args[1] == "@attached"));
 
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
 
         private static bool IsBonus(NoteStep s) =>
-            s.Verb == "pt" || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant);
+            s.Verb == "pt" || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant)
+                           || s.Verb == "forbid" && (s.Args[0] == "attack" || s.Args[0] == "block");
+
+        private static bool IsAura(Card card) => card.FrontType.Contains("Aura");
+
+        // Good auras go on the own side, harmful ones on the opponent's (author, 2026-12-30).
+        private static bool Harms(Card aura, Func<Card, IReadOnlyList<Ability>> notes) =>
+            !Regex.IsMatch(aura.OracleText ?? "", "Enchant creature you control")
+            && (Regex.IsMatch(aura.OracleText ?? "", "Enchant creature (an opponent|you don't)")
+                || Read(aura, notes).SelectMany(a => a.Steps).Any(s => s.Verb == "forbid" || s.Verb == "tap" || s.Verb == "damage"
+                    || s.Verb == "destroy" || s.Verb == "lose-abilities" || s.Verb == "base"
+                    || s.Verb == "pt" && s.Args[0].StartsWith("-")));
 
         // Storied, house rule for three lanes: two artifacts, legendaries or Sagas in the deck are enough (author, 2026-12-30).
         private static bool HasStory(IReadOnlyList<Card> deck) =>
@@ -214,7 +226,7 @@ namespace MtgPaiGow.Core
         private static int EntersWith(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
             Read(card, notes).Sum(a => a.Steps.Where(s => IsEntering(a, s)).Sum(s => s.Args[1] == "X" ? X : int.Parse(s.Args[1])));
 
-        private static IEnumerable<string> Grantable => Abilities.Concat(new[] { "Hexproof", "Indestructible" });
+        private static IEnumerable<string> Grantable => Abilities.Concat(new[] { "Hexproof", "Indestructible", "Prowess" });
 
         private static bool CanGrant(string word) => Grantable.Contains(KeywordName(word)) || ToxicOf(KeywordName(word)) > 0;
 
@@ -314,6 +326,7 @@ namespace MtgPaiGow.Core
             private bool CastTriggers(Card spell, bool caster)
             {
                 int number = ++_casts[caster ? 0 : 1];
+                Prowess(spell, caster);
                 foreach (bool mine in new[] { PlayerStarts, !PlayerStarts })
                     foreach (var (lane, card) in Permanents(mine))
                     {
@@ -323,6 +336,35 @@ namespace MtgPaiGow.Core
                                 Queue(card, mine, lane, ability, spell: spell);
                     }
                 return Drain();
+            }
+
+            // The aura goes on the best creature of the side it is meant for. True = the round stops here.
+            private bool Enchant(Card aura, bool mine, int lane)
+            {
+                bool side = Harms(aura, _notes) ? !mine : mine;
+                int at = Enumerable.Range(0, Side(side).Length)
+                    .Where(i => Side(side)[i] != null && !(side != mine && Side(side)[i].Has("Hexproof")))
+                    .OrderByDescending(i => Worth(Side(side)[i])).DefaultIfEmpty(-1).First();
+                if (at < 0) return false;
+                _attached[(mine, lane)] = Side(side)[at];
+                var step = new CombatStep
+                {
+                    PlayerAttacks = mine,
+                    Effect = new Effect
+                    {
+                        Source = aura, ByPlayer = mine, Lane = lane, Targets = new List<Target> { new Target(side, at) },
+                        Step = new NoteStep { Verb = "attach", Args = new[] { "@self", "@it" } }
+                    }
+                };
+                return Settle(step);
+            }
+
+            // Prowess: every noncreature spell of its side gives +1/+1 until end of turn.
+            private void Prowess(Card spell, bool caster)
+            {
+                if (spell.FrontType.Contains("Creature")) return;
+                foreach (var c in Side(caster))
+                    if (c != null && c.Card != spell && c.Has("Prowess")) { c.TempAttack++; c.TempDefense++; }
             }
 
             private bool AttackTriggers(bool mine, List<int> attacking)
@@ -349,7 +391,9 @@ namespace MtgPaiGow.Core
                     {
                         var self = Own(mine, lane, deck[lane]);
                         if (Fights(deck[lane]) && self == null) continue;
-                        var host = IsEquipment(deck[lane]) ? Host(mine, lane) : null;
+                        // equipment moves on, an aura stays with the creature it was cast on
+                        var host = IsEquipment(deck[lane]) ? Host(mine, lane)
+                            : _attached.TryGetValue((mine, lane), out var held) && (Mine.Contains(held) || His.Contains(held)) ? held : null;
                         foreach (var step in Read(deck[lane], _notes).Where(a => a.Head == "static").SelectMany(a => a.Steps))
                         {
                             if (!IsBonus(step)) continue;
@@ -361,7 +405,8 @@ namespace MtgPaiGow.Core
                             foreach (var c in targets)
                             {
                                 if (c == null) continue;
-                                if (step.Verb == "grant") foreach (var k in step.Args[0].Split(',')) c.StaticGranted.Add(KeywordName(k));
+                                if (step.Verb == "forbid") c.StaticGranted.Add(step.Args[0] == "attack" ? NoAttack : NoBlock);
+                                else if (step.Verb == "grant") foreach (var k in step.Args[0].Split(',')) c.StaticGranted.Add(KeywordName(k));
                                 else
                                 {
                                     var bonus = Bonus(step.Args[0]);
@@ -471,10 +516,14 @@ namespace MtgPaiGow.Core
                         var all = Read(deck[lane], notes).ToList();
                         bool dead = Fights(deck[lane]) && Own(mine, lane, deck[lane]) == null;
                         if (!dead && !deck[lane].IsLand && CastTriggers(deck[lane], mine)) return true;
+                        if (IsAura(deck[lane]) && Works(deck[lane], notes) && Enchant(deck[lane], mine, lane)) return true;
                         foreach (var ability in TextOf(deck[lane], notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(deck[lane]))))
                         {
                             if (Fights(deck[lane]) && Own(mine, lane, deck[lane]) == null) continue; // already dead
-                            Resolve(new Cast { Card = deck[lane], Mine = mine, Lane = lane, Ability = ability, All = all });
+                            var cast = new Cast { Card = deck[lane], Mine = mine, Lane = lane, Ability = ability, All = all };
+                            Resolve(cast);
+                            // Flashback: once more at the start of the owner's first turn (author, 2026-12-30).
+                            if (ability.Head == "spell" && deck[lane].Has("Flashback")) _waiting.Add(cast);
                             if (Drain()) return true;
                         }
                     }
@@ -755,6 +804,13 @@ namespace MtgPaiGow.Core
                 if (nouns[0] == "you") return new List<Target> { new Target(mine, -1) };
                 if (nouns[0] == "opp") return new List<Target> { new Target(!mine, -1) };
                 if (nouns[0] == "it") return it.Where(t => t.Lane < 0 || At(t) != null).ToList();
+                if (nouns[0] == "attached")
+                {
+                    if (!_attached.TryGetValue((mine, lane), out var held)) return new List<Target>();
+                    foreach (bool side in new[] { true, false })
+                        if (Array.IndexOf(Side(side), held) >= 0) return new List<Target> { new Target(side, Array.IndexOf(Side(side), held)) };
+                    return new List<Target>();
+                }
                 if (nouns[0] == "self")
                     return Own(mine, lane, cast.Card) != null ? new List<Target> { new Target(mine, lane) } : new List<Target>();
 

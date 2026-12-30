@@ -259,6 +259,37 @@ namespace MtgPaiGow.Core.Tests
             Assert.AreEqual((4, 4), round.Steps[1].Mine[1]);
         }
 
+        private static Card Aura(string name, string text) =>
+            new Card(name, name, "fra", "Reality Fracture", Rarity.Common, "Enchantment — Aura", "", oracleText: text);
+
+        [Test]
+        public void Fight_AGoodAuraStrengthensTheOwnSide_AHarmfulOneLocksTheOpponent()
+        {
+            var notes = Notes(("Wings", "static: pt +2/+2 @attached"), ("Chains", "static: forbid attack @attached\nstatic: forbid block @attached"));
+
+            var good = Battle.Fight(new[] { Creature(1, 1), Aura("Wings", "Enchant creature"), Land }, Lands, true, notes);
+            Assert.AreEqual((3, 3), good.Steps[0].Mine[0]);
+
+            var bad = Battle.Fight(new[] { Creature(2, 2), Aura("Chains", "Enchant creature"), Land }, new[] { Creature(9, 9), Land, Land }, true, notes);
+            Assert.AreEqual((false, 0), (bad.Steps[0].Effect.Targets[0].Mine, bad.Steps[0].Effect.Targets[0].Lane));
+            Assert.AreEqual(Outcome.Win, bad.Outcome); // the 9/9 neither blocks nor hits back
+        }
+
+        [Test]
+        public void Fight_FlashbackCastsASecondTime_AndProwessGrows()
+        {
+            var notes = Notes(("Twice", "spell: gain 1 @you"));
+            var twice = new Card("Twice", "Twice", "fra", "Reality Fracture", Rarity.Common, "Sorcery", "", keywords: "Flashback");
+
+            var round = Battle.Fight(new[] { With("Prowess", 1, 1), twice, Land }, Lands, true, notes);
+
+            Assert.AreEqual(2, round.Steps.Count(s => s.Effect != null));
+            Assert.AreEqual((2, 2), round.Steps[0].Mine[0]);
+        }
+
+        private static Card With(string keywords, int power, int toughness) =>
+            new Card(keywords, keywords, "fra", "Reality Fracture", Rarity.Common, "Creature", "", power, toughness, keywords: keywords);
+
         [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {

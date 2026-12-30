@@ -24,6 +24,9 @@ namespace MtgPaiGow.Core
         public string OracleText { get; }
         public int ManaValue { get; }
 
+        /// <summary>Promos and the like: part of the set's data, but never in a booster pack.</summary>
+        public bool OutsideBoosters { get; }
+
         /// <summary>The type of the front face; "Enchantment // Land" is an enchantment until it turns over.</summary>
         public string FrontType => TypeLine.Split(" // ")[0];
         public bool IsLand => FrontType.Contains("Land");
@@ -31,7 +34,8 @@ namespace MtgPaiGow.Core
 
         public Card(string id, string name, string setCode, string setName, Rarity rarity,
                     string typeLine, string imageUrl, int? power = null, int? toughness = null,
-                    string colors = "", string keywords = "", string oracleText = null, int manaValue = 0)
+                    string colors = "", string keywords = "", string oracleText = null, int manaValue = 0,
+                    bool outsideBoosters = false)
         {
             Id = id;
             Name = name;
@@ -46,6 +50,7 @@ namespace MtgPaiGow.Core
             Keywords = keywords ?? "";
             OracleText = oracleText;
             ManaValue = manaValue;
+            OutsideBoosters = outsideBoosters;
         }
     }
 }

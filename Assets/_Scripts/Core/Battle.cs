@@ -197,7 +197,7 @@ namespace MtgPaiGow.Core
         }
 
         private static bool CanBlock(Creature blocker, Creature attacker) =>
-            blocker != null && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
+            blocker != null && !blocker.Has(NoBlock) && (!attacker.Has("Flying") || blocker.Has("Flying") || blocker.Has("Reach"));
 
         // Menace, house rule for three lanes: the creature opposite needs a second one on its side that could block too.
         private static bool Blocks(Creature blocker, Creature attacker, Creature[] defenders) =>
@@ -206,7 +206,7 @@ namespace MtgPaiGow.Core
         // A creature attacks when it hurts the opponent or fells its blocker; otherwise it stays back and guards its lane.
         private static bool Attacks(Creature attacker, Creature opposite, Creature[] defenders)
         {
-            if (attacker == null || attacker.Has("Defender")) return false;
+            if (attacker == null || attacker.Has("Defender") || attacker.Has(NoAttack)) return false;
             if (!Blocks(opposite, attacker, defenders)) return attacker.Attack > 0;
             Creature a = attacker.Copy(), b = opposite.Copy();
             var hits = new List<Hit>();

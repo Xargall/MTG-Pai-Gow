@@ -29,7 +29,8 @@ namespace MtgPaiGow.Core.Scryfall
                 string.Join("", dto.colors != null && dto.colors.Length > 0 ? dto.colors : front?.colors ?? new string[0]),
                 string.Join(",", dto.keywords ?? new string[0]),
                 front != null ? string.Join("\n//\n", dto.card_faces.Select(f => f.oracle_text ?? "")) : dto.oracle_text ?? "",
-                (int)dto.cmc);
+                (int)dto.cmc,
+                !dto.booster);
             return true;
         }
 

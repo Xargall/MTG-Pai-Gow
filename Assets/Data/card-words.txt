@@ -61,7 +61,7 @@ verb attach S,S built
 verb base BASE,S S2
 verb mult N,STAT,S S2
 verb add-type TYPE,S S2
-verb forbid F,S S2
+verb forbid F,S built
 verb lose-abilities S S2
 verb emblem A S3
 verb control S S3
@@ -167,8 +167,8 @@ counter lore - S3
 counter poison - built
 counter charge - S1
 forbid untap - S2
-forbid attack - S2
-forbid block - S2
+forbid attack - built
+forbid block - built
 forbid be-blocked - S2
 forbid activate - S3
 forbid be-countered - S3
@@ -189,10 +189,10 @@ kw indestructible - S1
 kw kicker COST S1
 kw tiered - S1
 kw haste - none
-kw prowess - S2
+kw prowess - built
 kw equip COST S2
-kw enchant WHAT S2
-kw flashback COST S2
+kw enchant WHAT built
+kw flashback COST built
 kw job-select - S2
 kw vigilance - S3
 kw exhaust - S3
