@@ -1,0 +1,1737 @@
+[cmr] Abomination of Llanowar
+hash: 3c13bf7b
+kw: vigilance, menace
+static: todo "Abomination of Llanowar's power and toughness are each equal to the number of Elves you control plus the number of Elf cards in your graveyard."
+
+[cmr] Aesi, Tyrant of Gyre Strait
+hash: aa872d14
+static: none "You may play an additional land on each of your turns."
+on enters @land.you: may draw 1 @you
+
+[cmr] Akiri, Line-Slinger
+hash: 4d381ac5
+kw: first-strike, vigilance
+static: pt +1/+0 @self each(@artifact.you)
+static: none "Partner"
+
+[cmr] Akroma's Will
+hash: 098778f0
+spell: choose 1 ; none "If you control a commander as you cast this spell, you may choose both instead."
+mode: grant flying,vigilance,double-strike @creature.you#all eot
+mode: todo "Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+
+[cmr] Akroma, Vision of Ixidor
+hash: 3e428502
+kw: flying, first-strike, vigilance, trample
+static: todo "At the beginning of each combat, until end of turn, each other creature you control gets +1/+1 if it has flying, +1/+1 if it has first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, vigilance, and partner."
+static: none "Partner"
+
+[cmr] Alena, Kessig Trapper
+hash: d88eca20
+kw: first-strike
+act(tap): none "Add an amount of {R} equal to the greatest power among creatures you control that entered this turn."
+static: none "Partner"
+
+[cmr] Amareth, the Lustrous
+hash: ade3111a
+kw: flying
+on enters @permanent.you.other: none "Look at the top card of your library. If it shares a card type with that permanent, you may reveal that card and put it into your hand."
+
+[cmr] Amorphous Axe
+hash: 8fed4f08
+static: pt +3/+0 @attached
+static: todo "Equipped creature is every creature type."
+kw: equip(mana)
+
+[cmr] Amphin Mutineer
+hash: d540370d
+etb: todo "Exile up to one target non-Salamander creature. That creature's controller creates a 4/3 blue Salamander Warrior creature token."
+static: none "Encore {4}{U}{U}"
+
+[cmr] Anara, Wolvid Familiar
+hash: 9f903a94
+static: none "During your turn, commanders you control have indestructible."
+static: none "Partner"
+
+[cmr] Ancient Animus
+hash: de638d87
+spell: todo "Put a +1/+1 counter on target creature you control if it's legendary. Then it fights target creature an opponent controls."
+
+[cmr] Angel of the Dawn
+hash: 5a53c64c
+kw: flying
+etb: pt +1/+1 @creature.you#all eot ; grant vigilance @creature.you#all eot
+
+[cmr] Angelic Armaments
+hash: a8a37f13
+static: pt +2/+2 @attached
+static: grant flying @attached
+static: add-type Angel @attached
+static: none "Equipped creature is white in addition to its other colors."
+kw: equip(mana)
+
+[cmr] Annoyed Altisaur
+hash: 743d74a4
+kw: reach, trample
+static: none "Cascade"
+
+[cmr] Anointer of Valor
+hash: 4e05cc68
+kw: flying
+on attacks @creature: todo "You may pay {3}. When you do, put a +1/+1 counter on that creature."
+
+[cmr] Apex Devastator
+hash: e779e320
+static: none "Cascade, cascade, cascade, cascade"
+
+[cmr] Aqueous Form
+hash: d93fa539
+kw: enchant(creature)
+static: forbid be-blocked @attached
+on attacks @attached: scry 1
+
+[cmr] Araumi of the Dead Tide
+hash: 5cbcf923
+act(tap): todo "Exile cards from your graveyard equal to the number of opponents you have: Target creature card in your graveyard gains encore until end of turn. The encore cost is equal to its mana cost."
+
+[cmr] Arcane Denial
+hash: 3f01e838
+spell: cancel @spell ; none "Its controller may draw up to two cards at the beginning of the next turn's upkeep." ; none "You draw a card at the beginning of the next turn's upkeep."
+
+[cmr] Archelos, Lagoon Mystic
+hash: 97515c8b
+static: todo "As long as Archelos is tapped, other permanents enter tapped."
+static: todo "As long as Archelos is untapped, other permanents enter untapped."
+
+[cmr] Archon of Coronation
+hash: 65a75176
+kw: flying
+etb: none "You become the monarch."
+static: todo "As long as you're the monarch, damage doesn't cause you to lose life."
+
+[cmr] Ardenn, Intrepid Archaeologist
+hash: 18f2017f
+combat: todo "You may attach any number of Auras and Equipment you control to target permanent or player."
+static: none "Partner"
+
+[cmr] Armillary Sphere
+hash: 48e43229
+act(mana,tap,sac(@self)): todo "Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle."
+
+[cmr] Armix, Filigree Thrasher
+hash: 1d88e2d3
+attacks: none "You may discard a card. When you do, target creature defending player controls gets -X/-X until end of turn, where X is the number of artifacts you control plus the number of artifact cards in your graveyard."
+static: none "Partner"
+
+[cmr] Armored Skyhunter
+hash: 7b66b16f
+kw: flying
+attacks: search "Look at the top six cards of your library. You may put an Aura or Equipment card from among them onto the battlefield. If an Equipment is put onto the battlefield this way, you may attach it to a creature you control. Put the rest of those cards on the bottom of your library in a random order."
+
+[cmr] Aven Surveyor
+hash: c16871b9
+kw: flying
+etb: choose 1
+mode: put +1/+1 1 @self
+mode: bounce @creature
+
+[cmr] Avenger of Zendikar
+hash: 65899421
+etb: token count(@land.you) 0/1 G Plant
+on enters @land.you: may put +1/+1 1 @creature.you.type=Plant#all
+
+[cmr] Averna, the Chaos Bloom
+hash: 81a3f0b4
+static: none "As you cascade, you may put a land card from among the exiled cards onto the battlefield tapped."
+
+[cmr] Azure Fleet Admiral
+hash: 9d762e9f
+etb: none "You become the monarch."
+static: todo "This creature can't be blocked by creatures the monarch controls."
+
+[cmr] Belbe, Corrupted Observer
+hash: 9d5ba6f3
+static: none "At the beginning of each postcombat main phase, the active player adds {C}{C} for each of your opponents who lost life this turn."
+
+[cmr] Bell Borca, Spectral Sergeant
+hash: 10430590
+static: todo "Note the mana value of each card as it's put into exile."
+static: todo "Bell Borca's power is equal to the greatest number noted for it this turn."
+upkeep: none "Exile the top card of your library. You may play that card this turn."
+
+[cmr] Benevolent Blessing
+hash: c113d381
+kw: flash, enchant(creature)
+static: todo "As this Aura enters, choose a color. Enchanted creature has protection from the chosen color. This effect doesn't remove Auras and Equipment you control that are already attached to it."
+
+[cmr] Biowaste Blob
+hash: e3a2b3ee
+static: pt +1/+1 @creature.you.type=Ooze#all
+upkeep: none "If you control a commander, create a token that's a copy of this creature."
+
+[cmr] Bitter Revelation
+hash: c9834791
+spell: todo "Look at the top four cards of your library. Put two of them into your hand and the rest into your graveyard. You lose 2 life."
+
+[cmr] Blackblade Reforged
+hash: 95320ba8
+static: pt +1/+1 @attached each(@land.you)
+static: none "Equip legendary creature {3}"
+kw: equip(mana)
+
+[cmr] Bladebrand
+hash: 940a85a6
+spell: grant deathtouch @creature eot ; draw 1 @you
+
+[cmr] Bladegriff Prototype
+hash: 3f67433a
+kw: flying
+hits: destroy @permanent.!land.opp
+
+[cmr] Blazing Sunsteel
+hash: a0377808
+static: pt +1/+0 @attached
+on damaged @attached: damage damage-dealt @any
+kw: equip(mana)
+
+[cmr] Blim, Comedic Genius
+hash: 7a87eab9
+kw: flying
+hits: todo "That player gains control of target permanent you control. Then each player loses life and discards cards equal to the number of permanents they control but don't own."
+
+[cmr] Boarding Party
+hash: 6667532d
+kw: haste
+static: none "Cascade"
+
+[cmr] Body of Knowledge
+hash: c0fc10f8
+static: todo "Body of Knowledge's power and toughness are each equal to the number of cards in your hand."
+static: none "You have no maximum hand size."
+on damaged @self: draw damage-dealt @you
+
+[cmr] Bonesplitter
+hash: 3f313c6e
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[cmr] Brass Herald
+hash: f48eada6
+static: todo "As this creature enters, choose a creature type."
+etb: search "Reveal the top four cards of your library. Put all creature cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in any order."
+static: todo "Creatures of the chosen type get +1/+1."
+
+[cmr] Brass Squire
+hash: 9bf3ac40
+act(tap): attach @artifact.you.equipment @creature.you
+
+[cmr] Brazen Freebooter
+hash: 467161a7
+etb: token 1 Treasure
+
+[cmr] Breeches, Brazen Plunderer
+hash: 9ddbb2b0
+kw: menace
+static: none "Whenever one or more Pirates you control deal damage to your opponents, exile the top card of each of those opponents' libraries. You may play those cards this turn, and you may spend mana as though it were mana of any color to cast those spells."
+static: none "Partner"
+
+[cmr] Briarblade Adept
+hash: 92b72afd
+attacks: pt -1/-1 @creature.opp eot
+static: none "Encore {3}{B}"
+
+[cmr] Bruse Tarl, Boorish Herder
+hash: f47ca660
+etb: grant double-strike,lifelink @creature.you eot
+attacks: grant double-strike,lifelink @creature.you eot
+static: none "Partner"
+
+[cmr] Burning Anger
+hash: 58ff54e7
+kw: enchant(creature)
+static: grant {act(tap): damage power(@self) @any} @attached
+
+[cmr] Cage of Hands
+hash: 7fe37a63
+kw: enchant(creature)
+static: forbid attack @attached
+static: forbid block @attached
+act(mana): bounce @self
+
+[cmr] Captain Vargus Wrath
+hash: f72f228c
+attacks: none "Pirates you control get +1/+1 until end of turn for each time you've cast a commander from the command zone this game."
+
+[cmr] Captain's Call
+hash: d4442732
+spell: token 3 1/1 W Soldier
+
+[cmr] Coastline Marauders
+hash: 7453e704
+kw: trample
+attacks: pt +1/+0 @self eot each(@land.opp)
+static: none "Encore {4}{R}{R}"
+
+[cmr] Codex Shredder
+hash: 2caad83c
+act(tap): mill 1 @player
+act(mana,tap,sac(@self)): todo "Return target card from your graveyard to your hand."
+
+[cmr] Coercive Recruiter
+hash: 586f8839
+on enters @creature.you.type=Pirate: control @creature eot ; untap @it ; grant haste @it eot ; add-type Pirate @it eot
+
+[cmr] Coiling Oracle
+hash: 93232b4a
+etb: search "Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand."
+
+[cmr] Colfenor, the Last Yew
+hash: 06778413
+kw: reach, vigilance
+on dies @creature.you: none "Return up to one other target creature card with lesser toughness from your graveyard to your hand."
+
+[cmr] Command Beacon
+hash: cd041305
+act(tap): mana C
+act(tap,sac(@self)): todo "Put your commander into your hand from the command zone."
+
+[cmr] Commander's Plate
+hash: c6300f0e
+static: pt +3/+3 @attached
+static: todo "Equipped creature has protection from each color that's not in your commander's color identity."
+static: none "Equip commander {3}"
+kw: equip(mana)
+
+[cmr] Condemn
+hash: 7f842283
+spell: tuck @creature.attacking ; gain toughness(@it) @controller
+
+[cmr] Coral Atoll
+hash: 8c63e9dd
+static: enters-tapped
+etb: todo "Sacrifice it unless you return an untapped Island you control to its owner's hand."
+act(tap): mana CU
+
+[cmr] Court Street Denizen
+hash: f22d44e4
+on enters @creature.you.other.color=W: tap @creature.opp
+
+[cmr] Court of Ambition
+hash: 104f53df
+etb: none "You become the monarch."
+upkeep: todo "Each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards."
+
+[cmr] Court of Bounty
+hash: ed332f66
+etb: none "You become the monarch."
+upkeep: none "You may put a land card from your hand onto the battlefield. If you're the monarch, instead you may put a creature or land card from your hand onto the battlefield."
+
+[cmr] Court of Cunning
+hash: ee7037b9
+etb: none "You become the monarch."
+upkeep: none "Any number of target players each mill two cards. If you're the monarch, each of those players mills ten cards instead."
+
+[cmr] Court of Grace
+hash: 9b1e49fc
+etb: none "You become the monarch."
+upkeep: todo "Create a 1/1 white Spirit creature token with flying. If you're the monarch, create a 4/4 white Angel creature token with flying instead."
+
+[cmr] Court of Ire
+hash: b223b18f
+etb: none "You become the monarch."
+upkeep: todo "This enchantment deals 2 damage to any target. If you're the monarch, it deals 7 damage instead."
+
+[cmr] Crushing Vines
+hash: b4d034cc
+spell: choose 1
+mode: destroy @creature.has=flying
+mode: destroy @artifact
+
+[cmr] Cuombajj Witches
+hash: 23c333d4
+act(tap): todo "This creature deals 1 damage to any target and 1 damage to any target of an opponent's choice."
+
+[cmr] Dargo, the Shipwrecker
+hash: 4c1a57d3
+static: none "As an additional cost to cast this spell, you may sacrifice any number of artifacts and/or creatures. This spell costs {2} less to cast for each permanent sacrificed this way and {2} less to cast for each other artifact or creature you've sacrificed this turn."
+kw: trample
+static: none "Partner"
+
+[cmr] Daring Saboteur
+hash: b98a9511
+act(mana): forbid be-blocked @self eot
+hits: may draw 1 @you > discard 1 @you
+
+[cmr] Dawn Charm
+hash: 71792179
+spell: choose 1
+mode: todo "Prevent all combat damage that would be dealt this turn."
+mode: todo "Regenerate target creature."
+mode: cancel @spell
+
+[cmr] Dawnglade Regent
+hash: d240372c
+etb: none "You become the monarch."
+static: todo "As long as you're the monarch, permanents you control have hexproof."
+
+[cmr] Defiant Salvager
+hash: a5e0731f
+act(sac(@artifact+creature.you)) sorcery: put +1/+1 1 @self
+
+[cmr] Deflecting Palm
+hash: 08b2580e
+spell: todo "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, Deflecting Palm deals that much damage to that source's controller."
+
+[cmr] Demonic Lore
+hash: 0fc3842b
+etb: draw 3 @you
+endstep: todo "You lose 2 life for each card in your hand."
+
+[cmr] Derevi, Empyrial Tactician
+hash: 03c867c0
+kw: flying
+static: todo "When Derevi enters and whenever a creature you control deals combat damage to a player, you may tap or untap target permanent."
+act(mana): none "Put Derevi onto the battlefield from the command zone."
+
+[cmr] Dispeller's Capsule
+hash: 15c5036c
+act(mana,tap,sac(@self)): destroy @artifact+enchantment
+
+[cmr] Dragon Mantle
+hash: 01e08682
+kw: enchant(creature)
+etb: draw 1 @you
+static: grant {act(mana): pt +1/+0 @self eot} @attached
+
+[cmr] Elder Deep-Fiend
+hash: 7fd8cf0c
+kw: flash
+static: none "Emerge {5}{U}{U}"
+static: todo "When you cast this spell, tap up to four target permanents."
+
+[cmr] Eligeth, Crossroads Augur
+hash: 6760103c
+kw: flying
+static: none "If you would scry a number of cards, draw that many cards instead."
+static: none "Partner"
+
+[cmr] Elvish Doomsayer
+hash: bb445d29
+dies: discard 1 @opp
+
+[cmr] Elvish Dreadlord
+hash: 6a7d554e
+kw: deathtouch
+dies: pt -3/-3 @creature.!type=Elf#all eot
+static: none "Encore {5}{B}{B}"
+
+[cmr] Emberwilde Captain
+hash: 294f22a8
+etb: none "You become the monarch."
+static: none "Whenever an opponent attacks you while you're the monarch, this creature deals damage to that player equal to the number of cards in their hand."
+
+[cmr] Encroaching Wastes
+hash: 00d966ce
+act(tap): mana C
+act(mana,tap,sac(@self)): todo "Destroy target nonbasic land."
+
+[cmr] Esior, Wardwing Familiar
+hash: 3e18a8cc
+kw: flying
+static: none "Spells your opponents cast that target one or more commanders you control cost {3} more to cast."
+static: none "Partner"
+
+[cmr] Explosion of Riches
+hash: d3c75412
+spell: todo "Draw a card, then each other player may draw a card. Whenever a card is drawn this way, Explosion of Riches deals 5 damage to target opponent chosen at random from among your opponents."
+
+[cmr] Exquisite Huntmaster
+hash: 72e43a0e
+dies: token 1 1/1 G Elf,Warrior
+static: none "Encore {4}{B}"
+
+[cmr] Eyeblight Cullers
+hash: 005de3f1
+dies: token 3 1/1 G Elf,Warrior ; mill 3 @you
+
+[cmr] Eyeblight Massacre
+hash: 3dbd4cf6
+spell: pt -2/-2 @creature.!type=Elf#all eot
+
+[cmr] Faith Unbroken
+hash: ca129321
+kw: enchant(creature)
+etb: exile @creature.opp while-source
+static: pt +2/+2 @attached
+
+[cmr] Falthis, Shadowcat Familiar
+hash: 09f4eac8
+static: none "Commanders you control have menace and deathtouch."
+static: none "Partner"
+
+[cmr] Farhaven Elf
+hash: 1e1ec4d1
+etb: may search "basic land card onto the battlefield tapped"
+
+[cmr] Fathom Fleet Swordjack
+hash: d57939ae
+attacks: damage count(@artifact.you) @opp
+static: none "Encore {5}{R}"
+
+[cmr] Fathom Mage
+hash: 26de0856
+static: todo "Evolve"
+static: none "Whenever a +1/+1 counter is put on this creature, you may draw a card."
+
+[cmr] Fiery Cannonade
+hash: d29275a3
+spell: damage 2 @creature.!type=Pirate#all
+
+[cmr] Fin-Clade Fugitives
+hash: 3dbffe07
+static: forbid blocked-by-weak @self
+static: none "Encore {4}{G}"
+
+[cmr] First Response
+hash: a49b1e20
+static: todo "At the beginning of each upkeep, if you lost life last turn, create a 1/1 white Soldier creature token."
+
+[cmr] Flamekin Herald
+hash: 83f5e056
+static: none "Commander spells you cast have cascade."
+
+[cmr] Fleshbag Marauder
+hash: 1d06f791
+etb: sacrifice @creature.you ; sacrifice @creature.opp
+
+[cmr] Flickerwisp
+hash: 6173e391
+kw: flying
+etb: todo "Exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[cmr] Flood of Recollection
+hash: 838bf1d5
+spell: regrow @card.instant-or-sorcery.gy.you ; none "Exile Flood of Recollection."
+
+[cmr] Forceful Denial
+hash: 39a4e8ab
+static: none "Cascade"
+spell: cancel @spell
+
+[cmr] Forgotten Cave
+hash: fdee9917
+static: enters-tapped
+act(tap): mana R
+kw: cycling(mana)
+
+[cmr] Frenzied Saddlebrute
+hash: 63e2c5cf
+kw: haste
+static: none "All creatures can attack your opponents and planeswalkers your opponents control as though those creatures had haste."
+
+[cmr] Furnace Celebration
+hash: 60030950
+static: todo "Whenever you sacrifice another permanent, you may pay {2}. If you do, this enchantment deals 2 damage to any target."
+
+[cmr] Fyndhorn Elves
+hash: 2304befb
+act(tap): mana G
+
+[cmr] Galestrike
+hash: c328bdb9
+spell: bounce @creature.tapped ; draw 1 @you
+
+[cmr] Ghastly Demise
+hash: 86c60971
+spell: todo "Destroy target nonblack creature if its toughness is less than or equal to the number of cards in your graveyard."
+
+[cmr] Ghen, Arcanum Weaver
+hash: 5de0a9c9
+act(mana,tap,sac(@enchantment.you)): todo "Return target enchantment card from your graveyard to the battlefield."
+
+[cmr] Gift of Paradise
+hash: c6214aed
+kw: enchant(land)
+etb: gain 3 @you
+static: none "Enchanted land has '{T}: Add two mana of any one color.'"
+
+[cmr] Gilanra, Caller of Wirewood
+hash: 45c758eb
+act(tap): mana G ; none "When you spend this mana to cast a spell with mana value 6 or greater, draw a card."
+static: none "Partner"
+
+[cmr] Gilt-Leaf Winnower
+hash: a2e61b3c
+kw: menace
+etb: todo "You may destroy target non-Elf creature whose power and toughness aren't equal."
+
+[cmr] Glacian, Powerstone Engineer
+hash: dea2c737
+act(tap): todo "Tap X untapped artifacts you control: Look at the top X cards of your library. Put one of those cards into your hand and the rest into your graveyard."
+static: none "Partner"
+
+[cmr] Gnostro, Voice of the Crags
+hash: 4cfbedf3
+act(tap): choose 1
+mode: none "Scry X, where X is the number of spells you've cast this turn."
+mode: todo "Gnostro deals X damage to target creature, where X is the number of spells you've cast this turn."
+mode: todo "You gain X life, where X is the number of spells you've cast this turn."
+
+[cmr] Goblin Trailblazer
+hash: b34da3ee
+kw: menace
+
+[cmr] Golem Artisan
+hash: 32be2bc0
+act(mana): pt +1/+1 @artifact.creature eot
+act(mana): todo "Target artifact creature gains your choice of flying, trample, or haste until end of turn."
+
+[cmr] Gor Muldrak, Amphinologist
+hash: 1eb57b5b
+static: todo "You and permanents you control have protection from Salamanders."
+endstep: todo "Each player who controls the fewest creatures creates a 4/3 blue Salamander Warrior creature token."
+
+[cmr] Grafted Wargear
+hash: da557ce1
+static: pt +3/+2 @attached
+static: todo "Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent."
+kw: equip(mana)
+
+[cmr] Growth Spiral
+hash: 3b69a00a
+spell: draw 1 @you ; none "You may put a land card from your hand onto the battlefield."
+
+[cmr] Halana, Kessig Ranger
+hash: e5018bb9
+kw: reach
+on enters @creature.you.other: todo "You may pay {2}. When you do, that creature deals damage equal to its power to target creature."
+static: none "Partner"
+
+[cmr] Hans Eriksson
+hash: 1aca9bbf
+attacks: search "Reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your hand. When you put a creature card onto the battlefield this way, it fights Hans Eriksson."
+
+[cmr] Hellkite Courser
+hash: 47c173e3
+kw: flying
+etb: none "You may put a commander you own from the command zone onto the battlefield. It gains haste. Return it to the command zone at the beginning of the next end step."
+
+[cmr] Horizon Scholar
+hash: 52eaa294
+kw: flying
+etb: scry 2
+
+[cmr] Horizon Stone
+hash: def9ea47
+static: none "If you would lose unspent mana, that mana becomes colorless instead."
+
+[cmr] Howling Golem
+hash: 1e131f7e
+attacks: draw 1 @player#all
+static: none "Whenever this creature blocks, each player draws a card."
+
+[cmr] Hullbreacher
+hash: dd1b1ec3
+kw: flash
+static: none "If an opponent would draw a card except the first one they draw in each of their draw steps, instead you create a Treasure token."
+
+[cmr] Humble Defector
+hash: 630b4f19
+act(tap): todo "Draw two cards. Target opponent gains control of this creature. Activate only during your turn."
+
+[cmr] Ich-Tekik, Salvage Splicer
+hash: 65c67a03
+etb: token 1 3/3 colorless Phyrexian,Golem,Artifact
+on dies @artifact: put +1/+1 1 @self ; put +1/+1 1 @creature.you.type=Golem#all
+static: none "Partner"
+
+[cmr] Ikra Shidiqi, the Usurper
+hash: 0170b8c1
+kw: menace
+static: grant {hits: gain toughness(@self) @you} @creature.you#all
+static: none "Partner"
+
+[cmr] Immaculate Magistrate
+hash: d83d4b36
+act(tap): put +1/+1 count(@creature.you.type=Elf) @creature
+
+[cmr] Imoti, Celebrant of Bounty
+hash: f01127dc
+static: none "Cascade"
+static: none "Spells you cast with mana value 6 or greater have cascade."
+
+[cmr] Ingenuity Engine
+hash: 606a775f
+static: none "Cascade"
+act(mana,tap,sac(@artifact.you)): bounce @artifact.you
+
+[cmr] Inspiring Roar
+hash: c4b8868d
+spell: put +1/+1 1 @creature.you#all
+
+[cmr] Iona's Judgment
+hash: 2b8dc9c8
+spell: exile @creature+enchantment
+
+[cmr] Ior Ruin Expedition
+hash: 45ef64a0
+on enters @land.you: none "You may put a quest counter on this enchantment."
+static: todo "Remove three quest counters from this enchantment and sacrifice it: Draw two cards."
+
+[cmr] Ironclad Slayer
+hash: 4c7e3721
+etb: none "You may return target Aura or Equipment card from your graveyard to your hand."
+
+[cmr] Ishai, Ojutai Dragonspeaker
+hash: 3b66075e
+kw: flying
+on cast @spell.opp: put +1/+1 1 @self
+static: none "Partner"
+
+[cmr] Ivy Lane Denizen
+hash: 162bf201
+on enters @creature.you.other.color=G: put +1/+1 1 @creature
+
+[cmr] Jalum Tome
+hash: 1215eea4
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[cmr] Jared Carthalion, True Heir
+hash: 22af1aec
+etb: none "Target opponent becomes the monarch. You can't become the monarch this turn."
+static: todo "If damage would be dealt to Jared Carthalion while you're the monarch, prevent that damage and put that many +1/+1 counters on it."
+
+[cmr] Jaya's Immolating Inferno
+hash: 41a94ee0
+spell: damage X @any#upto3
+
+[cmr] Jeska, Thrice Reborn
+hash: 586ae274
+static: none "Jeska enters with a loyalty counter on her for each time you've cast a commander from the command zone this game."
+loyalty +0: todo "Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead."
+loyalty -X: damage X @any#upto3
+static: none "Jeska, Thrice Reborn can be your commander."
+static: none "Partner"
+
+[cmr] Jungle Basin
+hash: 8687d17f
+static: enters-tapped
+etb: todo "Sacrifice it unless you return an untapped Forest you control to its owner's hand."
+act(tap): mana CG
+
+[cmr] Juri, Master of the Revue
+hash: 7d295e34
+static: todo "Whenever you sacrifice a permanent, put a +1/+1 counter on Juri."
+dies: damage power(@self) @any
+
+[cmr] Kamahl's Will
+hash: a985aabc
+spell: choose 1 ; none "If you control a commander as you cast this spell, you may choose both instead."
+mode: todo "Until end of turn, any number of target lands you control become 1/1 Elemental creatures with vigilance, indestructible, and haste. They're still lands."
+mode: todo "Choose target creature you don't control. Each creature you control deals damage equal to its power to that creature."
+
+[cmr] Kamahl, Heart of Krosa
+hash: 35cb7983
+combat: pt +3/+3 @creature.you#all eot ; grant trample @creature.you#all eot
+act(mana): todo "Until end of turn, target land you control becomes a 1/1 Elemental creature with vigilance, indestructible, and haste. It's still a land."
+static: none "Partner"
+
+[cmr] Kangee's Lieutenant
+hash: 0e75f64e
+kw: flying
+attacks: pt +1/+1 @creature.attacking.has=flying#all eot
+static: none "Encore {5}{W}"
+
+[cmr] Kangee, Sky Warden
+hash: 63695908
+kw: flying, vigilance
+attacks: pt +2/+0 @creature.attacking.has=flying#all eot
+static: todo "Whenever Kangee blocks, blocking creatures with flying get +0/+2 until end of turn."
+
+[cmr] Karametra, God of Harvests
+hash: 2f769329
+kw: indestructible
+static: todo "As long as your devotion to green and white is less than seven, Karametra isn't a creature."
+on cast @spell.creature.you: may search "Forest or Plains card onto the battlefield tapped"
+
+[cmr] Kediss, Emberclaw Familiar
+hash: e14b188a
+static: none "Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other opponent."
+static: none "Partner"
+
+[cmr] Keeper of the Accord
+hash: e06b8bca
+static: todo "At the beginning of each opponent's end step, if that player controls more creatures than you, create a 1/1 white Soldier creature token."
+static: none "At the beginning of each opponent's end step, if that player controls more lands than you, you may search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle."
+
+[cmr] Keskit, the Flesh Sculptor
+hash: aaf8e97f
+act(tap): todo "Sacrifice three other artifacts and/or creatures: Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard."
+static: none "Partner"
+
+[cmr] Kinsbaile Courier
+hash: 32c6a3ca
+etb: put +1/+1 1 @creature
+static: none "Encore {2}{W}"
+
+[cmr] Kitesail Skirmisher
+hash: 79e1dc38
+kw: flying
+attacks: grant flying @creature.attacking.other eot
+static: none "Encore {4}{U}"
+
+[cmr] Kodama of the East Tree
+hash: dd3f4349
+kw: reach
+on enters @permanent.you.other: none "If it wasn't put onto the battlefield with this ability, you may put a permanent card with equal or lesser mana value from your hand onto the battlefield."
+static: none "Partner"
+
+[cmr] Kor Cartographer
+hash: e4a0ed7b
+etb: may search "Plains card onto the battlefield tapped"
+
+[cmr] Krark, the Thumbless
+hash: b917176b
+on cast @spell.instant-or-sorcery.you: todo "Flip a coin. If you lose the flip, return that spell to its owner's hand. If you win the flip, copy that spell, and you may choose new targets for the copy."
+static: none "Partner"
+
+[cmr] Kraum, Ludevic's Opus
+hash: 9efc45e1
+kw: flying, haste
+on cast @spell.opp.second: draw 1 @you
+static: none "Partner"
+
+[cmr] Kwain, Itinerant Meddler
+hash: 25a58b51
+act(tap): draw 1 @player#all ; gain 1 @player#all
+
+[cmr] Kydele, Chosen of Kruphix
+hash: 9b6cc9f4
+act(tap): none "Add {C} for each card you've drawn this turn."
+static: none "Partner"
+
+[cmr] Laboratory Drudge
+hash: 60705a83
+endstep each: none "Draw a card if you've cast a spell from a graveyard or activated an ability of a card in a graveyard this turn."
+
+[cmr] Lathiel, the Bounteous Dawn
+hash: cca6b872
+kw: lifelink
+static: todo "At the beginning of each end step, if you gained life this turn, distribute up to that many +1/+1 counters among any number of other target creatures."
+
+[cmr] Liesa, Shroud of Dusk
+hash: 93b60051
+static: none "Rather than pay {2} for each previous time you've cast this spell from the command zone this game, pay 2 life that many times."
+kw: flying, lifelink
+on cast @spell: lose 2 @controller
+
+[cmr] Lifecrafter's Gift
+hash: 0fe631be
+spell: put +1/+1 1 @creature ; todo "Then put a +1/+1 counter on each creature you control with a +1/+1 counter on it."
+
+[cmr] Lightning-Rig Crew
+hash: be6e5209
+act(tap): damage 1 @opp
+on cast @spell.you.type=Pirate: untap @self
+
+[cmr] Livio, Oathsworn Sentinel
+hash: 38d7bf00
+act(mana): todo "Choose another target creature. Its controller may exile it with an aegis counter on it."
+act(mana,tap): todo "Return all exiled cards with aegis counters on them to the battlefield under their owners' control."
+static: none "Partner"
+
+[cmr] Loreseeker's Stone
+hash: 14c76c78
+act(mana,tap): draw 3 @you
+static: cheaper @self
+
+[cmr] Ludevic, Necro-Alchemist
+hash: 43daaca1
+endstep each: none "That player may draw a card if a player other than you lost life this turn."
+static: none "Partner"
+
+[cmr] Lumengrid Gargoyle
+hash: d41b671e
+kw: flying
+
+[cmr] Lys Alana Bowmaster
+hash: 131a570e
+kw: reach
+on cast @spell.you.type=Elf: may damage 2 @creature.has=flying
+
+[cmr] Maelstrom Colossus
+hash: 7cc5558e
+static: none "Cascade"
+
+[cmr] Magus of the Order
+hash: 66a1f6db
+act(mana,tap,sac(@self)): todo "Sacrifice another green creature: Search your library for a green creature card, put it onto the battlefield, then shuffle."
+
+[cmr] Malcolm, Keen-Eyed Navigator
+hash: 70a66159
+kw: flying
+static: none "Whenever one or more Pirates you control deal damage to your opponents, you create a Treasure token for each opponent dealt damage."
+static: none "Partner"
+
+[cmr] Mana Drain
+hash: 8c2bd608
+spell: cancel @spell ; none "At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value."
+
+[cmr] Marath, Will of the Wild
+hash: efc0b0b6
+static: todo "Marath enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it."
+act(mana): todo "Remove X +1/+1 counters from Marath: Choose one. Put X +1/+1 counters on target creature; or Marath deals X damage to any target; or create an X/X green Elemental creature token. X can't be 0."
+
+[cmr] Martial Coup
+hash: 8b9fa907
+spell: if(X>=5) destroy @creature#all ; token X 1/1 W Soldier
+
+[cmr] Mask of Memory
+hash: 9e6713d6
+static: none "Whenever equipped creature deals combat damage to a player, you may draw two cards. If you do, discard a card."
+kw: equip(mana)
+
+[cmr] Master Warcraft
+hash: 8a5afc3b
+spell: todo "Cast this spell only before attackers are declared. You choose which creatures attack this turn. You choose which creatures block this turn and how those creatures block."
+
+[cmr] Meloku the Clouded Mirror
+hash: f70b7c08
+kw: flying
+act(mana,return(@land.you)): token 1 1/1 U Illusion with=flying
+
+[cmr] Memorial to Genius
+hash: 1c5c9cb3
+static: enters-tapped
+act(tap): mana U
+act(mana,tap,sac(@self)): todo "Draw two cards."
+
+[cmr] Memorial to War
+hash: c9e3ac92
+static: enters-tapped
+act(tap): mana R
+act(mana,tap,sac(@self)): destroy @land
+
+[cmr] Merchant Raiders
+hash: c449ccfa
+on enters @creature.you.type=Pirate: tap @creature#upto1 ; todo "That creature doesn't untap during its controller's untap step for as long as you control this creature."
+
+[cmr] Miara, Thorn of the Glade
+hash: 94858f23
+on dies @creature.you.type=Elf: todo "You may pay {1} and 1 life. If you do, draw a card."
+static: none "Partner"
+
+[cmr] Mnemonic Deluge
+hash: a146fb73
+spell: none "Exile target instant or sorcery card from a graveyard. Copy that card three times. You may cast the copies without paying their mana costs. Exile Mnemonic Deluge."
+
+[cmr] Molder Beast
+hash: 2d6e0375
+kw: trample
+on dies @artifact: pt +2/+0 @self eot
+
+[cmr] Monstrous Onslaught
+hash: b20807b8
+spell: todo "Monstrous Onslaught deals X damage divided as you choose among any number of target creatures, where X is the greatest power among creatures you control as you cast this spell."
+
+[cmr] Murkfiend Liege
+hash: e2d4f950
+static: pt +1/+1 @creature.you.other.color=G#all
+static: pt +1/+1 @creature.you.other.color=U#all
+static: todo "Untap all green and/or blue creatures you control during each other player's untap step."
+
+[cmr] Nadier, Agent of the Duskenel
+hash: 43b1fb1f
+on leaves @permanent.you.token: put +1/+1 1 @self
+on leaves @self: token power(@self) 1/1 G Elf,Warrior
+static: none "Partner"
+
+[cmr] Necrotic Hex
+hash: 6c533831
+spell: sacrifice @creature.you#6 ; sacrifice @creature.opp#6 ; token 6 2/2 B Zombie tapped
+
+[cmr] Nevinyrral, Urborg Tyrant
+hash: 48a97248
+static: todo "Hexproof from artifacts, creatures, and enchantments"
+etb: todo "Create a tapped 2/2 black Zombie creature token for each creature that died this turn."
+dies: todo "You may pay {1}. When you do, destroy all artifacts, creatures, and enchantments."
+
+[cmr] Nezahal, Primal Tide
+hash: bfe3ea0d
+static: none "This spell can't be countered."
+static: none "You have no maximum hand size."
+on cast @spell.!creature.opp: draw 1 @you
+act(discard(3)): todo "Exile Nezahal. Return it to the battlefield tapped under its owner's control at the beginning of the next end step."
+
+[cmr] Nightshade Harvester
+hash: ec407c78
+on enters @land.opp: lose 1 @controller ; put +1/+1 1 @self
+
+[cmr] Numa, Joraga Chieftain
+hash: 062f0cdc
+combat: todo "You may pay {X}{X}. When you do, distribute X +1/+1 counters among any number of target Elves."
+static: none "Partner"
+
+[cmr] Nymris, Oona's Trickster
+hash: 933cfadf
+kw: flash, flying
+static: none "Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard."
+
+[cmr] Obeka, Brute Chronologist
+hash: 3b2f3fde
+act(tap): todo "The player whose turn it is may end the turn."
+
+[cmr] Odric, Lunarch Marshal
+hash: a4b0cb3d
+static: todo "At the beginning of each combat, creatures you control gain first strike until end of turn if a creature you control has first strike. The same is true for flying, deathtouch, double strike, haste, hexproof, indestructible, lifelink, menace, reach, skulk, trample, and vigilance."
+
+[cmr] On Serra's Wings
+hash: 65f6fba2
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: grant flying,vigilance,lifelink @attached
+static: todo "Enchanted creature is legendary."
+
+[cmr] Open the Armory
+hash: 06107ee7
+spell: search "Aura or Equipment card"
+
+[cmr] Opposition Agent
+hash: a7ec09af
+kw: flash
+static: none "You control your opponents while they're searching their libraries."
+static: none "While an opponent is searching their library, they exile each card they find. You may play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast them."
+
+[cmr] Orzhov Advokist
+hash: b4e47270
+upkeep: todo "Each player may put two +1/+1 counters on a creature they control. If a player does, creatures that player controls can't attack you or planeswalkers you control until your next turn."
+
+[cmr] Patron of the Valiant
+hash: 91f38ebe
+kw: flying
+etb: todo "Put a +1/+1 counter on each creature you control with a +1/+1 counter on it."
+
+[cmr] Peel from Reality
+hash: 5ee34194
+spell: bounce @creature.you ; bounce @creature.opp
+
+[cmr] Pennon Blade
+hash: 61d368af
+static: pt +1/+1 @attached each(@creature.you)
+kw: equip(mana)
+
+[cmr] Perilous Myr
+hash: 7c7e8ad6
+dies: damage 2 @any
+
+[cmr] Plague Reaver
+hash: 24cefc79
+endstep: sacrifice @creature.you.other#all
+act(discard(2),sac(@self)): todo "Choose target opponent. Return this creature to the battlefield under that player's control at the beginning of their next upkeep."
+
+[cmr] Port Razer
+hash: b6340d64
+hits: untap @creature.you#all ; todo "After this phase, there is an additional combat phase."
+static: none "This creature can't attack a player it has already attacked this turn."
+
+[cmr] Portent of Betrayal
+hash: ed8964b7
+spell: control @creature eot ; untap @it ; grant haste @it eot ; scry 1
+
+[cmr] Prava of the Steel Legion
+hash: c6245423
+static: if(your-turn) pt +1/+4 @creature.you.token#all
+act(mana): token 1 1/1 W Soldier
+static: none "Partner"
+
+[cmr] Preordain
+hash: c59851f9
+spell: scry 2 ; draw 1 @you
+
+[cmr] Pride of the Perfect
+hash: dc8d3721
+static: pt +2/+0 @creature.you.type=Elf#all
+
+[cmr] Profane Transfusion
+hash: 626e56fd
+spell: todo "Two target players exchange life totals. You create an X/X colorless Horror artifact creature token, where X is the difference between those players' life totals."
+
+[cmr] Promise of Tomorrow
+hash: 25082d1f
+on dies @creature.you: todo "Exile it."
+endstep each: todo "If you control no creatures, sacrifice this enchantment and return all cards exiled with it to the battlefield under your control."
+
+[cmr] Prosperous Pirates
+hash: 563f1c2a
+etb: token 2 Treasure
+
+[cmr] Prossh, Skyraider of Kher
+hash: 3fae6f69
+static: todo "When you cast this spell, create X 0/1 red Kobold creature tokens named Kobolds of Kher Keep, where X is the amount of mana spent to cast it."
+kw: flying
+act(sac(@creature.you.other)): pt +1/+0 @self eot
+
+[cmr] Prying Eyes
+hash: f82272d4
+spell: draw 4 @you ; discard 2 @you
+
+[cmr] Radiant, Serra Archangel
+hash: 392999b6
+kw: flying
+act(tap(@creature.you.other.has=flying)): todo "Radiant gains protection from the color of your choice until end of turn."
+static: none "Partner"
+
+[cmr] Rakdos, Lord of Riots
+hash: 953a8f87
+static: todo "You can't cast Rakdos unless an opponent lost life this turn."
+kw: flying, trample
+static: cheaper @spell.creature.you
+
+[cmr] Rakshasa Debaser
+hash: 180ce654
+attacks: raise @card.creature.opp.gy
+static: none "Encore {6}{B}{B}"
+
+[cmr] Ramunap Excavator
+hash: 0756cf31
+static: none "You may play lands from your graveyard."
+
+[cmr] Ravos, Soultender
+hash: 133402ac
+kw: flying
+static: pt +1/+1 @creature.you.other#all
+upkeep: may regrow @card.creature.gy.you
+static: none "Partner"
+
+[cmr] Rebbec, Architect of Ascension
+hash: 9304638c
+static: todo "Artifacts you control have protection from each mana value among artifacts you control."
+static: none "Partner"
+
+[cmr] Relic Seeker
+hash: 0ae8b887
+static: todo "Renown 1"
+static: none "When this creature becomes renowned, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle."
+
+[cmr] Reshape the Earth
+hash: 426a01d3
+spell: search "up to ten land cards onto the battlefield tapped"
+
+[cmr] Response // Resurgence
+hash: 86440d75
+spell: todo "Response deals 5 damage to target attacking or blocking creature."
+//
+spell: grant first-strike,vigilance @creature.you#all eot ; todo "After this main phase, there is an additional combat phase followed by an additional main phase."
+
+[cmr] Retreat to Kazandu
+hash: 990a47c5
+on enters @land.you: choose 1
+mode: put +1/+1 1 @creature
+mode: gain 2 @you
+
+[cmr] Revenant
+hash: 5d2d8259
+kw: flying
+static: todo "Revenant's power and toughness are each equal to the number of creature cards in your graveyard."
+
+[cmr] Reyav, Master Smith
+hash: a5d7e54f
+static: todo "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
+
+[cmr] Reyhan, Last of the Abzan
+hash: 7a0682e8
+etb: put +1/+1 3 @self
+on dies @creature.you: if(counters(+1/+1,@it)>=1) may put +1/+1 counters(+1/+1,@it) @creature ; none "This also applies when a creature is put into the command zone."
+static: none "Partner"
+
+[cmr] Ring of Thune
+hash: a1c58fc9
+static: grant vigilance @attached
+upkeep: if(count(@attached.color=W)>=1) put +1/+1 1 @attached
+kw: equip(mana)
+
+[cmr] Ring of Valkas
+hash: c8103c23
+static: grant haste @attached
+upkeep: if(count(@attached.color=R)>=1) put +1/+1 1 @attached
+kw: equip(mana)
+
+[cmr] Rings of Brighthearth
+hash: 40f9f39c
+static: todo "Whenever you activate an ability, if it isn't a mana ability, you may pay {2}. If you do, copy that ability. You may choose new targets for the copy."
+
+[cmr] Ripscale Predator
+hash: b34da3ee
+kw: menace
+
+[cmr] Rograkh, Son of Rohgahh
+hash: 03462540
+kw: first-strike, menace, trample
+static: none "Partner"
+
+[cmr] Rootweaver Druid
+hash: 82048aea
+etb: search "Each opponent may search their library for up to three basic land cards. They each put one of those cards onto the battlefield tapped under your control and the rest onto the battlefield tapped under their control. Then each player who searched their library this way shuffles."
+
+[cmr] Rummaging Goblin
+hash: d442754f
+act(tap,discard(1)): draw 1 @you
+
+[cmr] Rupture Spire
+hash: 031cdc95
+static: enters-tapped
+etb: todo "Sacrifice it unless you pay {1}."
+act(tap): mana any
+
+[cmr] Sailor of Means
+hash: 467161a7
+etb: token 1 Treasure
+
+[cmr] Sakashima of a Thousand Faces
+hash: ba853519
+static: todo "You may have Sakashima enter as a copy of another creature you control, except it has Sakashima's other abilities."
+static: none "The 'legend rule' doesn't apply to permanents you control."
+static: none "Partner"
+
+[cmr] Sakashima's Protege
+hash: 5709c231
+kw: flash
+static: none "Cascade"
+static: todo "You may have this creature enter as a copy of any permanent that entered this turn."
+
+[cmr] Sakashima's Will
+hash: f62bd51d
+spell: choose 1 ; none "If you control a commander as you cast this spell, you may choose both instead."
+mode: todo "Target opponent chooses a creature they control. You gain control of it."
+mode: todo "Choose a creature you control. Each other creature you control becomes a copy of that creature until end of turn."
+
+[cmr] Sanitarium Skeleton
+hash: c2e892d0
+act(mana): regrow @self
+
+[cmr] Scaled Behemoth
+hash: bbd67d07
+kw: hexproof
+
+[cmr] Scholar of Stars
+hash: a0778518
+etb: if(count(@artifact.you)>=1) draw 1 @you
+
+[cmr] Scholar of the Ages
+hash: cb4e9cc7
+etb: regrow @card.instant-or-sorcery.gy.you#upto2
+
+[cmr] Scrapdiver Serpent
+hash: b8a29b0a
+static: if(count(@artifact.opp)>=1) forbid be-blocked @self
+
+[cmr] Scroll Rack
+hash: 278af59c
+act(mana,tap): none "Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order."
+
+[cmr] Scrounging Bandar
+hash: b0494423
+etb: put +1/+1 2 @self
+upkeep: todo "You may move any number of +1/+1 counters from this creature onto another target creature."
+
+[cmr] Secluded Steppe
+hash: 5bb07cd4
+static: enters-tapped
+act(tap): mana W
+kw: cycling(mana)
+
+[cmr] Seer's Sundial
+hash: e99bf4ea
+on enters @land.you: none "You may pay {2}. If you do, draw a card."
+
+[cmr] Sengir, the Dark Baron
+hash: a401941d
+kw: flying
+on dies @creature.other: put +1/+1 2 @self
+static: none "Whenever another player loses the game, you gain life equal to that player's life total as the turn began."
+static: none "Partner"
+
+[cmr] Seraph of Dawn
+hash: 48cb5428
+kw: flying, lifelink
+
+[cmr] Seraphic Greatsword
+hash: 979e3d00
+static: pt +2/+2 @attached
+static: todo "Whenever equipped creature attacks the player with the most life or tied for most life, create a 4/4 white Angel creature token with flying that's tapped and attacking that player."
+kw: equip(mana)
+
+[cmr] Sharktocrab
+hash: c15616cb
+act(mana): if(counters(+1/+1,@self)=0) put +1/+1 1 @self
+static: todo "Whenever one or more +1/+1 counters are put on this creature, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step."
+
+[cmr] Shipbreaker Kraken
+hash: 9c0a4fd1
+act(mana): todo "Monstrosity 4."
+static: todo "When this creature becomes monstrous, tap up to four target creatures. Those creatures don't untap during their controllers' untap steps for as long as you control this creature."
+
+[cmr] Siani, Eye of the Storm
+hash: 9654f98c
+kw: flying
+attacks: scry count(@creature.attacking.has=flying)
+static: none "Partner"
+
+[cmr] Sidar Kondo of Jamuraa
+hash: a23137aa
+static: todo "Flanking"
+static: todo "Creatures your opponents control without flying or reach can't block creatures with power 2 or less."
+static: none "Partner"
+
+[cmr] Sifter Wurm
+hash: dd3e2901
+kw: trample
+etb: scry 3 ; todo "Then reveal the top card of your library. You gain life equal to that card's mana value."
+
+[cmr] Sigarda's Aid
+hash: b279d9b8
+static: none "You may cast Aura and Equipment spells as though they had flash."
+on enters @artifact.equipment.you: may attach @it @creature.you
+
+[cmr] Silas Renn, Seeker Adept
+hash: 4a589d89
+kw: deathtouch
+hits: none "Choose target artifact card in your graveyard. You may cast that card this turn."
+static: none "Partner"
+
+[cmr] Silverback Shaman
+hash: 7444238b
+kw: trample
+dies: draw 1 @you
+
+[cmr] Simic Charm
+hash: 884d8ca6
+spell: choose 1
+mode: pt +3/+3 @creature eot
+mode: grant hexproof @permanent.you#all eot
+mode: bounce @creature
+
+[cmr] Simic Signet
+hash: ac3a1b1d
+act(mana,tap): mana GU
+
+[cmr] Simic Sky Swallower
+hash: 4684b5d7
+kw: flying, trample
+static: todo "Shroud"
+
+[cmr] Siren Stormtamer
+hash: 090b21c2
+kw: flying
+act(mana,sac(@self)): todo "Counter target spell or ability that targets you or a creature you control."
+
+[cmr] Sisay's Ring
+hash: b2b5366e
+act(tap): mana CC
+
+[cmr] Skilled Animator
+hash: 336c46cf
+etb: todo "Target artifact you control becomes an artifact creature with base power and toughness 5/5 for as long as this creature remains on the battlefield."
+
+[cmr] Slash the Ranks
+hash: 043b8a9c
+spell: destroy @creature+planeswalker#all
+
+[cmr] Slayers' Stronghold
+hash: 7929cae4
+act(tap): mana C
+act(mana,tap): pt +2/+0 @creature eot ; grant vigilance,haste @it eot
+
+[cmr] Slinn Voda, the Rising Deep
+hash: eefeda7f
+kw: kicker(mana)
+etb: if(kicked) bounce @creature.!type=Merfolk.!type=Kraken.!type=Leviathan.!type=Octopus.!type=Serpent#all
+
+[cmr] Slith Ascendant
+hash: be59cc9d
+kw: flying
+hits: put +1/+1 1 @self
+
+[cmr] Slurrk, All-Ingesting
+hash: c0b43e97
+etb: put +1/+1 5 @self
+static: todo "Whenever Slurrk or another creature you control dies, if it had a +1/+1 counter on it, put a +1/+1 counter on each creature you control that has a +1/+1 counter on it."
+static: none "Partner"
+
+[cmr] Soul of Eternity
+hash: a1dfee9f
+static: todo "Soul of Eternity's power and toughness are each equal to your life total."
+static: none "Encore {7}{W}{W}"
+
+[cmr] Soul's Fire
+hash: 83a75e31
+spell: damage power(@creature.you) @any
+
+[cmr] Soul's Might
+hash: d9ee793b
+spell: put +1/+1 power(@it) @creature
+
+[cmr] Soulfire Eruption
+hash: 535cccb4
+spell: todo "Choose any number of target creatures, planeswalkers, and/or players. For each of them, exile the top card of your library, then Soulfire Eruption deals damage equal to that card's mana value to that permanent or player. You may play the exiled cards until the end of your next turn."
+
+[cmr] Sparktongue Dragon
+hash: d2bb92fc
+kw: flying
+etb: todo "You may pay {2}{R}. When you do, it deals 3 damage to any target."
+
+[cmr] Sphinx of Uthuun
+hash: 40d41359
+kw: flying
+etb: search "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard."
+
+[cmr] Sphinx of the Second Sun
+hash: 16e57837
+kw: flying
+static: todo "At the beginning of each of your postcombat main phases, there is an additional beginning phase after this phase."
+
+[cmr] Spirit Mantle
+hash: 644ee7c6
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: todo "Enchanted creature has protection from creatures."
+
+[cmr] Spitting Image
+hash: 2759dccc
+spell: copy @creature
+static: none "Retrace"
+
+[cmr] Spontaneous Mutation
+hash: 21b6e92e
+kw: flash, enchant(creature)
+static: todo "Enchanted creature gets -X/-0, where X is the number of cards in your graveyard."
+
+[cmr] Sporemound
+hash: fa1e62ba
+on enters @land.you: token 1 1/1 G Saproling
+
+[cmr] Squad Captain
+hash: 781a644d
+kw: vigilance
+etb: put +1/+1 count(@creature.you.other) @self
+
+[cmr] Sram, Senior Edificer
+hash: ced734df
+static: none "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."
+
+[cmr] Staff of Domination
+hash: 54eb27f5
+act(mana): untap @self
+act(mana,tap): gain 1 @you
+act(mana,tap): untap @creature
+act(mana,tap): tap @creature
+act(mana,tap): draw 1 @you
+
+[cmr] Stingerfling Spider
+hash: ce5fe91b
+kw: reach
+etb: may destroy @creature.has=flying
+
+[cmr] Stonefury
+hash: 61e47663
+spell: damage count(@land.you) @creature
+
+[cmr] Stormtide Leviathan
+hash: 829f9a87
+static: todo "Islandwalk"
+static: add-type Island @land#all
+static: todo "Creatures without flying or islandwalk can't attack."
+
+[cmr] Strategic Planning
+hash: 62bdb5b1
+spell: search "Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard."
+
+[cmr] Strength of the Pack
+hash: c17ccb6b
+spell: put +1/+1 2 @creature.you#all
+
+[cmr] Stumpsquall Hydra
+hash: b1970c89
+etb: put +1/+1 X @self ; none "You may distribute these counters among it and any number of commanders."
+
+[cmr] Sunhome, Fortress of the Legion
+hash: b5af72c8
+act(tap): mana C
+act(mana,tap): grant double-strike @creature eot
+
+[cmr] Sunset Pyramid
+hash: a32e60a9
+static: none "This artifact enters with three brick counters on it."
+act(mana,tap): none "Remove a brick counter from this artifact: Draw a card."
+act(mana,tap): scry 1
+
+[cmr] Supreme Will
+hash: a33b3f76
+spell: choose 1
+mode: cancel @spell unless(mana)
+mode: search "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+
+[cmr] Sword of Vengeance
+hash: 9739331a
+static: pt +2/+0 @attached
+static: grant first-strike,vigilance,trample,haste @attached
+kw: equip(mana)
+
+[cmr] Szat's Will
+hash: 33663391
+spell: choose 1 ; none "If you control a commander as you cast this spell, you may choose both instead."
+mode: todo "Each opponent sacrifices a creature they control with the greatest power."
+mode: none "Exile all opponents' graveyards, then create X 0/1 black Thrull creature tokens, where X is the greatest power among creature cards exiled this way."
+
+[cmr] Tana, the Bloodsower
+hash: 9842ce66
+kw: trample
+hits: token damage-dealt 1/1 G Saproling
+static: none "Partner"
+
+[cmr] Terastodon
+hash: d1558fb2
+etb: todo "You may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token."
+
+[cmr] Tevesh Szat, Doom of Fools
+hash: b3268bb7
+loyalty +2: token 2 0/1 B Thrull
+loyalty +1: may sacrifice @creature+planeswalker.you.other > draw 2 @you ; none "Then draw another card if the sacrificed permanent was a commander."
+loyalty -10: none "Gain control of all commanders. Put all commanders from the command zone onto the battlefield under your control."
+static: none "Tevesh Szat, Doom of Fools can be your commander."
+static: none "Partner"
+
+[cmr] Thalisse, Reverent Medium
+hash: 5775b028
+endstep each: todo "Create X 1/1 white Spirit creature tokens with flying, where X is the number of tokens you created this turn."
+
+[cmr] Thirst for Knowledge
+hash: f160fbae
+spell: draw 3 @you ; none "Then discard two cards unless you discard an artifact card."
+
+[cmr] Thrasios, Triton Hero
+hash: 176465f9
+act(mana): scry 1 ; none "Then reveal the top card of your library. If it's a land card, put it onto the battlefield tapped. Otherwise, draw a card."
+static: none "Partner"
+
+[cmr] Tiana, Ship's Caretaker
+hash: 55fdeefc
+kw: flying, first-strike
+static: none "Whenever an Aura or Equipment you control is put into a graveyard from the battlefield, you may return that card to its owner's hand at the beginning of the next end step."
+
+[cmr] Timely Ward
+hash: 342dfa52
+static: none "You may cast this spell as though it had flash if it targets a commander."
+kw: enchant(creature)
+static: grant indestructible @attached
+
+[cmr] Toggo, Goblin Weaponsmith
+hash: da1f72e5
+on enters @land.you: todo "Create a colorless Equipment artifact token named Rock with 'Equipped creature has {1}, {T}, Sacrifice Rock: This creature deals 2 damage to any target' and equip {1}."
+static: none "Partner"
+
+[cmr] Tormod, the Desecrator
+hash: f4a998cb
+static: none "Whenever one or more cards leave your graveyard, create a tapped 2/2 black Zombie creature token."
+static: none "Partner"
+
+[cmr] Transguild Promenade
+hash: 031cdc95
+static: enters-tapped
+etb: todo "Sacrifice it unless you pay {1}."
+act(tap): mana any
+
+[cmr] Trench Behemoth
+hash: 0a855836
+act(return(@land.you)): untap @self ; grant hexproof @self eot
+on enters @land.you: todo "Target creature an opponent controls attacks during its controller's next combat phase if able."
+
+[cmr] Triumphant Reckoning
+hash: 079053aa
+spell: none "Return all artifact, enchantment, and planeswalker cards from your graveyard to the battlefield."
+
+[cmr] Trove Tracker
+hash: 09d22ec5
+dies: draw 1 @you
+static: none "Encore {5}{U}{U}"
+
+[cmr] Trusty Packbeast
+hash: d3bcd135
+etb: regrow @card.artifact.gy.you
+
+[cmr] Tymna the Weaver
+hash: 58e200b6
+kw: lifelink
+static: todo "At the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards."
+static: none "Partner"
+
+[cmr] Unquestioned Authority
+hash: c2781960
+kw: enchant(creature)
+etb: draw 1 @you
+static: todo "Enchanted creature has protection from creatures."
+
+[cmr] Urban Evolution
+hash: c060ab0e
+spell: draw 3 @you ; none "You may play an additional land this turn."
+
+[cmr] Valakut Invoker
+hash: a17cc7df
+act(mana): damage 3 @any
+
+[cmr] Verdant Sun's Avatar
+hash: 95041acd
+on enters @creature.you: gain toughness(@it) @you
+
+[cmr] Vial Smasher the Fierce
+hash: 55600a3f
+static: todo "Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls."
+static: none "Partner"
+
+[cmr] Viscera Seer
+hash: e2024075
+act(sac(@creature.you)): todo "Scry 1."
+
+[cmr] Vivid Creek
+hash: 561f62bc
+static: enters-tapped
+etb: put charge 2 @self
+act(tap): mana U
+act(tap,remove(charge,1)): mana any
+
+[cmr] Vivid Grove
+hash: 75bc1a3a
+static: enters-tapped
+etb: put charge 2 @self
+act(tap): mana G
+act(tap,remove(charge,1)): mana any
+
+[cmr] Volcanic Dragon
+hash: e8d2d95d
+kw: flying, haste
+
+[cmr] Volcanic Fallout
+hash: 80030920
+static: none "This spell can't be countered."
+spell: damage 2 @creature+player#all
+
+[cmr] Vow of Duty
+hash: 0df27c72
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant vigilance @attached
+static: forbid attack @attached
+
+[cmr] Vow of Flight
+hash: e565ef65
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant flying @attached
+static: forbid attack @attached
+
+[cmr] Vow of Lightning
+hash: c5109c82
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant first-strike @attached
+static: forbid attack @attached
+
+[cmr] Vow of Torment
+hash: f3d250eb
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant menace @attached
+static: forbid attack @attached
+
+[cmr] Vow of Wildness
+hash: a99dfb3b
+kw: enchant(creature)
+static: pt +3/+3 @attached
+static: grant trample @attached
+static: forbid attack @attached
+
+[cmr] Wear // Tear
+hash: 55a8893a
+spell: destroy @artifact
+static: todo "Fuse"
+//
+spell: destroy @enchantment
+
+[cmr] Wheel of Misfortune
+hash: cd8a65e7
+spell: todo "Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way. Wheel of Misfortune deals damage equal to the highest number to each player who chose that number. Each player who didn't choose the lowest number discards their hand, then draws seven cards."
+
+[cmr] Whelming Wave
+hash: 5509b98a
+spell: bounce @creature.!type=Kraken.!type=Leviathan.!type=Octopus.!type=Serpent#all
+
+[cmr] White Sun's Zenith
+hash: 0e25fe60
+spell: token X 2/2 W Cat ; none "Shuffle White Sun's Zenith into its owner's library."
+
+[cmr] Wickerbough Elder
+hash: e40911c2
+etb: put -1/-1 1 @self
+act(mana,remove(-1/-1,1)): destroy @artifact+enchantment
+
+[cmr] Wild Celebrants
+hash: 61836f66
+etb: may destroy @artifact
+
+[cmr] Wild Ricochet
+hash: 33bf958e
+spell: none "You may choose new targets for target instant or sorcery spell. Then copy that spell. You may choose new targets for the copy."
+
+[cmr] Wildsize
+hash: 10b4466b
+spell: pt +2/+2 @creature eot ; grant trample @it eot ; draw 1 @you
+
+[cmr] Winds of Rath
+hash: 2c4e8216
+spell: todo "Destroy all creatures that aren't enchanted. They can't be regenerated."
+
+[cmr] Word of Seizing
+hash: 8fbd0fa8
+static: none "Split second"
+spell: untap @permanent ; control @it eot ; grant haste @it eot
+
+[cmr] Wrong Turn
+hash: 0b24d132
+spell: todo "Target opponent gains control of target creature."
+
+[cmr] Wyleth, Soul of Steel
+hash: da4b2d1f
+kw: trample
+attacks: none "Draw a card for each Aura and Equipment attached to it."
+
+[cmr] Xenagos, God of Revels
+hash: 9bcb2a5f
+kw: indestructible
+static: todo "As long as your devotion to red and green is less than seven, Xenagos isn't a creature."
+combat: todo "Another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+
+[cmr] Yavimaya Elder
+hash: 4f14ac27
+dies: may search "up to two basic land cards"
+act(mana,sac(@self)): todo "Draw a card."
+
+[cmr] Yurlok of Scorch Thrash
+hash: 42ad3533
+kw: vigilance
+static: none "A player losing unspent mana causes that player to lose that much life."
+act(mana,tap): mana BRG
+
+[cmr] Zara, Renegade Recruiter
+hash: a79818ef
+kw: flying
+attacks: none "Look at defending player's hand. You may put a creature card from it onto the battlefield under your control tapped and attacking that player or a planeswalker they control. Return that creature to its owner's hand at the beginning of the next end step."
+
+[cmr] Zedruu the Greathearted
+hash: db33fd02
+upkeep: todo "You gain X life and draw X cards, where X is the number of permanents you own that your opponents control."
+act(mana): todo "Target opponent gains control of target permanent you control."
+
+[cmr] Zur the Enchanter
+hash: 81a0aec5
+kw: flying
+attacks: may search "enchantment card with mana value 3 or less onto the battlefield"

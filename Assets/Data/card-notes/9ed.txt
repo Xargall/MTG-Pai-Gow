@@ -1,0 +1,1279 @@
+[9ed] Adarkar Wastes
+hash: 0aa5b419
+act(tap): mana C
+act(tap): todo "Add {W} or {U}. This land deals 1 damage to you."
+
+[9ed] Air Elemental
+hash: d41b671e
+kw: flying
+
+[9ed] Aladdin's Ring
+hash: 0108663d
+act(mana,tap): damage 4 @any
+
+[9ed] Anaba Shaman
+hash: 80ed8e1f
+act(mana,tap): damage 1 @any
+
+[9ed] Anaconda
+hash: 4572dd54
+static: todo "Swampwalk"
+
+[9ed] Anarchist
+hash: 45ae369e
+etb: none "You may return target sorcery card from your graveyard to your hand."
+
+[9ed] Ancient Silverback
+hash: 275eeaaa
+act(mana): todo "Regenerate this creature."
+
+[9ed] Angel of Mercy
+hash: 032aca57
+kw: flying
+etb: gain 3 @you
+
+[9ed] Angel's Feather
+hash: 8d36944d
+on cast @spell.color=W: may gain 1 @you
+
+[9ed] Angelic Blessing
+hash: 68b9bb37
+spell: pt +3/+3 @creature eot ; grant flying @it eot
+
+[9ed] Annex
+hash: b95e43b8
+kw: enchant(land)
+static: control @attached
+
+[9ed] Archivist
+hash: cf193d16
+act(tap): draw 1 @you
+
+[9ed] Aven Cloudchaser
+hash: abca7fc7
+kw: flying
+etb: destroy @enchantment
+
+[9ed] Aven Fisher
+hash: 85d057ce
+kw: flying
+dies: may draw 1 @you
+
+[9ed] Aven Flock
+hash: b5bf37c1
+kw: flying
+act(mana): pt +0/+1 @self eot
+
+[9ed] Aven Windreader
+hash: c3c54af1
+kw: flying
+act(mana): none "Target player reveals the top card of their library."
+
+[9ed] Azure Drake
+hash: d41b671e
+kw: flying
+
+[9ed] Balduvian Barbarians
+hash: 811c9dc5
+vanilla
+
+[9ed] Baleful Stare
+hash: a31bad55
+spell: none "Target opponent reveals their hand. You draw a card for each Mountain and red card in it."
+
+[9ed] Ballista Squad
+hash: ec28d186
+act(mana,tap): todo "This creature deals X damage to target attacking or blocking creature."
+
+[9ed] Battle of Wits
+hash: f191efce
+upkeep: todo "If you have 200 or more cards in your library, you win the game."
+
+[9ed] Battlefield Forge
+hash: 5e1af1d4
+act(tap): mana C
+act(tap): todo "Add {R} or {W}. This land deals 1 damage to you."
+
+[9ed] Beast of Burden
+hash: 168ad7b4
+static: pt +1/+1 @self each(@creature#all)
+
+[9ed] Biorhythm
+hash: 9d4b7047
+spell: todo "Each player's life total becomes the number of creatures they control."
+
+[9ed] Blackmail
+hash: 247438b7
+spell: discard 1 @player
+
+[9ed] Blessed Orator
+hash: 74a0c089
+static: pt +0/+1 @creature.you.other#all
+
+[9ed] Blinding Angel
+hash: 886ac9ab
+kw: flying
+hits: todo "That player skips their next combat phase."
+
+[9ed] Blinking Spirit
+hash: 16c8e087
+act(mana): bounce @self
+
+[9ed] Blood Moon
+hash: feafce18
+static: todo "Nonbasic lands are Mountains."
+
+[9ed] Bloodfire Colossus
+hash: 6668d65e
+act(mana,sac(@self)): damage 6 @creature#all ; damage 6 @player#all
+
+[9ed] Bog Imp
+hash: 06af7d03
+kw: flying
+
+[9ed] Bog Wraith
+hash: 4572dd54
+static: todo "Swampwalk"
+
+[9ed] Boiling Seas
+hash: a660b442
+spell: destroy @land.type=Island#all
+
+[9ed] Booby Trap
+hash: 3055108b
+static: none "As this artifact enters, choose an opponent and a card name other than a basic land card name. The chosen player reveals each card they draw. When the chosen player draws a card with the chosen name, sacrifice this artifact. If you do, this artifact deals 10 damage to that player."
+
+[9ed] Boomerang
+hash: 7f56aa4d
+spell: bounce @permanent
+
+[9ed] Bottle Gnomes
+hash: 335a5776
+act(sac(@self)): gain 3 @you
+
+[9ed] Brushland
+hash: 04c9b9f7
+act(tap): mana C
+act(tap): todo "Add {G} or {W}. This land deals 1 damage to you."
+
+[9ed] Caves of Koilos
+hash: 03a770c6
+act(tap): mana C
+act(tap): todo "Add {W} or {B}. This land deals 1 damage to you."
+
+[9ed] Chastise
+hash: 6b9080e7
+spell: destroy @creature.attacking ; gain power(@it) @you
+
+[9ed] Circle of Protection: Black
+hash: aa2f02b0
+act(mana): todo "The next time a black source of your choice would deal damage to you this turn, prevent that damage."
+
+[9ed] Circle of Protection: Red
+hash: 121258ec
+act(mana): todo "The next time a red source of your choice would deal damage to you this turn, prevent that damage."
+
+[9ed] Clone
+hash: b0364d34
+static: todo "You may have this creature enter as a copy of any creature on the battlefield."
+
+[9ed] Coat of Arms
+hash: c90f70b4
+static: todo "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it."
+
+[9ed] Coercion
+hash: 86556878
+spell: discard 1 @opp
+
+[9ed] Consume Spirit
+hash: c418c75e
+spell: damage X @any ; gain X @you
+
+[9ed] Contaminated Bond
+hash: 5ba3da83
+kw: enchant(creature)
+static: todo "Whenever enchanted creature attacks or blocks, its controller loses 3 life."
+
+[9ed] Coral Eel
+hash: 811c9dc5
+vanilla
+
+[9ed] Counsel of the Soratami
+hash: 34685ff8
+spell: draw 2 @you
+
+[9ed] Cowardice
+hash: 0dbe85e0
+static: todo "Whenever a creature becomes the target of a spell or ability, return that creature to its owner's hand."
+
+[9ed] Crafty Pathmage
+hash: 334e46c1
+act(tap): forbid be-blocked @creature.power<=2 eot
+
+[9ed] Craw Wurm
+hash: 811c9dc5
+vanilla
+
+[9ed] Crossbow Infantry
+hash: 3476dc22
+act(tap): todo "This creature deals 1 damage to target attacking or blocking creature."
+
+[9ed] Cruel Edict
+hash: 4864e0ef
+spell: sacrifice @creature.opp
+
+[9ed] Dancing Scimitar
+hash: 06af7d03
+kw: flying
+
+[9ed] Daring Apprentice
+hash: a5b6a844
+act(tap,sac(@self)): todo "Counter target spell."
+
+[9ed] Dark Banishing
+hash: fc0122f4
+spell: destroy @creature.!color=B ; none "It can't be regenerated."
+
+[9ed] Death Pits of Rath
+hash: 8c7f7f3a
+on damaged @creature: destroy @it ; none "It can't be regenerated."
+
+[9ed] Deathgazer
+hash: 7b90be8d
+static: todo "Whenever this creature blocks or becomes blocked by a nonblack creature, destroy that creature at end of combat."
+
+[9ed] Defense Grid
+hash: 2da1fce7
+static: none "Each spell costs {3} more to cast except during its controller's turn."
+
+[9ed] Dehydration
+hash: 42db1911
+kw: enchant(creature)
+static: forbid untap @attached
+
+[9ed] Demon's Horn
+hash: b3430bdb
+on cast @spell.color=B: may gain 1 @you
+
+[9ed] Demystify
+hash: 57d2d0af
+spell: destroy @enchantment
+
+[9ed] Disrupting Scepter
+hash: c56c9eee
+act(mana,tap): discard 1 @player ; none "Activate only during your turn."
+
+[9ed] Dragon's Claw
+hash: d361ece7
+on cast @spell.color=R: may gain 1 @you
+
+[9ed] Dream Prowler
+hash: f3b69d84
+static: todo "This creature can't be blocked as long as it's attacking alone."
+
+[9ed] Drudge Skeletons
+hash: 5bfc0271
+act(mana): todo "Regenerate this creature."
+
+[9ed] Eager Cadet
+hash: 811c9dc5
+vanilla
+
+[9ed] Early Harvest
+hash: bbdd3b06
+spell: none "Target player untaps all basic lands they control."
+
+[9ed] Elvish Bard
+hash: 46da976c
+static: todo "All creatures able to block this creature do so."
+
+[9ed] Elvish Berserker
+hash: 58158aa1
+static: todo "Whenever this creature becomes blocked, it gets +1/+1 until end of turn for each creature blocking it."
+
+[9ed] Elvish Champion
+hash: 3b2cdc7e
+static: pt +1/+1 @creature.type=Elf.other#all
+static: todo "Other Elf creatures have forestwalk."
+
+[9ed] Elvish Piper
+hash: 607333ec
+act(mana,tap): none "You may put a creature card from your hand onto the battlefield."
+
+[9ed] Elvish Warrior
+hash: 811c9dc5
+vanilla
+
+[9ed] Enfeeblement
+hash: 2f56df48
+kw: enchant(creature)
+static: pt -2/-2 @attached
+
+[9ed] Enormous Baloth
+hash: 811c9dc5
+vanilla
+
+[9ed] Enrage
+hash: d78346f6
+spell: pt +X/+0 @creature eot
+
+[9ed] Evacuation
+hash: f30b151e
+spell: bounce @creature#all
+
+[9ed] Execute
+hash: b42d6248
+spell: destroy @creature.color=W ; none "It can't be regenerated." ; draw 1 @you
+
+[9ed] Exhaustion
+hash: 62d286ce
+spell: forbid untap @creature+land.opp#all next-turn
+
+[9ed] Fear
+hash: 333237e8
+kw: enchant(creature)
+static: todo "Enchanted creature has fear."
+
+[9ed] Fellwar Stone
+hash: 25286c5b
+act(tap): none "Add one mana of any color that a land an opponent controls could produce."
+
+[9ed] Festering Goblin
+hash: aba7d83e
+dies: pt -1/-1 @creature eot
+
+[9ed] Final Punishment
+hash: 634c4b70
+spell: todo "Target player loses life equal to the damage already dealt to that player this turn."
+
+[9ed] Firebreathing
+hash: dd61ad6e
+kw: enchant(creature)
+act(mana): pt +1/+0 @attached eot
+
+[9ed] Fishliver Oil
+hash: 4a1fa877
+kw: enchant(creature)
+static: todo "Enchanted creature has islandwalk."
+
+[9ed] Flame Wave
+hash: 22f88eb6
+spell: damage 4 @opp+planeswalker ; damage 4 @creature.opp#all
+
+[9ed] Flashfires
+hash: 1d916aaf
+spell: destroy @land.type=Plains#all
+
+[9ed] Fleeting Image
+hash: 99f0bb83
+kw: flying
+act(mana): bounce @self
+
+[9ed] Flight
+hash: 143fa1dd
+kw: enchant(creature)
+static: grant flying @attached
+
+[9ed] Flowstone Crusher
+hash: 86aaaae1
+act(mana): pt +1/-1 @self eot
+
+[9ed] Flowstone Shambler
+hash: 86aaaae1
+act(mana): pt +1/-1 @self eot
+
+[9ed] Flowstone Slide
+hash: bafcf3cc
+spell: pt +X/-X @creature#all eot
+
+[9ed] Foot Soldiers
+hash: 811c9dc5
+vanilla
+
+[9ed] Force of Nature
+hash: fb6ed361
+kw: trample
+upkeep: todo "This creature deals 8 damage to you unless you pay {G}{G}{G}{G}."
+
+[9ed] Form of the Dragon
+hash: 07a07875
+upkeep: damage 5 @any
+endstep each: todo "Your life total becomes 5."
+static: forbid attack @creature.opp.!has=flying#all
+
+[9ed] Foul Imp
+hash: 456cfa1a
+kw: flying
+etb: lose 2 @you
+
+[9ed] Fugitive Wizard
+hash: 811c9dc5
+vanilla
+
+[9ed] Furnace of Rath
+hash: 2f9ba3cb
+static: todo "If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead."
+
+[9ed] Giant Cockroach
+hash: 811c9dc5
+vanilla
+
+[9ed] Giant Octopus
+hash: 811c9dc5
+vanilla
+
+[9ed] Giant Spider
+hash: 65b3364a
+kw: reach
+
+[9ed] Gift of Estates
+hash: 45d858de
+spell: if(!count(@land.you)>=count(@land.opp)) search "up to three Plains cards, reveal them, put them into your hand, then shuffle"
+
+[9ed] Glorious Anthem
+hash: f45cddac
+static: pt +1/+1 @creature.you#all
+
+[9ed] Glory Seeker
+hash: 811c9dc5
+vanilla
+
+[9ed] Gluttonous Zombie
+hash: 31401f9f
+static: todo "Fear"
+
+[9ed] Goblin Balloon Brigade
+hash: 0a65fad2
+act(mana): grant flying @self eot
+
+[9ed] Goblin Brigand
+hash: 143810bd
+static: todo "This creature attacks each combat if able."
+
+[9ed] Goblin Chariot
+hash: 7044d036
+kw: haste
+
+[9ed] Goblin King
+hash: ed74ad2d
+static: pt +1/+1 @creature.type=Goblin.other#all
+static: todo "Other Goblins have mountainwalk."
+
+[9ed] Goblin Mountaineer
+hash: 70baa89c
+static: todo "Mountainwalk"
+
+[9ed] Goblin Piker
+hash: 811c9dc5
+vanilla
+
+[9ed] Goblin Raider
+hash: d2132b3c
+static: forbid block @self
+
+[9ed] Goblin Sky Raider
+hash: 06af7d03
+kw: flying
+
+[9ed] Grave Pact
+hash: 6edd6a38
+on dies @creature.you: sacrifice @creature.opp
+
+[9ed] Grizzly Bears
+hash: 811c9dc5
+vanilla
+
+[9ed] Groundskeeper
+hash: 048de3ea
+act(mana): none "Return target basic land card from your graveyard to your hand."
+
+[9ed] Guerrilla Tactics
+hash: ae8d501a
+spell: damage 2 @any
+static: none "When a spell or ability an opponent controls causes you to discard this card, it deals 4 damage to any target."
+
+[9ed] Hell's Caretaker
+hash: 41bca8a1
+act(tap,sac(@creature.you)): todo "Return target creature card from your graveyard to the battlefield. Activate only during your upkeep."
+
+[9ed] Highway Robber
+hash: c73d160a
+etb: lose 2 @opp ; gain 2 @you
+
+[9ed] Hill Giant
+hash: 811c9dc5
+vanilla
+
+[9ed] Hollow Dogs
+hash: 63bf74dd
+attacks: pt +2/+0 @self eot
+
+[9ed] Holy Day
+hash: decdd307
+spell: todo "Prevent all combat damage that would be dealt this turn."
+
+[9ed] Holy Strength
+hash: 287c680f
+kw: enchant(creature)
+static: pt +1/+2 @attached
+
+[9ed] Honor Guard
+hash: 2609f04f
+act(mana): pt +0/+1 @self eot
+
+[9ed] Horned Turtle
+hash: 811c9dc5
+vanilla
+
+[9ed] Horror of Horrors
+hash: 977da0c8
+act(sac(@land.you.type=Swamp)): todo "Regenerate target black creature."
+
+[9ed] Howling Mine
+hash: 6f55177e
+static: none "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card."
+
+[9ed] Hypnotic Specter
+hash: 78cd2a8e
+kw: flying
+hits: discard 1 @opp
+
+[9ed] Icy Manipulator
+hash: bed01155
+act(mana,tap): tap @artifact+creature+land
+
+[9ed] Imaginary Pet
+hash: e2112361
+upkeep: if(count(@card.hand.you)>=1) bounce @self
+
+[9ed] Index
+hash: 05b55f87
+spell: none "Look at the top five cards of your library, then put them back in any order."
+
+[9ed] Infantry Veteran
+hash: 8f9313fe
+act(tap): pt +1/+1 @creature.attacking eot
+
+[9ed] Inspirit
+hash: 6b5a8bf7
+spell: untap @creature ; pt +2/+4 @it eot
+
+[9ed] Ivory Mask
+hash: e06cdd22
+static: todo "You have shroud."
+
+[9ed] Jade Statue
+hash: e8c2e14f
+act(mana): todo "This artifact becomes a 3/6 Golem artifact creature until end of combat. Activate only during combat."
+
+[9ed] Jester's Cap
+hash: e3196616
+act(mana,tap,sac(@self)): todo "Search target player's library for three cards and exile them. Then that player shuffles."
+
+[9ed] Kami of Old Stone
+hash: 811c9dc5
+vanilla
+
+[9ed] Karplusan Forest
+hash: 00e13e04
+act(tap): mana C
+act(tap): todo "Add {R} or {G}. This land deals 1 damage to you."
+
+[9ed] Karplusan Yeti
+hash: 87e8442b
+act(tap): fight @self @creature
+
+[9ed] Kavu Climber
+hash: 66735f56
+etb: draw 1 @you
+
+[9ed] King Cheetah
+hash: 55411ec9
+kw: flash
+
+[9ed] Kraken's Eye
+hash: edb8a538
+on cast @spell.color=U: may gain 1 @you
+
+[9ed] Lava Axe
+hash: baf6fb71
+spell: damage 5 @player+planeswalker
+
+[9ed] Levitation
+hash: 535aba10
+static: grant flying @creature.you#all
+
+[9ed] Ley Druid
+hash: acc04bb3
+act(tap): untap @land
+
+[9ed] Lightning Elemental
+hash: 7044d036
+kw: haste
+
+[9ed] Llanowar Behemoth
+hash: ac9b5465
+act(tap(@creature.you.!tapped)): pt +1/+1 @self eot
+
+[9ed] Llanowar Wastes
+hash: ea0d2054
+act(tap): mana C
+act(tap): todo "Add {B} or {G}. This land deals 1 damage to you."
+
+[9ed] Looming Shade
+hash: 379a3543
+act(mana): pt +1/+1 @self eot
+
+[9ed] Lord of the Undead
+hash: 46a8d4e3
+static: pt +1/+1 @creature.type=Zombie.other#all
+act(mana,tap): none "Return target Zombie card from your graveyard to your hand."
+
+[9ed] Loxodon Warhammer
+hash: 4073b60a
+static: pt +3/+0 @attached ; grant trample,lifelink @attached
+kw: equip(mana)
+
+[9ed] Lumengrid Warden
+hash: 811c9dc5
+vanilla
+
+[9ed] Magnivore
+hash: 0679f5f7
+kw: haste
+static: todo "Magnivore's power and toughness are each equal to the number of sorcery cards in all graveyards."
+
+[9ed] Mahamoti Djinn
+hash: 06af7d03
+kw: flying
+
+[9ed] Mana Clash
+hash: 57edcd4a
+spell: todo "You and target opponent each flip a coin. Mana Clash deals 1 damage to each player whose coin comes up tails. Repeat this process until both players' coins come up heads on the same flip."
+
+[9ed] Marble Titan
+hash: 9ff443a0
+static: forbid untap @creature.power>=3#all
+
+[9ed] Maro
+hash: 6865971b
+static: todo "Maro's power and toughness are each equal to the number of cards in your hand."
+
+[9ed] Master Decoy
+hash: e68bb685
+act(mana,tap): tap @creature
+
+[9ed] Master Healer
+hash: e218f2f0
+act(tap): todo "Prevent the next 4 damage that would be dealt to any target this turn."
+
+[9ed] Megrim
+hash: 3c24a8d3
+on discard @opp: damage 2 @controller
+
+[9ed] Mending Hands
+hash: 4e706326
+spell: todo "Prevent the next 4 damage that would be dealt to any target this turn."
+
+[9ed] Might of Oaks
+hash: 5a50dec0
+spell: pt +7/+7 @creature eot
+
+[9ed] Millstone
+hash: 759b92d3
+act(mana,tap): mill 2 @player
+
+[9ed] Mind Bend
+hash: 464fbedf
+spell: todo "Change the text of target permanent by replacing all instances of one color word with another or one basic land type with another."
+
+[9ed] Mindslicer
+hash: 02409f87
+dies: none "Each player discards their hand."
+
+[9ed] Mogg Sentry
+hash: 26584e06
+on cast @spell.opp: pt +2/+2 @self eot
+
+[9ed] Mortivore
+hash: 2e7716b5
+static: todo "Mortivore's power and toughness are each equal to the number of creature cards in all graveyards."
+act(mana): todo "Regenerate this creature."
+
+[9ed] Nantuko Husk
+hash: fc5d64f6
+act(sac(@creature.you)): pt +2/+2 @self eot
+
+[9ed] Natural Affinity
+hash: 3293dccd
+spell: todo "All lands become 2/2 creatures until end of turn. They're still lands."
+
+[9ed] Natural Spring
+hash: 3ff46925
+spell: gain 8 @player
+
+[9ed] Needle Storm
+hash: aeb799ab
+spell: damage 4 @creature.has=flying#all
+
+[9ed] Nightmare
+hash: a2c56488
+kw: flying
+static: pt +1/+1 @self each(@land.you.type=Swamp)
+
+[9ed] Norwood Ranger
+hash: 811c9dc5
+vanilla
+
+[9ed] Ogre Taskmaster
+hash: d2132b3c
+static: forbid block @self
+
+[9ed] Oracle's Attendants
+hash: 8632f090
+act(tap): todo "All damage that would be dealt to target creature this turn by a source of your choice is dealt to this creature instead."
+
+[9ed] Orcish Artillery
+hash: a353a2af
+act(tap): damage 2 @any ; damage 3 @you
+
+[9ed] Order of the Sacred Bell
+hash: 811c9dc5
+vanilla
+
+[9ed] Ornithopter
+hash: d41b671e
+kw: flying
+
+[9ed] Overgrowth
+hash: 249979f6
+kw: enchant(land)
+static: none "Whenever enchanted land is tapped for mana, its controller adds an additional {G}{G}."
+
+[9ed] Paladin en-Vec
+hash: c4a76a5f
+kw: first-strike
+static: todo "Protection from black and from red"
+
+[9ed] Panic Attack
+hash: 4dd60be3
+spell: forbid block @creature#upto3 eot
+
+[9ed] Peace of Mind
+hash: e79c5676
+act(mana,discard(1)): gain 3 @you
+
+[9ed] Pegasus Charger
+hash: 69fa4c14
+kw: flying, first-strike
+
+[9ed] Persecute
+hash: 713b29da
+spell: none "Choose a color. Target player reveals their hand and discards all cards of that color."
+
+[9ed] Phyrexian Hulk
+hash: 811c9dc5
+vanilla
+
+[9ed] Plague Beetle
+hash: 4572dd54
+static: todo "Swampwalk"
+
+[9ed] Plague Wind
+hash: 7245111e
+spell: destroy @creature.opp#all ; none "They can't be regenerated."
+
+[9ed] Polymorph
+hash: 9a5cfe97
+spell: todo "Destroy target creature. It can't be regenerated. Its controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library."
+
+[9ed] Puppeteer
+hash: e3dc0a84
+act(mana,tap): todo "You may tap or untap target creature."
+
+[9ed] Pyroclasm
+hash: ce1d5ad6
+spell: damage 2 @creature#all
+
+[9ed] Quicksand
+hash: 6bf7d8a8
+act(tap): mana C
+act(tap,sac(@self)): pt -1/-2 @creature.attacking.!has=flying eot
+
+[9ed] Raging Goblin
+hash: 7044d036
+kw: haste
+
+[9ed] Raise Dead
+hash: a6d1742a
+spell: regrow @card.creature.you.gy
+
+[9ed] Rathi Dragon
+hash: a0f3cdab
+kw: flying
+etb: todo "Sacrifice it unless you sacrifice two Mountains."
+
+[9ed] Ravenous Rats
+hash: 3c27fbdd
+etb: discard 1 @opp
+
+[9ed] Razortooth Rats
+hash: 31401f9f
+static: todo "Fear"
+
+[9ed] Reclaim
+hash: 6305a1ec
+spell: none "Put target card from your graveyard on top of your library."
+
+[9ed] Reflexes
+hash: 85565213
+kw: enchant(creature)
+static: grant first-strike @attached
+
+[9ed] Regeneration
+hash: 9cb1a2c7
+kw: enchant(creature)
+act(mana): todo "Regenerate enchanted creature."
+
+[9ed] Relentless Assault
+hash: 7184f425
+spell: todo "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase."
+
+[9ed] Reminisce
+hash: a63afe19
+spell: none "Target player shuffles their graveyard into their library."
+
+[9ed] Remove Soul
+hash: 61d4813b
+spell: cancel @spell.creature
+
+[9ed] Reverse Damage
+hash: 41247ef9
+spell: todo "The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way."
+
+[9ed] Rewind
+hash: ac3c6ece
+spell: cancel @spell ; untap @land#upto4
+
+[9ed] Righteousness
+hash: 20f5659d
+spell: pt +7/+7 @creature.blocking eot
+
+[9ed] River Bear
+hash: 0a28aa36
+static: todo "Islandwalk"
+
+[9ed] Rod of Ruin
+hash: 32af2cd5
+act(mana,tap): damage 1 @any
+
+[9ed] Rogue Kavu
+hash: 4373402a
+static: todo "Whenever this creature attacks alone, it gets +2/+0 until end of turn."
+
+[9ed] Rootbreaker Wurm
+hash: 14ed1b14
+kw: trample
+
+[9ed] Rootwalla
+hash: 6bd6f9c7
+act(mana) once: pt +2/+2 @self eot
+
+[9ed] Royal Assassin
+hash: 9646a80f
+act(tap): destroy @creature.tapped
+
+[9ed] Rukh Egg
+hash: 60bd72dd
+dies: todo "Create a 4/4 red Bird creature token with flying at the beginning of the next end step."
+
+[9ed] Sacred Ground
+hash: 7396301c
+static: none "Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield, return that card to the battlefield."
+
+[9ed] Sacred Nectar
+hash: 7e8bbb9f
+spell: gain 4 @you
+
+[9ed] Sage Aven
+hash: 200f3d4f
+kw: flying
+etb: none "Look at the top four cards of your library, then put them back in any order."
+
+[9ed] Samite Healer
+hash: 00df9db3
+act(tap): todo "Prevent the next 1 damage that would be dealt to any target this turn."
+
+[9ed] Sanctum Guardian
+hash: e8451166
+act(sac(@self)): todo "The next time a source of your choice would deal damage to any target this turn, prevent that damage."
+
+[9ed] Sandstone Warrior
+hash: 8ee676b7
+kw: first-strike
+act(mana): pt +1/+0 @self eot
+
+[9ed] Scaled Wurm
+hash: 811c9dc5
+vanilla
+
+[9ed] Scathe Zombies
+hash: 811c9dc5
+vanilla
+
+[9ed] Sea Monster
+hash: 0b198ebe
+static: if(count(@land.opp.type=Island)=0) forbid attack @self
+
+[9ed] Sea's Claim
+hash: ba457226
+kw: enchant(land)
+static: todo "Enchanted land is an Island."
+
+[9ed] Seasoned Marshal
+hash: 81c5cb5c
+attacks: may tap @creature
+
+[9ed] Seething Song
+hash: 0ab43292
+spell: mana RRRRR
+
+[9ed] Serpent Warrior
+hash: b679b2c2
+etb: lose 3 @you
+
+[9ed] Serra's Blessing
+hash: 3aa1b4df
+static: grant vigilance @creature.you#all
+
+[9ed] Shard Phoenix
+hash: 5763e494
+kw: flying
+act(sac(@self)): damage 2 @creature.!has=flying#all
+act(mana): none "Return this card from your graveyard to your hand. Activate only during your upkeep."
+
+[9ed] Shatter
+hash: 24a2e54e
+spell: destroy @artifact
+
+[9ed] Shivan Reef
+hash: 91febee0
+act(tap): mana C
+act(tap): todo "Add {U} or {R}. This land deals 1 damage to you."
+
+[9ed] Sift
+hash: 987ae8a2
+spell: draw 3 @you ; discard 1 @you
+
+[9ed] Silklash Spider
+hash: 4f4643a9
+kw: reach
+act(mana): damage X @creature.has=flying#all
+
+[9ed] Skyhunter Prowler
+hash: 78c1f210
+kw: flying, vigilance
+
+[9ed] Slate of Ancestry
+hash: 547a41bb
+act(mana,tap): none "Discard your hand: Draw a card for each creature you control."
+
+[9ed] Slay
+hash: fd001402
+spell: destroy @creature.color=G ; none "It can't be regenerated." ; draw 1 @you
+
+[9ed] Sleight of Hand
+hash: 58fc39ef
+spell: none "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library."
+
+[9ed] Soul Feast
+hash: 9870edf0
+spell: lose 4 @player ; gain 4 @you
+
+[9ed] Soul Warden
+hash: a08c4923
+on enters @creature.other: gain 1 @you
+
+[9ed] Spellbook
+hash: 3a141f45
+static: none "You have no maximum hand size."
+
+[9ed] Spined Wurm
+hash: 811c9dc5
+vanilla
+
+[9ed] Spineless Thug
+hash: d2132b3c
+static: forbid block @self
+
+[9ed] Spirit Link
+hash: 97fb0d42
+kw: enchant(creature)
+static: todo "Whenever enchanted creature deals damage, you gain that much life."
+
+[9ed] Stone Rain
+hash: c178682b
+spell: destroy @land
+
+[9ed] Storage Matrix
+hash: 1671282d
+static: todo "As long as this artifact is untapped, each player chooses artifact, creature, or land during their untap step. That player can untap only permanents of the chosen type this step."
+
+[9ed] Storm Crow
+hash: 06af7d03
+kw: flying
+
+[9ed] Story Circle
+hash: 8b6b78f9
+static: none "As this enchantment enters, choose a color."
+act(mana): todo "The next time a source of your choice of the chosen color would deal damage to you this turn, prevent that damage."
+
+[9ed] Stream of Life
+hash: 824c8c45
+spell: gain X @player
+
+[9ed] Sudden Impact
+hash: 23217c54
+spell: none "Sudden Impact deals damage to target player equal to the number of cards in that player's hand."
+
+[9ed] Sulfurous Springs
+hash: 9cc90885
+act(tap): mana C
+act(tap): todo "Add {B} or {R}. This land deals 1 damage to you."
+
+[9ed] Summer Bloom
+hash: e41633b1
+spell: none "You may play up to three additional lands this turn."
+
+[9ed] Suntail Hawk
+hash: d41b671e
+kw: flying
+
+[9ed] Swarm of Rats
+hash: 8f6fdbab
+static: pt +1/+0 @self each(@creature.you.type=Rat)
+
+[9ed] Tanglebloom
+hash: 23a5914d
+act(mana,tap): gain 1 @you
+
+[9ed] Teferi's Puzzle Box
+hash: 73864656
+static: none "At the beginning of each player's draw step, that player puts the cards in their hand on the bottom of their library in any order, then draws that many cards."
+
+[9ed] Telepathy
+hash: 1adfa2e6
+static: none "Your opponents play with their hands revealed."
+
+[9ed] Tempest of Light
+hash: bba3636a
+spell: destroy @enchantment#all
+
+[9ed] Temporal Adept
+hash: 9fc5fd52
+act(mana,tap): bounce @permanent
+
+[9ed] Thieving Magpie
+hash: 86c59162
+kw: flying
+hits: draw 1 @you
+
+[9ed] Thought Courier
+hash: 1863f0fa
+act(tap): draw 1 @you ; discard 1 @you
+
+[9ed] Thran Golem
+hash: 3165929d
+static: todo "As long as this creature is enchanted, it gets +2/+2 and has flying, first strike, and trample."
+
+[9ed] Threaten
+hash: 7e5ab9d7
+spell: untap @creature ; control @it eot ; grant haste @it eot
+
+[9ed] Thundermare
+hash: 77695224
+kw: haste
+etb: tap @creature.other#all
+
+[9ed] Tidal Kraken
+hash: 6619b07a
+static: forbid be-blocked @self
+
+[9ed] Tidings
+hash: 549324b4
+spell: draw 4 @you
+
+[9ed] Time Ebb
+hash: 1b064693
+spell: tuck @creature
+
+[9ed] Trade Routes
+hash: 60095a59
+act(mana): todo "Return target land you control to its owner's hand."
+act(mana,discard(1)): draw 1 @you
+
+[9ed] Trained Armodon
+hash: 811c9dc5
+vanilla
+
+[9ed] Traumatize
+hash: 6adfc033
+spell: none "Target player mills half their library, rounded down."
+
+[9ed] Treasure Trove
+hash: 4424cd26
+act(mana): draw 1 @you
+
+[9ed] Tree Monkey
+hash: 65b3364a
+kw: reach
+
+[9ed] Treetop Bracers
+hash: 4ddcb8f0
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: todo "Enchanted creature can't be blocked except by creatures with flying."
+
+[9ed] Underground River
+hash: ae78bb30
+act(tap): mana C
+act(tap): todo "Add {U} or {B}. This land deals 1 damage to you."
+
+[9ed] Underworld Dreams
+hash: a4e57466
+static: none "Whenever an opponent draws a card, this enchantment deals 1 damage to that player."
+
+[9ed] Unholy Strength
+hash: 31fd47e5
+kw: enchant(creature)
+static: pt +2/+1 @attached
+
+[9ed] Ur-Golem's Eye
+hash: b2b5366e
+act(tap): mana CC
+
+[9ed] Urza's Mine
+hash: 2dab0666
+act(tap): none "Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead."
+
+[9ed] Urza's Power Plant
+hash: 5ac861b6
+act(tap): none "Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead."
+
+[9ed] Urza's Tower
+hash: a1bf3619
+act(tap): none "Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead."
+
+[9ed] Utopia Tree
+hash: 29d1b013
+act(tap): mana any
+
+[9ed] Venerable Monk
+hash: 5c702ccb
+etb: gain 2 @you
+
+[9ed] Vengeance
+hash: 49a5dccd
+spell: destroy @creature.tapped
+
+[9ed] Verdant Force
+hash: 839f1f44
+upkeep each: token 1 1/1 G Saproling
+
+[9ed] Verduran Enchantress
+hash: 26af58d0
+static: none "Whenever you cast an enchantment spell, you may draw a card."
+
+[9ed] Veteran Cavalier
+hash: c4ec2f0a
+kw: vigilance
+
+[9ed] Viashino Sandstalker
+hash: b670131e
+kw: haste
+endstep each: bounce @self
+
+[9ed] Viridian Shaman
+hash: 095c7c7c
+etb: destroy @artifact
+
+[9ed] Vizzerdrix
+hash: 811c9dc5
+vanilla
+
+[9ed] Volcanic Hammer
+hash: 6fedf1e1
+spell: damage 3 @any
+
+[9ed] Vulshok Morningstar
+hash: 31b260e2
+static: pt +2/+2 @attached
+kw: equip(mana)
+
+[9ed] Wanderguard Sentry
+hash: cb989d34
+etb: none "Look at target opponent's hand."
+
+[9ed] Warrior's Honor
+hash: a711956b
+spell: pt +1/+1 @creature.you#all eot
+
+[9ed] Weathered Wayfarer
+hash: bc4e37ea
+act(mana,tap): none "Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you."
+
+[9ed] Web
+hash: 67e6a96a
+kw: enchant(creature)
+static: pt +0/+2 @attached ; grant reach @attached
+
+[9ed] Weird Harvest
+hash: 5b9d9b53
+spell: none "Each player may search their library for up to X creature cards, reveal those cards, put them into their hand, then shuffle."
+
+[9ed] Whip Sergeant
+hash: dd4c5872
+act(mana): grant haste @creature eot
+
+[9ed] Will-o'-the-Wisp
+hash: 558c906f
+kw: flying
+act(mana): todo "Regenerate this creature."
+
+[9ed] Withering Gaze
+hash: c29edd2f
+spell: none "Target opponent reveals their hand. You draw a card for each Forest and green card in it."
+
+[9ed] Wood Elves
+hash: 1de8bbd3
+etb: search "a Forest card, put that card onto the battlefield, then shuffle"
+
+[9ed] Worship
+hash: be659c36
+static: todo "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead."
+
+[9ed] Wurm's Tooth
+hash: bafaba8b
+on cast @spell.color=G: may gain 1 @you
+
+[9ed] Yavimaya Coast
+hash: 16342709
+act(tap): mana C
+act(tap): todo "Add {G} or {U}. This land deals 1 damage to you."
+
+[9ed] Yawgmoth Demon
+hash: 68e81ac1
+kw: flying, first-strike
+upkeep: todo "You may sacrifice an artifact. If you don't, tap this creature and it deals 2 damage to you."
+
+[9ed] Zealous Inquisitor
+hash: c1f0fcd0
+act(mana): todo "The next 1 damage that would be dealt to this creature this turn is dealt to target creature instead."
+
+[9ed] Zodiac Monkey
+hash: cd7cf31c
+static: todo "Forestwalk"
+
+[9ed] Zur's Weirding
+hash: ebf131d7
+static: none "Players play with their hands revealed. If a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card."

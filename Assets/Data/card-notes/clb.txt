@@ -1,0 +1,2898 @@
+[clb] Aarakocra Sneak
+hash: d81dabd1
+kw: flying
+etb: todo "When this creature enters, you take the initiative."
+
+[clb] Abdel Adrian, Gorion's Ward
+hash: 2082131a
+etb: todo "When Abdel Adrian enters, exile any number of other nonland permanents you control until Abdel Adrian leaves the battlefield. Create a 1/1 white Soldier creature token for each permanent exiled this way."
+static: none "Choose a Background"
+
+[clb] Aboleth Spawn
+hash: 54e21bbd
+kw: flash, ward(mana)
+static: todo "Whenever a creature entering under an opponent's control causes a triggered ability of that creature to trigger, you may copy that ability. You may choose new targets for the copy."
+
+[clb] Acolyte of Bahamut
+hash: 279f3f6b
+static: none "Commander creatures you own have 'The first Dragon spell you cast each turn costs {2} less to cast.'"
+
+[clb] Aether Gale
+hash: f496ab79
+spell: bounce @permanent.!land#6
+
+[clb] Agent of the Iron Throne
+hash: 80e75b62
+static: none "Commander creatures you own have 'Whenever an artifact or creature you control is put into a graveyard from the battlefield, each opponent loses 1 life.'"
+
+[clb] Agent of the Shadow Thieves
+hash: fea197c9
+static: none "Commander creatures you own have 'Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn.'"
+
+[clb] Agitator Ant
+hash: 04f2eea6
+endstep: todo "At the beginning of your end step, each player may put two +1/+1 counters on a creature they control. Goad each creature that had counters put on it this way."
+
+[clb] Alaundo the Seer
+hash: ed07ab51
+act(tap): none "Draw a card, then exile a card from your hand and put a number of time counters on it equal to its mana value. It gains 'When the last time counter is removed from this card, if it's exiled, you may cast it without paying its mana cost. If you cast a creature spell this way, it gains haste until end of turn.' Then remove a time counter from each other card you own in exile."
+
+[clb] Alora, Merry Thief
+hash: 8376ff6b
+static: todo "Whenever you attack, up to one target attacking creature can't be blocked this turn. Return that creature to its owner's hand at the beginning of the next end step."
+static: none "Choose a Background"
+
+[clb] Altar of Bhaal // Bone Offering
+hash: c827f4c9
+act(mana,tap,exile(@creature.you)) sorcery: todo "Return target creature card from your graveyard to the battlefield."
+//
+spell: token 1 4/1 B Skeleton with=menace tapped
+
+[clb] Amber Gristle O'Maul
+hash: a4883c42
+kw: haste
+attacks: none "Whenever Amber Gristle O'Maul attacks, you may discard your hand. If you do, draw a card for each player being attacked."
+static: none "Choose a Background"
+
+[clb] Ambition's Cost
+hash: 159d0d84
+spell: draw 3 @you ; lose 3 @you
+
+[clb] Ambitious Dragonborn
+hash: 664ff6c7
+static: todo "This creature enters with X +1/+1 counters on it, where X is the greatest power among creatures you control and creature cards in your graveyard."
+
+[clb] Amethyst Dragon // Explosive Crystal
+hash: ce4dd6bc
+kw: flying, haste
+//
+spell: todo "Explosive Crystal deals 4 damage divided as you choose among any number of targets."
+
+[clb] Ancient Brass Dragon
+hash: 361e9480
+kw: flying
+hits: none "Roll a d20. When you do, put any number of target creature cards with total mana value X or less from graveyards onto the battlefield under your control, where X is the result."
+
+[clb] Ancient Bronze Dragon
+hash: 61348820
+kw: flying
+hits: todo "Roll a d20. When you do, put X +1/+1 counters on each of up to two target creatures, where X is the result."
+
+[clb] Ancient Copper Dragon
+hash: 1269b280
+kw: flying
+hits: none "Roll a d20. You create a number of Treasure tokens equal to the result."
+
+[clb] Ancient Gold Dragon
+hash: ae54cf1b
+kw: flying
+hits: todo "Roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result."
+
+[clb] Ancient Silver Dragon
+hash: 4bdb5eb2
+kw: flying
+hits: none "Roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game."
+
+[clb] Angler Turtle
+hash: d24a7ec4
+kw: hexproof
+static: todo "Creatures your opponents control attack each combat if able."
+
+[clb] Arasta of the Endless Web
+hash: 3b3648d0
+kw: reach
+on cast @spell.opp.instant-or-sorcery: token 1 1/2 G Spider with=reach
+
+[clb] Arcane Encyclopedia
+hash: e55ad087
+act(mana,tap): draw 1 @you
+
+[clb] Arcane Signet
+hash: 9c454382
+act(tap): none "Add one mana of any color in your commander's color identity."
+
+[clb] Archivist of Oghma
+hash: 9b00bf0d
+kw: flash
+static: none "Whenever an opponent searches their library, you gain 1 life and draw a card."
+
+[clb] Archpriest of Iona
+hash: e47c288c
+static: todo "Archpriest of Iona's power is equal to the number of creatures in your party."
+combat: todo "At the beginning of combat on your turn, if you have a full party, target creature gets +1/+1 and gains flying until end of turn."
+
+[clb] Armor of Shadows
+hash: af74782d
+spell: pt +1/+0 @creature eot ; grant indestructible @it eot
+
+[clb] Arms of Hadar
+hash: f3f58a5d
+spell: pt -2/-2 @creature.opp#all eot
+
+[clb] Artificer Class
+hash: 2591380d
+static: none "The first artifact spell you cast each turn costs {1} less to cast."
+static: none "When this Class becomes level 2, reveal cards from the top of your library until you reveal an artifact card. Put that card into your hand and the rest on the bottom of your library in a random order."
+static: todo "{5}{U}: Level 3. At the beginning of your end step, create a token that's a copy of target artifact you control."
+
+[clb] Ascend from Avernus
+hash: 6e71a65d
+spell: none "Return all creature and planeswalker cards with mana value X or less from your graveyard to the battlefield. Exile Ascend from Avernus."
+
+[clb] Ash Barrens
+hash: 9a87ae01
+act(tap): mana C
+kw: typecycling(basic-land,mana)
+
+[clb] Astarion's Thirst
+hash: e30c5388
+spell: exile @creature ; none "Put X +1/+1 counters on a commander creature you control, where X is the power of the creature exiled this way."
+
+[clb] Astarion, the Decadent
+hash: 79cc3efb
+kw: deathtouch, lifelink
+endstep: choose 1
+mode: todo "Target opponent loses life equal to the amount of life they lost this turn."
+mode: gain life-gained @you
+
+[clb] Astral Confrontation
+hash: 8bf6faca
+static: cheaper @self
+spell: exile @creature
+
+[clb] Astral Dragon
+hash: 2d4d9274
+kw: flying
+etb: todo "When this creature enters, create two tokens that are copies of target noncreature permanent, except they're 3/3 Dragon creatures in addition to their other types, and they have flying."
+
+[clb] Atrocious Experiment
+hash: 7271c5ac
+spell: mill 2 @player ; draw 2 @it ; lose 2 @it
+
+[clb] Aurora Phoenix
+hash: 2f5c4f53
+kw: flying
+static: todo "Cascade"
+static: none "Whenever you cast a spell with cascade, return this card from your graveyard to your hand."
+
+[clb] Austere Command
+hash: 1509b92d
+spell: choose 2
+mode: destroy @artifact#all
+mode: destroy @enchantment#all
+mode: destroy @creature.mv<=3#all
+mode: destroy @creature.mv>=4#all
+
+[clb] Avatar of Slaughter
+hash: 209091fc
+static: grant double-strike @creature#all
+static: todo "All creatures attack each combat if able."
+
+[clb] Aven Mindcensor
+hash: 677740fa
+kw: flash, flying
+static: none "If an opponent would search a library, that player searches the top four cards of that library instead."
+
+[clb] Avenging Hunter
+hash: 980640e7
+kw: trample
+etb: todo "When this creature enters, you take the initiative."
+
+[clb] Baba Lysaga, Night Witch
+hash: d087e128
+act(tap): todo "Sacrifice up to three permanents: If there were three or more card types among the sacrificed permanents, each opponent loses 3 life, you gain 3 life, and you draw three cards."
+
+[clb] Baeloth Barrityl, Entertainer
+hash: 881907cd
+static: todo "Creatures your opponents control with power less than Baeloth Barrityl's power are goaded."
+static: none "Whenever a goaded attacking or blocking creature dies, you create a Treasure token."
+static: none "Choose a Background"
+
+[clb] Bag of Holding
+hash: 4c788091
+static: none "Whenever you discard a card, exile that card from your graveyard."
+act(mana,tap): draw 1 @you ; discard 1 @you
+act(mana,tap,sac(@self)): none "Return all cards exiled with this artifact to their owner's hand."
+
+[clb] Baldur's Gate
+hash: 5e4b2227
+act(tap): mana C
+act(mana,tap): none "Add X mana of any one color, where X is the number of other Gates you control."
+
+[clb] Balor
+hash: 928299f7
+kw: flying
+attacks: choose 1
+mode: draw 3 @opp ; discard 3 @opp
+mode: sacrifice @artifact.!token.opp
+mode: none "This creature deals damage to target opponent equal to the number of cards in their hand."
+dies: choose 1
+mode: draw 3 @opp ; discard 3 @opp
+mode: sacrifice @artifact.!token.opp
+mode: none "This creature deals damage to target opponent equal to the number of cards in their hand."
+
+[clb] Bane's Contingency
+hash: de898289
+spell: cancel @spell ; none "If that spell targets a commander you control, instead counter that spell, scry 2, then draw a card."
+
+[clb] Bane's Invoker
+hash: 5f42434b
+act(mana): pt +2/+2 @creature#upto2 eot ; grant flying @it eot
+
+[clb] Bane, Lord of Darkness
+hash: 73398603
+static: if(life(@you)<=half-start) grant indestructible @self
+static: none "Whenever another nontoken creature you control dies, target opponent may have you draw a card. If they don't, you may put a creature card with equal or lesser toughness from your hand onto the battlefield."
+
+[clb] Banishment
+hash: 0d8ed43d
+kw: flash
+etb: todo "When this enchantment enters, exile target nonland permanent an opponent controls and all other nonland permanents your opponents control with the same name as that permanent until this enchantment leaves the battlefield."
+
+[clb] Barroom Brawl
+hash: 91bcbe86
+spell: todo "Target creature you control fights target creature the opponent to your left controls. Then that player may copy this spell and may choose new targets for the copy."
+
+[clb] Basilisk Gate
+hash: 591de137
+act(tap): mana C
+act(mana,tap) sorcery: pt +1/+1 @creature eot each(@land.you.type=Gate)
+
+[clb] Battle Angels of Tyr
+hash: 304bfb12
+kw: flying
+static: none "Myriad"
+hits: none "Draw a card if that player has more cards in hand than each other player. Then you create a Treasure token if that player controls more lands than each other player." ; if(!life(@you)>=life(@opp)) gain 3 @you
+
+[clb] Battle Mammoth
+hash: ad49addb
+kw: trample
+static: none "Whenever a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card."
+static: none "Foretell {2}{G}{G}"
+
+[clb] Beanstalk Giant // Fertile Footsteps
+hash: 77b52517
+static: pt +1/+1 @self each(@land.you)
+//
+spell: search "a basic land card, put it onto the battlefield, then shuffle"
+
+[clb] Beckoning Will-o'-Wisp
+hash: 1b6f6491
+kw: flying
+combat: none "Choose an opponent."
+static: pt +1/+0 @creature.you.attacking#all
+
+[clb] Bhaal's Invoker
+hash: 9ea0d6fd
+act(mana): damage 4 @opp
+
+[clb] Bhaal, Lord of Murder
+hash: 79e1811f
+static: if(life(@you)<=half-start) grant indestructible @self
+on dies @creature.you.other.!token: todo "Put a +1/+1 counter on target creature and goad it."
+
+[clb] Black Dragon Gate
+hash: df2761ca
+static: enters-tapped
+static: none "As this land enters, choose a color other than black."
+act(tap): none "Add {B} or one mana of the chosen color."
+
+[clb] Black Market
+hash: a4816848
+on dies @creature: put charge 1 @self
+static: none "At the beginning of your first main phase, add {B} for each charge counter on this enchantment."
+
+[clb] Black Market Connections
+hash: d0ebe065
+static: todo "At the beginning of your first main phase, choose one or more — Create a Treasure token. You lose 1 life. / Draw a card. You lose 2 life. / Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life."
+
+[clb] Blade of Selves
+hash: 3996830f
+static: none "Equipped creature has myriad."
+kw: equip(mana)
+
+[clb] Blessed Hippogriff // Tyr's Blessing
+hash: 8de98ed8
+kw: flying
+attacks: grant flying @creature.attacking.!has=flying eot
+//
+spell: grant indestructible @creature eot
+
+[clb] Blighted Woodland
+hash: a8ccc2e8
+act(tap): mana C
+act(mana,tap,sac(@self)): search "up to two basic land cards, put them onto the battlefield tapped, then shuffle"
+
+[clb] Blood Money
+hash: f4a7ba77
+spell: destroy @creature#all ; none "For each nontoken creature destroyed this way, you create a tapped Treasure token."
+
+[clb] Bloodboil Sorcerer
+hash: 5a00157b
+etb: todo "When this creature enters, you take the initiative."
+act(mana,sac(@artifact+creature.you)): todo "Goad target creature."
+
+[clb] Bloodsoaked Champion
+hash: 28ee94aa
+static: forbid block @self
+act(mana): none "Return this card from your graveyard to the battlefield. Activate only if you attacked this turn."
+
+[clb] Bloodthirsty Blade
+hash: ac1b8b46
+static: pt +2/+0 @attached
+static: todo "Equipped creature is goaded."
+act(mana) sorcery: attach @self @creature.opp
+
+[clb] Blur
+hash: 8aed2797
+spell: blink @creature.you ; draw 1 @you
+
+[clb] Bojuka Bog
+hash: 47fc9d6e
+static: enters-tapped
+etb: none "Exile target player's graveyard."
+act(tap): mana B
+
+[clb] Bonecaller Cleric
+hash: 425733d7
+act(mana,sac(@self)) sorcery: todo "Return target creature card from your graveyard to the battlefield."
+
+[clb] Bonecrusher Giant // Stomp
+hash: 1d5db731
+static: todo "Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller."
+//
+spell: none "Damage can't be prevented this turn." ; damage 2 @any
+
+[clb] Bothersome Quasit
+hash: 522a134a
+kw: menace
+static: todo "Goaded creatures your opponents control can't block."
+on cast @spell.you.!creature: todo "Goad target creature an opponent controls."
+
+[clb] Brainstealer Dragon
+hash: 17c28be6
+kw: flying
+endstep: none "Exile the top card of each opponent's library. You may play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it."
+static: todo "Whenever a nonland permanent an opponent owns enters the battlefield under your control, they lose life equal to its mana value."
+
+[clb] Brash Taunter
+hash: 6fa19c95
+kw: indestructible
+on damaged @self: damage damage-dealt @opp
+act(mana,tap): fight @self @creature.other
+
+[clb] Breath Weapon
+hash: 2be8d0e9
+spell: damage 2 @creature.!type=Dragon#all
+
+[clb] Bronze Walrus
+hash: ac011461
+etb: scry 2
+act(tap): mana any
+
+[clb] Burakos, Party Leader
+hash: ee88f3be
+static: add-type Cleric @self ; add-type Rogue @self ; add-type Warrior @self ; add-type Wizard @self
+attacks: todo "Defending player loses X life and you create X Treasure tokens, where X is the number of creatures in your party."
+static: none "Choose a Background"
+
+[clb] Butcher of Malakir
+hash: e1faa1a9
+kw: flying
+dies: sacrifice @creature.opp
+on dies @creature.you.other: sacrifice @creature.opp
+
+[clb] Bygone Bishop
+hash: 3abc8447
+kw: flying
+on cast @spell.you.creature.mv<=3: none "Investigate."
+
+[clb] Cadira, Caller of the Small
+hash: cc5fbc0f
+kw: trample
+hits: token count(@permanent.you.token) 1/1 W Rabbit
+
+[clb] Calculating Lich
+hash: 050e4826
+kw: menace
+on attacks @creature.you: lose 1 @opp
+
+[clb] Call to the Void
+hash: 3b83491a
+spell: todo "Each player secretly chooses a creature they control and a creature they don't control. Then those choices are revealed. Destroy each creature chosen this way."
+
+[clb] Campfire
+hash: 35403eb2
+act(mana,tap): gain 2 @you
+act(mana,tap,exile(@self)): none "Put all commanders you own from the command zone and from your graveyard into your hand. Then shuffle your graveyard into your library."
+
+[clb] Candlekeep Inspiration
+hash: af132c9d
+spell: todo "Until end of turn, creatures you control have base power and toughness X/X, where X is the number of cards you own in exile and in your graveyard that are instant cards, are sorcery cards, and/or have an Adventure."
+
+[clb] Candlekeep Sage
+hash: 56fd50ab
+static: none "Commander creatures you own have 'When this creature enters or leaves the battlefield, draw a card.'"
+
+[clb] Captain N'ghathrod
+hash: d4189853
+static: grant menace @creature.you.type=Horror#all
+static: none "Whenever a Horror you control deals combat damage to a player, that player mills that many cards."
+endstep: none "Choose target artifact or creature card in an opponent's graveyard that was put there from their library this turn. Put it onto the battlefield under your control."
+
+[clb] Carefree Swinemaster
+hash: 6687cd31
+attacks: todo "You may pay {1}{G}. If you do, create a 2/2 green Boar creature token that's tapped and attacking."
+
+[clb] Cast Down
+hash: 73d980b7
+spell: destroy @creature.!legendary
+
+[clb] Castle Embereth
+hash: a3c40b92
+static: if(count(@land.you.type=Mountain)=0) enters-tapped
+act(tap): mana R
+act(mana,tap): pt +1/+0 @creature.you#all eot
+
+[clb] Castle Locthwain
+hash: 2976afbe
+static: if(count(@land.you.type=Swamp)=0) enters-tapped
+act(tap): mana B
+act(mana,tap): none "Draw a card, then you lose life equal to the number of cards in your hand."
+
+[clb] Castle Vantress
+hash: f58d5e1a
+static: if(count(@land.you.type=Island)=0) enters-tapped
+act(tap): mana U
+act(mana,tap): scry 2
+
+[clb] Caves of Chaos Adventurer
+hash: 468d7a43
+kw: trample
+etb: todo "When this creature enters, you take the initiative."
+attacks: none "Exile the top card of your library. If you've completed a dungeon, you may play that card this turn without paying its mana cost. Otherwise, you may play that card this turn."
+
+[clb] Chain Devil
+hash: e0f48d74
+etb: sacrifice @creature.!token.you ; sacrifice @creature.!token.opp
+
+[clb] Chain Reaction
+hash: ee69a702
+spell: damage count(@creature) @creature#all
+
+[clb] Changeling Outcast
+hash: 42c2d100
+static: todo "Changeling"
+static: forbid block @self
+static: forbid be-blocked @self
+
+[clb] Chaos Dragon
+hash: 64abf710
+kw: flying, haste
+static: todo "This creature attacks each combat if able."
+combat: todo "At the beginning of combat on your turn, each player rolls a d20. If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat."
+
+[clb] Chaos Wand
+hash: b4d1d03e
+act(mana,tap): none "Target opponent exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then put the exiled cards that weren't cast this way on the bottom of that library in a random order."
+
+[clb] Chaos Warp
+hash: acb5a262
+spell: todo "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield."
+
+[clb] Charcoal Diamond
+hash: f61a6a09
+static: enters-tapped
+act(tap): mana B
+
+[clb] Chardalyn Dragon
+hash: d41b671e
+kw: flying
+
+[clb] Chasm Skulker
+hash: 36128ace
+static: none "Whenever you draw a card, put a +1/+1 counter on this creature."
+dies: todo "When this creature dies, create X 1/1 blue Squid creature tokens with islandwalk, where X is the number of +1/+1 counters on this creature."
+
+[clb] Choked Estuary
+hash: b489e4b2
+static: none "As this land enters, you may reveal an Island or Swamp card from your hand. If you don't, this land enters tapped."
+act(tap): mana U|B
+
+[clb] Cinder Glade
+hash: 0dda969f
+static: none "This land enters tapped unless you control two or more basic lands."
+
+[clb] Circle of the Land Druid
+hash: a40ab0b1
+etb: may mill 4 @you
+dies: regrow @card.land.you.gy
+
+[clb] Citadel Gate
+hash: 19e5edd7
+static: enters-tapped
+static: none "As this land enters, choose a color other than white."
+act(tap): none "Add {W} or one mana of the chosen color."
+
+[clb] Clan Crafter
+hash: 579af70d
+static: none "Commander creatures you own have '{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card.'"
+
+[clb] Cliffgate
+hash: 082f821a
+static: enters-tapped
+static: none "As this land enters, choose a color other than red."
+act(tap): none "Add {R} or one mana of the chosen color."
+
+[clb] Cloak of the Bat
+hash: 51d5e94d
+static: grant flying,haste @attached
+kw: equip(mana)
+
+[clb] Cloakwood Hermit
+hash: 38b9e80f
+static: none "Commander creatures you own have 'At the beginning of your end step, if a creature card was put into your graveyard from anywhere this turn, create two tapped 1/1 green Squirrel creature tokens.'"
+
+[clb] Cloakwood Swarmkeeper
+hash: f6a4291e
+static: todo "Whenever one or more tokens you control enter, put a +1/+1 counter on this creature."
+
+[clb] Clockwork Fox
+hash: 36f3d678
+on leaves @self: draw 2 @you ; draw 1 @opp
+
+[clb] Cloudkill
+hash: 371647de
+spell: none "All creatures get -X/-X until end of turn, where X is the greatest mana value of a commander you own on the battlefield or in the command zone."
+
+[clb] Colossal Badger // Dig Deep
+hash: f41adf28
+etb: gain 3 @you
+//
+spell: todo "Choose target creature. Mill four cards, then put a +1/+1 counter on that creature for each creature card milled this way."
+
+[clb] Command Tower
+hash: 9c454382
+act(tap): none "Add one mana of any color in your commander's color identity."
+
+[clb] Commander Liara Portyr
+hash: a990cb7a
+static: none "Whenever you attack, spells you cast from exile this turn cost {X} less to cast, where X is the number of players being attacked. Exile the top X cards of your library. Until end of turn, you may cast spells from among those exiled cards."
+
+[clb] Compulsive Research
+hash: 11f41f2a
+spell: draw 3 @player ; none "Then that player discards two cards unless they discard a land card."
+
+[clb] Cone of Cold
+hash: 61cc4d5b
+spell: todo "Roll a d20. 1—9: Tap all creatures your opponents control. 10—19: Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps. 20: Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps. Until your next turn, creatures your opponents control enter tapped."
+
+[clb] Contact Other Plane
+hash: 49ee8d6a
+spell: none "Roll a d20. 1—9: Draw two cards. 10—19: Scry 2, then draw two cards. 20: Scry 3, then draw three cards."
+
+[clb] Contraband Livestock
+hash: fa260a17
+spell: todo "Exile target creature, then roll a d20. 1—9: Its controller creates a 4/4 green Ox creature token. 10—19: Its controller creates a 2/2 green Boar creature token. 20: Its controller creates a 0/1 white Goat creature token."
+
+[clb] Coronation of Chaos
+hash: 81977b23
+spell: todo "Up to three target creatures can't block this turn. Goad them."
+
+[clb] Corpse Augur
+hash: 23142cd6
+dies: todo "When this creature dies, you draw X cards and you lose X life, where X is the number of creature cards in target player's graveyard."
+
+[clb] Creeping Tar Pit
+hash: 12837fe4
+static: enters-tapped
+act(tap): mana U|B
+act(mana): todo "Until end of turn, this land becomes a 3/2 blue and black Elemental creature. It's still a land. It can't be blocked this turn."
+
+[clb] Crib Swap
+hash: 0ab89418
+spell: todo "Exile target creature. Its controller creates a 1/1 colorless Shapeshifter creature token with changeling."
+
+[clb] Criminal Past
+hash: 3142068e
+static: none "Commander creatures you own have menace and 'This creature gets +X/+0, where X is the number of creature cards in your graveyard.'"
+
+[clb] Crippling Fear
+hash: 325b1596
+spell: todo "Choose a creature type. Creatures that aren't of the chosen type get -3/-3 until end of turn."
+
+[clb] Crystal Dragon // Rob the Hoard
+hash: 2ce40c64
+kw: flying, vigilance
+//
+spell: none "Return target artifact, enchantment, or legendary card from your graveyard to your hand."
+
+[clb] Cultist of the Absolute
+hash: bdd2d6a0
+static: none "Commander creatures you own get +3/+3 and have flying, deathtouch, 'Ward—Pay 3 life,' and 'At the beginning of your upkeep, sacrifice a creature.'"
+
+[clb] Cultivate
+hash: 9e2c1adb
+spell: search "up to two basic land cards, put one onto the battlefield tapped and the other into your hand, then shuffle"
+
+[clb] Curse of Opulence
+hash: 2ad4611d
+kw: enchant(player)
+static: none "Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same."
+
+[clb] Curse of Verbosity
+hash: d221c225
+kw: enchant(player)
+static: none "Whenever enchanted player is attacked, you draw a card. Each opponent attacking that player does the same."
+
+[clb] Curse of the Swine
+hash: 8b6797a8
+spell: todo "Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar creature token."
+
+[clb] Curtains' Call
+hash: 4d9ebb14
+static: cheaper @self
+spell: destroy @creature#2
+
+[clb] Cut a Deal
+hash: eca6998b
+spell: draw 1 @opp ; draw 1 @you
+
+[clb] Dark Hatchling
+hash: a553c80d
+kw: flying
+etb: destroy @creature.!color=B ; none "It can't be regenerated."
+
+[clb] Darkwater Catacombs
+hash: cf4afb3e
+act(mana,tap): mana UB
+
+[clb] Dauthi Horror
+hash: 0b0590dc
+static: todo "Shadow"
+static: todo "This creature can't be blocked by white creatures."
+
+[clb] Dawnbringer Cleric
+hash: 9c1dabc4
+etb: choose 1
+mode: gain 2 @you
+mode: destroy @enchantment
+mode: none "Exile target card from a graveyard."
+
+[clb] Deadly Dispute
+hash: abcc08ce
+spell: todo "As an additional cost to cast this spell, sacrifice an artifact or creature. Draw two cards and create a Treasure token."
+
+[clb] Death Kiss
+hash: cf577760
+static: none "Whenever a creature an opponent controls attacks one of your opponents, double its power until end of turn."
+act(mana(X)): todo "Monstrosity X."
+static: todo "When this creature becomes monstrous, goad up to X target creatures your opponents control."
+
+[clb] Decanter of Endless Water
+hash: 1a02ae1b
+static: none "You have no maximum hand size."
+act(tap): mana any
+
+[clb] Deep Gnome Terramancer
+hash: 865c296a
+kw: flash
+static: none "Whenever one or more lands enter under an opponent's control without being played, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle. Do this only once each turn."
+
+[clb] Delayed Blast Fireball
+hash: 29e2a47a
+spell: damage 2 @opp ; damage 2 @creature.opp#all ; none "If this spell was cast from exile, it deals 5 damage to each opponent and each creature they control instead."
+static: none "Foretell {4}{R}{R}"
+
+[clb] Demon Bolt
+hash: 604ba6de
+spell: damage 4 @creature+planeswalker
+static: none "Foretell {R}"
+
+[clb] Descent into Avernus
+hash: c3770a9d
+upkeep: todo "Put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment."
+
+[clb] Desolate Lighthouse
+hash: ca3dd740
+act(tap): mana C
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[clb] Dimir Keyrune
+hash: d4ce24df
+act(tap): mana U|B
+act(mana): todo "This artifact becomes a 2/2 blue and black Horror artifact creature until end of turn and can't be blocked this turn."
+
+[clb] Dimir Signet
+hash: cf4afb3e
+act(mana,tap): mana UB
+
+[clb] Dire Fleet Daredevil
+hash: 46eeff56
+kw: first-strike
+etb: none "Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead."
+
+[clb] Dire Fleet Ravager
+hash: 2163ef48
+kw: menace, deathtouch
+etb: todo "When this creature enters, each player loses a third of their life, rounded up."
+
+[clb] Dire Mimic
+hash: 3e7af968
+kw: flash
+act(tap,sac(@self)): mana any
+act(mana): todo "This artifact becomes a Shapeshifter artifact creature with base power and toughness 5/5 until end of turn."
+
+[clb] Displacer Kitten
+hash: a919b1be
+on cast @spell.you.!creature: blink @permanent.you.!land#upto1
+
+[clb] Disrupt Decorum
+hash: b79fcbbc
+spell: todo "Goad all creatures you don't control."
+
+[clb] Dissipation Field
+hash: ef374b84
+static: todo "Whenever a permanent deals damage to you, return it to its owner's hand."
+
+[clb] Domineering Will
+hash: a8f79da2
+spell: todo "Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able."
+
+[clb] Draconic Lore
+hash: 3b9a5424
+static: cheaper @self
+spell: draw 3 @you
+
+[clb] Draconic Muralists
+hash: 5de57256
+dies: may search "a Dragon card, reveal it, put it into your hand, then shuffle"
+
+[clb] Dragon Cultist
+hash: 64d0fe78
+static: none "Commander creatures you own have 'At the beginning of your end step, if a source you controlled dealt 5 or more damage this turn, create a 4/4 red Dragon creature token with flying.'"
+
+[clb] Dragon's Hoard
+hash: 98d10e27
+static: none "Whenever a Dragon you control enters, put a gold counter on this artifact."
+act(tap): none "Remove a gold counter from this artifact: Draw a card."
+act(tap): mana any
+
+[clb] Dragonborn Looter
+hash: cf62032f
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[clb] Dread Linnorm // Scale Deflection
+hash: 3058c115
+static: todo "This creature can't be blocked by creatures with power 3 or less."
+//
+spell: put +1/+1 2 @creature ; untap @it ; grant hexproof @it eot
+
+[clb] Dream Fracture
+hash: 4f52e989
+spell: cancel @spell ; draw 1 @controller ; draw 1 @you
+
+[clb] Dream Pillager
+hash: eb80c043
+kw: flying
+hits: none "Exile that many cards from the top of your library. Until end of turn, you may cast spells from among those exiled cards."
+
+[clb] Drillworks Mole
+hash: eadf2f66
+act(mana,tap): put +1/+1 1 @self ; none "Put a +1/+1 counter on up to one target commander creature you control."
+
+[clb] Dross Harvester
+hash: 35c39a2c
+static: todo "Protection from white"
+endstep: lose 4 @you
+on dies @creature: gain 2 @you
+
+[clb] Drown in the Loch
+hash: e4586b85
+spell: choose 1
+mode: none "Counter target spell with mana value less than or equal to the number of cards in its controller's graveyard."
+mode: todo "Destroy target creature with mana value less than or equal to the number of cards in its controller's graveyard."
+
+[clb] Drownyard Temple
+hash: 8995fc18
+act(tap): mana C
+act(mana): raise @self tapped
+
+[clb] Druid of the Emerald Grove
+hash: 0a5c6062
+etb: none "Search your library for up to two basic land cards and reveal them, then roll a d20. 9 or less: Put those cards into your hand, then shuffle. 10—19: Put one of those cards onto the battlefield tapped and the other into your hand, then shuffle. 20+: Put those cards onto the battlefield tapped, then shuffle."
+
+[clb] Druidic Ritual
+hash: 0f85c4fa
+spell: may mill 3 @you ; regrow @card.creature.you.gy#upto1 ; regrow @card.land.you.gy#upto1
+
+[clb] Duke Ulder Ravengard
+hash: 91af56a0
+combat: grant haste @creature.you.other eot ; none "It gains myriad until end of turn."
+
+[clb] Dungeon Delver
+hash: 238981ef
+static: none "Commander creatures you own have 'Room abilities of dungeons you own trigger an additional time.'"
+
+[clb] Dungeoneer's Pack
+hash: 57702365
+static: enters-tapped
+act(mana,tap,sac(@self)) sorcery: todo "You take the initiative, gain 3 life, draw a card, and create a Treasure token."
+
+[clb] Durnan of the Yawning Portal
+hash: b8b9d7f8
+attacks: none "Look at the top four cards of your library. You may exile a creature card from among them. Put the rest on the bottom of your library in any order. For as long as that card remains exiled, you may cast it. That spell has undaunted."
+static: none "Choose a Background"
+
+[clb] Dusk // Dawn
+hash: 29e36eeb
+spell: destroy @creature.power>=3#all
+//
+spell: none "Aftermath. Return all creature cards with power 2 or less from your graveyard to your hand."
+
+[clb] Dusk Mangler
+hash: bf04a888
+cost: sac(@creature.you)|discard(1)|life(4)
+etb: sacrifice @creature.opp ; discard 1 @opp ; lose 4 @opp
+
+[clb] Dynaheir, Invoker Adept
+hash: 985f626a
+kw: haste
+static: none "You may activate abilities of other creatures you control as though those creatures had haste."
+act(tap): todo "When you next activate an ability that isn't a mana ability this turn by spending four or more mana to activate it, copy that ability. You may choose new targets for the copy."
+
+[clb] Earth Tremor
+hash: d714907f
+spell: damage count(@land.you) @creature+planeswalker
+
+[clb] Earthquake Dragon
+hash: cce4eafa
+static: cheaper @self
+kw: flying, trample
+act(mana,sac(@land.you)): regrow @self
+
+[clb] Elder Brain
+hash: f7ebb243
+kw: menace
+attacks: none "Exile all cards from that player's hand, then they draw that many cards. You may play lands and cast spells from among the exiled cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it."
+
+[clb] Eldritch Pact
+hash: 0dada27b
+spell: todo "Target player draws X cards and loses X life, where X is the number of cards in their graveyard."
+
+[clb] Ellyn Harbreeze, Busybody
+hash: 67c51f4a
+act(tap): none "Look at the top X cards of your library, where X is the number of tokens you created this turn. Put one of those cards into your hand and the rest on the bottom of your library in a random order."
+static: none "Choose a Background"
+
+[clb] Elminster
+hash: d6b2479e
+static: none "Whenever you scry, the next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of cards looked at while scrying this way."
+loyalty +2: draw 1 @you ; scry 2
+loyalty -3: todo "Exile the top card of your library. Create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to that card's mana value."
+static: none "Elminster can be your commander."
+
+[clb] Elminster's Simulacrum
+hash: 1edaea5f
+spell: copy @creature.opp#upto1
+
+[clb] Elturel Survivors
+hash: 8fe305e1
+kw: trample
+static: none "Myriad"
+static: pt +1/+0 @self.attacking each(@land.opp)
+
+[clb] Embereth Shieldbreaker // Battle Display
+hash: 8ce45d95
+vanilla
+//
+spell: destroy @artifact
+
+[clb] Emerald Dragon // Dissonant Wave
+hash: e393507e
+kw: flying, trample
+//
+spell: cancel @ability
+
+[clb] End-Raze Forerunners
+hash: ac52405f
+kw: vigilance, trample, haste
+etb: pt +2/+2 @creature.you.other#all eot ; grant vigilance,trample @it eot
+
+[clb] Endless Evil
+hash: ff32b179
+kw: enchant(creature)
+upkeep: todo "Create a token that's a copy of enchanted creature, except the token is 1/1."
+static: none "When enchanted creature dies, if that creature was a Horror, return this card to its owner's hand."
+
+[clb] Erinis, Gloom Stalker
+hash: 8326a209
+kw: deathtouch
+attacks: raise @card.land.you.gy
+static: none "Choose a Background"
+
+[clb] Escape to the Wilds
+hash: c380dd83
+spell: none "Exile the top five cards of your library. You may play cards exiled this way until the end of your next turn. You may play an additional land this turn."
+
+[clb] Ettercap // Web Shot
+hash: 7113f7c8
+kw: reach
+//
+spell: destroy @creature.has=flying
+
+[clb] Exotic Orchard
+hash: 25286c5b
+act(tap): none "Add one mana of any color that a land an opponent controls could produce."
+
+[clb] Explore
+hash: b4e0e85c
+spell: none "You may play an additional land this turn." ; draw 1 @you
+
+[clb] Explore the Underdark
+hash: af590d46
+spell: search "up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle" ; todo "You take the initiative."
+
+[clb] Ezuri's Predation
+hash: a7693cda
+spell: todo "For each creature your opponents control, create a 4/4 green Phyrexian Beast creature token. Each of those tokens fights a different one of those creatures."
+
+[clb] Faldorn, Dread Wolf Herald
+hash: 9144bbf1
+static: todo "Whenever you cast a spell from exile or a land you control enters from exile, create a 2/2 green Wolf creature token."
+act(mana,tap,discard(1)): none "Exile the top card of your library. You may play it this turn."
+
+[clb] Fang Dragon // Forktail Sweep
+hash: f64cbac5
+kw: flying
+//
+spell: damage 1 @creature.opp#all
+
+[clb] Far Traveler
+hash: c9e742bf
+static: none "Commander creatures you own have 'At the beginning of your end step, exile up to one target tapped creature you control, then return it to the battlefield under its owner's control.'"
+
+[clb] Felisa, Fang of Silverquill
+hash: 175b096a
+kw: flying
+static: todo "Mentor"
+static: todo "Whenever a nontoken creature you control dies, if it had counters on it, create X tapped 2/1 white and black Inkling creature tokens with flying, where X is the number of counters it had on it."
+
+[clb] Feywild Caretaker
+hash: 36bb7cdd
+etb: todo "When this creature enters, you take the initiative."
+endstep: todo "If you have the initiative, create a 1/1 blue Faerie Dragon creature token with flying."
+
+[clb] Feywild Visitor
+hash: 46e8e10d
+static: none "Commander creatures you own have 'Whenever one or more nontoken creatures you control deal combat damage to a player, you create a 1/1 blue Faerie Dragon creature token with flying.'"
+
+[clb] Firbolg Flutist
+hash: 4141c4f6
+etb: control @creature.opp eot ; untap @it ; grant haste @it eot ; none "It gains myriad until end of turn."
+
+[clb] Fire Diamond
+hash: a397b759
+static: enters-tapped
+act(tap): mana R
+
+[clb] Fireball
+hash: e6904be4
+static: cheaper @self
+spell: todo "Fireball deals X damage divided evenly, rounded down, among any number of targets."
+
+[clb] Firja's Retribution
+hash: 7c18ae79
+kw: saga(3)
+chapter 1: token 1 4/4 W Angel,Warrior with=flying,vigilance
+chapter 2: todo "Until end of turn, Angels you control gain '{T}: Destroy target creature with power less than this creature's power.'"
+chapter 3: grant double-strike @creature.you.type=Angel#all eot
+
+[clb] Firkraag, Cunning Instigator
+hash: d743dda3
+kw: flying, haste
+static: todo "Whenever one or more Dragons you control attack an opponent, goad target creature that player controls."
+static: todo "Whenever a creature deals combat damage to one of your opponents, if that creature had to attack this combat, you put a +1/+1 counter on Firkraag and you draw a card."
+
+[clb] Flaming Fist
+hash: bb2deb81
+static: none "Commander creatures you own have 'Whenever this creature attacks, it gains double strike until end of turn.'"
+
+[clb] Flaming Fist Officer
+hash: 7119b5ef
+on leaves @creature.you.other: put +1/+1 1 @self
+
+[clb] Folk Hero
+hash: 3cbae3d4
+static: none "Commander creatures you own have 'Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn.'"
+
+[clb] Font of Magic
+hash: 663cb97a
+static: none "Instant and sorcery spells you cast cost {1} less to cast for each time you've cast a commander from the command zone this game."
+
+[clb] Forgotten Creation
+hash: fb563a62
+static: todo "Skulk"
+upkeep: none "You may discard all the cards in your hand. If you do, draw that many cards."
+
+[clb] Fractured Sanity
+hash: 1394626d
+spell: mill 14 @opp
+kw: cycling(mana)
+static: none "When you cycle this card, each opponent mills four cards."
+
+[clb] Fraying Line
+hash: 9aad0759
+etb: todo "When this artifact enters, put a rope counter on target creature you control."
+upkeep each: todo "That player may pay {2}. If they do, they put a rope counter on a creature they control. Otherwise, exile this artifact and each creature without a rope counter on it, then remove all rope counters from all creatures."
+
+[clb] From the Catacombs
+hash: 71249a13
+spell: none "Put target creature card from a graveyard onto the battlefield under your control with a corpse counter on it." ; todo "You take the initiative." ; none "If that creature would leave the battlefield, exile it instead of putting it anywhere else."
+static: none "Escape—{3}{B}{B}, Exile five other cards from your graveyard."
+
+[clb] Frontline Medic
+hash: 79890d36
+attacks: if(count(@creature.you.attacking)>=3) grant indestructible @creature.you#all eot
+act(sac(@self)): none "Counter target spell with {X} in its mana cost unless its controller pays {3}."
+
+[clb] Gale's Redirection
+hash: d6fed2b9
+spell: none "Exile target spell, then roll a d20 and add that spell's mana value. 1—14: You may cast the exiled card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell. 15+: You may cast the exiled card without paying its mana cost for as long as it remains exiled."
+
+[clb] Gale, Waterdeep Prodigy
+hash: 8ac474fe
+static: none "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead."
+static: none "Choose a Background"
+
+[clb] Galepowder Mage
+hash: 09dad3a8
+kw: flying
+attacks: todo "Exile another target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[clb] Game Trail
+hash: 752cf55d
+static: none "As this land enters, you may reveal a Mountain or Forest card from your hand. If you don't, this land enters tapped."
+act(tap): mana R|G
+
+[clb] Ganax, Astral Hunter
+hash: edbc1419
+kw: flying
+on enters @permanent.you.type=Dragon: token 1 Treasure
+static: none "Choose a Background"
+
+[clb] Genasi Enforcers
+hash: e0b62c32
+static: none "Myriad"
+act(mana): todo "Creatures you control named Genasi Enforcers get +1/+0 until end of turn."
+
+[clb] Geode Golem
+hash: 17221a83
+kw: trample
+hits: none "You may cast your commander from the command zone without paying its mana cost."
+
+[clb] Geode Rager
+hash: ae265e24
+kw: first-strike
+on enters @land.you: todo "Goad each creature target player controls."
+
+[clb] Ghastly Death Tyrant
+hash: a35d4e0c
+etb: choose 1
+mode: destroy @enchantment.opp ; lose mv(@it) @you
+mode: grant deathtouch @creature.you#all eot
+
+[clb] Ghost Lantern // Bind Spirit
+hash: 1eb38d94
+on dies @creature.you: put +1/+1 1 @attached
+kw: equip(mana)
+//
+spell: regrow @card.creature.you.gy
+
+[clb] Giant Ankheg
+hash: c2a55d0d
+kw: trample, ward(mana)
+static: grant trample @creature.you.other#all ; none "Other creatures you control have ward {2}."
+
+[clb] Githzerai Monk
+hash: c86ebcbb
+kw: flash, flying
+etb: tap @creature.opp#all
+
+[clb] Glorious Protector
+hash: c48d036e
+kw: flash, flying
+etb: todo "When this creature enters, you may exile any number of non-Angel creatures you control until this creature leaves the battlefield."
+static: none "Foretell {2}{W}"
+
+[clb] Gluntch, the Bestower
+hash: 8a41d94e
+kw: flying
+endstep: todo "Choose a player. They put two +1/+1 counters on a creature they control. Choose a second player to draw a card. Then choose a third player to create two Treasure tokens."
+
+[clb] Gnoll War Band
+hash: 4260bede
+static: cheaper @self
+kw: menace
+static: none "Myriad"
+
+[clb] Goblin Spymaster
+hash: 0ce60fc1
+kw: first-strike
+static: todo "At the beginning of each opponent's end step, that player creates a 1/1 red Goblin creature token with 'Creatures you control attack each combat if able.'"
+
+[clb] Goggles of Night
+hash: 31607fa2
+static: none "Whenever equipped creature deals combat damage to a player, scry 1, then draw a card."
+kw: equip(mana)
+
+[clb] Goliath Paladin
+hash: 05d2c4f0
+kw: vigilance
+etb: todo "When this creature enters, you take the initiative."
+
+[clb] Gond Gate
+hash: 3f49d524
+static: none "Gates you control enter untapped."
+act(tap): mana C
+act(tap): none "Add one mana of any color that a Gate you control could produce."
+
+[clb] Gorion, Wise Mentor
+hash: 27b7c478
+kw: vigilance
+static: todo "Whenever you cast an Adventure spell, you may copy it. You may choose new targets for the copy."
+
+[clb] Gray Harbor Merfolk
+hash: a692355f
+static: forbid be-blocked @self
+static: none "This creature gets +2/+0 as long as you control a commander that's a creature or planeswalker."
+
+[clb] Gray Slaad // Entropic Decay
+hash: 24f93baa
+static: if(count(@card.creature.you.gy)>=4) grant menace,deathtouch @self
+//
+spell: mill 4 @you
+
+[clb] Grazilaxx, Illithid Scholar
+hash: 0401136e
+static: todo "Whenever a creature you control becomes blocked, you may return it to its owner's hand."
+static: none "Whenever one or more creatures you control deal combat damage to a player, draw a card."
+
+[clb] Greater Gargadon
+hash: 9a889162
+static: none "Suspend 10—{R}"
+act(sac(@artifact+creature+land.you)): none "Remove a time counter from this card. Activate only if this card is suspended."
+
+[clb] Greatsword of Tyr
+hash: fa3391eb
+on attacks @attached: put +1/+1 1 @it ; tap @creature.opp#upto1
+kw: equip(mana)
+
+[clb] Green Slime
+hash: af93fb0b
+kw: flash
+etb: cancel @ability > destroy @it
+static: none "Foretell {G}"
+
+[clb] Grell Philosopher
+hash: 7a9ab4e9
+etb: todo "Each Horror you control gains all activated abilities of target artifact an opponent controls until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities."
+upkeep: todo "Each Horror you control gains all activated abilities of target artifact an opponent controls until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities."
+
+[clb] Grim Haruspex
+hash: 8467ab22
+static: none "Morph {B}"
+on dies @creature.you.other.!token: draw 1 @you
+
+[clb] Grim Hireling
+hash: 6c1e1dfd
+static: none "Whenever one or more creatures you control deal combat damage to a player, create two Treasure tokens."
+act(mana) sorcery: todo "Sacrifice X Treasures: Target creature gets -X/-X until end of turn."
+
+[clb] Grumgully, the Generous
+hash: 15ee420c
+static: todo "Each other non-Human creature you control enters with an additional +1/+1 counter on it."
+
+[clb] Guardian Naga // Banishing Coils
+hash: 13f6070a
+kw: vigilance
+static: if(your-turn) prevent damage @self
+//
+spell: exile @artifact+enchantment
+
+[clb] Guiding Bolt
+hash: ce854303
+spell: destroy @creature.power>=4 ; scry 2
+
+[clb] Guild Artisan
+hash: 2cee6477
+static: none "Commander creatures you own have 'Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens.'"
+
+[clb] Guildsworn Prowler
+hash: c400dbda
+kw: deathtouch
+dies: none "If it wasn't blocking, draw a card."
+
+[clb] Guiltfeeder
+hash: 0d390239
+static: todo "Fear"
+static: todo "Whenever this creature attacks and isn't blocked, defending player loses 1 life for each card in their graveyard."
+
+[clb] Gut, True Soul Zealot
+hash: bd84e074
+static: todo "Whenever you attack, you may sacrifice another creature or an artifact. If you do, create a 4/1 black Skeleton creature token with menace that's tapped and attacking."
+static: none "Choose a Background"
+
+[clb] Halsin, Emerald Archdruid
+hash: 546bf5a2
+act(mana): todo "Until end of turn, target token you control becomes a green Bear creature with base power and toughness 4/4 in addition to its other colors and types."
+static: none "Choose a Background"
+
+[clb] Hammers of Moradin
+hash: d2ce4513
+static: none "Myriad"
+attacks: tap @creature.opp#upto1
+
+[clb] Hardy Outlander
+hash: 2aa180ca
+static: none "Commander creatures you own have 'Whenever this creature attacks a player, if no opponent has more life than that player, another target creature you control gets +X/+X until end of turn, where X is this creature's power.'"
+
+[clb] Harper Recruiter
+hash: 604128d6
+kw: flying
+attacks: none "Look at the top four cards of your library. You may reveal a Cleric card, a Rogue card, a Warrior card, and/or a Wizard card from among them and put those cards into your hand. Put the rest on the bottom of your library in a random order."
+
+[clb] Haunted One
+hash: 13c5defe
+static: none "Commander creatures you own have 'Whenever this creature becomes tapped, it and other creatures you control that share a creature type with it each get +2/+0 and gain undying until end of turn.'"
+
+[clb] Heap Gate
+hash: 09a6948b
+act(tap): mana C
+act(mana,tap): mana any
+act(mana,tap,tap(@land.you.type=Gate)): token 1 Treasure
+
+[clb] Herald's Horn
+hash: 6158d3f9
+static: none "As this artifact enters, choose a creature type."
+static: none "Creature spells you cast of the chosen type cost {1} less to cast."
+upkeep: none "Look at the top card of your library. If it's a creature card of the chosen type, you may reveal it and put it into your hand."
+
+[clb] Hex
+hash: b1260706
+spell: destroy @creature#6
+
+[clb] Hezrou // Demonic Stench
+hash: 78b9dca2
+static: todo "Whenever one or more creatures you control become blocked, each blocking creature gets -1/-1 until end of turn."
+//
+spell: todo "Each creature that blocked this turn gets -1/-1 until end of turn."
+
+[clb] High Priest of Penance
+hash: 228ad750
+on damaged @self: may destroy @permanent.!land
+
+[clb] Highland Forest
+hash: 3b32ea7d
+static: enters-tapped
+
+[clb] Hoarding Ogre
+hash: 6bb49a68
+attacks: none "Roll a d20. 1—9: Create a Treasure token. 10—19: Create two Treasure tokens. 20: Create three Treasure tokens."
+
+[clb] Horn of Valhalla // Ysgard's Call
+hash: f02fdf44
+static: pt +1/+1 @attached each(@creature.you)
+kw: equip(mana)
+//
+spell: token X 1/1 W Soldier
+
+[clb] Hornet Queen
+hash: 3e4880e7
+kw: flying, deathtouch
+etb: token 4 1/1 G Insect with=flying,deathtouch
+
+[clb] Hullbreaker Horror
+hash: 5f771d7e
+kw: flash
+static: forbid be-countered @self
+on cast @spell.you: choose 1
+mode: bounce @spell.opp#upto1
+mode: bounce @permanent.!land#upto1
+
+[clb] Hunted Horror
+hash: 5df447a4
+kw: trample
+etb: todo "When this creature enters, target opponent creates two 3/3 green Centaur creature tokens with protection from black."
+
+[clb] Icewind Stalwart
+hash: d665fa4a
+etb: blink @creature.you.other.!type=Warrior#upto1
+
+[clb] Ignite the Future
+hash: 256d3ae6
+spell: none "Exile the top three cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast from a graveyard, you may play cards this way without paying their mana costs."
+kw: flashback(mana)
+
+[clb] Illithid Harvester // Plant Tadpoles
+hash: 7f638edc
+etb: todo "When this creature enters, turn any number of target tapped nontoken creatures face down. They're 2/2 Horror creatures."
+//
+spell: todo "Tap X target creatures. They don't untap during their controllers' next untap steps."
+
+[clb] Imoen, Mystic Trickster
+hash: b59dba77
+kw: ward(mana)
+endstep: none "If you have the initiative, draw a card. Draw another card if you've completed a dungeon."
+static: none "Choose a Background"
+
+[clb] In Garruk's Wake
+hash: 212e29f2
+spell: destroy @creature+planeswalker.opp#all
+
+[clb] Ingenious Artillerist
+hash: 8126d9e6
+on enters @artifact.you: damage 1 @opp
+
+[clb] Inspired Tinkering
+hash: c72dc149
+spell: none "Exile the top three cards of your library. Until the end of your next turn, you may play those cards." ; token 3 Treasure
+
+[clb] Inspiring Leader
+hash: 02d369d4
+static: none "Commander creatures you own have 'Creature tokens you control get +2/+2.'"
+
+[clb] Insufferable Balladeer
+hash: dad41b02
+etb: forbid block @creature.opp eot ; todo "Goad it."
+
+[clb] Intellect Devourer
+hash: c1d61e21
+etb: none "Each opponent exiles a card from their hand until this creature leaves the battlefield."
+static: none "You may play lands and cast spells from among cards exiled with this creature. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it."
+
+[clb] Irenicus's Vile Duplication
+hash: 1de8c287
+spell: copy @creature.you ; grant flying @it ; none "The token isn't legendary."
+
+[clb] Iron Mastiff
+hash: cdc733f2
+attacks: todo "Roll a d20 for each player being attacked and ignore all but the highest roll. 1—9: This creature deals damage equal to its power to you. 10—19: This creature deals damage equal to its power to defending player. 20: This creature deals damage equal to its power to each opponent."
+
+[clb] Irregular Cohort
+hash: 9dacd698
+static: todo "Changeling"
+etb: todo "When this creature enters, create a 2/2 colorless Shapeshifter creature token with changeling."
+
+[clb] Izzet Chemister
+hash: 2f5e6177
+kw: haste
+act(mana,tap): none "Exile target instant or sorcery card from your graveyard."
+act(mana,tap,sac(@self)): none "Cast any number of cards exiled with this creature without paying their mana costs."
+
+[clb] Izzet Signet
+hash: bcc8ad4e
+act(mana,tap): mana UR
+
+[clb] Jade Orb of Dragonkind
+hash: 8941c0ef
+act(tap): mana G ; none "When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn."
+
+[clb] Jaheira's Respite
+hash: db28fbab
+spell: search "up to X basic land cards, where X is the number of creatures attacking you, put those cards onto the battlefield tapped, then shuffle" ; todo "Prevent all combat damage that would be dealt this turn."
+
+[clb] Jaheira, Friend of the Forest
+hash: 41ddeceb
+static: grant {act(tap): mana G} @permanent.you.token#all
+static: none "Choose a Background"
+
+[clb] Jan Jansen, Chaos Crafter
+hash: 87fd3749
+kw: haste
+act(tap,sac(@artifact.creature.you)): todo "Create two Treasure tokens."
+act(tap,sac(@artifact.!creature.you)): token 2 1/1 colorless Construct
+
+[clb] Javelin of Lightning
+hash: 69e92b44
+kw: flash
+etb: attach @self @creature.you
+static: if(your-turn) pt +2/+0 @attached
+static: if(your-turn) grant first-strike @attached
+kw: equip(mana)
+
+[clb] Jeska's Will
+hash: 7f591725
+spell: none "Choose one. If you control a commander as you cast this spell, you may choose both instead. Add {R} for each card in target opponent's hand. / Exile the top three cards of your library. You may play them this turn."
+
+[clb] Jon Irenicus, Shattered One
+hash: 5a069c68
+endstep: todo "Target opponent gains control of up to one target creature you control. Put two +1/+1 counters on it and tap it. It's goaded for the rest of the game and it gains 'This creature can't be sacrificed.'"
+static: none "Whenever a creature you own but don't control attacks, you draw a card."
+
+[clb] Journey to the Lost City
+hash: e3e87c40
+upkeep: todo "Exile the top four cards of your library, then roll a d20. 1—9: You may put a land card from among those cards onto the battlefield. 10—19: Create a 2/2 green Wolf creature token, then put a +1/+1 counter on it for each creature card among those cards. 20: Put all permanent cards exiled with this enchantment onto the battlefield, then sacrifice it."
+
+[clb] Juvenile Mist Dragon
+hash: dc1b9801
+kw: flying
+etb: tap @creature.opp#upto1 ; forbid untap @it next-turn
+
+[clb] Kagha, Shadow Archdruid
+hash: bd80cbb8
+attacks: grant deathtouch @self eot ; mill 2 @you
+static: todo "Once during each of your turns, you may play a land or cast a permanent spell from among cards in your graveyard that were put there from your library this turn."
+
+[clb] Karlach, Fury of Avernus
+hash: 5f5f1710
+attacks: todo "Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase."
+static: none "Choose a Background"
+
+[clb] Kazuul, Tyrant of the Cliffs
+hash: 1ec9187a
+on attacks @creature.opp: todo "Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creature token unless that creature's controller pays {3}."
+
+[clb] Keiga, the Tide Star
+hash: b5cafd27
+kw: flying
+dies: control @creature
+
+[clb] Kenku Artificer
+hash: 0fd0155a
+etb: todo "Homunculus Servant — When this creature enters, put three +1/+1 counters on up to one target noncreature artifact. That artifact becomes a 0/0 Homunculus artifact creature with flying."
+
+[clb] Kher Keep
+hash: 87951568
+act(tap): mana C
+act(mana,tap): token 1 0/1 R Kobold "Kobolds of Kher Keep"
+
+[clb] Kindred Discovery
+hash: 38bd6a26
+static: none "As this enchantment enters, choose a creature type. Whenever a creature you control of the chosen type enters or attacks, draw a card."
+
+[clb] Kodama's Reach
+hash: 9e2c1adb
+spell: none "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+
+[clb] Korlessa, Scale Singer
+hash: 6cf99cd1
+static: none "You may look at the top card of your library any time."
+static: none "You may cast Dragon spells from the top of your library."
+
+[clb] Lae'zel's Acrobatics
+hash: 209950c9
+spell: todo "Exile all nontoken creatures you control, then roll a d20. 1—9 | Return those cards to the battlefield under their owner's control at the beginning of the next end step. 10—20 | Return those cards to the battlefield under their owner's control, then exile them again. Return those cards to the battlefield under their owner's control at the beginning of the next end step."
+
+[clb] Lae'zel, Vlaakith's Champion
+hash: 7c2f5ea2
+static: todo "If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead."
+static: none "Choose a Background"
+
+[clb] Laelia, the Blade Reforged
+hash: 84a4699f
+kw: haste
+attacks: none "Whenever Laelia attacks, exile the top card of your library. You may play that card this turn."
+static: todo "Whenever one or more cards are put into exile from your library and/or your graveyard, put a +1/+1 counter on Laelia."
+
+[clb] Lantern of Revealing
+hash: 5ce2066a
+act(tap): mana any
+act(mana,tap): none "{4}, {T}: Look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. If you don't put the card onto the battlefield, you may put it on the bottom of your library."
+
+[clb] Lapis Orb of Dragonkind
+hash: 1c28f832
+act(tap): mana U ; none "When you spend this mana to cast a Dragon creature spell, scry 2."
+
+[clb] Legion Loyalty
+hash: addbcd5a
+static: none "Creatures you control have myriad."
+
+[clb] Leyline of Anticipation
+hash: 9b741c0e
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: none "You may cast spells as though they had flash."
+
+[clb] Light Up the Stage
+hash: 56d01f29
+static: none "Spectacle {R}"
+spell: none "Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+
+[clb] Lightning Greaves
+hash: 7946be31
+static: todo "Equipped creature has haste and shroud."
+kw: equip(mana)
+
+[clb] Livaan, Cultist of Tiamat
+hash: 12ff38fd
+on cast @spell.you.!creature: todo "Whenever you cast a noncreature spell, target creature gets +X/+0 until end of turn, where X is that spell's mana value."
+static: none "Choose a Background"
+
+[clb] Loot Dispute
+hash: cded53ee
+etb: todo "You take the initiative." ; token 1 Treasure
+static: none "Whenever you attack the player who has the initiative, create a Treasure token."
+static: todo "Loud Ruckus — Whenever you complete a dungeon, create a 5/5 red Dragon creature token with flying."
+
+[clb] Lovestruck Beast // Heart's Desire
+hash: 7869455b
+static: if(count(@creature.you.power=1.toughness=1)=0) forbid attack @self
+//
+spell: token 1 1/1 W Human
+
+[clb] Lozhan, Dragons' Legacy
+hash: aac16326
+kw: flying
+static: todo "Whenever you cast an Adventure or Dragon spell, Lozhan deals damage equal to that spell's mana value to any target that isn't a commander."
+
+[clb] Lulu, Loyal Hollyphant
+hash: 7b7508b7
+kw: flying
+endstep: todo "At the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on each tapped creature you control, then untap them."
+static: none "Choose a Background"
+
+[clb] Lurking Green Dragon
+hash: 98003590
+kw: flying
+static: if(count(@creature.opp.has=flying)=0) forbid attack @self
+
+[clb] Mage's Attendant
+hash: ef292b1c
+etb: token 1 1/1 U Wizard {act(mana,sac(@self)): cancel @spell.!creature unless(mana)}
+
+[clb] Magus of the Balance
+hash: 90b2447d
+act(mana,tap,sac(@self)): todo "{4}{W}, {T}, Sacrifice this creature: Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players discard cards and sacrifice creatures the same way."
+
+[clb] Mahadi, Emporium Master
+hash: da03f384
+endstep: none "At the beginning of your end step, create a Treasure token for each creature that died this turn."
+
+[clb] Majestic Genesis
+hash: 003a71ce
+spell: none "Reveal the top X cards of your library, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. You may put any number of permanent cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+
+[clb] Malakir Blood-Priest
+hash: 166eb57d
+etb: todo "When this creature enters, each opponent loses X life and you gain X life, where X is the number of creatures in your party."
+
+[clb] Managorger Hydra
+hash: c405cb94
+kw: trample
+on cast @spell: put +1/+1 1 @self
+
+[clb] Manifold Key
+hash: e388e194
+act(mana,tap): untap @artifact.other
+act(mana,tap): forbid be-blocked @creature eot
+
+[clb] Manor Gate
+hash: a8e069a1
+static: enters-tapped
+static: none "As this land enters, choose a color other than green."
+act(tap): mana any
+
+[clb] Marble Diamond
+hash: fbf3d1d6
+static: enters-tapped
+act(tap): mana W
+
+[clb] Marching Duodrone
+hash: f9cabd64
+attacks: none "Whenever this creature attacks, each player creates a Treasure token."
+
+[clb] Mardu Strike Leader
+hash: 50a2241d
+attacks: token 1 2/1 B Warrior
+static: none "Dash {3}{B}"
+
+[clb] Martial Impetus
+hash: a4f2f78f
+kw: enchant(creature)
+static: todo "Enchanted creature gets +1/+1 and is goaded."
+on attacks @attached: pt +1/+1 @creature.you.attacking.other#all eot
+
+[clb] Marut
+hash: e64bba74
+kw: trample
+etb: none "When this creature enters, if mana from a Treasure was spent to cast it, create a Treasure token for each mana from a Treasure spent to cast it."
+
+[clb] Maskwood Nexus
+hash: 464f81d4
+static: todo "Creatures you control are every creature type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
+act(mana,tap): token 1 2/2 U Shapeshifter {static: todo "Changeling"}
+
+[clb] Master Chef
+hash: 060229d8
+static: none "Commander creatures you own have 'This creature enters with an additional +1/+1 counter on it' and 'Other creatures you control enter with an additional +1/+1 counter on them.'"
+
+[clb] Mazzy, Truesword Paladin
+hash: 4042968e
+static: todo "Whenever an enchanted creature attacks one of your opponents, it gets +2/+0 and gains trample until end of turn."
+static: none "Whenever an Aura you control is put into your graveyard from the battlefield, exile it. Until the end of your next turn, you may cast that card."
+
+[clb] Memory Plunder
+hash: a7ea420f
+spell: none "You may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost."
+
+[clb] Midnight Clock
+hash: af267f17
+act(tap): mana U
+act(mana): none "{2}{U}: Put an hour counter on this artifact."
+upkeep each: none "At the beginning of each upkeep, put an hour counter on this artifact."
+static: none "When the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven cards. Exile this artifact."
+
+[clb] Mighty Servant of Leuk-o
+hash: 38b1161a
+kw: trample, ward(discard(1)), crew(4)
+static: none "Whenever this Vehicle becomes crewed for the first time each turn, if it was crewed by exactly two creatures, it gains 'Whenever this creature deals combat damage to a player, draw two cards' until end of turn."
+
+[clb] Miirym, Sentinel Wyrm
+hash: 2115c0ed
+kw: flying, ward(mana)
+on enters @creature.you.other.type=Dragon.!token: copy @it
+
+[clb] Mind Flayer
+hash: 96bd695b
+etb: control @creature while-source
+
+[clb] Mind Stone
+hash: e8de93dc
+act(tap): mana C
+act(mana,tap,sac(@self)): todo "{1}, {T}, Sacrifice this artifact: Draw a card."
+
+[clb] Mindcrank
+hash: 7a259fe9
+on lose-life @opp: mill damage-dealt @opp
+
+[clb] Minimus Containment
+hash: 0eefd159
+kw: enchant(artifact+creature+enchantment+planeswalker)
+static: todo "Enchanted permanent is a Treasure artifact with '{T}, Sacrifice this artifact: Add one mana of any color,' and it loses all other abilities."
+
+[clb] Minsc & Boo, Timeless Heroes
+hash: 0ddad922
+etb: may token 1 1/1 R Hamster "Boo" with=trample,haste
+upkeep: may token 1 1/1 R Hamster "Boo" with=trample,haste
+loyalty +1: todo "+1: Put three +1/+1 counters on up to one target creature with trample or haste."
+loyalty -2: sacrifice @creature.you > damage power(@it) @any ; none "If the sacrificed creature was a Hamster, draw X cards."
+static: none "Minsc & Boo, Timeless Heroes can be your commander."
+
+[clb] Minthara, Merciless Soul
+hash: 25757104
+static: none "Minthara has ward {X}, where X is the number of experience counters you have."
+endstep: todo "At the beginning of your end step, if a permanent you controlled left the battlefield this turn, you get an experience counter."
+static: todo "Creatures you control get +1/+0 for each experience counter you have."
+
+[clb] Mirror of Life Trapping
+hash: 79c1b734
+on enters @creature: todo "Whenever a creature enters, if it was cast, exile it, then return all other permanent cards exiled with this artifact to the battlefield under their owners' control."
+
+[clb] Mizzium Mortars
+hash: fc4297d6
+spell: damage 4 @creature.opp
+static: todo "Overload {3}{R}{R}{R}"
+
+[clb] Mocking Doppelganger
+hash: 9754758f
+kw: flash
+etb: todo "You may have this creature enter as a copy of a creature an opponent controls, except it has 'Other creatures with the same name as this creature are goaded.'"
+
+[clb] Modify Memory
+hash: 3904180d
+spell: todo "Exchange control of two target creatures controlled by different players. If you control neither creature, draw three cards."
+
+[clb] Mold Folk
+hash: 622d1a51
+kw: lifelink
+act(mana,sac(@creature+artifact.other)): put +1/+1 1 @self
+
+[clb] Monster Manual // Zoological Study
+hash: a975202e
+act(mana,tap): none "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield."
+//
+spell: mill 5 @you ; none "Return a creature card milled this way to your hand."
+
+[clb] Moonshae Pixie // Pixie Dust
+hash: 03acd77b
+kw: flying
+etb: none "When this creature enters, draw cards equal to the number of opponents who were dealt combat damage this turn."
+//
+spell: grant flying @creature#upto3 eot
+
+[clb] Mortuary Mire
+hash: 056f7a5c
+static: enters-tapped
+etb: none "When this land enters, you may put target creature card from your graveyard on top of your library."
+act(tap): mana B
+
+[clb] Moss Diamond
+hash: 8bfc8046
+static: enters-tapped
+act(tap): mana G
+
+[clb] Mossfire Valley
+hash: 2b1979f6
+act(mana,tap): mana RG
+
+[clb] Mosswort Bridge
+hash: 985d10d6
+kw: hideaway(4)
+static: enters-tapped
+act(tap): mana G
+act(mana,tap): none "{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater."
+
+[clb] Multiclass Baldric
+hash: 6802be8d
+static: if(count(@creature.you.type=Cleric)>=1) grant lifelink @attached ; if(count(@creature.you.type=Rogue)>=1) grant deathtouch @attached ; if(count(@creature.you.type=Warrior)>=1) grant haste @attached ; if(count(@creature.you.type=Wizard)>=1) grant flying @attached
+static: todo "As long as you have a full party, prevent all damage that would be dealt to equipped creature."
+kw: equip(mana)
+
+[clb] Murder
+hash: 55674ec3
+spell: destroy @creature
+
+[clb] Mutavault
+hash: 9ce640f9
+act(tap): mana C
+act(mana): todo "{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land."
+
+[clb] Myconid Spore Tender
+hash: 7d9d3357
+etb: destroy @artifact+enchantment#upto1
+
+[clb] Myriad Landscape
+hash: 60384192
+static: enters-tapped
+act(tap): mana C
+act(mana,tap,sac(@self)): todo "{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle."
+
+[clb] Myrkul's Edict
+hash: f996ebd8
+spell: todo "Roll a d20. 1—9 | Choose an opponent. That player sacrifices a creature of their choice. 10—19 | Each opponent sacrifices a creature of their choice. 20 | Each opponent sacrifices a creature with the greatest power among creatures that player controls."
+
+[clb] Myrkul's Invoker
+hash: d297d13c
+act(mana): pt +2/+0 @creature.you#all eot ; grant menace @creature.you#all eot
+
+[clb] Myrkul, Lord of Bones
+hash: 9649106d
+static: if(life(@you)<=half-start) grant indestructible @self
+on dies @creature.you.other.!token: todo "Whenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that card, except it's an enchantment and loses all other card types."
+
+[clb] Mystery Key
+hash: 7292dba0
+on combat-damage @attached: todo "When equipped creature deals combat damage to a player, sacrifice this Equipment. If you do, draw three cards."
+kw: equip(mana)
+
+[clb] Nalfeshnee
+hash: 8b9cf995
+kw: flying
+static: todo "Whenever you cast a spell from exile, copy it. You may choose new targets for the copy. If it's a permanent spell, the copy gains haste and 'At the beginning of the end step, sacrifice this permanent.'"
+
+[clb] Nalia de'Arnise
+hash: 7f705738
+static: none "You may look at the top card of your library any time."
+static: none "You may cast Cleric, Rogue, Warrior, and Wizard spells from the top of your library."
+combat: todo "At the beginning of combat on your turn, if you have a full party, put a +1/+1 counter on each creature you control and those creatures gain deathtouch until end of turn."
+
+[clb] Natural Reclamation
+hash: 842af899
+static: todo "Cascade"
+spell: destroy @artifact+enchantment
+
+[clb] Nature's Lore
+hash: 368a9a45
+spell: none "Search your library for a Forest card, put that card onto the battlefield, then shuffle."
+
+[clb] Nautiloid Ship
+hash: e7504a85
+kw: flying, crew(3)
+etb: none "When this Vehicle enters, exile target player's graveyard."
+hits: none "Whenever this Vehicle deals combat damage to a player, you may put a creature card exiled with this Vehicle onto the battlefield under your control."
+
+[clb] Navigation Orb
+hash: ebcad5ab
+act(mana,tap,sac(@self)): todo "{2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards and/or Gate cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+
+[clb] Neera, Wild Mage
+hash: 36305119
+on cast @spell.you once: todo "Whenever you cast a spell, you may put it on the bottom of its owner's library. If you do, reveal cards from the top of your library until you reveal a nonland card. You may cast that card without paying its mana cost. Then put all revealed cards not cast this way on the bottom of your library in a random order. This ability triggers only once each turn."
+
+[clb] Nefarious Imp
+hash: ce09c388
+kw: flying
+on leaves @permanent.you: scry 1
+
+[clb] Nemesis Phoenix
+hash: 44c06317
+kw: flying
+act(mana): none "{2}{R}: Return this card from your graveyard to the battlefield tapped and attacking. Activate only during the declare attackers step and only if you're attacking two or more opponents."
+
+[clb] Nemesis of Reason
+hash: 09253033
+attacks: mill 10 @opp
+
+[clb] Nighthawk Scavenger
+hash: 17721b83
+kw: flying, deathtouch, lifelink
+static: todo "Nighthawk Scavenger's power is equal to 1 plus the number of card types among cards in your opponents' graveyards."
+
+[clb] Nighthowler
+hash: 8c3da757
+static: todo "Bestow {2}{B}{B}"
+static: todo "This creature and enchanted creature each get +X/+X, where X is the number of creature cards in all graveyards."
+
+[clb] Nihilith
+hash: 1c134351
+static: todo "Fear"
+static: none "Suspend 7—{1}{B}"
+static: none "Whenever a card is put into an opponent's graveyard from anywhere, if this card is suspended, you may remove a time counter from this card."
+
+[clb] Nimbleclaw Adept
+hash: 384a38b8
+act(tap) sorcery once: untap @permanent.other#2
+
+[clb] Nimblewright Schematic
+hash: 6ee9714a
+etb+dies: token 1 1/1 colorless Construct
+
+[clb] Nine-Fingers Keene
+hash: bf4e072a
+kw: menace, ward(life(9))
+hits: none "Whenever Nine-Fingers Keene deals combat damage to a player, look at the top nine cards of your library. You may put a Gate card from among them onto the battlefield. Then if you control nine or more Gates, put the rest into your hand. Otherwise, put the rest on the bottom of your library in a random order."
+
+[clb] Niv-Mizzet, Parun
+hash: 7e9078b7
+static: forbid be-countered @self
+kw: flying
+static: todo "Whenever you draw a card, Niv-Mizzet deals 1 damage to any target."
+on cast @spell.instant-or-sorcery: todo "Whenever a player casts an instant or sorcery spell, you draw a card."
+
+[clb] Noble Heritage
+hash: 23ba1068
+static: none "Commander creatures you own have 'When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn.'"
+
+[clb] Noble's Purse
+hash: 363b2e85
+static: enters-tapped
+static: none "This artifact enters tapped and with three coin counters on it."
+act(tap,remove(charge,1)): todo "{T}, Remove a coin counter from this artifact: Create a Treasure token."
+
+[clb] Nothic
+hash: bc2054f5
+dies: todo "Weird Insight — When this creature dies, roll a d20. 1—9 | You draw a card and you lose 1 life. 10—19 | You draw two cards and you lose 2 life. 20 | You draw seven cards and you lose 7 life."
+
+[clb] Oceanus Dragon
+hash: 17a6de4b
+kw: flying
+etb: todo "When this creature enters, tap target creature an opponent controls. Goad it."
+
+[clb] Oji, the Exquisite Blade
+hash: 47f5922c
+etb: gain 2 @you ; scry 2
+on cast @spell.you.second: blink @creature.you#upto1
+
+[clb] Order of Whiteclay
+hash: 01c722b5
+act(mana): none "{1}{W}{W}, {Q}: Return target creature card with mana value 3 or less from your graveyard to the battlefield."
+
+[clb] Orzhov Signet
+hash: 566b73f8
+act(mana,tap): mana WB
+
+[clb] Outpost Siege
+hash: a3097b45
+static: todo "As this enchantment enters, choose Khans or Dragons. • Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card. • Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target."
+
+[clb] Overcharged Amalgam
+hash: bb05188c
+kw: flash, flying
+etb: todo "Exploit When this creature exploits a creature, counter target spell, activated ability, or triggered ability."
+
+[clb] Overwhelming Encounter
+hash: 91656ffa
+spell: todo "Creatures you control gain vigilance and trample until end of turn. Roll a d20. 1—9 | Creatures you control get +2/+2 until end of turn. 10—19 | Put two +1/+1 counters on each creature you control. 20 | Put four +1/+1 counters on each creature you control."
+
+[clb] Owlbear Cub
+hash: 657864aa
+attacks: none "Mama's Coming — Whenever this creature attacks a player who controls eight or more lands, look at the top eight cards of your library. You may put a creature card from among them onto the battlefield tapped and attacking that player. Put the rest on the bottom of your library in a random order."
+
+[clb] Owlbear Shepherd
+hash: e39091a7
+endstep: none "At the beginning of your end step, if creatures you control have total power 8 or greater, draw a card."
+
+[clb] Pack Attack
+hash: a709e82a
+spell: pt +1/+0 @creature.attacking#all eot ; draw 1 @you
+
+[clb] Pact Weapon
+hash: fc6d0adf
+static: todo "As long as this Equipment is attached to a creature, you don't lose the game for having 0 or less life."
+on attacks @attached: todo "Whenever equipped creature attacks, draw a card and reveal it. The creature gets +X/+X until end of turn and you lose X life, where X is that card's mana value."
+kw: equip(discard(1))
+
+[clb] Parasitic Impetus
+hash: 9d6d548a
+kw: enchant(creature)
+static: todo "Enchanted creature gets +2/+2 and is goaded."
+on attacks @attached: lose 2 @controller ; gain 2 @you
+
+[clb] Passageway Seer
+hash: dcd98222
+kw: lifelink
+etb: todo "When this creature enters, you take the initiative."
+endstep: todo "At the beginning of your end step, if you have the initiative, put a +1/+1 counter on this creature."
+
+[clb] Passionate Archaeologist
+hash: 99bc988a
+static: none "Commander creatures you own have 'Whenever you cast a spell from exile, this creature deals damage equal to that spell's mana value to target opponent.'"
+
+[clb] Path of Ancestry
+hash: b9c00bbf
+static: enters-tapped
+act(tap): mana any ; none "When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1."
+
+[clb] Patriar's Seal
+hash: 45060895
+act(tap): mana any
+act(mana,tap): untap @creature.legendary.you
+
+[clb] Patron of the Arts
+hash: c167d253
+etb+dies: token 1 Treasure
+
+[clb] Pegasus Guardian // Rescue the Foal
+hash: 722bfcd2
+kw: flying
+endstep: todo "At the beginning of your end step, if a permanent you controlled left the battlefield this turn, create a 1/1 white Pegasus creature token with flying."
+//
+spell: blink @creature.you
+
+[clb] Phyrexian Revoker
+hash: 0906ddc5
+static: todo "As this creature enters, choose a nonland card name. Activated abilities of sources with the chosen name can't be activated."
+
+[clb] Plague Spitter
+hash: 8819912e
+upkeep: damage 1 @creature#all ; damage 1 @player#all
+dies: damage 1 @creature#all ; damage 1 @player#all
+
+[clb] Poison the Blade
+hash: 940a85a6
+spell: grant deathtouch @creature eot ; draw 1 @you
+
+[clb] Pontiff of Blight
+hash: a6f08787
+static: todo "Extort"
+static: todo "Other creatures you control have extort."
+
+[clb] Popular Entertainer
+hash: 9ccf1aa1
+static: none "Commander creatures you own have 'Whenever one or more creatures you control deal combat damage to a player, goad target creature that player controls.'"
+
+[clb] Port of Karfell
+hash: f3074614
+static: enters-tapped
+act(tap): mana U
+act(mana,tap,sac(@self)): todo "{3}{U}{B}{B}, {T}, Sacrifice this land: Mill four cards, then return a creature card from your graveyard to the battlefield tapped."
+
+[clb] Predatory Impetus
+hash: 55593f4e
+kw: enchant(creature)
+static: todo "Enchanted creature gets +3/+3, must be blocked if able, and is goaded."
+
+[clb] Priest of Ancient Lore
+hash: 3d76b796
+etb: gain 1 @you ; draw 1 @you
+
+[clb] Prismari Campus
+hash: efcaea69
+static: enters-tapped
+act(tap): mana U|R
+act(mana,tap): scry 1
+
+[clb] Prized Statue
+hash: d2d38be5
+etb+dies: token 1 Treasure
+
+[clb] Propaganda
+hash: ef8e475e
+static: todo "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you."
+
+[clb] Pseudodragon Familiar
+hash: 4a234305
+kw: flying
+act(mana): grant flying @creature eot
+
+[clb] Psionic Ritual
+hash: 9727ed3e
+static: none "Replicate—Tap an untapped Horror you control."
+spell: none "Exile target instant or sorcery card from a graveyard and copy it. You may cast the copy without paying its mana cost."
+spell: none "Exile Psionic Ritual."
+
+[clb] Psychic Impetus
+hash: 509f1981
+kw: enchant(creature)
+static: todo "Enchanted creature gets +2/+2 and is goaded."
+on attacks @attached: scry 2
+
+[clb] Psychosis Crawler
+hash: 190a7a32
+static: todo "Psychosis Crawler's power and toughness are each equal to the number of cards in your hand."
+static: todo "Whenever you draw a card, each opponent loses 1 life."
+
+[clb] Pull from Tomorrow
+hash: 951a5216
+spell: draw X @you ; discard 1 @you
+
+[clb] Pursued Whale
+hash: 109fdd63
+etb: todo "When this creature enters, each opponent creates a 1/1 red Pirate creature token with 'This token can't block' and 'Creatures you control attack each combat if able.'"
+static: none "Spells your opponents cast that target this creature cost {3} more to cast."
+
+[clb] Raggadragga, Goreguts Boss
+hash: a8ccac59
+static: todo "Each creature you control with a mana ability gets +2/+2."
+static: todo "Whenever a creature you control with a mana ability attacks, untap it."
+on cast @spell.you: todo "Whenever you cast a spell, if at least seven mana was spent to cast it, untap target creature. It gets +7/+7 and gains trample until end of turn."
+
+[clb] Raging Ravine
+hash: 254a7364
+static: enters-tapped
+act(tap): mana R|G
+act(mana): todo "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with 'Whenever this creature attacks, put a +1/+1 counter on it.' It's still a land."
+
+[clb] Raised by Giants
+hash: ceb5bee6
+static: none "Commander creatures you own have base power and toughness 10/10 and are Giants in addition to their other types."
+
+[clb] Raphael, Fiendish Savior
+hash: 7059683e
+kw: flying
+static: todo "Other Demons, Devils, Imps, and Tieflings you control get +1/+1 and have lifelink."
+endstep each: todo "At the beginning of each end step, if a creature card was put into your graveyard from anywhere this turn, create a 1/1 red Devil creature token with 'When this token dies, it deals 1 damage to any target.'"
+
+[clb] Rasaad yn Bashir
+hash: 98744c19
+static: todo "Each creature you control assigns combat damage equal to its toughness rather than its power."
+attacks: todo "Whenever Rasaad yn Bashir attacks, if you have the initiative, double the toughness of each creature you control until end of turn."
+static: none "Choose a Background"
+
+[clb] Ravenloft Adventurer
+hash: 4ebe8580
+etb: todo "When this creature enters, you take the initiative."
+static: todo "If a creature an opponent controls would die, instead exile it and put a hit counter on it."
+attacks: todo "Whenever this creature attacks, if you've completed a dungeon, defending player loses 1 life for each card they own in exile with a hit counter on it."
+
+[clb] Ravenous Chupacabra
+hash: 90e99e61
+etb: destroy @creature.opp
+
+[clb] Reckless Barbarian
+hash: b4a13436
+act(sac(@self)): todo "Sacrifice this creature: Add {R}{R}."
+
+[clb] Recruitment Drive
+hash: ca8d401d
+spell: todo "Roll a d20. 1—9 | Create two 1/1 white Soldier creature tokens. 10—19 | Create two 2/2 white Knight creature tokens. 20 | Create three 2/2 white Knight creature tokens."
+
+[clb] Reflecting Pool
+hash: c77c98ca
+act(tap): mana any
+
+[clb] Reflections of Littjara
+hash: 8b24c2b6
+static: todo "As this enchantment enters, choose a creature type. Whenever you cast a spell of the chosen type, copy that spell."
+
+[clb] Reins of Power
+hash: c972fcfd
+spell: todo "Untap all creatures you control and all creatures target opponent controls. You and that opponent each gain control of all creatures the other controls until end of turn. Those creatures gain haste until end of turn."
+
+[clb] Reliquary Tower
+hash: c5b5be2f
+static: none "You have no maximum hand size."
+act(tap): mana C
+
+[clb] Renari, Merchant of Marvels
+hash: 2709a310
+static: none "You may cast Dragon spells and artifact spells as though they had flash."
+static: none "Choose a Background"
+
+[clb] Rescuer Chwinga
+hash: 72d360b9
+kw: flash
+etb: may bounce @permanent.you.other
+
+[clb] Return of the Wildspeaker
+hash: 62584bd5
+spell: choose 1
+mode: none "• Draw cards equal to the greatest power among non-Human creatures you control."
+mode: pt +3/+3 @creature.you.!type=Human#all eot
+
+[clb] Rilsa Rael, Kingpin
+hash: 2ab8b58a
+kw: deathtouch
+etb: todo "When Rilsa Rael enters, you take the initiative."
+static: todo "Whenever you attack, target attacking creature gains deathtouch until end of turn. If you've completed a dungeon, that creature also gets +5/+0 and gains first strike and menace until end of turn."
+
+[clb] River of Tears
+hash: dc767d34
+act(tap): mana U|B ; none "If you played a land this turn, add {B} instead of {U}."
+
+[clb] Robe of the Archmagi
+hash: ed078e38
+static: none "Whenever equipped creature deals combat damage to a player, you draw that many cards."
+kw: equip(mana)
+static: none "Equip Shaman, Warlock, or Wizard {1}"
+
+[clb] Roving Harper
+hash: 66735f56
+etb: draw 1 @you
+
+[clb] Rug of Smothering
+hash: 7c0e0343
+kw: flying
+on cast @spell: todo "Whenever a player casts a spell, they lose 1 life for each spell they've cast this turn."
+
+[clb] Rumor Gatherer
+hash: b73b2256
+on enters @creature.you.other: scry 1 ; none "If this is the second time this ability has resolved this turn, draw a card instead."
+
+[clb] Ryusei, the Falling Star
+hash: 4bf47a3c
+kw: flying
+dies: damage 5 @creature.!has=flying#all
+
+[clb] Saddle of the Cavalier
+hash: 36e4bb34
+static: todo "Equipped creature gets +3/+3 and can't be blocked by creatures with power 3 or less."
+kw: equip(mana)
+
+[clb] Safana, Calimport Cutthroat
+hash: 092259e0
+kw: menace
+endstep: todo "At the beginning of your end step, if you have the initiative, create a Treasure token. Create three of those tokens instead if you've completed a dungeon."
+static: none "Choose a Background"
+
+[clb] Sailors' Bane
+hash: 6174bc88
+static: cheaper @self
+kw: ward(mana)
+
+[clb] Sakura-Tribe Elder
+hash: 57fa3523
+act(sac(@self)): todo "Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+
+[clb] Sandwurm Convergence
+hash: ba5911e3
+static: forbid attack @creature.opp.has=flying#all
+endstep: token 1 5/5 G Wurm
+
+[clb] Sapphire Dragon // Psionic Pulse
+hash: 37991d9c
+kw: flying
+static: none "Whenever this creature attacks or blocks, scry 2."
+//
+spell: cancel @spell.!creature
+
+[clb] Sarevok's Tome
+hash: e78bbbb9
+etb: todo "When this artifact enters, you take the initiative."
+act(tap): mana C ; none "If you have the initiative, add {C}{C} instead."
+act(mana,tap): none "{3}, {T}: Exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost. Activate only if you've completed a dungeon."
+
+[clb] Sarevok, Deathbringer
+hash: ce16e2a7
+endstep each: todo "At the beginning of each player's end step, if no permanents left the battlefield this turn, that player loses X life, where X is Sarevok's power."
+static: none "Choose a Background"
+
+[clb] Scaled Nurturer
+hash: 47ace678
+act(tap): mana G ; todo "When you spend this mana to cast a Dragon creature spell, you gain 2 life."
+
+[clb] Scion of Halaster
+hash: ceb96c77
+static: none "Commander creatures you own have 'The first time you would draw a card each turn, instead look at the top two cards of your library. Put one of them into your graveyard and the other back on top of your library. Then draw a card.'"
+
+[clb] Scouting Hawk
+hash: 9c4be17e
+kw: flying
+etb: none "Keen Sight — When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle."
+
+[clb] Sculpted Sunburst
+hash: 053e8e66
+spell: todo "Choose a creature you control, then each opponent chooses a creature they control with equal or lesser power. If you chose a creature this way, exile each creature not chosen by any player this way."
+
+[clb] Sea Gate
+hash: b560d098
+static: enters-tapped
+static: none "As this land enters, choose a color other than blue."
+act(tap): mana any
+
+[clb] Sea Hag // Aquatic Ingress
+hash: de69c9ed
+etb: pt -4/-0 @creature.opp#all eot
+//
+spell: pt +1/+0 @creature#upto2 eot ; forbid be-blocked @it eot
+
+[clb] Search for Tomorrow
+hash: 18386537
+spell: none "Search your library for a basic land card, put it onto the battlefield, then shuffle."
+static: none "Suspend 2—{G}"
+
+[clb] Seasoned Dungeoneer
+hash: f8969a4b
+etb: todo "When this creature enters, you take the initiative."
+static: todo "Whenever you attack, target attacking Cleric, Rogue, Warrior, or Wizard gains protection from creatures until end of turn. It explores."
+
+[clb] Selfless Spirit
+hash: a970fdb7
+kw: flying
+act(sac(@self)): grant indestructible @creature.you#all eot
+
+[clb] Sevinne's Reclamation
+hash: df400523
+spell: none "Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy."
+kw: flashback(mana)
+
+[clb] Sewer Nemesis
+hash: 09a21255
+static: todo "As this creature enters, choose a player. Sewer Nemesis's power and toughness are each equal to the number of cards in the chosen player's graveyard."
+static: none "Whenever the chosen player casts a spell, that player mills a card."
+
+[clb] Shadowheart, Dark Justiciar
+hash: 257f71ec
+act(mana,tap,sac(@creature.you.other)): todo "{1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power."
+static: none "Choose a Background"
+
+[clb] Shambling Vent
+hash: aa9efdf7
+static: enters-tapped
+act(tap): mana W|B
+act(mana): todo "{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land."
+
+[clb] Shameless Charlatan
+hash: b0689b68
+static: none "Commander creatures you own have '{2}{U}: This creature becomes a copy of another target creature.'"
+
+[clb] Sharpshooter Elf
+hash: 25e3f8c5
+kw: reach
+static: pt +1/+0 @self each(@creature.you)
+etb: damage power(@self) @creature.opp.has=flying
+
+[clb] Shiny Impetus
+hash: 1f9404b4
+kw: enchant(creature)
+static: todo "Enchanted creature gets +2/+2 and is goaded."
+on attacks @attached: token 1 Treasure
+
+[clb] Sigil of Myrkul
+hash: bb75e99e
+combat: todo "At the beginning of combat on your turn, mill a card. When you do, if there are four or more creature cards in your graveyard, put a +1/+1 counter on target creature you control and it gains deathtouch until end of turn."
+
+[clb] Silvanus's Invoker
+hash: 17a82178
+act(mana): todo "Conjure Elemental — {8}: Untap target land you control. It becomes an 8/8 Elemental creature with trample and haste until end of turn. It's still a land."
+
+[clb] Sivriss, Nightmare Speaker
+hash: 90acfc05
+act(tap,sac(@creature+artifact.other)): todo "{T}, Sacrifice another creature or an artifact: For each opponent, you mill a card, then return that card from your graveyard to your hand unless that player pays 3 life."
+static: none "Choose a Background"
+
+[clb] Skanos Dragonheart
+hash: 784ef562
+attacks: todo "Whenever Skanos Dragonheart attacks, it gets +X/+X until end of turn, where X is the greatest power among other Dragons you control and Dragon cards in your graveyard."
+static: none "Choose a Background"
+
+[clb] Skullclamp
+hash: ff870c04
+static: pt +1/-1 @attached
+on dies @attached: draw 2 @you
+kw: equip(mana)
+
+[clb] Skullport Merchant
+hash: 11f97ed9
+etb: token 1 Treasure
+static: todo "{1}{B}, Sacrifice another creature or a Treasure: Draw a card."
+
+[clb] Skullwinder
+hash: 6b2c1711
+kw: deathtouch
+etb: none "When this creature enters, return target card from your graveyard to your hand, then choose an opponent. That player returns a card from their graveyard to their hand."
+
+[clb] Sky Diamond
+hash: a2ed171c
+static: enters-tapped
+act(tap): mana U
+
+[clb] Slaughter the Strong
+hash: 69f9acf4
+spell: todo "Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control."
+
+[clb] Sludge Monster
+hash: d180f7c9
+etb: todo "Whenever this creature enters or attacks, put a slime counter on up to one other target creature."
+static: todo "Non-Horror creatures with slime counters on them lose all abilities and have base power and toughness 2/2."
+
+[clb] Sly Instigator
+hash: 3797c3c0
+act(mana,tap): todo "{U}, {T}: Until your next turn, target creature an opponent controls can't be blocked. Goad that creature."
+
+[clb] Snowfield Sinkhole
+hash: 9c8210ab
+act(tap): mana W|B
+static: enters-tapped
+
+[clb] Sol Ring
+hash: b2b5366e
+act(tap): mana CC
+
+[clb] Solemn Doomguide
+hash: 6a684eb7
+kw: flying
+static: none "Each creature card in your graveyard that's a Cleric, Rogue, Warrior, and/or Wizard has unearth {1}{B}."
+
+[clb] Solemn Recruit
+hash: 8c84ab50
+kw: double-strike
+endstep: todo "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put a +1/+1 counter on this creature."
+
+[clb] Spectacular Showdown
+hash: 2cc2bb08
+spell: todo "Put a double strike counter on target creature, then goad each creature that had a double strike counter put on it this way."
+static: todo "Overload {4}{R}{R}{R}"
+
+[clb] Spinerock Knoll
+hash: 1933730d
+kw: hideaway(4)
+static: enters-tapped
+act(tap): mana R
+act(mana,tap): none "{R}, {T}: You may play the exiled card without paying its mana cost if an opponent was dealt 7 or more damage this turn."
+
+[clb] Split the Spoils
+hash: 0a3238d4
+spell: none "Exile up to five target permanent cards from your graveyard and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard."
+
+[clb] Sprite Dragon
+hash: ab10f09b
+kw: flying, haste
+on cast @spell.you.!creature: put +1/+1 1 @self
+
+[clb] Squad Commander
+hash: dde8243f
+etb: todo "When this creature enters, create a 1/1 white Kor Warrior creature token for each creature in your party."
+combat: todo "At the beginning of combat on your turn, if you have a full party, creatures you control get +1/+0 and gain indestructible until end of turn."
+
+[clb] Starlit Sanctum
+hash: 1cb0516d
+act(tap): mana C
+act(mana,tap,sac(@creature.you.type=Cleric)): todo "{W}, {T}, Sacrifice a Cleric creature: You gain life equal to the sacrificed creature's toughness."
+act(mana,tap,sac(@creature.you.type=Cleric)): todo "{B}, {T}, Sacrifice a Cleric creature: Target player loses life equal to the sacrificed creature's power."
+
+[clb] Steadfast Unicorn
+hash: 39704fe1
+act(mana): if(your-turn) pt +1/+1 @creature.you#all eot ; if(your-turn) grant vigilance @creature.you#all eot
+
+[clb] Stick Together
+hash: ea5fa50a
+spell: todo "Each player chooses a party from among creatures they control, then sacrifices the rest."
+
+[clb] Stirge
+hash: 6ad24484
+kw: flying
+static: forbid block @self
+act(mana,life(1),sac(@self)): todo "Blood Drain — {1}{B}, Pay 1 life, Sacrifice this creature: Draw a card."
+
+[clb] Stirring Bard
+hash: 614e2ee7
+kw: defender
+etb: todo "When this creature enters, you take the initiative."
+act(tap): grant menace,haste @creature eot
+
+[clb] Stoneskin
+hash: 2224ae31
+kw: flash, enchant(creature)
+static: pt +0/+10 @attached
+
+[clb] Stonespeaker Crystal
+hash: 49d8bf5b
+act(tap): mana CC
+act(mana,tap,sac(@self)): todo "{2}, {T}, Sacrifice this artifact: Exile any number of target players' graveyards. Draw a card."
+
+[clb] Storm King's Thunder
+hash: 2e6f5bc9
+spell: todo "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies."
+
+[clb] Street Urchin
+hash: 5ac46d6a
+static: none "Commander creatures you own have '{1}, Sacrifice another creature or an artifact: This creature deals 1 damage to any target.'"
+
+[clb] Stuffy Doll
+hash: bc6f48cd
+kw: indestructible
+static: none "As this creature enters, choose a player."
+on damaged @self: damage damage-dealt @opp
+act(tap): damage 1 @self
+
+[clb] Stunning Strike
+hash: ad3aef7c
+kw: flash, enchant(creature)
+etb: todo "When this Aura enters, tap enchanted creature and remove it from combat."
+static: if(count(@attached.!legendary)>=1) forbid untap @attached
+
+[clb] Summon Undead
+hash: 649de172
+spell: none "You may mill three cards. Then return a creature card from your graveyard to the battlefield."
+
+[clb] Sunken Hollow
+hash: 64ff2ce3
+act(tap): mana U|B
+static: none "This land enters tapped unless you control two or more basic lands."
+
+[clb] Swashbuckler Extraordinaire
+hash: 4e7abd99
+etb: token 1 Treasure
+static: todo "Whenever you attack, you may sacrifice one or more Treasures. When you do, up to that many target creatures gain double strike until end of turn."
+
+[clb] Sweet-Gum Recluse
+hash: 6af76ac0
+kw: flash, reach
+static: todo "Cascade"
+etb: todo "When this creature enters, put three +1/+1 counters on each of any number of target creatures that entered this turn."
+
+[clb] Sword Coast Sailor
+hash: a923b6d9
+static: none "Commander creatures you own have 'Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn.'"
+
+[clb] Sword Coast Serpent // Capsizing Wave
+hash: e5621cc8
+static: todo "This creature can't be blocked as long as you've cast a noncreature spell this turn."
+//
+spell: bounce @creature
+
+[clb] Syphon Mind
+hash: 747bb6a9
+spell: discard 1 @opp ; draw 1 @you
+
+[clb] Tabaxi Toucaneers
+hash: 4af012e2
+kw: flying
+static: none "Myriad"
+
+[clb] Talisman of Creativity
+hash: 191607b5
+act(tap): mana C
+act(tap): todo "{T}: Add {U} or {R}. This artifact deals 1 damage to you."
+
+[clb] Talisman of Dominance
+hash: 88642e65
+act(tap): mana C
+act(tap): todo "{T}: Add {U} or {B}. This artifact deals 1 damage to you."
+
+[clb] Talisman of Hierarchy
+hash: 38b85c4b
+act(tap): mana C
+act(tap): todo "{T}: Add {W} or {B}. This artifact deals 1 damage to you."
+
+[clb] Tasha, the Witch Queen
+hash: 56ee4e59
+on cast @spell.you: todo "Whenever you cast a spell you don't own, create a 3/3 black Demon creature token."
+loyalty +1: draw 1 @you ; none "For each opponent, exile up to one target instant or sorcery card from that player's graveyard and put a page counter on it."
+loyalty -3: none "−3: You may cast a spell from among cards in exile with page counters on them without paying its mana cost."
+static: none "Tasha, the Witch Queen can be your commander."
+
+[clb] Taunting Kobold
+hash: c4e53027
+kw: haste
+attacks: todo "Whenever this creature attacks, goad target creature an opponent controls."
+
+[clb] Tavern Brawler
+hash: 9f1c87c7
+static: none "Commander creatures you own have 'At the beginning of your upkeep, exile the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value. You may play that card this turn.'"
+
+[clb] Tectonic Giant
+hash: 3bb0f81a
+attacks: todo "Whenever this creature attacks or becomes the target of a spell an opponent controls, choose one — • This creature deals 3 damage to each opponent. • Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card."
+
+[clb] Temple of the False God
+hash: 0d8891c2
+act(tap): if(count(@land.you)>=5) mana CC
+
+[clb] Terrain Generator
+hash: 892a8db3
+act(tap): mana C
+act(mana,tap): none "{2}, {T}: You may put a basic land card from your hand onto the battlefield tapped."
+
+[clb] Terramorph
+hash: 1b78f4e2
+spell: none "Search your library for a basic land card, put it onto the battlefield, then shuffle."
+static: none "Rebound"
+
+[clb] Territorial Hellkite
+hash: d0431001
+kw: flying, haste
+combat: todo "At the beginning of combat on your turn, choose an opponent at random that this creature didn't attack during your last combat. This creature attacks that player this combat if able. If you can't choose an opponent this way, tap this creature."
+
+[clb] The Akroan War
+hash: 2b6003a9
+kw: saga(3)
+chapter 1: control @creature while-source
+chapter 2: todo "II — Until your next turn, creatures your opponents control attack each combat if able."
+chapter 3: todo "III — Each tapped creature deals damage to itself equal to its power."
+
+[clb] The Council of Four
+hash: aabbc071
+static: none "Whenever a player draws their second card during their turn, you draw a card."
+on cast @spell.second: token 1 2/2 W Knight
+
+[clb] Thieves' Tools
+hash: a6eb5afb
+etb: token 1 Treasure
+static: todo "Equipped creature can't be blocked as long as its power is 3 or less."
+kw: equip(mana)
+
+[clb] Thought Vessel
+hash: c5b5be2f
+static: none "You have no maximum hand size."
+act(tap): mana C
+
+[clb] Thrakkus the Butcher
+hash: ba1fbceb
+kw: trample
+attacks: mult 2 power @creature.you.type=Dragon#all eot
+
+[clb] Three Visits
+hash: 6803d573
+spell: none "Search your library for a Forest card, put it onto the battlefield, then shuffle."
+
+[clb] Thunder Dragon
+hash: 8463183c
+kw: flying
+etb: damage 3 @creature.!has=flying#all
+
+[clb] Thunderwave
+hash: e0b66295
+spell: todo "Roll a d20. 1—9 | Thunderwave deals 3 damage to each creature. 10—19 | You may choose a creature. Thunderwave deals 3 damage to each creature not chosen this way. 20 | Thunderwave deals 6 damage to each creature your opponents control."
+
+[clb] Thwart the Grave
+hash: eaa3e306
+static: cheaper @self
+spell: none "Return target creature card and up to one target Cleric, Rogue, Warrior, or Wizard creature card from your graveyard to the battlefield."
+
+[clb] Tiamat's Fanatics
+hash: 9973f08c
+kw: haste
+static: none "Myriad"
+
+[clb] Tlincalli Hunter // Retrieve Prey
+hash: f3b9d229
+kw: trample
+static: none "Once each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile."
+//
+spell: none "Exile target creature card from your graveyard. Until the end of your next turn, you may cast that card."
+
+[clb] Tomb of Horrors Adventurer
+hash: ba6a4d7c
+etb: todo "When this creature enters, you take the initiative."
+on cast @spell.you.second: todo "Whenever you cast your second spell each turn, copy it. If you've completed a dungeon, copy that spell twice instead. You may choose new targets for the copies."
+
+[clb] Topaz Dragon // Entropic Cloud
+hash: 2ca44b1d
+kw: flying, deathtouch
+//
+spell: grant deathtouch @creature.you#all eot
+
+[clb] Trailblazer's Torch
+hash: ab2ffae2
+etb: todo "When this Equipment enters, you take the initiative."
+static: todo "Whenever equipped creature becomes blocked, it deals 2 damage to each creature blocking it."
+kw: equip(mana)
+
+[clb] Traverse the Outlands
+hash: ad608c72
+spell: none "Search your library for up to X basic land cards, where X is the greatest power among creatures you control. Put those cards onto the battlefield tapped, then shuffle."
+
+[clb] Treasure Keeper
+hash: 33ff580b
+dies: todo "When this creature dies, reveal cards from the top of your library until you reveal a nonland card with mana value 3 or less. You may cast that card without paying its mana cost. Put all revealed cards not cast this way on the bottom of your library in a random order."
+
+[clb] Two-Handed Axe // Sweeping Cleave
+hash: 4b23d840
+on attacks @attached: mult 2 power @it eot
+kw: equip(mana)
+//
+spell: grant double-strike @creature.you eot
+
+[clb] Tymora's Invoker
+hash: 4b65f074
+act(mana): draw 2 @you
+
+[clb] Uchuulon
+hash: 37d08130
+static: todo "Uchuulon's power is equal to the number of Crabs, Oozes, and/or Horrors you control."
+endstep: none "Horrific Symbiosis — At the beginning of your end step, exile up to one target creature card from an opponent's graveyard. If you do, create a token that's a copy of this creature."
+
+[clb] Unbreakable Formation
+hash: 96786bc5
+spell: grant indestructible @creature.you#all eot ; todo "Addendum — If you cast this spell during your main phase, put a +1/+1 counter on each of those creatures and they gain vigilance until end of turn."
+
+[clb] Undercellar Myconid
+hash: 1b31f9df
+etb+dies: token 1 1/1 G Saproling
+act(tap): mana any
+
+[clb] Undercellar Sweep
+hash: 4b0ebcfe
+etb: todo "When this enchantment enters, you take the initiative."
+static: todo "Whenever you attack, if you or a player you're attacking has the initiative, you create two 1/1 white Soldier creature tokens that are tapped and attacking."
+
+[clb] Underdark Explorer
+hash: 02bf7fc1
+kw: menace
+etb: todo "When this creature enters, you take the initiative."
+
+[clb] Undermountain Adventurer
+hash: c1cd472f
+kw: vigilance
+etb: todo "When this creature enters, you take the initiative."
+act(tap): mana GG ; none "If you've completed a dungeon, add six {G} instead."
+
+[clb] Universal Solvent
+hash: 687d6652
+act(mana,tap,sac(@self)): destroy @permanent
+
+[clb] Urabrask the Hidden
+hash: 379f25c0
+static: grant haste @creature.you#all
+static: todo "Creatures your opponents control enter tapped."
+
+[clb] Valiant Changeling
+hash: 8527ad6d
+static: cheaper @self
+static: todo "Changeling"
+kw: double-strike
+
+[clb] Vault of the Archangel
+hash: 4f6a32d4
+act(tap): mana C
+act(mana,tap): grant deathtouch,lifelink @creature.you#all eot
+
+[clb] Vengeful Ancestor
+hash: ab891baf
+kw: flying
+etb: todo "Whenever this creature enters or attacks, goad target creature."
+attacks: todo "Whenever this creature enters or attacks, goad target creature."
+static: todo "Whenever a goaded creature attacks, it deals 1 damage to its controller."
+
+[clb] Venture Forth
+hash: c3fe51a6
+spell: none "Exile cards from the top of your library until you exile a land card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. Exile Venture Forth with three time counters on it."
+static: none "Suspend 3—{1}{G}"
+
+[clb] Veteran Soldier
+hash: 5125aa25
+static: none "Commander creatures you own have 'Whenever this creature attacks a player, if no opponent has more life than that player, for each opponent, create a 1/1 white Soldier creature token that's tapped and attacking that opponent.'"
+
+[clb] Vexing Puzzlebox
+hash: edc6306c
+static: none "Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result."
+act(tap): mana any ; none "Roll a d20."
+act(tap,remove(charge,100)): todo "{T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle."
+
+[clb] Vhal, Candlekeep Researcher
+hash: e7b498f7
+kw: vigilance
+act(tap): mana C ; none "Add an amount of {C} equal to Vhal's toughness. This mana can't be spent to cast spells from your hand."
+static: none "Choose a Background"
+
+[clb] Vicious Battlerager
+hash: 6d3d3a42
+etb: todo "When this creature enters, you take the initiative."
+static: todo "Spiked Retribution — Whenever this creature becomes blocked by a creature, that creature's controller loses 5 life."
+
+[clb] Viconia, Drow Apostate
+hash: dfba2aad
+upkeep: none "At the beginning of your upkeep, if there are four or more creature cards in your graveyard, return a creature card at random from your graveyard to your hand."
+static: none "Choose a Background"
+
+[clb] Volcanic Torrent
+hash: dfa5b838
+static: todo "Cascade"
+spell: todo "Volcanic Torrent deals X damage to each creature and planeswalker your opponents control, where X is the number of spells you've cast this turn."
+
+[clb] Volo, Itinerant Scholar
+hash: f65d81c4
+etb: none "When Volo enters, create Volo's Journal, a legendary colorless Book artifact token with hexproof and 'Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal.'"
+act(mana,tap): none "{2}, {T}: Draw a card for each creature type noted for target permanent you control named Volo's Journal."
+static: none "Choose a Background"
+
+[clb] Vrock
+hash: d6c128c0
+kw: flying
+endstep: todo "Toxic Spores — At the beginning of your end step, if a permanent you controlled left the battlefield this turn, each opponent loses 3 life."
+
+[clb] Wand of Wonder
+hash: 413776f0
+act(mana,tap): todo "{4}, {T}: Roll a d20. Each opponent exiles cards from the top of their library until they exile an instant or sorcery card, then shuffles the rest into their library. You may cast up to X instant and/or sorcery spells from among cards exiled this way without paying their mana costs. 1—9 | X is one. 10—19 | X is two. 20 | X is three."
+
+[clb] War Room
+hash: c11d3a08
+act(tap): mana C
+act(mana,tap): todo "{3}, {T}, Pay life equal to the number of colors in your commanders' color identity: Draw a card."
+
+[clb] Warehouse Thief
+hash: 61445736
+act(mana,tap,sac(@artifact+creature)): todo "{2}, {T}, Sacrifice an artifact or creature: Exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[clb] Warmonger Hellkite
+hash: 69c5cf4f
+kw: flying
+static: todo "All creatures attack each combat if able."
+act(mana): pt +1/+0 @creature.attacking#all eot
+
+[clb] Warstorm Surge
+hash: a73bcd47
+on enters @creature.you: damage power(@it) @any
+
+[clb] Wharf Infiltrator
+hash: 4785a342
+static: todo "Skulk"
+hits: may draw 1 @you > discard 1 @you
+static: none "Whenever you discard a creature card, you may pay {2}. If you do, create a 3/2 colorless Eldrazi Horror creature token."
+
+[clb] White Plume Adventurer
+hash: 484eeaaf
+etb: todo "When this creature enters, you take the initiative."
+static: todo "At the beginning of each opponent's upkeep, untap a creature you control. If you've completed a dungeon, untap all creatures you control instead."
+
+[clb] Wild Magic Surge
+hash: e7a79051
+spell: todo "Destroy target permanent an opponent controls. Its controller reveals cards from the top of their library until they reveal a permanent card that shares a card type with that permanent. They put that card onto the battlefield and the rest on the bottom of their library in a random order."
+
+[clb] Wild-Magic Sorcerer
+hash: 91d0fb26
+static: todo "The first spell you cast from exile each turn has cascade."
+
+[clb] Wilson, Refined Grizzly
+hash: bb435a6b
+static: forbid be-countered @self
+kw: reach, vigilance, trample, ward(mana)
+static: none "Choose a Background"
+
+[clb] Windbrisk Heights
+hash: 908efc6a
+kw: hideaway(4)
+static: enters-tapped
+act(tap): mana W
+act(mana,tap): none "{W}, {T}: You may play the exiled card without paying its mana cost if you attacked with three or more creatures this turn."
+
+[clb] Windshaper Planetar
+hash: 212acef2
+kw: flash, flying
+etb: none "When this creature enters during the declare attackers step, for each attacking creature, you may reselect which player or permanent that creature is attacking."
+
+[clb] Winter Eladrin
+hash: c338bb30
+etb: bounce @creature.other#upto1
+
+[clb] Wizards of Thay
+hash: f707215d
+static: none "Myriad"
+static: cheaper @spell.instant-or-sorcery.you
+static: none "You may cast sorcery spells as though they had flash."
+
+[clb] Woe Strider
+hash: 99f10fb3
+etb: token 1 0/1 W Goat
+act(sac(@creature.you.other)): todo "Sacrifice another creature: Scry 1."
+static: none "Escape—{3}{B}{B}, Exile four other cards from your graveyard."
+static: none "This creature escapes with two +1/+1 counters on it."
+
+[clb] Wrathful Red Dragon
+hash: c1254ef8
+kw: flying
+on damaged @creature.you.type=Dragon: damage damage-dealt @any.!type=Dragon
+
+[clb] Wyll's Reversal
+hash: e6c07051
+spell: todo "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control. 1—14 | You may choose new targets for that spell or ability. 15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy."
+
+[clb] Wyll, Blade of Frontiers
+hash: 76f6294e
+static: todo "If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll."
+static: todo "Whenever you roll one or more dice, put a +1/+1 counter on Wyll."
+static: none "Choose a Background"
+
+[clb] Wyrm's Crossing Patrol
+hash: d251dccf
+static: none "Myriad"
+
+[clb] Xenagos, the Reveler
+hash: 7bf71005
+loyalty +1: mana R|G
+loyalty +0: token 1 2/2 RG Satyr with=haste
+loyalty -6: todo "−6: Exile the top seven cards of your library. You may put any number of creature and/or land cards from among them onto the battlefield."
+
+[clb] You Look Upon the Tarrasque
+hash: 89d0bb5d
+spell: choose 1
+mode: todo "• Run and Hide — Prevent all combat damage that would be dealt to you and creatures you control this turn."
+mode: todo "• Gather Your Courage — Target creature gets +5/+5 and gains indestructible until end of turn. All creatures your opponents control able to block that creature this turn do so."
+
+[clb] You Meet in a Tavern
+hash: 49bd92c8
+spell: choose 1
+mode: none "• Form a Party — Look at the top five cards of your library. You may reveal any number of creature cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order."
+mode: pt +2/+2 @creature.you#all eot
+
+[clb] You're Confronted by Robbers
+hash: 2c7b88e0
+spell: choose 1
+mode: tap @creature#upto3
+mode: token 3 1/1 W Soldier
+
+[clb] You've Been Caught Stealing
+hash: 48e0ede6
+spell: choose 1
+mode: todo "• Threaten the Merchant — Each creature blocks this turn if able."
+mode: none "• Bribe the Guards — You create a Treasure token for each opponent who was dealt damage this turn."
+
+[clb] Young Blue Dragon // Sand Augury
+hash: 8a1b0765
+kw: flying
+//
+spell: scry 1 ; draw 1 @you
+
+[clb] Young Red Dragon // Bathe in Gold
+hash: e9761b47
+kw: flying
+static: forbid block @self
+//
+spell: token 1 Treasure
+
+[clb] Your Temple Is Under Attack
+hash: d2b1ed36
+spell: choose 1
+mode: grant indestructible @creature.you#all eot
+mode: draw 2 @you ; draw 2 @opp
+
+[clb] Zellix, Sanity Flayer
+hash: 62a064dd
+static: todo "Hive Mind — Whenever a player mills one or more creature cards, you create a 1/1 black Horror creature token."
+act(mana,tap): mill 3 @player
+static: none "Choose a Background"
+
+[clb] Zevlor, Elturel Exile
+hash: b30222fe
+kw: haste
+act(mana,tap): none "{2}, {T}: When you next cast an instant or sorcery spell that targets only a single opponent or a single permanent an opponent controls this turn, for each other opponent, choose that player or a permanent they control, copy that spell, and the copy targets the chosen player or permanent."
+
+[clb] Zhentarim Bandit
+hash: 20258961
+attacks: todo "Whenever this creature attacks, you may pay 1 life. If you do, create a Treasure token."
+
+[clb] Zulaport Cutthroat
+hash: 4eb9a393
+on dies @creature.you: lose 1 @opp ; gain 1 @you
