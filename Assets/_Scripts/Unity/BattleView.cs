@@ -21,6 +21,9 @@ namespace MtgPaiGow.Client
 
         private RectTransform _choose, _choices, _build;
         private Func<string, Pack[]> _openPacks;
+        /// <summary>Loads a set before its packs are opened; set by the controller.</summary>
+        public Func<string, System.Threading.Tasks.Task<bool>> Load;
+        private bool _beginning;
         private UiTheme _theme;
         private Pack _own, _ai;
         private Func<Card, IReadOnlyList<Ability>> _notes;
@@ -335,8 +338,13 @@ namespace MtgPaiGow.Client
             Refresh();
         }
 
-        private void Begin(string setCode)
+        private async void Begin(string setCode)
         {
+            if (_beginning) return; // a second tap while the set is still loading
+            _beginning = true;
+            if (Load != null) await Load(setCode);
+            _beginning = false;
+            if (this == null) return;
             var packs = _openPacks(setCode);
             LocalizedText.Bind(_chooseNote, () => packs == null ? Loc.Get("battle.noPack") : "");
             if (packs == null) return;

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,7 +29,9 @@ namespace MtgPaiGow.Client
         private int _filter; // index into FilterNames
         private const float SectionHeaderHeight = 190f;
         private readonly HashSet<string> _expanded = new HashSet<string>(); // the sets that are folded open (kept while the screen is closed)
-        private IReadOnlyList<(string key, string name, bool special, List<Card> cards)> _sections;
+        private Func<List<(string key, string name, bool special, List<Card> cards)>> _source;
+        private List<(string key, string name, bool special, List<Card> cards)> _sections;
+        private Func<string, Task<bool>> _load; // loads a set that is only indexed; true if it did
         private Collection _collection;
         private UiTheme _theme;
         private ICollection<string> _newIds;
@@ -39,10 +42,11 @@ namespace MtgPaiGow.Client
         private RawImage _detailImage;
         private TMP_Text _detailLabel, _detailInfo;
 
-        public void Show(IReadOnlyList<(string key, string name, bool special, List<Card> cards)> sections, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
+        public void Show(Func<List<(string key, string name, bool special, List<Card> cards)>> sections, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds, Func<string, Task<bool>> load)
         {
             _foilFor = foilFor;
-            _sections = sections;
+            _source = sections;
+            _load = load;
             _collection = collection;
             _theme = theme;
             _newIds = newIds;
@@ -74,6 +78,7 @@ namespace MtgPaiGow.Client
             }
 
             // One section per set and one for its special cards; each can be folded open and shut like in Pokémon TCG Pocket.
+            _sections = _source();
             if (_expanded.Count == 0 && _sections.Count > 0) _expanded.Add(_sections[0].key); // the first set starts open
 
             var shown = new List<Card>(); // the header counts what packs hold; special cards only count in their own section
@@ -205,6 +210,8 @@ namespace MtgPaiGow.Client
                 if (open && !built)
                 {
                     built = true;
+                    // only indexed so far (no names, no pictures): load the set, which rebuilds the view
+                    if (cards.Count > 0 && cards[0].Name.Length == 0) { LoadThenRebuild(code.TrimEnd('+')); return; }
                     // owned cards first (in set order), then the ones still missing
                     foreach (var card in cards)
                     {
@@ -221,6 +228,16 @@ namespace MtgPaiGow.Client
                 LayoutRebuilder.MarkLayoutForRebuild(_content);
             });
             Apply();
+        }
+
+        // An opened section of a set that is only indexed has no names or pictures yet: load it and rebuild in place.
+        private async void LoadThenRebuild(string set)
+        {
+            if (!await _load(set) || this == null) return;
+            float y = _content.anchoredPosition.y;
+            Refresh();
+            Canvas.ForceUpdateCanvases();
+            _content.anchoredPosition = new Vector2(_content.anchoredPosition.x, y);
         }
 
         private void SetFilter(int filter)

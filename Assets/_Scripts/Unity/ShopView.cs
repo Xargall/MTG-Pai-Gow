@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +20,8 @@ namespace MtgPaiGow.Client
         private const float CardW = 300f, CardH = 419f, ColumnStep = 345f, RowHeight = 640f;
 
         private UiTheme _theme;
-        private IReadOnlyList<(string code, string name, IReadOnlyList<Card> booster, IReadOnlyList<Card> special)> _sets;
+        private IReadOnlyList<(string code, string name)> _sets;
+        private Func<string, Task<(List<Card> booster, List<Card> special)>> _cards;
         private int _index;
         private TMP_Text _setName;
         private string _set;
@@ -36,14 +38,16 @@ namespace MtgPaiGow.Client
         private readonly List<int> _gone = new List<int>();
 
         public static void Open(Transform canvas, UiTheme theme,
-                                IReadOnlyList<(string code, string name, IReadOnlyList<Card> booster, IReadOnlyList<Card> special)> sets,
-                                int start, Collection collection, Action<Card> bought)
+                                IReadOnlyList<(string code, string name)> sets, int start,
+                                Func<string, Task<(List<Card> booster, List<Card> special)>> cards,
+                                Collection collection, Action<Card> bought)
         {
             var go = new GameObject("Shop", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(ShopView));
             go.transform.SetParent(canvas, false);
             var view = go.GetComponent<ShopView>();
             view._theme = theme;
             view._sets = sets;
+            view._cards = cards;
             view._index = start;
             view._collection = collection;
             view._bought = bought;
@@ -51,13 +55,19 @@ namespace MtgPaiGow.Client
             view.Turn(0);
         }
 
-        private void Turn(int step)
+        private async void Turn(int step)
         {
             _index = (_index + step + _sets.Count) % _sets.Count;
-            var set = _sets[_index];
-            (_set, _booster, _special) = (set.code, set.booster, set.special);
+            int index = _index;
+            var set = _sets[index];
+            _set = set.code;
             _setName.text = set.name;
             _content.anchoredPosition = Vector2.zero;
+            _booster = _special = new List<Card>(); // empty while a set is loading
+            Rebuild();
+            var cards = await _cards(set.code);
+            if (this == null || index != _index) return; // closed or turned on meanwhile
+            (_booster, _special) = cards;
             Rebuild();
         }
 

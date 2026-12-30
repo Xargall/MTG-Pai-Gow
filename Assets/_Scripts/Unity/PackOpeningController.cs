@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using System.Linq;
 using TMPro;
@@ -38,13 +39,16 @@ namespace MtgPaiGow.Client
         private const int WonderPicks = 4;  // rows on the Wonder Pick screen
 
         // One loaded set: its cards, its own pack generator and the key art for its carousel.
+        // A set the player has. Until something needs its cards it is only what its index says (see SetIndex).
         private class SetData
         {
             public string code, name;
-            public IReadOnlyList<Card> cards;
-            public PackGenerator generator;
             public List<Card> keyArt;
-            public IReadOnlyList<Card> specials; // promos, Secret Lair, bonus sheets; in no pack of this set
+            public List<Card> booster, special; // what the packs hold; promos and the like. Not loaded: id and rarity only
+            public IReadOnlyList<Card> cards;   // null until loaded, like the generator
+            public PackGenerator generator;
+            public Task loading;
+            public bool Loaded => generator != null;
         }
 
         private readonly List<SetData> _sets = new List<SetData>();
@@ -53,7 +57,6 @@ namespace MtgPaiGow.Client
         private BattleView _battle;
         private bool _addingSet;
         private SetData _current;            // the set whose packs the carousel shows and the next pack is opened from
-        private IReadOnlyList<Card> _allCards; // the cards of all sets: the collection and its progress count them all
         private PackGenerator _generator;
         private Collection _collection;
         private CollectionStore _store;
@@ -112,15 +115,23 @@ namespace MtgPaiGow.Client
                 _source = new CachedCardSource(new ScryfallCardSource(), Application.persistentDataPath, TimeSpan.FromDays(30));
                 _specialSource = new CachedCardSource(new ScryfallCardSource(special: true),
                     System.IO.Path.Combine(Application.persistentDataPath, "special"), TimeSpan.FromDays(30));
+                ImageLoader.Trim(ImageLoader.MaxCacheBytes);
                 var codes = GameSettings.Sets;
                 // Home shows three boosters: fill up with these until the player has chosen that many
                 codes = codes.Concat(new[] { "fra", "hob", "fin" }.Except(codes)).Take(Math.Max(3, codes.Length)).ToArray();
+                // only the three sets of Home are loaded (and refreshed) now, the others when something needs them
+                var recent = GameSettings.Recent;
+                var home = codes.OrderBy(c => Array.IndexOf(recent, c) is var at && at < 0 ? int.MaxValue : at).Take(3).ToList();
                 foreach (var code in codes)
                 {
-                    SetStatus(() => (Loc.Get("status.loadingSet", code), ""));
                     try
                     {
-                        var set = await LoadSet(code);
+                        var set = home.Contains(code) ? null : Stub(code);
+                        if (set == null) // on Home, or never indexed: load it in full
+                        {
+                            SetStatus(() => (Loc.Get("status.loadingSet", code), ""));
+                            set = await LoadSet(code);
+                        }
                         if (this == null) return; // the scene was closed while we were loading
                         _sets.Add(set);
                     }
@@ -129,9 +140,8 @@ namespace MtgPaiGow.Client
                         Debug.LogException(e); // one set failing to load must not take the others down
                     }
                 }
-                if (_sets.Count == 0) throw new InvalidOperationException("No set could be loaded.");
-                _allCards = _sets.SelectMany(s => s.cards).ToList();
-                SelectSet(ByRecency()[0]);
+                if (!_sets.Any(s => s.Loaded)) throw new InvalidOperationException("No set could be loaded.");
+                SelectSet(ByRecency().First(s => s.Loaded));
                 // created before the menu, so the bottom bar is drawn above it
                 _wonder = new GameObject("WonderPick", typeof(RectTransform), typeof(WonderPickView)).GetComponent<WonderPickView>();
                 _wonder.transform.SetParent(statusText.canvas.transform, false);
@@ -150,9 +160,10 @@ namespace MtgPaiGow.Client
                 _menu.HomeSelected += ShowHome;
                 _menu.CollectionSelected += ShowCollection;
                 _menu.WonderSelected += ShowWonder;
-                _menu.ShopSelected += () => OpenShop(ByRecency()[0]);
+                _menu.ShopSelected += () => OpenShop(_current);
                 _menu.AllSetsSelected += ShowSetSelect;
                 _battle = BattleView.Create(_safeArea.transform, reveal.Theme, BattlePacks, AwardCards, CountBattleWin);
+                _battle.Load = EnsureLoaded;
                 _battle.SetSets(SetCovers());
                 _screens.Register(AppScreen.Battle, _battle.gameObject);
                 _menu.BattleSelected += ShowBattle;
@@ -170,13 +181,54 @@ namespace MtgPaiGow.Client
         private async Task<SetData> LoadSet(string code)
         {
             var cards = await _source.GetSetCardsAsync(code);
-            return new SetData
+            var generator = new PackGenerator(code, cards, _random);
+            var specials = await LoadSpecials(code);
+            var set = new SetData
             {
-                code = code, name = cards[0].SetName, cards = cards,
-                generator = new PackGenerator(code, cards, _random),
+                code = code, name = cards[0].SetName, cards = cards, generator = generator,
                 keyArt = PickKeyArt(cards, _random, PackChoices),
-                specials = await LoadSpecials(code)
+                booster = cards.Where(generator.InPacks).ToList(),
+                special = cards.Where(c => !generator.InPacks(c)).Concat(specials).ToList()
             };
+            try { File.WriteAllText(IndexPath(code), new SetIndex(set.name, set.keyArt[0], set.booster, set.special).Write()); }
+            catch (Exception e) { Debug.LogException(e); } // without it the set is just loaded in full next time
+            return set;
+        }
+
+        private static string IndexPath(string code) => Path.Combine(Application.persistentDataPath, $"index_{code}.txt");
+
+        private static SetData Stub(string code)
+        {
+            var path = IndexPath(code);
+            var index = File.Exists(path) ? SetIndex.Parse(code, File.ReadAllText(path)) : null;
+            return index == null ? null : new SetData
+            {
+                code = code, name = index.Name, keyArt = new List<Card> { index.Cover },
+                booster = index.Booster.ToList(), special = index.Special.ToList()
+            };
+        }
+
+        // Loads a set that is only indexed so far. True if it was loaded just now; false if it already was or could not be.
+        private async Task<bool> EnsureLoaded(string code)
+        {
+            var set = _sets.Find(s => s.code == code);
+            if (set == null || set.Loaded) return false;
+            var loading = set.loading ??= Fill(set); // a second caller waits for the same download
+            try { await loading; }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                set.loading = null; // try again next time
+                return false;
+            }
+            return set.Loaded;
+        }
+
+        private async Task Fill(SetData set)
+        {
+            var full = await LoadSet(set.code);
+            (set.name, set.cards, set.generator, set.keyArt, set.booster, set.special) =
+                (full.name, full.cards, full.generator, full.keyArt, full.booster, full.special);
         }
 
         // Never worth losing the set over: without them the collection just has no special section for it.
@@ -196,9 +248,8 @@ namespace MtgPaiGow.Client
             var sections = new List<(string, string, bool, List<Card>)>();
             foreach (var set in _sets)
             {
-                var special = set.cards.Where(c => !set.generator.InPacks(c)).Concat(set.specials).ToList();
-                sections.Add((set.code, set.name, false, set.cards.Where(set.generator.InPacks).ToList()));
-                if (special.Count > 0) sections.Add((set.code + "+", set.name, true, special));
+                sections.Add((set.code, set.name, false, set.booster));
+                if (set.special.Count > 0) sections.Add((set.code + "+", set.name, true, set.special));
             }
             return sections;
         }
@@ -252,15 +303,17 @@ namespace MtgPaiGow.Client
         private void RefreshShopLabel()
         {
             if (_shopLabel == null || _current == null) return;
-            int points = PointShop.Balance(_collection, _current.code, _current.cards.Concat(_current.specials));
+            int points = PointShop.Balance(_collection, _current.code, _current.booster.Concat(_current.special));
             _shopLabel.text = Loc.Get("shop.button", points);
         }
 
         private void OpenShop(SetData set) => ShopView.Open(statusText.canvas.transform, reveal.Theme,
-            _sets.Select(s => (s.code, s.name,
-                (IReadOnlyList<Card>)s.cards.Where(s.generator.InPacks).ToList(),
-                (IReadOnlyList<Card>)s.cards.Where(c => !s.generator.InPacks(c)).Concat(s.specials).ToList())).ToList(),
-            _sets.IndexOf(set), _collection, card =>
+            _sets.Select(s => (s.code, s.name)).ToList(), _sets.IndexOf(set), async code =>
+            {
+                await EnsureLoaded(code);
+                var shown = _sets.Find(s => s.code == code);
+                return shown.Loaded ? (shown.booster, shown.special) : (new List<Card>(), new List<Card>());
+            }, _collection, card =>
             {
                 _newIds.Add(card.Id);
                 SaveCollection();
@@ -375,7 +428,7 @@ namespace MtgPaiGow.Client
             _screens.Show(AppScreen.Collection);
             ClearGrid();
             _menu.SetTab(1);
-            collectionView.Show(CollectionSections(), _collection, reveal.Theme, reveal.FoilFor, _newIds);
+            collectionView.Show(CollectionSections, _collection, reveal.Theme, reveal.FoilFor, _newIds, EnsureLoaded);
             SetStatus("status.collection");
         }
 
@@ -415,7 +468,6 @@ namespace MtgPaiGow.Client
                     if (this == null) return; // the scene was closed while we were loading
                     _sets.Add(set);
                     GameSettings.Sets = GameSettings.Sets.Append(code).ToArray(); // not from _sets: one that failed to load today must stay
-                    _allCards = _sets.SelectMany(s => s.cards).ToList();
                     _battle.SetSets(SetCovers());
                     index = _sets.Count - 1;
                 }
@@ -431,8 +483,15 @@ namespace MtgPaiGow.Client
             OnSetChosen(index);
         }
 
-        private void OnSetChosen(int index)
+        private async void OnSetChosen(int index)
         {
+            if (!_sets[index].Loaded)
+            {
+                SetStatus(() => (Loc.Get("status.loadingSet", _sets[index].name), ""));
+                await EnsureLoaded(_sets[index].code);
+                if (this == null) return;
+                if (!_sets[index].Loaded) { SetStatus("status.loadFailed"); return; }
+            }
             var code = _sets[index].code;
             GameSettings.Recent = new[] { code }.Concat(GameSettings.Recent.Where(c => c != code)).ToArray();
             if (!ReferenceEquals(_current, _sets[index])) SelectSet(_sets[index]);
@@ -463,9 +522,9 @@ namespace MtgPaiGow.Client
         private Pack[] BattlePacks(string setCode)
         {
             var now = DateTime.UtcNow;
-            if (!_pacing.TrySpendPack(now)) return null;
-            _menu.RefreshPacing(now);
             var generator = _sets.Find(s => s.code == setCode).generator;
+            if (generator == null || !_pacing.TrySpendPack(now)) return null; // not loadable: nothing is spent
+            _menu.RefreshPacing(now);
             return new[] { generator.Open(), generator.Open() }; // the player's and the AI's
         }
 
@@ -492,7 +551,7 @@ namespace MtgPaiGow.Client
             var fresh = new HashSet<string>(); // ids the player did not own before
             if (wins >= SpecialSets.WinsPerPack)
             {
-                var pool = CollectionSections().Where(s => s.special).SelectMany(s => s.cards).ToList();
+                var pool = _sets.Where(s => s.Loaded).SelectMany(s => s.special).ToList(); // only loaded sets have pictures
                 cards = SpecialSets.PromoPack(pool, _random);
                 if (cards.Count > 0) // nothing loaded (offline): the pack stays due
                 {
@@ -523,7 +582,7 @@ namespace MtgPaiGow.Client
             // shortcut: the offers live until the app closes, so a restart rerolls them; save them if that gets abused
             if (_offers == null || _offersSet != _current)
             {
-                var special = CollectionSections().Where(s => s.key == _current.code + "+").SelectMany(s => s.cards).ToList();
+                var special = _current.special;
                 _offersSet = _current;
                 _offers = new List<Pack>();
                 for (int i = 0; i < WonderPicks; i++)

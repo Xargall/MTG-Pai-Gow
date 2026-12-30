@@ -22,6 +22,24 @@ namespace MtgPaiGow.Core.Tests
             if (Directory.Exists(_dir)) Directory.Delete(_dir, true);
         }
 
+        [Test]
+        public void Trim_DeletesThePicturesUsedLongestAgo()
+        {
+            Directory.CreateDirectory(_dir);
+            for (int i = 0; i < 3; i++)
+            {
+                var path = Path.Combine(_dir, i + ".img");
+                File.WriteAllBytes(path, new byte[100]);
+                File.SetLastWriteTimeUtc(path, new DateTime(2026, 1, 1 + i, 0, 0, 0, DateTimeKind.Utc));
+            }
+
+            ImageLoader.Trim(250, _dir);
+
+            Assert.IsFalse(File.Exists(Path.Combine(_dir, "0.img")));
+            Assert.IsTrue(File.Exists(Path.Combine(_dir, "1.img")));
+            Assert.IsTrue(File.Exists(Path.Combine(_dir, "2.img")));
+        }
+
         // Web requests need Unity's main thread to progress, so these are coroutine tests:
         // blocking with .GetResult() here would deadlock.
         private static IEnumerator Wait(Task task)
