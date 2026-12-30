@@ -57,7 +57,7 @@ verb copy S S3
 verb tap S S2
 verb untap S S2
 verb enters-tapped - S2
-verb attach S,S S2
+verb attach S,S built
 verb base BASE,S S2
 verb mult N,STAT,S S2
 verb add-type TYPE,S S2
@@ -141,6 +141,7 @@ amount life S S1
 cond story - built
 cond your-turn - S2
 cond increment - built
+cond corrupted - built
 cond kicked - S1
 cond from-gy - S2
 cond was-cast - S1
@@ -162,6 +163,7 @@ counter -1/-1 - S1
 counter loyalty - none
 counter stun - S2
 counter lore - S3
+counter poison - built
 counter charge - S1
 forbid untap - S2
 forbid attack - S2
@@ -178,6 +180,7 @@ kw lifelink - built
 kw trample - built
 kw defender - built
 kw crew N built
+kw toxic N built
 kw menace - built
 kw storied - built
 kw hexproof - S1

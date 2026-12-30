@@ -210,6 +210,46 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Fight_ThreePoisonLosesTheRound()
+        {
+            var notes = Notes(("Snake", "kw: toxic(1)"), ("Drop", "spell: put poison 1 @opp ; proliferate"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Snake"), Spell("Drop"), Land }, Lands, true, notes);
+
+            // 1 from the spell, 1 from proliferate, 1 from the first hit
+            Assert.AreEqual(3, round.AiPoison);
+            Assert.AreEqual(Outcome.Win, round.Outcome);
+            Assert.Greater(round.AiLife, 0);
+        }
+
+        [Test]
+        public void Fight_CorruptedAndEquipment()
+        {
+            var notes = Notes(("Hunter", "static: if(corrupted) grant flying @self"), ("Blade", "static: pt +2/+1 @attached"),
+                              ("Drop", "spell: put poison 1 @opp"));
+            var blade = new Card("Blade", "Blade", "fra", "Reality Fracture", Rarity.Common, "Artifact — Equipment", "");
+            var wall = new[] { Creature(0, 9), Creature(0, 9), Creature(0, 9) };
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Hunter"), blade, Spell("Drop") }, wall, true, notes);
+
+            // poisoned, so the hunter flies over the wall, with the blade's +2/+1
+            Assert.AreEqual(2, round.Steps.First(s => s.Effect == null).AiLife);
+        }
+
+        [Test]
+        public void Fight_ForMirrodinEquipsItsOwnToken()
+        {
+            var notes = Notes(("Saw", "etb: token 1 2/2 R Rebel ; attach @self @it\nstatic: pt +3/+0 @attached"));
+            var saw = new Card("Saw", "Saw", "fra", "Reality Fracture", Rarity.Common, "Artifact — Equipment", "");
+
+            var round = Battle.Fight(new[] { saw, Creature(4, 4), Land }, Lands, true, notes);
+
+            Assert.AreEqual("attach", round.Steps[1].Effect.Verb);
+            Assert.AreEqual((5, 2), round.Steps[1].Mine[0]);
+            Assert.AreEqual((4, 4), round.Steps[1].Mine[1]);
+        }
+
+        [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {
             var notes = Notes(("Kill", "spell: destroy @creature"));

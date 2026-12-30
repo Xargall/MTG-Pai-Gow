@@ -123,6 +123,8 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 | `raise S` | from graveyard or exile to the battlefield | none |
 | `regrow S` | from graveyard to hand | none |
 | `recruit` | 1/1 Human Soldier token (no hand here, so nothing is drawn or discarded) | built |
+| `kw: toxic(N)`, `put poison N`, `if(corrupted)` | 3 poison loses the round; corrupted = the opponent has 1 or more | built |
+| `static: ... @attached`, `attach @self @it` | equipment sits on the best own creature and moves on when it falls | built |
 | `mobilize N` | N damage straight to the opponent when the creature attacks (house rule) | built |
 | `on cast @spell.you.second` | flurry: the second card a side casts in the opening | built |
 | `proliferate` | one more counter on own creatures with +1/+1 and on opposing ones with -1/-1 | built |

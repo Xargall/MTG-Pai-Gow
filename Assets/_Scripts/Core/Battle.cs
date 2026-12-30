@@ -20,7 +20,7 @@ namespace MtgPaiGow.Core
         public bool PlayerAttacks;
         public readonly List<Hit> Hits = new List<Hit>();
         public readonly List<(bool mine, int lane)> Fallen = new List<(bool mine, int lane)>();
-        public int PlayerLife, AiLife;
+        public int PlayerLife, AiLife, PlayerPoison, AiPoison;
         // attack and defense per lane after this step; null = no creature there
         public (int attack, int defense)?[] Mine, Ai;
         public (bool mine, int lane, Card card)? Token; // a creature this step put into a lane
@@ -32,6 +32,9 @@ namespace MtgPaiGow.Core
     {
         public Outcome Outcome;
         public int PlayerLife = Battle.Life, AiLife = Battle.Life;
+        public int PlayerPoison, AiPoison; // Battle.DeadlyPoison loses the round
+        public bool PlayerLost => PlayerLife <= 0 || PlayerPoison >= Battle.DeadlyPoison;
+        public bool AiLost => AiLife <= 0 || AiPoison >= Battle.DeadlyPoison;
         public readonly List<CombatStep> Steps = new List<CombatStep>();
         public Choice Pending; // the player has to pick a target; the round stops here
     }
@@ -42,7 +45,7 @@ namespace MtgPaiGow.Core
     // haste and vigilance do nothing; needs a real rules engine or per-card effects.
     public static partial class Battle
     {
-        public const int Decks = 4, CardsPerDeck = 3, Life = 5, MaxTurns = 20;
+        public const int Decks = 4, CardsPerDeck = 3, Life = 5, MaxTurns = 20, DeadlyPoison = 3;
 
         /// <summary>The keywords that count in a fight.</summary>
         public static readonly IReadOnlyList<string> Abilities =
@@ -64,13 +67,18 @@ namespace MtgPaiGow.Core
             public int BaseAttack, BaseDefense, Damage;
             public int TempAttack, TempDefense; // until end of turn
             public readonly HashSet<string> Granted = new HashSet<string>(), TempGranted = new HashSet<string>();
+            public HashSet<string> StaticGranted = new HashSet<string>(); // as long as their source stays
+            public int PrintedToxic;
             public int StaticAttack, StaticDefense; // as long as their source stays
             public int Attack => Math.Max(0, BaseAttack + TempAttack + StaticAttack);
             public int Defense => BaseDefense + TempDefense + StaticDefense;
             public int Counters;  // +1/+1 counters, negative for -1/-1; already part of the base values
             public bool Poisoned; // deathtouch: any damage is lethal
             public bool Falls => Defense <= 0 || (!Has("Indestructible") && (Poisoned || Damage >= Defense));
-            public bool Has(string ability) => Card.Has(ability) || Granted.Contains(ability) || TempGranted.Contains(ability);
+            public bool Has(string ability) => Card.Has(ability) || Granted.Contains(ability) || TempGranted.Contains(ability)
+                                               || StaticGranted.Contains(ability);
+            // "Toxic(2)": poison dealt along with combat damage to a player; several add up
+            public int Toxic => PrintedToxic + Granted.Concat(TempGranted).Concat(StaticGranted).Sum(ToxicOf);
             public Creature Copy() => (Creature)MemberwiseClone();
             // first strikers hit in the first step, the others in the second, double strikers in both
             public bool Strikes(bool first) => Has("Double strike") || Has("First strike") == first;
@@ -82,7 +90,9 @@ namespace MtgPaiGow.Core
                     Card = c,
                     BaseAttack = Math.Max(0, Attack(c, deck, notes)) + EntersWith(c, notes),
                     BaseDefense = Defense(c) + EntersWith(c, notes),
-                    Counters = EntersWith(c, notes)
+                    Counters = EntersWith(c, notes),
+                    PrintedToxic = Read(c, notes).Where(a => a.Head == "kw").SelectMany(a => a.Cost.Split(new[] { ", " }, StringSplitOptions.None))
+                        .Sum(k => ToxicOf(KeywordName(k)))
                 } : null)
                 .Select(c => c != null && c.Defense > 0 ? c : null).ToArray();
 
@@ -117,11 +127,13 @@ namespace MtgPaiGow.Core
                 } while (step.Fallen.Count > fallen);
                 step.Mine = Stats(Mine);
                 step.Ai = Stats(His);
+                step.PlayerPoison = Round.PlayerPoison;
+                step.AiPoison = Round.AiPoison;
                 step.PlayerLife = Round.PlayerLife = Math.Max(0, Round.PlayerLife);
                 step.AiLife = Round.AiLife = Math.Max(0, Round.AiLife);
                 Round.Steps.Add(step);
-                if (Round.PlayerLife > 0 && Round.AiLife > 0) return false;
-                Round.Outcome = Round.PlayerLife > 0 ? Outcome.Win : Outcome.Loss;
+                if (!Round.PlayerLost && !Round.AiLost) return false;
+                Round.Outcome = !Round.PlayerLost ? Outcome.Win : Outcome.Loss;
                 return true;
             }
 
@@ -151,6 +163,7 @@ namespace MtgPaiGow.Core
                     {
                         int healed = Side(hit.ByPlayer)[hit.Lane].Has("Lifelink") ? hit.ToCreature + hit.ToLife : 0;
                         GainLife(hit.ByPlayer, healed);
+                        if (hit.ToLife > 0) Poison(!hit.ByPlayer, Side(hit.ByPlayer)[hit.Lane].Toxic);
                         if (hit.ByPlayer) Round.AiLife -= hit.ToLife; else Round.PlayerLife -= hit.ToLife;
                     }
                     if (Settle(step)) break;

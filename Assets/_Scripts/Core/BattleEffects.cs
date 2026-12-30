@@ -45,7 +45,7 @@ namespace MtgPaiGow.Core
     {
         private const int X = 3, LifeToKeep = 3;
 
-        private static readonly string[] Verbs = { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight" };
+        private static readonly string[] Verbs = { "damage", "destroy", "exile", "gain", "lose", "pt", "put", "grant", "fight", "attach" };
         private static readonly string[] Harmful = { "damage", "destroy", "exile", "lose" };
 
         private static bool Supported(NoteStep s)
@@ -59,11 +59,12 @@ namespace MtgPaiGow.Core
             // shortcut: "tapped" tokens come in untapped, build with tapping.
             if (s.Verb == "token") // not Treasure, Food or Heartwood: "1 Treasure" has no power and toughness
                 return s.Args.Length >= 4 && AmountSupported(s.Args[0])
-                       && s.Args.Where(a => a.StartsWith("with=")).All(a => a.Substring(5).Split(',').All(k => Grantable.Contains(KeywordName(k))));
+                       && s.Args.Where(a => a.StartsWith("with=")).All(a => a.Substring(5).Split(',').All(CanGrant));
             if (!Verbs.Contains(s.Verb) || (s.Duration != null && s.Duration != "eot")) return false;
             if (s.Verb == "fight") return SelectorSupported(s.Args[0]) && SelectorSupported(s.Args[1]);
-            if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1") return false;
-            if (s.Verb == "grant" && !s.Args[0].Split(',').All(k => Grantable.Contains(KeywordName(k)))) return false;
+            if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison") return false;
+            if (s.Verb == "attach") return s.Args[0] == "@self" && s.Args[1] == "@it";
+            if (s.Verb == "grant" && !s.Args[0].Split(',').All(k => CanGrant(k))) return false;
             var amount = AmountOf(s);
             if (amount != null && !AmountSupported(amount)) return false;
             return SelectorSupported(s.Args[s.Args.Length - 1]);
@@ -101,7 +102,7 @@ namespace MtgPaiGow.Core
         private static bool ConditionSupported(string condition)
         {
             var c = condition.TrimStart('!');
-            if (c == "kicked" || c == "was-cast" || c == "your-turn" || c == "story" || c == "increment") return true;
+            if (c == "kicked" || c == "was-cast" || c == "your-turn" || c == "story" || c == "increment" || c == "corrupted") return true;
             var m = Comparison.Match(c);
             return m.Success && AmountSupported(m.Groups[1].Value) && AmountSupported(m.Groups[3].Value);
         }
@@ -139,7 +140,7 @@ namespace MtgPaiGow.Core
         private static bool Makes(NoteStep s) => s.Verb == "recruit" || s.Verb == "amass" || s.Verb == "token";
 
         // Steps without a target to look for.
-        private static bool Aimless(NoteStep s) => Makes(s) || s.Verb == "prepare" || s.Verb == "proliferate" || s.Verb == "mobilize";
+        private static bool Aimless(NoteStep s) => Makes(s) || s.Verb == "prepare" || s.Verb == "proliferate" || s.Verb == "mobilize" || s.Verb == "attach";
 
         private static bool OnIt(NoteStep s) => s.Args.Length > 0 && s.Args[s.Args.Length - 1].StartsWith("@it");
 
@@ -193,7 +194,13 @@ namespace MtgPaiGow.Core
         /// <summary>True when something of the card's text happens in a fight.</summary>
         public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
             TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || OnCast(a) && Stays(card)
-                                         || Fights(card) && (OnDeath(a) || a.Head == "attacks")).Any();
+                                         || Fights(card) && (OnDeath(a) || a.Head == "attacks")).Any()
+            || IsEquipment(card) && Read(card, notes).Any(a => a.Head == "static" && a.Steps.Any(s => IsBonus(s) && s.Args[1] == "@attached"));
+
+        private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
+
+        private static bool IsBonus(NoteStep s) =>
+            s.Verb == "pt" || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant);
 
         // Storied, house rule for three lanes: two artifacts, legendaries or Sagas in the deck are enough (author, 2026-12-30).
         private static bool HasStory(IReadOnlyList<Card> deck) =>
@@ -208,6 +215,14 @@ namespace MtgPaiGow.Core
             Read(card, notes).Sum(a => a.Steps.Where(s => IsEntering(a, s)).Sum(s => s.Args[1] == "X" ? X : int.Parse(s.Args[1])));
 
         private static IEnumerable<string> Grantable => Abilities.Concat(new[] { "Hexproof", "Indestructible" });
+
+        private static bool CanGrant(string word) => Grantable.Contains(KeywordName(word)) || ToxicOf(KeywordName(word)) > 0;
+
+        private static int ToxicOf(string keyword)
+        {
+            var m = Regex.Match(keyword, @"^Toxic\((\d+)\)$");
+            return m.Success ? int.Parse(m.Groups[1].Value) : 0;
+        }
 
         // "first-strike" -> "First strike", as Scryfall writes it
         public static string KeywordName(string word) => char.ToUpperInvariant(word[0]) + word.Substring(1).Replace('-', ' ');
@@ -239,8 +254,16 @@ namespace MtgPaiGow.Core
             private readonly HashSet<(bool, int)> _prepared = new HashSet<(bool, int)>(); // once per card
             private readonly int[] _gained = new int[2]; // life gained since the round began
             private readonly int[] _casts = new int[2];  // cards cast so far
+            private readonly Dictionary<(bool, int), Creature> _attached = new Dictionary<(bool, int), Creature>(); // by the equipment
 
-            private bool Over => Round.Pending != null || Round.PlayerLife == 0 || Round.AiLife == 0;
+            private bool Corrupted(bool mine) => (mine ? Round.AiPoison : Round.PlayerPoison) > 0; // house rule: 1 poison (author)
+
+            private void Poison(bool mine, int poison)
+            {
+                if (mine) Round.PlayerPoison += poison; else Round.AiPoison += poison;
+            }
+
+            private bool Over => Round.Pending != null || Round.PlayerLost || Round.AiLost;
 
             private IReadOnlyList<Card> Deck(bool mine) => mine ? _mineDeck : _hisDeck;
 
@@ -313,28 +336,51 @@ namespace MtgPaiGow.Core
                 return Drain();
             }
 
-            // "As long as you have an enduring story": only these bonuses, other static texts are not played.
+            // Bonuses that last while their source does: enduring story, corrupted and equipment. Other static texts are
+            // not played.
             private void Refresh()
             {
-                foreach (var c in Mine.Concat(His)) if (c != null) c.StaticAttack = c.StaticDefense = 0;
+                foreach (var c in Mine.Concat(His))
+                    if (c != null) { c.StaticAttack = c.StaticDefense = 0; c.StaticGranted = new HashSet<string>(); }
                 foreach (bool mine in new[] { true, false })
                 {
                     var deck = Deck(mine);
-                    if (!HasStory(deck)) continue;
                     for (int lane = 0; lane < deck.Count; lane++)
                     {
                         var self = Own(mine, lane, deck[lane]);
                         if (Fights(deck[lane]) && self == null) continue;
+                        var host = IsEquipment(deck[lane]) ? Host(mine, lane) : null;
                         foreach (var step in Read(deck[lane], _notes).Where(a => a.Head == "static").SelectMany(a => a.Steps))
                         {
-                            if (step.Verb != "pt" || step.Condition != "story") continue;
-                            var bonus = Bonus(step.Args[0]);
-                            var targets = step.Args[1] == "@self" ? new[] { self } : step.Args[1] == "@creature.you#all" ? Side(mine) : new Creature[0];
+                            if (!IsBonus(step)) continue;
+                            bool on = step.Condition == "story" ? HasStory(deck) : step.Condition == "corrupted" ? Corrupted(mine)
+                                : step.Condition == null && step.Args[1] == "@attached";
+                            if (!on) continue;
+                            var targets = step.Args[1] == "@self" ? new[] { self } : step.Args[1] == "@attached" ? new[] { host }
+                                : step.Args[1] == "@creature.you#all" ? Side(mine) : new Creature[0];
                             foreach (var c in targets)
-                                if (c != null) { c.StaticAttack += bonus[0]; c.StaticDefense += bonus[1]; }
+                            {
+                                if (c == null) continue;
+                                if (step.Verb == "grant") foreach (var k in step.Args[0].Split(',')) c.StaticGranted.Add(KeywordName(k));
+                                else
+                                {
+                                    var bonus = Bonus(step.Args[0]);
+                                    c.StaticAttack += bonus[0];
+                                    c.StaticDefense += bonus[1];
+                                }
+                            }
                         }
                     }
                 }
+            }
+
+            // Equipment sits on the best own creature and moves on when that one falls (plan section 3).
+            private Creature Host(bool mine, int lane)
+            {
+                if (_attached.TryGetValue((mine, lane), out var host) && Side(mine).Contains(host)) return host;
+                host = Side(mine).Where(c => c != null).OrderByDescending(Worth).FirstOrDefault();
+                if (host != null) _attached[(mine, lane)] = host;
+                return host;
             }
 
             private static int[] Bonus(string text) =>
@@ -552,18 +598,32 @@ namespace MtgPaiGow.Core
                         if (Settle(rush)) return;
                         continue;
                     }
+                    if (step.Verb == "attach") // For Mirrodin!: onto the token just made
+                    {
+                        if (it.Count > 0 && it[0].Lane >= 0 && At(it[0]) != null) _attached[(cast.Mine, cast.Lane)] = At(it[0]);
+                        happened = true;
+                        var put = new CombatStep
+                        {
+                            PlayerAttacks = cast.Mine,
+                            Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Step = step, Targets = it }
+                        };
+                        if (Settle(put)) return;
+                        continue;
+                    }
                     if (step.Verb == "proliferate")
                     {
                         // one more counter wherever its owner would want one (the only sensible choice, so nobody is asked)
                         var chosen = new[] { cast.Mine, !cast.Mine }
                             .SelectMany(side => Enumerable.Range(0, Side(side).Length).Select(i => new Target(side, i)))
                             .Where(t => At(t) != null && (t.Mine == cast.Mine ? At(t).Counters > 0 : At(t).Counters < 0)).ToList();
+                        if ((cast.Mine ? Round.AiPoison : Round.PlayerPoison) > 0) chosen.Add(new Target(!cast.Mine, -1));
                         if (chosen.Count == 0) continue;
                         if (first && paid > 0) { if (cast.Mine) Round.PlayerLife -= paid; else Round.AiLife -= paid; }
                         first = false;
                         happened = true;
                         it = chosen;
-                        foreach (var t in chosen) AddCounters(At(t), Math.Sign(At(t).Counters));
+                        foreach (var t in chosen)
+                            if (t.Lane < 0) Poison(t.Mine, 1); else AddCounters(At(t), Math.Sign(At(t).Counters));
                         var spread = new CombatStep
                         {
                             PlayerAttacks = cast.Mine,
@@ -740,11 +800,13 @@ namespace MtgPaiGow.Core
                     bool temp = step.Duration == "eot";
                     if (t.Lane < 0)
                     {
+                        if (step.Verb == "put") { if (step.Args[0] == "poison") Poison(t.Mine, amount); continue; }
                         int life = step.Verb == "gain" ? amount : step.Verb == "lose" || step.Verb == "damage" ? -amount : 0;
                         GainLife(t.Mine, life);
                         continue;
                     }
                     var c = At(t);
+                    if (step.Verb == "put" && step.Args[0] == "poison") continue;
                     if (step.Verb == "damage") c.Damage += amount;
                     else if (step.Verb == "destroy" && !c.Has("Indestructible")) Die(t.Mine, t.Lane, record);
                     else if (step.Verb == "exile")

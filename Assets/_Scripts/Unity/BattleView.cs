@@ -262,7 +262,9 @@ namespace MtgPaiGow.Client
                 var round = show.Round = Fought();
                 if (round.Pending != null) return;
                 show.Banner = () => Loc.Get("battle.round" + round.Outcome, number);
-                show.Detail = () => round.Outcome == Outcome.Draw ? Loc.Get("battle.stall") : Loc.Get("battle.life", round.PlayerLife, round.AiLife);
+                show.Detail = () => round.Outcome == Outcome.Draw ? Loc.Get("battle.stall")
+                    : round.PlayerPoison >= Battle.DeadlyPoison || round.AiPoison >= Battle.DeadlyPoison ? Loc.Get("battle.poisoned")
+                    : Loc.Get("battle.life", round.PlayerLife, round.AiLife);
                 show.Next = () => Loc.Get("battle.next");
                 _rounds.Add(round);
                 if (number < Battle.Decks) return;

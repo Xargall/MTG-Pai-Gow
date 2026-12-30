@@ -33,7 +33,7 @@ namespace MtgPaiGow.Client
             public readonly RectTransform[] Places = new RectTransform[Battle.CardsPerDeck];
             public readonly BattleTile[] Tiles = new BattleTile[Battle.CardsPerDeck];
             public readonly Image[] Stones = new Image[Battle.Life];
-            public TMP_Text Life, Initial;
+            public TMP_Text Life, Initial, Poison;
             public Color Color;
             public int Toward; // the direction of the other side: 1 up, -1 down
         }
@@ -184,6 +184,9 @@ namespace MtgPaiGow.Client
             side.Life = Label(side.Header, "Life", 48, 0, 90, Middle);
             side.Life.fontStyle = FontStyles.Bold;
             side.Life.rectTransform.anchoredPosition = new Vector2(35, 0);
+            side.Poison = Label(side.Header, "Poison", 34, 0, 170, Middle);
+            side.Poison.rectTransform.anchoredPosition = new Vector2(130, 0);
+            side.Poison.color = new Color(0.55f, 0.9f, 0.35f);
 
             for (int s = 0; s < side.Places.Length; s++)
             {
@@ -365,6 +368,7 @@ namespace MtgPaiGow.Client
             ClearMarks();
             _played = 0;
             _me = _him = Battle.Life;
+            _mine.Poison.text = _ai.Poison.text = "";
             foreach (var side in new[] { _mine, _ai })
                 for (int s = 0; s < side.Tiles.Length; s++)
                 {
@@ -508,6 +512,8 @@ namespace MtgPaiGow.Client
 
         private void ShowStats(CombatStep step)
         {
+            _mine.Poison.text = step.PlayerPoison > 0 ? Loc.Get("battle.poison", step.PlayerPoison) : "";
+            _ai.Poison.text = step.AiPoison > 0 ? Loc.Get("battle.poison", step.AiPoison) : "";
             for (int s = 0; s < Battle.CardsPerDeck; s++)
             {
                 if (step.Mine[s] is (int a, int d)) _mine.Tiles[s].SetStats(a, d);
@@ -525,7 +531,8 @@ namespace MtgPaiGow.Client
                 string sign = step.Args[0] == "+1/+1" ? "+" : "-";
                 arg = sign + amount + "/" + sign + amount;
             }
-            string text = Loc.Get("battle.fx." + step.Verb, arg);
+            string key = step.Verb == "put" && step.Args[0] == "poison" ? "poison" : step.Verb;
+            string text = Loc.Get("battle.fx." + key, key == "poison" ? amount.ToString() : arg);
             if (step.Duration == "eot") text += " " + Loc.Get("battle.fx.eot");
             return card.Name + ": " + text;
         }
