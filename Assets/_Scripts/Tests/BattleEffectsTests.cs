@@ -28,6 +28,49 @@ namespace MtgPaiGow.Core.Tests
         private static Card[] Lands => new[] { Land, Land, Land };
 
         [Test]
+        public void Fight_UpkeepTextsComeEveryTurn_AndKeepTheRoundAlive()
+        {
+            var notes = Notes(("Pinger", "upkeep: damage 1 @opp"), ("Arena", "upkeep: draw 1 @you ; lose 1 @you"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "Pinger"), Creature(0, 1, "Arena"), Land }, Lands, true, notes);
+
+            Assert.AreEqual(Outcome.Win, round.Outcome); // nobody attacks, the text alone takes all five life
+            Assert.AreEqual(Battle.Life, round.PlayerLife); // a price without its draw is not paid
+        }
+
+        [Test]
+        public void Fight_HittingThePlayerTriggers()
+        {
+            var notes = Notes(("Leech", "hits: gain 1 @you"));
+
+            var round = Battle.Fight(new[] { Creature(2, 5, "Leech"), Land, Land }, Lands, true, notes);
+
+            // three hits of 2 take the opponent's five life; after the last one the round is over
+            Assert.AreEqual(Battle.Life + 2, round.PlayerLife);
+        }
+
+        [Test]
+        public void Fight_UntilEndOfTurnEndsAfterEveryTurn_NotOnlyAfterTheFirst()
+        {
+            var notes = Notes(("Grower", "attacks: pt +1/+0 @self eot"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Grower"), Land, Land }, Lands, true, notes);
+
+            CollectionAssert.AreEqual(new[] { 3, 1, 0 }, round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife));
+        }
+
+        [Test]
+        public void Fight_APermanentBonusCountsWithoutACondition()
+        {
+            var notes = Notes(("Anthem", "static: pt +1/+1 @creature.you#all"));
+            var anthem = new Card("a", "Anthem", "fra", "Reality Fracture", Rarity.Common, "Enchantment", "");
+
+            var round = Battle.Fight(new[] { anthem, Creature(1, 1), Land }, Lands, true, notes);
+
+            Assert.AreEqual(Battle.Life - 2, round.Steps[0].AiLife);
+        }
+
+        [Test]
         public void Fight_RecruitPutsASoldierIntoAFreeLane_OrACounterWhenFull()
         {
             var notes = Notes(("Call", "etb: recruit"), ("Cry", "spell: recruit"));

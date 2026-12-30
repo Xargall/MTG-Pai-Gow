@@ -113,6 +113,12 @@ Each step is one commit with tests; the game stays playable after each.
    target a creature; infusion counts life gained since the round began; a prepared card casts its back face once.
    **4b done (2026-12-29):** the fight stops at each target, gold frames, one sentence per effect. Screenshots: production/qa/evidence/card-texts/.
 5. The "Im Kampf" panel and the icons.
+   Timing triggers built (2026-12-30): upkeep, beginning of combat, end step ("each" also on the other side's turn) and
+   "hits". Permanent bonuses without a condition count. "Until end of turn" ends after every turn from the second on.
+   A turn without an attack still counts for the round if a text changed life, poison or a creature. Where "draw a card"
+   comes with a price and nothing else, the price is not paid either. Next: the other "on" events, then activated
+   abilities (author, 2026-12-30: each creature once per turn, free, before it attacks; costs of 5 mana or more drop out),
+   then sagas and the todo list.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.
    Known gap: a 0/0 creature that enters with counters is removed before its "enters" effect.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

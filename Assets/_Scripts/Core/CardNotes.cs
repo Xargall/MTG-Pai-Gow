@@ -25,6 +25,7 @@ namespace MtgPaiGow.Core
         public string Cost;
         public string Event, Watched; // "on attacks @creature.you": the event and whom it watches
         public bool Once;             // at most once a turn
+        public bool Each;             // on every player's turn, not only the owner's
         public bool Back;             // a line of the back face
         public readonly List<NoteStep> Steps = new List<NoteStep>();
         public readonly List<Ability> Modes = new List<Ability>();
@@ -160,6 +161,7 @@ namespace MtgPaiGow.Core
             var ability = new Ability { Head = headName, Cost = inner };
             if (headName == "on") { ability.Event = head[1]; ability.Watched = head[2]; }
             ability.Once = head.Contains("once");
+            ability.Each = head.Contains("each");
             var step = new List<string>();
             bool dependent = false;
             foreach (var t in tokens.Skip(colon + 1).Append(";"))

@@ -165,6 +165,11 @@ namespace MtgPaiGow.Core
                         GainLife(hit.ByPlayer, healed);
                         if (hit.ToLife > 0) Poison(!hit.ByPlayer, Side(hit.ByPlayer)[hit.Lane].Toxic);
                         if (hit.ByPlayer) Round.AiLife -= hit.ToLife; else Round.PlayerLife -= hit.ToLife;
+                        if (hit.ToLife > 0)
+                        {
+                            var source = Side(hit.ByPlayer)[hit.Lane].Card;
+                            foreach (var ability in TextOf(source, _notes, a => a.Head == "hits")) Queue(source, hit.ByPlayer, hit.Lane, ability);
+                        }
                     }
                     if (Settle(step)) break;
                 }
@@ -187,11 +192,14 @@ namespace MtgPaiGow.Core
             for (int turn = 0, idle = 0; turn < MaxTurns && idle < 2; turn++)
             {
                 bool playerTurn = turn % 2 == 0 == playerStarts;
-                if (table.Retry(playerTurn)) break;
-                idle = table.Combat(playerTurn) ? 0 : idle + 1;
-                if (table.Drain()) break;
+                var before = table.Standing();
+                if (table.At("upkeep", playerTurn) || table.Retry(playerTurn) || table.At("combat", playerTurn)) break;
+                bool attacked = table.Combat(playerTurn);
+                if (table.Drain() || table.At("endstep", playerTurn)) break;
+                // a turn without an attack still counts if a text moved the round on
+                idle = attacked || !before.Equals(table.Standing()) ? 0 : idle + 1;
                 table.EndTurn();
-                if (turn == 1 && table.EndOpening()) break;
+                if (turn >= 1 && table.EndOfTurn()) break;
             }
             return table.Round;
         }

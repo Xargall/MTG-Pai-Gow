@@ -148,10 +148,19 @@ namespace MtgPaiGow.Core
         // "exile it, then return it": returning does nothing here, so the exile alone would lose the card.
         private static bool Usable(Ability a) =>
             !a.Steps.Any(s => s.Verb == "raise")
+            // "draw a card, lose 1 life": drawing does nothing here, so the price alone would only hurt
+            && (!a.Steps.Any(s => s.Verb == "draw") || a.Steps.Any(s => Standalone(s) && !(s.Verb == "lose" && s.Args[1] == "@you")))
             && (a.Steps.Any(Standalone) || a.Modes.Any(Playable) && a.Steps.Any(s => s.Verb == "choose" && !s.Args[0].EndsWith("+")));
 
         private static bool OnEnter(Ability a) => a.Head == "spell" || a.Head == "etb" || a.Head == "etb+dies";
         private static bool OnDeath(Ability a) => a.Head == "dies" || a.Head == "etb+dies";
+        private static bool Timed(Ability a) => a.Head == "upkeep" || a.Head == "combat" || a.Head == "endstep";
+
+        // Permanent bonuses without a condition: on itself, on what it is attached to, or on everything a selector means.
+        private static bool IsLasting(Ability a, NoteStep s) =>
+            a.Head == "static" && s.Condition == null && IsBonus(s)
+            && (s.Args[1] == "@self" || s.Args[1] == "@attached" || s.Args[1].EndsWith("#all") && SelectorSupported(s.Args[1]));
+
         private static bool OnAnyAttack(Ability a) => a.Head == "on" && a.Event == "attacks" && a.Watched == "@creature.you";
 
         private static bool OnCast(Ability a) => a.Head == "on" && a.Event == "cast" && WatchSupported(a.Watched);
@@ -195,7 +204,10 @@ namespace MtgPaiGow.Core
         /// <summary>True when something of the card's text happens in a fight.</summary>
         public static bool Works(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
             TextOf(card, notes, a => OnEnter(a) && (a.Head != "etb+dies" || Fights(card)) || OnAnyAttack(a) || OnCast(a) && Stays(card)
-                                         || Fights(card) && (OnDeath(a) || a.Head == "attacks")).Any()
+                                         || Timed(a) && Stays(card)
+                                         || Fights(card) && (OnDeath(a) || a.Head == "attacks" || a.Head == "hits")).Any()
+            || Stays(card) && !Fights(card) && !IsEquipment(card) && !IsAura(card)
+               && Read(card, notes).Any(a => a.Steps.Any(s => IsLasting(a, s) && s.Args[1].EndsWith("#all")))
             || (IsEquipment(card) || IsAura(card)) && Read(card, notes).Any(a => a.Head == "static" && a.Steps.Any(s => IsBonus(s) && s.Args[1] == "@attached"));
 
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
@@ -378,8 +390,23 @@ namespace MtgPaiGow.Core
                 return Drain();
             }
 
-            // Bonuses that last while their source does: enduring story, corrupted and equipment. Other static texts are
-            // not played.
+            // "At the beginning of your upkeep / combat / end step"; "each" also on the other side's turn. True = the round
+            // stops here.
+            public bool At(string moment, bool turnOfPlayer)
+            {
+                foreach (bool mine in new[] { turnOfPlayer, !turnOfPlayer })
+                    foreach (var (lane, card) in Permanents(mine))
+                        foreach (var ability in TextOf(card, _notes, a => a.Head == moment && (mine == turnOfPlayer || a.Each)))
+                            Queue(card, mine, lane, ability);
+                return Drain();
+            }
+
+            /// <summary>What can still decide a round: life, poison and what the creatures are for good.</summary>
+            public (int, int, int, int, int) Standing() =>
+                (Round.PlayerLife, Round.AiLife, Round.PlayerPoison, Round.AiPoison,
+                 string.Join(",", Mine.Concat(His).Select(c => c == null ? "" : c.BaseAttack + "/" + c.BaseDefense)).GetHashCode());
+
+            // Bonuses that last while their source does: permanent ones, enduring story, corrupted and equipment.
             private void Refresh()
             {
                 foreach (var c in Mine.Concat(His))
@@ -398,10 +425,13 @@ namespace MtgPaiGow.Core
                         {
                             if (!IsBonus(step)) continue;
                             bool on = step.Condition == "story" ? HasStory(deck) : step.Condition == "corrupted" ? Corrupted(mine)
-                                : step.Condition == null && step.Args[1] == "@attached";
+                                : step.Condition == null;
                             if (!on) continue;
                             var targets = step.Args[1] == "@self" ? new[] { self } : step.Args[1] == "@attached" ? new[] { host }
-                                : step.Args[1] == "@creature.you#all" ? Side(mine) : new Creature[0];
+                                : step.Args[1].EndsWith("#all") && SelectorSupported(step.Args[1])
+                                    ? Find(step.Args[1], new Cast { Card = deck[lane], Mine = mine, Lane = lane }, new List<Target>(), out _)
+                                        .Where(t => t.Lane >= 0).Select(At).ToArray()
+                                    : new Creature[0];
                             foreach (var c in targets)
                             {
                                 if (c == null) continue;
@@ -546,7 +576,9 @@ namespace MtgPaiGow.Core
                 return false;
             }
 
-            public bool EndOpening() // "until end of turn" has lasted through both first turns
+            // From the second turn on: "until end of turn" from the opening has then lasted through both first turns.
+            // shortcut: what a trigger of the very first turn gives also lasts through the second one.
+            public bool EndOfTurn()
             {
                 foreach (var c in Mine.Concat(His))
                     if (c != null) { c.TempAttack = c.TempDefense = 0; c.TempGranted.Clear(); }
