@@ -57,11 +57,25 @@ namespace MtgPaiGow.Client
             image.enabled = false; // an empty RawImage would draw a white rectangle
             _image = image;
 
-            if (!owned) AddText(Child("Unknown", transform, 0, 0.2f, 1, 0.8f), "?", 120, new Color(1, 1, 1, 0.12f));
+            // Missing: the card back, dimmed so the owned cards stand out. Without the local picture (not in git) a "?".
+            var back = owned ? null : Resources.Load<Sprite>("Local/CardBack");
+            if (back != null)
+            {
+                var picture = Child("Back", transform, 0, 0, 1, 1).gameObject.AddComponent<Image>();
+                picture.rectTransform.offsetMin = new Vector2(FramePx, FramePx);
+                picture.rectTransform.offsetMax = new Vector2(-FramePx, -FramePx);
+                picture.sprite = back;
+                picture.material = theme.cardInner;
+                picture.color = new Color(0.55f, 0.55f, 0.6f);
+                picture.raycastTarget = false;
+            }
+            else if (!owned) AddText(Child("Unknown", transform, 0, 0.2f, 1, 0.8f), "?", 120, new Color(1, 1, 1, 0.12f));
 
             if (!owned && _price > 0)
             {
-                AddText(Child("Name", transform, 0.05f, 0.76f, 0.95f, 0.97f), card.Name, 30, UiStyle.TextDim);
+                Strip(0.76f, 0.97f);
+                Strip(0.03f, 0.18f);
+                AddText(Child("Name", transform, 0.05f, 0.76f, 0.95f, 0.97f), card.Name, 30, UiStyle.Text);
                 AddText(Child("Price", transform, 0.05f, 0.03f, 0.95f, 0.18f), Loc.Get("shop.points", _price), 34, UiStyle.Accent);
             }
 
@@ -70,6 +84,14 @@ namespace MtgPaiGow.Client
             if (isNew) Badge.New(transform, theme);
 
             if (owned) Load(card);
+        }
+
+        // A dark band behind a text on the card back.
+        private void Strip(float yMin, float yMax)
+        {
+            var band = Child("Strip", transform, 0.03f, yMin, 0.97f, yMax).gameObject.AddComponent<Image>();
+            band.color = new Color(0f, 0f, 0f, 0.75f);
+            band.raycastTarget = false;
         }
 
         public void OnPointerClick(PointerEventData e)
