@@ -243,7 +243,7 @@ spell: damage power(@creature.you) @creature+planeswalker.opp
 [fdn] Blanchwood Armor
 hash: 0d112875
 kw: enchant(creature)
-static: todo "Enchanted creature gets +1/+1 for each Forest you control."
+static: pt +1/+1 @attached each(@land.you.type=Forest)
 
 [fdn] Blasphemous Edict
 hash: f020f59f
@@ -464,7 +464,7 @@ etb+dies: mill 2 @you
 
 [fdn] Crusader of Odric
 hash: 5dda826f
-static: todo "Crusader of Odric's power and toughness are each equal to the number of creatures you control."
+static: pt +1/+1 @self each(@creature.you)
 
 [fdn] Crypt Feaster
 hash: 97e5031d
@@ -2141,7 +2141,7 @@ spell: todo "When you next cast an instant or sorcery spell this turn, copy that
 [fdn] Tempest Djinn
 hash: 96b6724d
 kw: flying
-static: todo "This creature gets +1/+0 for each basic Island you control."
+static: pt +1/+0 @self each(@land.you.type=Island)
 
 [fdn] Temple of Abandon
 hash: 5e5e1b11

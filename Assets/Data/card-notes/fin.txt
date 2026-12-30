@@ -91,7 +91,7 @@ static: none "Whenever you tap a land for {C}, add an additional {C}."
 [fin] Adelbert Steiner
 hash: ?
 kw: lifelink
-static: todo "Adelbert Steiner gets +1/+1 for each Equipment you control."
+static: pt +1/+1 @self each(@artifact.you.type=Equipment)
 
 [fin] Aerith Gainsborough
 hash: ?
@@ -187,7 +187,7 @@ static: if(count(@artifact.you)>=2) pt +2/+0 @self
 [fin] Machinist's Arsenal
 hash: ?
 kw: job-select
-static: todo "Equipped creature gets +2/+2 for each artifact you control and is an Artificer in addition to its other types."
+static: pt +2/+2 @attached each(@artifact.you)
 kw: equip(mana)
 
 [fin] Magitek Armor
@@ -245,7 +245,7 @@ spell: todo "Slash of Light deals damage equal to the number of creatures you co
 [fin] Snow Villiers
 hash: ?
 kw: vigilance
-static: todo "Snow Villiers's power is equal to the number of creatures you control."
+static: pt +1/+0 @self each(@creature.you)
 
 [fin] Stiltzkin, Moogle Merchant
 hash: ?
@@ -981,7 +981,7 @@ kw: equip(mana)
 [fin] Zell Dincht
 hash: ?
 static: none "You may play an additional land on each of your turns."
-static: todo "Zell Dincht gets +1/+0 for each land you control."
+static: pt +1/+0 @self each(@land.you)
 endstep: bounce @land.you
 
 [fin] Airship Crash
@@ -1359,7 +1359,7 @@ etb: tap @permanent.!land.opp#upto1 ; todo "Put X stun counters on each of those
 [fin] Rinoa Heartilly
 hash: ?
 etb: todo "Create Angelo, a legendary 1/1 green and white Dog creature token."
-attacks: todo "Another target creature you control gets +1/+1 until end of turn for each creature you control."
+attacks: pt +1/+1 @creature.you.other eot each(@creature.you)
 
 [fin] Rufus Shinra
 hash: ?

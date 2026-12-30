@@ -128,7 +128,9 @@ Each step is one commit with tests; the game stays playable after each.
    only, gone for the round), sacrifice (the opponent's weakest, or the card itself). Return from the graveyard built (2026-12-30): only own creatures destroyed this round, each back to its own lane if free,
    the strongest first, once a round each, "tapped" ignored. Artifacts, enchantments and permanents can be destroyed or
    exiled: the opponent's ones whose text works here, then creatures of that kind, nobody is asked.
-   Next: playtest, then the todo lines.
+   "+1/+1 for each ..." built as `each(S)`: counts creatures, lands, artifacts and enchantments on the table and destroyed
+   creatures (14 cards moved from todo; a "*" toughness stays 1, so "power and toughness equal to" gives one toughness more).
+   Next: playtest, then the other todo lines.
 6. **Translated (2026-12-29):** all 597 distinct cards of fra and fin, unproofread (`hash: ?`); 153 entries contain a `todo`. Coverage report open.
    Known gap: a 0/0 creature that enters with counters is removed before its "enters" effect.
 7. Simulation and playtest. Then decide on stage 2, later on stage 3.

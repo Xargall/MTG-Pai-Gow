@@ -33,6 +33,16 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_ABonusForEachCountsWhatIsOnTheTable()
+        {
+            var notes = Notes(("Ranger", "static: pt +1/+1 @self each(@land.you)"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "Ranger"), Land, Land }, Lands, true, notes);
+
+            Assert.AreEqual((2, 3), round.Steps.First().Mine[0]);
+        }
+
+        [Test]
         public void Fight_ADestroyedCreatureComesBackToItsLane_OnlyOnce()
         {
             var notes = Notes(("Phoenix", "dies: raise @self"), ("Bolt", "spell: destroy @creature.opp#all"));

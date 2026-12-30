@@ -68,6 +68,7 @@ namespace MtgPaiGow.Core
             if (s.Verb == "fight") return SelectorSupported(s.Args[0]) && SelectorSupported(s.Args[1]);
             if (s.Verb == "put" && s.Args[0] != "+1/+1" && s.Args[0] != "-1/-1" && s.Args[0] != "poison") return false;
             if (s.Verb == "attach") return s.Args[0] == "@self" && s.Args[1] == "@it";
+            if (s.Each != null && !CountSupported(s.Each)) return false;
             if (s.Verb == "forbid" && !Forbidden.Contains(s.Args[0])) return false;
             if (s.Verb == "raise") return s.Args[0] == "@self" || s.Args[0] == "@it" || FromGraveyard(s.Args[0]);
             // artifacts, enchantments and other permanents can only be removed
@@ -100,6 +101,14 @@ namespace MtgPaiGow.Core
         {
             var words = selector.Split('#')[0].Substring(1).Split('.');
             return words.Contains("gy") && Nouns(selector).Any(n => n == "card" || n == "creature" || n == "permanent")
+                   && words.Skip(1).All(w => w == "gy" || FilterSupported.IsMatch(w));
+        }
+
+        // what "each(...)" can count: permanents on the table, and destroyed creatures in the graveyard
+        private static bool CountSupported(string selector)
+        {
+            var words = selector.Split('#')[0].Substring(1).Split('.');
+            return Nouns(selector).All(n => n == "creature" || n == "artifact" || n == "enchantment" || n == "land" || n == "permanent" || n == "card")
                    && words.Skip(1).All(w => w == "gy" || FilterSupported.IsMatch(w));
         }
 
@@ -301,7 +310,7 @@ namespace MtgPaiGow.Core
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
 
         private static bool IsBonus(NoteStep s) =>
-            s.Verb == "pt" || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant)
+            s.Verb == "pt" && (s.Each == null || CountSupported(s.Each)) || s.Verb == "grant" && s.Args[0].Split(',').All(CanGrant)
                            || s.Verb == "forbid" && Forbidden.Contains(s.Args[0]);
 
         private static bool IsAura(Card card) => card.FrontType.Contains("Aura");
@@ -451,6 +460,30 @@ namespace MtgPaiGow.Core
                     found.Add((new Target(side, lane), creature == null ? int.MaxValue : Worth(creature)));
                 }
                 return found.OrderByDescending(f => f.worth).Take(Most(selector)).Select(f => f.target).ToList();
+            }
+
+            private int Count(string selector, bool mine, Card source)
+            {
+                var words = selector.Split('#')[0].Substring(1).Split('.');
+                var nouns = Nouns(selector);
+                bool graveyard = words.Contains("gy");
+                int count = 0;
+                foreach (bool side in new[] { true, false })
+                {
+                    var deck = Deck(side);
+                    for (int lane = 0; lane < Math.Max(deck.Count, Side(side).Length); lane++)
+                    {
+                        Creature thing;
+                        if (graveyard) thing = _fallen.Contains((side, lane)) ? new Creature { Card = deck[lane] } : null;
+                        else thing = lane < Side(side).Length && Side(side)[lane] != null ? Side(side)[lane]
+                            : lane < deck.Count && !Fights(deck[lane]) && Stays(deck[lane]) && !Removed(side, lane) ? new Creature { Card = deck[lane] }
+                            : null;
+                        if (thing == null) continue;
+                        bool kind = nouns.Any(n => n == "card" || n == "permanent" || thing.Card.FrontType.IndexOf(n, StringComparison.OrdinalIgnoreCase) >= 0);
+                        if (kind && words.Skip(1).Where(f => f != "gy").All(f => Passes(thing, f, side, mine, thing.Card == source))) count++;
+                    }
+                }
+                return count;
             }
 
             private readonly HashSet<Creature> _attackers = new HashSet<Creature>();
@@ -722,8 +755,9 @@ namespace MtgPaiGow.Core
                                 else
                                 {
                                     var bonus = Bonus(step.Args[0]);
-                                    c.StaticAttack += bonus[0];
-                                    c.StaticDefense += bonus[1];
+                                    int times = step.Each == null ? 1 : Count(step.Each, mine, deck[lane]);
+                                    c.StaticAttack += times * bonus[0];
+                                    c.StaticDefense += times * bonus[1];
                                 }
                             }
                         }
@@ -1028,7 +1062,8 @@ namespace MtgPaiGow.Core
                         continue;
                     }
 
-                    int amount = AmountOf(step) == null ? 0 : Value(AmountOf(step), cast, it);
+                    int amount = step.Each != null ? Count(step.Each, cast.Mine, cast.Card)
+                        : AmountOf(step) == null ? 0 : Value(AmountOf(step), cast, it);
                     bool fight = step.Verb == "fight";
                     bool harm = Harmful.Contains(step.Verb) || step.Args[0].StartsWith("-")
                                 || step.Verb == "forbid" && step.Args[0] != "be-blocked";
@@ -1250,6 +1285,7 @@ namespace MtgPaiGow.Core
                     else if (step.Verb == "pt")
                     {
                         var bonus = Bonus(step.Args[0]);
+                        if (step.Each != null) bonus = new[] { bonus[0] * amount, bonus[1] * amount };
                         if (temp) { c.TempAttack += bonus[0]; c.TempDefense += bonus[1]; }
                         else { c.BaseAttack += bonus[0]; c.BaseDefense += bonus[1]; }
                     }

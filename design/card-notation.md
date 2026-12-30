@@ -84,6 +84,7 @@ An unknown word, a wrong argument count or a `mode` without `choose` is an error
 |---|---|---|
 | `once` | triggers or activates only once each turn | S2 |
 | `each` | every player's turn, not only yours | S2 |
+| `each(S)` | after `pt`: the bonus once for every S | built |
 | `sorcery` | activate only as a sorcery | S3 |
 
 | Event (after `on`) | Meaning | Status |

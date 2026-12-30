@@ -196,7 +196,7 @@ spell: todo "Destroy target artifact, enchantment, or creature with flying. If t
 [one] Cephalopod Sentry
 hash: af4dd3b4
 kw: flying
-static: todo "Cephalopod Sentry's power is equal to the number of artifacts you control."
+static: pt +1/+0 @self each(@artifact.you)
 
 [one] Charforger
 hash: c5cc7538

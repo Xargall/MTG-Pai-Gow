@@ -15,6 +15,7 @@ namespace MtgPaiGow.Core
         public bool Instead;      // replaces the step before
         public bool Then;         // follows ">": only if the step before happened
         public bool May;          // the text says "may"
+        public string Each;       // "each(S)": the bonus of "pt" once for every S
         public Ability Given;     // "token ... { ability }": the text the token comes with
     }
 
@@ -228,7 +229,8 @@ namespace MtgPaiGow.Core
             if (verb == "token" && last.StartsWith("{")) result.Given = Ability(last.Substring(1, last.Length - 2));
             if (i < t.Count && _words.ContainsKey("duration " + t[i])) result.Duration = t[i];
             for (; i < t.Count; i++)
-                Require(_words.ContainsKey("duration " + t[i]) || _words.ContainsKey("extra " + t[i]), $"unexpected '{t[i]}'");
+                if (t[i].StartsWith("each(") && verb == "pt") Selector(result.Each = Arg(Call(t[i]).inner, "each"));
+                else Require(_words.ContainsKey("duration " + t[i]) || _words.ContainsKey("extra " + t[i]), $"unexpected '{t[i]}'");
             return result;
         }
 

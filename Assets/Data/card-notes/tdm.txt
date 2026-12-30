@@ -1419,7 +1419,7 @@ static: todo "Whenever a creature you control with a counter on it deals combat 
 [tdm] Zurgo's Vanguard
 hash: 64bf3b51
 attacks: mobilize 1
-static: todo "Zurgo's Vanguard's power is equal to the number of creatures you control."
+static: pt +1/+0 @self each(@creature.you)
 
 [tdm] Zurgo, Thunder's Decree
 hash: d3fa42c0

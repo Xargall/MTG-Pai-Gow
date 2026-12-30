@@ -49,7 +49,7 @@ kw: equip(mana)
 [hob] Eagle of the Great Shelf
 hash: ?
 kw: flying
-attacks: todo "It gets +1/+1 until end of turn for each other creature you control."
+attacks: pt +1/+1 @self eot each(@creature.you.other)
 
 [hob] The Eagles Are Coming!
 hash: ?
@@ -58,7 +58,7 @@ spell: bounce @creature.you ; if(kicked) instead bounce @creature.you#upto9 ; to
 
 [hob] Esgaroth Garrison
 hash: ?
-static: todo "Esgaroth Garrison's power is equal to the number of creatures you control."
+static: pt +1/+0 @self each(@creature.you)
 etb: recruit
 
 [hob] Fíli the Pathfinder
@@ -469,7 +469,7 @@ attacks: todo "Each equipped attacking creature gains double strike until end of
 
 [hob] Desert Were-Worm
 hash: ?
-static: todo "This creature gets +2/+0 for each Mountain you control."
+static: pt +2/+0 @self each(@land.you.type=Mountain)
 static: todo "Whenever you attack with creatures with total power 12 or greater for the first time each turn, untap all attacking creatures. After this phase, there is an additional combat phase."
 
 [hob] Desolation of Smaug
@@ -660,7 +660,7 @@ etb: untap @creature.you.other ; if(count(@it.type=Bear)>=1) put +1/+1 1 @it
 
 [hob] Mirkwood Pathmaker
 hash: ?
-static: todo "Mirkwood Pathmaker's power and toughness are each equal to the number of lands you control."
+static: pt +1/+1 @self each(@land.you)
 
 [hob] Nasty Little Rabbit
 hash: ?
