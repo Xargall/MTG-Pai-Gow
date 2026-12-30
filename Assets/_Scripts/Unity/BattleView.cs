@@ -21,7 +21,7 @@ namespace MtgPaiGow.Client
 
         private RectTransform _choose, _choices, _build;
         private Func<string, Pack[]> _openPacks;
-        /// <summary>Loads a set before its packs are opened; set by the controller.</summary>
+        /// <summary>Loads a set before its packs are opened, false if it cannot; set by the controller.</summary>
         public Func<string, System.Threading.Tasks.Task<bool>> Load;
         private bool _beginning;
         private UiTheme _theme;
@@ -48,8 +48,8 @@ namespace MtgPaiGow.Client
         private readonly bool[] _fought = new bool[Battle.Decks];
         private BattleStage.Show _shown; // the fought round on the board; null while a deck is being chosen
         private Action<IReadOnlyList<Card>> _award;
-        private Func<(List<Card> cards, HashSet<string> fresh, int missing)> _countWin;
-        private (List<Card> cards, HashSet<string> fresh, int missing) _promo; // cards won and not shown yet: they appear when the last round has been told
+        private Func<(System.Threading.Tasks.Task<(List<Card> cards, HashSet<string> fresh)> pack, int missing)> _countWin;
+        private (List<Card> cards, HashSet<string> fresh) _promo; // cards won and not shown yet: they appear when the last round has been told
         private List<Card> _laid; // the deck on the table, in lane order; null while none is chosen
         private int _laidDeck;
         private bool _fighting;
@@ -60,7 +60,7 @@ namespace MtgPaiGow.Client
         /// <param name="award">Adds the cards the player won to the collection.</param>
         public static BattleView Create(Transform safeArea, UiTheme theme,
                                         Func<string, Pack[]> openPacks, Action<IReadOnlyList<Card>> award,
-                                        Func<(List<Card> cards, HashSet<string> fresh, int missing)> countWin)
+                                        Func<(System.Threading.Tasks.Task<(List<Card> cards, HashSet<string> fresh)> pack, int missing)> countWin)
         {
             var go = new GameObject("Battle", typeof(RectTransform), typeof(BattleView));
             go.layer = safeArea.gameObject.layer;
@@ -284,8 +284,8 @@ namespace MtgPaiGow.Client
                 if (outcome == Outcome.Win)
                 {
                     var promo = _countWin();
-                    if (promo.cards.Count > 0) _promo = promo;
-                    else missing = promo.missing;
+                    missing = promo.missing;
+                    if (promo.pack != null) AwaitPromo(promo.pack);
                 }
                 show.Detail = () => Loc.Get("battle.cards", won.Count) + (missing > 0 ? "\n" + Loc.Get("promo.missing", missing) : "");
                 show.Next = () => Loc.Get("battle.again");
@@ -315,6 +315,14 @@ namespace MtgPaiGow.Client
             ShowPromo();
         }
 
+        private async void AwaitPromo(System.Threading.Tasks.Task<(List<Card> cards, HashSet<string> fresh)> pack)
+        {
+            var promo = await pack;
+            if (this == null || promo.cards.Count == 0) return;
+            _promo = promo;
+            if (!_busy) ShowPromo(); // else the end of the effects shows it
+        }
+
         private void ShowPromo()
         {
             if (_promo.cards == null || _shown == null || _shown.Match == null) return;
@@ -342,9 +350,9 @@ namespace MtgPaiGow.Client
         {
             if (_beginning) return; // a second tap while the set is still loading
             _beginning = true;
-            if (Load != null) await Load(setCode);
+            bool ready = Load == null || await Load(setCode);
             _beginning = false;
-            if (this == null) return;
+            if (this == null || !ready) return; // the controller has said why
             var packs = _openPacks(setCode);
             LocalizedText.Bind(_chooseNote, () => packs == null ? Loc.Get("battle.noPack") : "");
             if (packs == null) return;

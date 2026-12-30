@@ -163,7 +163,11 @@ namespace MtgPaiGow.Client
                 _menu.ShopSelected += () => OpenShop(_current);
                 _menu.AllSetsSelected += ShowSetSelect;
                 _battle = BattleView.Create(_safeArea.transform, reveal.Theme, BattlePacks, AwardCards, CountBattleWin);
-                _battle.Load = EnsureLoaded;
+                _battle.Load = async code =>
+                {
+                    await EnsureLoaded(code);
+                    return _sets.Find(s => s.code == code).Loaded;
+                };
                 _battle.SetSets(SetCovers());
                 _screens.Register(AppScreen.Battle, _battle.gameObject);
                 _menu.BattleSelected += ShowBattle;
@@ -219,9 +223,27 @@ namespace MtgPaiGow.Client
             {
                 Debug.LogException(e);
                 set.loading = null; // try again next time
+                if (this != null) ShowLoadError();
                 return false;
             }
             return set.Loaded;
+        }
+
+        private GameObject _loadError;
+
+        // Over everything (shop, collection, battle), because any of them can be the one that needed the set. A tap closes it.
+        private void ShowLoadError()
+        {
+            if (_loadError != null) return; // one is enough when several sets fail at once
+            _loadError = new GameObject("LoadError", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            _loadError.transform.SetParent(statusText.canvas.transform, false);
+            var rect = (RectTransform)_loadError.transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            _loadError.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.95f);
+            _loadError.GetComponent<Button>().onClick.AddListener(() => Destroy(_loadError));
+            var text = MainMenu.AddText("Text", rect, UiStyle.H2, UiStyle.Danger, new Vector2(0.5f, 0.5f), new Vector2(940, 400));
+            LocalizedText.Bind(text, () => Loc.Get("error.load"));
         }
 
         private async Task Fill(SetData set)
@@ -474,7 +496,7 @@ namespace MtgPaiGow.Client
                 catch (Exception e)
                 {
                     Debug.LogException(e);
-                    if (this != null && _setSelect.gameObject.activeSelf) SetStatus("status.loadFailed");
+                    if (this != null && _setSelect.gameObject.activeSelf) { SetStatus("status.loadFailed"); ShowLoadError(); }
                     return;
                 }
                 finally { _addingSet = false; }
@@ -542,27 +564,36 @@ namespace MtgPaiGow.Client
 
         private const string WinsKey = "winsToPromo"; // won battles since the last promo pack, kept across restarts
 
-        // A won battle; every third one brings a promo pack out of the special cards of all loaded sets.
-        // Returns its cards (none yet: empty) and the wins still missing.
-        private (List<Card> cards, HashSet<string> fresh, int missing) CountBattleWin()
+        // A won battle; every third one brings a promo pack out of the special cards of all the player's sets.
+        // Returns the pack being drawn (null if none is due) and the wins still missing.
+        private (Task<(List<Card> cards, HashSet<string> fresh)> pack, int missing) CountBattleWin()
         {
             int wins = PlayerPrefs.GetInt(WinsKey) + 1;
-            var cards = new List<Card>();
-            var fresh = new HashSet<string>(); // ids the player did not own before
-            if (wins >= SpecialSets.WinsPerPack)
-            {
-                var pool = _sets.Where(s => s.Loaded).SelectMany(s => s.special).ToList(); // only loaded sets have pictures
-                cards = SpecialSets.PromoPack(pool, _random);
-                if (cards.Count > 0) // nothing loaded (offline): the pack stays due
-                {
-                    wins = 0;
-                    foreach (var card in cards) if (_collection.CountOf(card.Id) == 0 && fresh.Add(card.Id)) _newIds.Add(card.Id);
-                    AwardCards(cards);
-                }
-            }
             PlayerPrefs.SetInt(WinsKey, wins);
             PlayerPrefs.Save();
-            return (cards, fresh, Math.Max(1, SpecialSets.WinsPerPack - wins));
+            return wins >= SpecialSets.WinsPerPack ? (DrawPromoPack(), 0) : (null, SpecialSets.WinsPerPack - wins);
+        }
+
+        // Draws by id out of every set, indexed ones too, then loads only the sets the drawn cards are from.
+        private async Task<(List<Card> cards, HashSet<string> fresh)> DrawPromoPack()
+        {
+            var fresh = new HashSet<string>(); // ids the player did not own before
+            var cards = new List<Card>();
+            var drawn = SpecialSets.PromoPack(_sets.SelectMany(s => s.special).ToList(), _random);
+            foreach (var pick in drawn)
+            {
+                var set = _sets.First(s => s.special.Any(c => c.Id == pick.Id));
+                await EnsureLoaded(set.code);
+                var card = set.Loaded ? set.special.Find(c => c.Id == pick.Id) : null;
+                if (card != null) cards.Add(card);
+            }
+            if (cards.Count == 0 || cards.Count < drawn.Count) return (new List<Card>(), fresh); // a set could not be loaded: the pack stays due
+
+            PlayerPrefs.SetInt(WinsKey, 0);
+            PlayerPrefs.Save();
+            foreach (var card in cards) if (_collection.CountOf(card.Id) == 0 && fresh.Add(card.Id)) _newIds.Add(card.Id);
+            AwardCards(cards);
+            return (cards, fresh);
         }
 
         // Frees the cards of the last overview; whether the grid is shown is up to _screens.

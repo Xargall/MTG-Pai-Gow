@@ -12,6 +12,7 @@ tab.collection = Collection
 home.allSets = All sets
 home.energy = Energy {0}/{1}
 home.shop = Shop
+error.load = The cards could not be loaded.\nCheck your internet connection.
 tab.wonder = Wonder Pick
 
 status.loadingSet = Loading set {0} ...

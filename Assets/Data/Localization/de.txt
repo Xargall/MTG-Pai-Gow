@@ -12,6 +12,7 @@ tab.collection = Sammlung
 home.allSets = Alle Sets
 home.energy = Energie {0}/{1}
 home.shop = Shop
+error.load = Die Karten konnten nicht geladen werden.\nPrüfe deine Internetverbindung.
 tab.wonder = Wunderwahl
 
 status.loadingSet = Lade Set {0} ...
