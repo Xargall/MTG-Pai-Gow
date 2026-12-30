@@ -1,0 +1,1366 @@
+# Secrets of Strixhaven (sos), 271 cards. Translated 2026-12-30, unproofread.
+
+[sos] Aberrant Manawurm
+hash: 89093cb1
+kw: trample
+on cast @spell.you.instant-or-sorcery: todo "This creature gets +X/+0 until end of turn, where X is the amount of mana spent to cast that spell."
+
+[sos] Abigale, Poet Laureate // Heroic Stanza
+hash: 72f665b7
+kw: flying
+on cast @spell.you.creature: prepare @self
+//
+spell: put +1/+1 1 @creature
+
+[sos] Abstract Paintmage
+hash: d8ff1377
+static: none "At the beginning of your first main phase, add {U}{R}. Spend this mana only to cast instant and sorcery spells."
+
+[sos] Additive Evolution
+hash: 08c48c1a
+etb: token 1 0/0 GU Fractal ; put +1/+1 3 @it
+combat: put +1/+1 1 @creature.you ; grant vigilance @it eot
+
+[sos] Adventurous Eater // Have a Bite
+hash: 77aabc76
+etb: prepare @self
+//
+spell: put +1/+1 1 @creature ; gain 1 @you
+
+[sos] Ajani's Response
+hash: 22cb8245
+static: cheaper @self
+spell: destroy @creature
+
+[sos] Ambitious Augmenter
+hash: 726f1d6c
+on cast @spell.you: if(increment) put +1/+1 1 @self
+dies: if(counters(+1/+1,@self)>=1) token 1 0/0 GU Fractal ; if(counters(+1/+1,@self)>=1) put +1/+1 counters(+1/+1,@self) @it
+
+[sos] Ancestral Anger
+hash: 3e3a35a5
+spell: grant trample @creature eot ; todo "It gets +X/+0 until end of turn, where X is 1 plus the number of cards named Ancestral Anger in your graveyard." ; draw 1 @you
+
+[sos] Antiquities on the Loose
+hash: c77f077a
+spell: token 2 2/2 RW Spirit ; if(from-gy) put +1/+1 1 @creature.you.type=Spirit#all
+kw: flashback(mana)
+
+[sos] Applied Geometry
+hash: e6497b8f
+spell: todo "Create a token that's a copy of target non-Aura permanent you control, except it's a 0/0 Fractal creature in addition to its other types. Put six +1/+1 counters on it."
+
+[sos] Arcane Omens
+hash: 41dc0664
+spell: none "Target player discards X cards, where X is the number of colors of mana spent to cast this spell."
+
+[sos] Archaic's Agony
+hash: 4ce5c8f9
+spell: todo "Archaic's Agony deals X damage to target creature, where X is the number of colors of mana spent to cast this spell. Exile cards from the top of your library equal to the excess damage dealt to that creature this way. You may play those cards until the end of your next turn."
+
+[sos] Ark of Hunger
+hash: e4839b34
+static: none "Whenever one or more cards leave your graveyard, this artifact deals 1 damage to each opponent and you gain 1 life."
+act(tap): mill 1 @you ; none "You may play that card this turn."
+
+[sos] Arnyn, Deathbloom Botanist
+hash: b4afbb41
+kw: deathtouch
+on dies @creature.you: todo "If that creature had power or toughness 1 or less, target opponent loses 2 life and you gain 2 life."
+
+[sos] Artistic Process
+hash: b30181bf
+spell: choose 1
+mode: damage 6 @creature
+mode: damage 2 @creature.!you#all
+mode: token 1 3/3 UR Elemental with=flying ; grant haste @it eot
+
+[sos] Ascendant Dustspeaker
+hash: a862edb4
+kw: flying
+etb: put +1/+1 1 @creature.you.other
+combat: none "Exile up to one target card from a graveyard."
+
+[sos] Aziza, Mage Tower Captain
+hash: ebb4ee30
+on cast @spell.you.instant-or-sorcery: todo "You may tap three untapped creatures you control. If you do, copy that spell. You may choose new targets for the copy."
+
+[sos] Banishing Betrayal
+hash: b23ff06e
+spell: bounce @permanent.!land ; surveil 1
+
+[sos] Berta, Wise Extrapolator
+hash: b61770f7
+on cast @spell.you: if(increment) put +1/+1 1 @self
+static: none "Whenever one or more +1/+1 counters are put on Berta, add one mana of any color."
+act(mana(X),tap): token 1 0/0 GU Fractal ; put +1/+1 X @it
+
+[sos] Biblioplex Tomekeeper
+hash: 06b9a2d0
+etb: choose 1
+mode: prepare @creature
+mode: todo "Target creature becomes unprepared."
+
+[sos] Blazing Firesinger // Seething Song
+hash: 6ddcf8d4
+etb: prepare @self
+//
+spell: mana RRRRR
+
+[sos] Blech, Loafing Pest
+hash: e25d657f
+on gain @you: todo "Put a +1/+1 counter on each Pest, Bat, Insect, Snake, and Spider you control."
+
+[sos] Bogwater Lumaret
+hash: 520f2d71
+on enters @creature.you: gain 1 @you
+
+[sos] Borrowed Knowledge
+hash: 98d91ba6
+spell: none "Choose one: Discard your hand, then draw cards equal to the number of cards in target opponent's hand; or discard your hand, then draw cards equal to the number of cards discarded this way."
+
+[sos] Brush Off
+hash: fa302ccf
+static: cheaper @self
+spell: cancel @spell
+
+[sos] Burrog Banemaker
+hash: d2b662c3
+kw: deathtouch
+act(mana): pt +1/+1 @self eot
+
+[sos] Burrog Barrage
+hash: 09e2f68c
+spell: todo "Target creature you control gets +1/+0 until end of turn if you've cast another instant or sorcery spell this turn. Then it deals damage equal to its power to up to one target creature an opponent controls."
+
+[sos] Campus Composer // Aqueous Aria
+hash: 035df51b
+kw: ward(mana)
+etb: prepare @self
+//
+spell: token 1 3/3 UR Elemental with=flying
+
+[sos] Cauldron of Essence
+hash: aabed0b1
+on dies @creature.you: lose 1 @opp ; gain 1 @you
+act(mana,tap,sac(@creature.you)) sorcery: raise @card.creature.you.gy
+
+[sos] Charging Strifeknight
+hash: fae9322a
+kw: haste
+act(tap,discard(1)): draw 1 @you
+
+[sos] Chase Inspiration
+hash: 451217a2
+spell: pt +0/+3 @creature.you eot ; grant hexproof @it eot
+
+[sos] Cheerful Osteomancer // Raise Dead
+hash: aedea1cc
+etb: prepare @self
+//
+spell: regrow @card.creature.you.gy
+
+[sos] Chelonian Tackle
+hash: f6e485d8
+spell: pt +0/+10 @creature.you eot ; fight @it @creature.opp#upto1
+
+[sos] Choreographed Sparks
+hash: 17b20a24
+static: none "This spell can't be copied."
+spell: choose 1+
+mode: todo "Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+mode: todo "Copy target creature spell you control. The copy gains haste and 'At the beginning of the end step, sacrifice this token.'"
+
+[sos] Colorstorm Stallion
+hash: c513dac7
+kw: ward(mana), haste
+on cast @spell.you.instant-or-sorcery: pt +1/+1 @self eot ; if(spent>=5) copy @self
+
+[sos] Colossus of the Blood Age
+hash: e94d2a63
+etb: damage 3 @opp ; gain 3 @you
+dies: none "Discard any number of cards, then draw that many cards plus one."
+
+[sos] Comforting Counsel
+hash: 7ffa0829
+on gain @you: todo "Put a growth counter on this enchantment."
+static: todo "As long as there are five or more growth counters on this enchantment, creatures you control get +3/+3."
+
+[sos] Conciliator's Duelist
+hash: c49ba2bf
+etb: draw 1 @you ; lose 1 @player#all
+on cast @spell.you.instant-or-sorcery.at-creature: todo "Exile up to one target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[sos] Cost of Brilliance
+hash: 11598214
+spell: draw 2 @player ; lose 2 @it ; put +1/+1 1 @creature#upto1
+
+[sos] Cuboid Colony
+hash: 675ff644
+kw: flash, flying, trample
+on cast @spell.you: if(increment) put +1/+1 1 @self
+
+[sos] Daydream
+hash: aab6b9dc
+spell: todo "Exile target creature you control, then return that card to the battlefield under its owner's control with a +1/+1 counter on it."
+kw: flashback(mana)
+
+[sos] Deathcap Glade
+hash: 3dfe4a96
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana B|G
+
+[sos] Decorum Dissertation
+hash: f5e56f19
+spell: draw 2 @player ; lose 2 @it ; todo "Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)"
+
+[sos] Deluge Virtuoso
+hash: 2d1c01e8
+etb: tap @creature.opp ; put stun 1 @it
+on cast @spell.you.instant-or-sorcery: pt +1/+1 @self eot ; if(spent>=5) instead pt +2/+2 @self eot
+
+[sos] Diary of Dreams
+hash: de38b4c1
+on cast @spell.you.instant-or-sorcery: none "Put a page counter on this artifact."
+act(mana,tap): draw 1 @you
+static: cheaper @self
+
+[sos] Dig Site Inventory
+hash: 8fb3c6f9
+spell: put +1/+1 1 @creature.you ; grant vigilance @it eot
+kw: flashback(mana)
+
+[sos] Dina's Guidance
+hash: 90763b24
+spell: none "Search your library for a creature card, reveal it, put it into your hand or graveyard, then shuffle."
+
+[sos] Dissection Practice
+hash: 5e39ea38
+spell: lose 1 @opp ; gain 1 @you ; pt +1/+1 @creature#upto1 eot ; pt -1/-1 @creature#upto1 eot
+
+[sos] Divergent Equation
+hash: 482613dc
+spell: none "Return up to X target instant and/or sorcery cards from your graveyard to your hand. Exile Divergent Equation."
+
+[sos] Dreamroot Cascade
+hash: 85104455
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana G|U
+
+[sos] Duel Tactics
+hash: 1aedc26c
+spell: damage 1 @creature ; forbid block @it eot
+kw: flashback(mana)
+
+[sos] Eager Glyphmage
+hash: 1b2f6fb3
+etb: token 1 1/1 WB Inkling with=flying
+
+[sos] Echocasting Symposium
+hash: 727044c1
+spell: copy @creature.you ; todo "Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)"
+
+[sos] Efflorescence
+hash: eba7883e
+spell: put +1/+1 2 @creature ; if(life-gained>=1) grant trample,indestructible @it eot
+
+[sos] Elemental Mascot
+hash: eef70e57
+kw: flying, vigilance
+on cast @spell.you.instant-or-sorcery: pt +1/+0 @self eot ; if(spent>=5) none "Exile the top card of your library. You may play that card until the end of your next turn."
+
+[sos] Elite Interceptor // Rejoinder
+hash: 97f30fc0
+etb: prepare @self
+//
+spell: choose 1 ; draw 1 @you
+mode: may tap @creature
+mode: may untap @creature
+
+[sos] Embrace the Paradox
+hash: 609d953e
+spell: draw 3 @you ; none "You may put a land card from your hand onto the battlefield tapped."
+
+[sos] Emeritus of Abundance // Regrowth
+hash: 41715dc6
+kw: vigilance
+etb: prepare @self
+attacks: if(count(@land.you)>=8) prepare @self
+//
+spell: regrow @card.you.gy
+
+[sos] Emeritus of Conflict // Lightning Bolt
+hash: cf1aeb78
+kw: first-strike
+on cast @spell.you: todo "If this is your third spell this turn, this creature becomes prepared."
+//
+spell: damage 3 @any
+
+[sos] Emeritus of Ideation // Ancestral Recall
+hash: c67eb8d7
+kw: flying, ward(mana)
+etb: prepare @self
+attacks: none "You may exile eight cards from your graveyard. If you do, this creature becomes prepared."
+//
+spell: draw 3 @player
+
+[sos] Emeritus of Truce // Swords to Plowshares
+hash: a589ee2b
+etb: token 1 1/1 WB Inkling with=flying ; if(!count(@creature.opp)<=count(@creature.you)) prepare @self
+//
+spell: exile @creature ; gain power(@it) @controller
+
+[sos] Emeritus of Woe // Demonic Tutor
+hash: 1de0fdc9
+etb: prepare @self
+endstep: todo "If two or more creatures died this turn, this creature becomes prepared."
+//
+spell: none "Search your library for a card, put that card into your hand, then shuffle."
+
+[sos] Emil, Vastlands Roamer
+hash: de47e15d
+static: todo "Creatures you control with +1/+1 counters on them have trample."
+act(mana,tap): token 1 0/0 GU Fractal ; todo "Put X +1/+1 counters on it, where X is the number of differently named lands you control."
+
+[sos] Encouraging Aviator // Jump
+hash: 4663ee71
+kw: flying
+attacks: prepare @self
+//
+spell: grant flying @creature eot
+
+[sos] End of the Hunt
+hash: 5261ceb4
+spell: todo "Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control."
+
+[sos] Ennis, Debate Moderator
+hash: 6b977e21
+etb: todo "Exile up to one other target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+endstep: todo "If one or more cards were put into exile this turn, put a +1/+1 counter on Ennis."
+
+[sos] Environmental Scientist
+hash: 5f78ba5a
+etb: none "You may search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+
+[sos] Erode
+hash: e7d7b8c9
+spell: destroy @creature+planeswalker ; none "Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle."
+
+[sos] Essence Scatter
+hash: 61d4813b
+spell: cancel @spell.creature
+
+[sos] Essenceknit Scholar
+hash: bf01f336
+etb: token 1 1/1 BG Pest {attacks: gain 1 @you}
+endstep: none "If a creature died under your control this turn, draw a card."
+
+[sos] Eternal Student
+hash: dc1ca379
+act(mana,exile(@self.gy)): token 2 1/1 WB Inkling with=flying
+
+[sos] Exhibition Tidecaller
+hash: ecc3b5b7
+on cast @spell.you.instant-or-sorcery: mill 3 @player ; if(spent>=5) instead mill 10 @it
+
+[sos] Expressive Firedancer
+hash: b5dded0e
+on cast @spell.you.instant-or-sorcery: pt +1/+1 @self eot ; if(spent>=5) grant double-strike @self eot
+
+[sos] Fields of Strife
+hash: 79e9c526
+static: enters-tapped
+act(tap): mana R|W
+act(mana,tap): surveil 1
+
+[sos] Fix What's Broken
+hash: 7396f3f9
+cost: life(X)
+spell: raise @artifact+creature.you.gy.mv=X#all
+
+[sos] Flashback
+hash: 2eca5e6f
+spell: none "Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost."
+
+[sos] Flow State
+hash: 8f04ce98
+spell: none "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand."
+
+[sos] Follow the Lumarets
+hash: e642970f
+spell: none "Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. If you gained life this turn, you may instead reveal two. Put the rest on the bottom of your library in a random order."
+
+[sos] Foolish Fate
+hash: fc3bc856
+spell: destroy @creature ; if(life-gained>=1) lose 3 @controller
+
+[sos] Forest
+hash: d9e1e56c
+vanilla
+
+[sos] Forum Necroscribe
+hash: 769b8a21
+kw: ward(discard(1))
+on cast @spell.you.instant-or-sorcery.at-creature: raise @card.creature.you.gy
+
+[sos] Forum of Amity
+hash: f971e5e2
+static: enters-tapped
+act(tap): mana W|B
+act(mana,tap): surveil 1
+
+[sos] Fractal Anomaly
+hash: f9b9263b
+spell: todo "Create a 0/0 green and blue Fractal creature token and put X +1/+1 counters on it, where X is the number of cards you've drawn this turn."
+
+[sos] Fractal Mascot
+hash: 10a5e731
+kw: trample
+etb: tap @creature.opp ; put stun 1 @it
+
+[sos] Fractal Tender
+hash: 2055ca92
+kw: ward(mana)
+on cast @spell.you: if(increment) put +1/+1 1 @self
+endstep each: todo "If you put a counter on this creature this turn, create a 0/0 green and blue Fractal creature token and put three +1/+1 counters on it."
+
+[sos] Fractalize
+hash: 2bea48e4
+spell: todo "Until end of turn, target creature becomes a green and blue Fractal with base power and toughness each equal to X plus 1. It loses all other colors and creature types."
+
+[sos] Garrison Excavator
+hash: 8ab063fe
+kw: menace
+static: none "Whenever one or more cards leave your graveyard, create a 2/2 red and white Spirit creature token."
+
+[sos] Geometer's Arthropod
+hash: add13438
+static: none "Whenever you cast a spell with {X} in its mana cost, look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order."
+
+[sos] Germination Practicum
+hash: e4bfd4f8
+spell: put +1/+1 2 @creature.you#all ; todo "Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)"
+
+[sos] Glorious Decay
+hash: 476b2cb0
+spell: choose 1
+mode: destroy @artifact
+mode: damage 4 @creature.has=flying
+mode: exile @card.gy ; draw 1 @you
+
+[sos] Goblin Glasswright // Craft with Pride
+hash: 927902e3
+etb: prepare @self
+//
+spell: token 1 Treasure
+
+[sos] Graduation Day
+hash: 95e56304
+on cast @spell.you.instant-or-sorcery.at-creature: put +1/+1 1 @creature.you
+
+[sos] Grapple with Death
+hash: b75190f5
+spell: destroy @artifact+creature ; gain 1 @you
+
+[sos] Grave Researcher // Reanimate
+hash: fe7c0e33
+upkeep: surveil 1 ; none "Then if there are three or more creature cards in your graveyard, this creature becomes prepared."
+//
+spell: raise @card.creature.gy > lose mv(@it) @you
+
+[sos] Great Hall of the Biblioplex
+hash: 6429ad7c
+act(tap): mana C
+act(tap,life(1)): mana any
+act(mana): todo "If this land isn't a creature, it becomes a 2/4 Wizard creature with 'Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn.' It's still a land."
+
+[sos] Group Project
+hash: df7a0b24
+spell: token 1 2/2 RW Spirit
+kw: flashback(tap(@creature.you#3))
+
+[sos] Growth Curve
+hash: 055f0dcf
+spell: put +1/+1 1 @creature.you ; put +1/+1 counters(+1/+1,@it) @it
+
+[sos] Hardened Academic
+hash: ac348868
+kw: flying, haste
+act(discard(1)): grant lifelink @self eot
+static: none "Whenever one or more cards leave your graveyard, put a +1/+1 counter on target creature you control."
+
+[sos] Harmonized Trio // Brainstorm
+hash: ce101440
+act(tap,tap(@creature.you.other#2)): prepare @self
+//
+spell: draw 3 @you ; none "Then put two cards from your hand on top of your library in any order."
+
+[sos] Harsh Annotation
+hash: 0d7d4fe2
+spell: destroy @creature ; todo "Its controller creates a 1/1 white and black Inkling creature token with flying."
+
+[sos] Heated Argument
+hash: 0cac1283
+spell: damage 6 @creature ; none "You may exile a card from your graveyard. If you do, Heated Argument also deals 2 damage to that creature's controller."
+
+[sos] Homesickness
+hash: 3dc9dfb6
+spell: draw 2 @player ; tap @creature#upto2 ; put stun 1 @it
+
+[sos] Honorbound Page // Forum's Favor
+hash: e0e6a31f
+kw: first-strike
+etb: prepare @self
+//
+spell: pt +1/+0 @creature eot ; grant flying @it eot
+
+[sos] Hungry Graffalon
+hash: 5972c617
+kw: reach
+on cast @spell.you: if(increment) put +1/+1 1 @self
+
+[sos] Hydro-Channeler
+hash: d902e16e
+act(tap): mana U
+act(mana,tap): mana any
+
+[sos] Imperious Inkmage
+hash: 301ec44c
+kw: vigilance
+etb: surveil 2
+
+[sos] Impractical Joke
+hash: 83344200
+spell: none "Damage can't be prevented this turn." ; damage 3 @creature+planeswalker#upto1
+
+[sos] Improvisation Capstone
+hash: a72ae5ac
+spell: todo "Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs." ; todo "Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)"
+
+[sos] Infirmary Healer // Stream of Life
+hash: 41255c67
+etb: prepare @self
+//
+spell: gain X @player
+
+[sos] Informed Inkwright
+hash: f9e61188
+kw: vigilance
+on cast @spell.you.instant-or-sorcery.at-creature: token 1 1/1 WB Inkling with=flying
+
+[sos] Inkling Mascot
+hash: 361246d6
+on cast @spell.you.instant-or-sorcery.at-creature: grant flying @self eot ; surveil 1
+
+[sos] Inkshape Demonstrator
+hash: d81d4993
+kw: ward(mana)
+on cast @spell.you.instant-or-sorcery.at-creature: pt +1/+0 @self eot ; grant lifelink @self eot
+
+[sos] Interjection
+hash: 0c347a49
+spell: pt +2/+2 @creature eot ; grant first-strike @it eot
+
+[sos] Island
+hash: 36abfcc6
+vanilla
+
+[sos] Jadzi, Steward of Fate // Oracle's Gift
+hash: 334ffbe0
+etb: prepare @self
+etb: draw 2 @you ; discard 2 @you
+//
+spell: token X 0/0 GU Fractal ; put +1/+1 X @creature.you.type=Fractal#all
+
+[sos] Joined Researchers // Secret Rendezvous
+hash: 4a726307
+kw: first-strike
+static: none "At the beginning of each end step, if an opponent has more cards in hand than you, this creature becomes prepared."
+//
+spell: draw 3 @player#all
+
+[sos] Killian's Confidence
+hash: 58bc47bf
+spell: pt +1/+1 @creature eot ; draw 1 @you
+static: none "Whenever one or more creatures you control deal combat damage to a player, you may pay {W/B}. If you do, return this card from your graveyard to your hand."
+
+[sos] Kirol, History Buff // Pack a Punch
+hash: eeccfd76
+static: none "Whenever one or more cards leave your graveyard, Kirol becomes prepared."
+//
+spell: mill 1 @you ; put +1/+1 2 @creature ; grant trample @it eot
+
+[sos] Landscape Painter // Vibrant Idea
+hash: 2ce18a0a
+etb: prepare @self
+//
+spell: draw 2 @you
+
+[sos] Last Gasp
+hash: 37bc1844
+spell: pt -3/-3 @creature eot
+
+[sos] Lecturing Scornmage
+hash: 0ab54717
+on cast @spell.you.instant-or-sorcery.at-creature: put +1/+1 1 @self
+
+[sos] Leech Collector // Bloodletting
+hash: 273937e9
+on gain @you once: prepare @self
+//
+spell: lose 2 @opp
+
+[sos] Living History
+hash: 8d041f7d
+etb: token 1 2/2 RW Spirit
+static: none "Whenever you attack, if a card left your graveyard this turn, target attacking creature gets +2/+0 until end of turn."
+
+[sos] Lluwen, Exchange Student // Pest Friend
+hash: 14a55377
+etb: prepare @self
+act(exile(@card.creature.you.gy)) sorcery: prepare @self
+//
+spell: token 1 1/1 BG Pest {attacks: gain 1 @you}
+
+[sos] Lorehold Charm
+hash: f6d25387
+spell: choose 1
+mode: sacrifice @artifact.opp.!token
+mode: raise @artifact+creature.you.mv<=2.gy
+mode: pt +1/+1 @creature.you#all eot ; grant trample @creature.you#all eot
+
+[sos] Lorehold, the Historian
+hash: 7a2cf9ef
+kw: flying, haste
+static: none "Each instant and sorcery card in your hand has miracle {2}."
+upkeep each: none "At the beginning of each opponent's upkeep, you may discard a card. If you do, draw a card."
+
+[sos] Lumaret's Favor
+hash: f52a8f40
+spell: pt +2/+4 @creature eot ; if(life-gained>=1) todo "When you cast this spell, copy it if you gained life this turn. You may choose new targets for the copy."
+
+[sos] Maelstrom Artisan // Rocket Volley
+hash: 25613705
+kw: haste
+etb: prepare @self
+//
+spell: todo "Destroy target nonbasic land."
+
+[sos] Mage Tower Referee
+hash: 0563e0ae
+on cast @spell.you: todo "If that spell is multicolored, put a +1/+1 counter on this creature."
+
+[sos] Magmablood Archaic
+hash: 2ad114d7
+kw: reach, trample
+etb: todo "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it."
+on cast @spell.you.instant-or-sorcery: todo "Creatures you control get +1/+0 until end of turn for each color of mana spent to cast that spell."
+
+[sos] Mana Sculpt
+hash: a4b5d27e
+spell: cancel @spell ; none "If you control a Wizard, add an amount of {C} equal to the amount of mana spent to cast that spell at the beginning of your next main phase."
+
+[sos] Masterful Flourish
+hash: 5610d4ef
+spell: pt +1/+0 @creature.you eot ; grant indestructible @it eot
+
+[sos] Mathemagics
+hash: 8d13da51
+spell: none "Target player draws 2ˣ cards."
+
+[sos] Matterbending Mage
+hash: 7a930468
+etb: bounce @creature.other#upto1
+on cast @spell.you: todo "If that spell has {X} in its mana cost, this creature can't be blocked this turn."
+
+[sos] Melancholic Poet
+hash: 028ae4dd
+on cast @spell.you.instant-or-sorcery.at-creature: lose 1 @opp ; gain 1 @you
+
+[sos] Mica, Reader of Ruins
+hash: 2e20bfbe
+kw: ward(life(3))
+on cast @spell.you.instant-or-sorcery: may sacrifice @artifact.you > todo "Copy that spell and you may choose new targets for the copy."
+
+[sos] Mind Roots
+hash: 030c273c
+spell: discard 2 @player ; none "Put up to one land card discarded this way onto the battlefield tapped under your control."
+
+[sos] Mind into Matter
+hash: ec0ef6aa
+spell: draw X @you ; none "Then you may put a permanent card with mana value X or less from your hand onto the battlefield tapped."
+
+[sos] Mindful Biomancer
+hash: a35df4a3
+etb: gain 1 @you
+act(mana) once: pt +2/+2 @self eot
+
+[sos] Molten Note
+hash: f78d1438
+spell: damage spent @creature ; untap @creature.you#all
+kw: flashback(mana)
+
+[sos] Molten-Core Maestro
+hash: 5883eb46
+kw: menace
+on cast @spell.you.instant-or-sorcery: put +1/+1 1 @self ; if(spent>=5) mana R
+
+[sos] Moment of Reckoning
+hash: c2ca672e
+spell: destroy @permanent.!land#upto4 ; none "Return target nonland permanent card from your graveyard to the battlefield."
+
+[sos] Moseo, Vein's New Dean
+hash: 613d2171
+kw: flying
+etb: token 1 1/1 BG Pest {attacks: gain 1 @you}
+endstep: if(life-gained>=1) raise @card.creature.gy#upto1
+
+[sos] Mountain
+hash: ac35e901
+vanilla
+
+[sos] Muse Seeker
+hash: 890f90a0
+on cast @spell.you.instant-or-sorcery: draw 1 @you ; if(!spent>=5) discard 1 @you
+
+[sos] Muse's Encouragement
+hash: 955dbc7e
+spell: token 1 3/3 UR Elemental with=flying ; surveil 2
+
+[sos] Nita, Forum Conciliator
+hash: b2a0ec0e
+static: todo "Whenever you cast a spell you don't own, put a +1/+1 counter on each creature you control."
+act(mana,sac(@creature.you.other)) sorcery: none "Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead."
+
+[sos] Noxious Newt
+hash: bf8cd0f6
+kw: deathtouch
+act(tap): mana G
+
+[sos] Old-Growth Educator
+hash: b1d4d5b1
+kw: reach, vigilance
+etb: if(life-gained>=1) put +1/+1 2 @self
+
+[sos] Oracle's Restoration
+hash: c8a9517b
+spell: pt +1/+1 @creature.you eot ; draw 1 @you ; gain 1 @you
+
+[sos] Orysa, Tide Choreographer
+hash: 91d54212
+static: cheaper @self
+etb: draw 2 @you
+
+[sos] Owlin Historian
+hash: 2f076f77
+kw: flying
+etb: surveil 1
+static: none "Whenever one or more cards leave your graveyard, this creature gets +1/+1 until end of turn."
+
+[sos] Page, Loose Leaf
+hash: 70bf1848
+act(tap): mana C
+act(discard(1)): none "Reveal cards from the top of your library until you reveal an instant or sorcery card. Put that card into your hand and the rest on the bottom of your library in a random order."
+
+[sos] Paradox Gardens
+hash: 30fbcc98
+static: enters-tapped
+act(tap): mana G|U
+act(mana,tap): surveil 1
+
+[sos] Paradox Surveyor
+hash: cb8ccb38
+kw: reach
+etb: search "Look at the top five cards of your library. You may reveal a land card or a card with {X} in its mana cost from among them and put it into your hand."
+
+[sos] Pensive Professor
+hash: 6c85118a
+on cast @spell.you: if(increment) put +1/+1 1 @self
+static: none "Whenever one or more +1/+1 counters are put on this creature, draw a card."
+
+[sos] Pest Mascot
+hash: 7d0178bf
+kw: trample
+on gain @you: put +1/+1 1 @self
+
+[sos] Pestbrood Sloth
+hash: 2ed94122
+kw: reach
+dies: token 2 1/1 BG Pest {attacks: gain 1 @you}
+
+[sos] Petrified Hamlet
+hash: 14bd3113
+etb: none "Choose a land card name."
+static: none "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities."
+static: none "Lands with the chosen name have '{T}: Add {C}.'"
+act(tap): mana C
+
+[sos] Pigment Wrangler // Striking Palette
+hash: 96f5357c
+kw: flying
+etb: prepare @self
+//
+spell: todo "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+
+[sos] Plains
+hash: ae3f65fc
+vanilla
+
+[sos] Planar Engineering
+hash: e0c55815
+spell: sacrifice @land.you#2 ; search "Search your library for four basic land cards, put them onto the battlefield tapped, then shuffle."
+
+[sos] Poisoner's Apprentice
+hash: 8ba1c630
+etb: if(life-gained>=1) pt -4/-4 @creature.opp eot
+
+[sos] Postmortem Professor
+hash: b7a6933d
+static: forbid block @self
+attacks: lose 1 @opp ; gain 1 @you
+act(mana,exile(@card.instant-or-sorcery.gy)): raise @self
+
+[sos] Potioner's Trove
+hash: 7929098a
+act(tap): mana any
+act(tap): todo "You gain 2 life. Activate only if you've cast an instant or sorcery spell this turn."
+
+[sos] Pox Plague
+hash: e9bf26da
+spell: todo "Each player loses half their life, then discards half the cards in their hand, then sacrifices half the permanents they control of their choice. Round down each time."
+
+[sos] Practiced Offense
+hash: 870613e0
+spell: put +1/+1 1 @creature.you#all ; choose 1
+mode: grant double-strike @creature eot
+mode: grant lifelink @creature eot
+kw: flashback(mana)
+
+[sos] Practiced Scrollsmith
+hash: 16c83549
+kw: first-strike
+etb: exile @card.!creature.!land.gy ; none "Until the end of your next turn, you may cast that card."
+
+[sos] Primary Research
+hash: ae473fa4
+etb: raise @permanent.!land.mv<=3.gy
+endstep: none "If a card left your graveyard this turn, draw a card."
+
+[sos] Prismari Charm
+hash: 0dce6507
+spell: choose 1
+mode: surveil 2 ; draw 1 @you
+mode: damage 1 @any#1-2
+mode: bounce @permanent.!land
+
+[sos] Prismari, the Inspiration
+hash: 8349d823
+kw: flying, ward(life(5))
+static: todo "Instant and sorcery spells you cast have storm."
+
+[sos] Procrastinate
+hash: 5f602e20
+spell: tap @creature ; todo "Put twice X stun counters on it."
+
+[sos] Proctor's Gaze
+hash: 2e7267b3
+spell: bounce @permanent.!land#upto1 ; search "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+
+[sos] Professor Dellian Fel
+hash: edefd6cb
+loyalty +2: gain 3 @you
+loyalty +0: draw 1 @you ; lose 1 @you
+loyalty -3: destroy @creature
+loyalty -6: emblem {on gain @you: todo "Target opponent loses that much life."}
+
+[sos] Pterafractyl
+hash: 90f036a0
+kw: flying
+etb: put +1/+1 X @self ; gain 2 @you
+
+[sos] Pull from the Grave
+hash: 68b72933
+spell: regrow @card.creature.gy#upto2 ; gain 2 @you
+
+[sos] Pursue the Past
+hash: ea54da50
+spell: gain 2 @you ; may discard 1 @you > draw 2 @you
+kw: flashback(mana)
+
+[sos] Quandrix Charm
+hash: d5f6b809
+spell: choose 1
+mode: cancel @spell unless(mana)
+mode: destroy @enchantment
+mode: base 5/5 @creature eot
+
+[sos] Quandrix, the Proof
+hash: ac61575c
+kw: flying, trample
+static: none "Cascade"
+static: none "Instant and sorcery spells you cast from your hand have cascade."
+
+[sos] Quick Study
+hash: 34685ff8
+spell: draw 2 @you
+
+[sos] Quill-Blade Laureate // Twofold Intent
+hash: 6c390f56
+kw: double-strike
+etb: prepare @self
+//
+spell: pt +1/+0 @creature eot ; grant double-strike @it eot
+
+[sos] Rabid Attack
+hash: bd0a28d1
+spell: pt +1/+0 @creature.you#all eot ; grant {dies: draw 1 @you} @it eot
+
+[sos] Ral Zarek, Guest Lecturer
+hash: 6d32125e
+loyalty +1: surveil 2
+loyalty -1: discard 1 @player#upto2
+loyalty -2: raise @card.creature.mv<=3.gy
+loyalty -7: todo "Flip five coins. Target opponent skips their next X turns, where X is the number of coins that came up heads."
+
+[sos] Rancorous Archaic
+hash: d98c13f2
+kw: reach, trample
+etb: todo "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it."
+
+[sos] Rapier Wit
+hash: f1b9b9e9
+spell: tap @creature ; if(your-turn) put stun 1 @it ; draw 1 @you
+
+[sos] Rapturous Moment
+hash: 2ff525cb
+spell: draw 3 @you ; discard 2 @you ; mana UURRR
+
+[sos] Rearing Embermare
+hash: 54ac1b9f
+kw: reach, haste
+
+[sos] Rehearsed Debater
+hash: 799e7510
+kw: vigilance
+on cast @spell.you.instant-or-sorcery.at-creature: pt +1/+1 @self eot
+
+[sos] Render Speechless
+hash: 91f9abbe
+spell: discard 1 @opp ; put +1/+1 2 @creature#upto1
+
+[sos] Resonating Lute
+hash: d4056b43
+static: none "Lands you control have '{T}: Add two mana of any one color. Spend this mana only to cast instant and sorcery spells.'"
+act(tap): if(count(@card.hand.you)>=7) draw 1 @you
+
+[sos] Restoration Seminar
+hash: 4ebd0bcd
+spell: raise @permanent.!land.gy ; none "Paradigm"
+
+[sos] Root Manipulation
+hash: 20c3aa34
+spell: pt +2/+2 @creature.you#all eot ; grant menace @it eot ; grant {attacks: gain 1 @you} @it eot
+
+[sos] Rubble Rouser
+hash: f228ca1a
+etb: may discard 1 @you > draw 1 @you
+act(tap,exile(@card.gy)): mana R > damage 1 @opp
+
+[sos] Run Behind
+hash: b53d0674
+static: cheaper @self
+spell: tuck @creature
+
+[sos] Sanar, Unfinished Genius // Wild Idea
+hash: a72ef460
+etb: prepare @self
+act(tap): token 1 Treasure
+//
+spell: search "Search your library for an instant or sorcery card, reveal it, put it into your hand, then shuffle."
+
+[sos] Scathing Shadelock // Venomous Words
+hash: 6a94100a
+upkeep: prepare @self
+//
+spell: pt +2/+0 @creature.you eot ; grant deathtouch @it eot
+
+[sos] Scheming Silvertongue // Sign in Blood
+hash: 660b5f3c
+kw: flying, lifelink
+endstep: if(life-gained>=2) prepare @self
+//
+spell: draw 2 @player ; lose 2 @it
+
+[sos] Scolding Administrator
+hash: f617a0d2
+kw: menace
+on cast @spell.you.instant-or-sorcery.at-creature: put +1/+1 1 @self
+dies: todo "If it had counters on it, put those counters on up to one target creature."
+
+[sos] Seize the Spoils
+hash: 670f8639
+cost: discard(1)
+spell: draw 2 @you ; token 1 Treasure
+
+[sos] Send in the Pest
+hash: 597f94a8
+spell: discard 1 @opp ; token 1 1/1 BG Pest {attacks: gain 1 @you}
+
+[sos] Shattered Acolyte
+hash: c2277515
+kw: lifelink
+act(mana,sac(@self)): destroy @artifact+enchantment
+
+[sos] Shattered Sanctum
+hash: 9f61f330
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana W|B
+
+[sos] Shopkeeper's Bane
+hash: 9cbe6356
+kw: trample
+attacks: gain 2 @you
+
+[sos] Silverquill Charm
+hash: 07fec31b
+spell: choose 1
+mode: put +1/+1 2 @creature
+mode: exile @creature.power<=2
+mode: lose 3 @opp ; gain 3 @you
+
+[sos] Silverquill, the Disputant
+hash: 3270f512
+kw: flying, vigilance
+static: todo "Each instant and sorcery spell you cast has casualty 1."
+
+[sos] Skycoach Conductor // All Aboard
+hash: c89a8181
+kw: flash, flying, vigilance
+etb: prepare @self
+//
+spell: todo "Exile target non-Pilot creature you control, then return that card to the battlefield under its owner's control."
+
+[sos] Skycoach Waypoint
+hash: c542e39a
+act(tap): mana C
+act(mana,tap): prepare @creature
+
+[sos] Slumbering Trudge
+hash: a4b2a665
+etb: todo "This creature enters with a number of stun counters on it equal to three minus X. If X is 2 or less, it enters tapped."
+
+[sos] Snarl Song
+hash: e3cd3ef2
+spell: todo "Create two 0/0 green and blue Fractal creature tokens. Put X +1/+1 counters on each of them and you gain X life, where X is the number of colors of mana spent to cast this spell."
+
+[sos] Sneering Shadewriter
+hash: 516d653f
+kw: flying
+etb: lose 2 @opp ; gain 2 @you
+
+[sos] Snooping Page
+hash: ef26f337
+on cast @spell.you.instant-or-sorcery.at-creature: forbid be-blocked @self eot
+hits: draw 1 @you ; lose 1 @you
+
+[sos] Soaring Stoneglider
+hash: 48173686
+cost: exile(@card.gy#2)|mana
+kw: flying, vigilance
+
+[sos] Social Snub
+hash: ff326e98
+static: todo "When you cast this spell while you control a creature, you may copy this spell."
+spell: sacrifice @creature.you ; sacrifice @creature.opp ; lose 1 @opp ; gain 1 @you
+
+[sos] Spectacle Summit
+hash: 3c85ac5a
+static: enters-tapped
+act(tap): mana U|R
+act(mana,tap): surveil 1
+
+[sos] Spectacular Skywhale
+hash: 965b0491
+kw: flying
+on cast @spell.you.instant-or-sorcery: pt +3/+0 @self eot ; if(spent>=5) instead put +1/+1 3 @self
+
+[sos] Spellbook Seeker // Careful Study
+hash: 862a4c9b
+kw: flying
+etb: prepare @self
+//
+spell: draw 2 @you ; discard 2 @you
+
+[sos] Spirit Mascot
+hash: d196386c
+static: none "Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature."
+
+[sos] Spiritcall Enthusiast // Scrollboost
+hash: d717876b
+on enters @permanent.token.you: prepare @self
+//
+spell: pt +2/+2 @creature#1-2 eot
+
+[sos] Splatter Technique
+hash: f44aa9af
+spell: choose 1
+mode: draw 4 @you
+mode: damage 4 @creature+planeswalker#all
+
+[sos] Stadium Tidalmage
+hash: c82398a8
+etb: may draw 1 @you > discard 1 @you
+attacks: may draw 1 @you > discard 1 @you
+
+[sos] Stand Up for Yourself
+hash: 02c9a282
+spell: destroy @creature.power>=3
+
+[sos] Startled Relic Sloth
+hash: 872d8aab
+kw: trample, lifelink
+combat: none "Exile up to one target card from a graveyard."
+
+[sos] Steal the Show
+hash: 83364158
+spell: choose 1+
+mode: none "Target player discards any number of cards, then draws that many cards."
+mode: damage count(@card.instant-or-sorcery.gy) @creature+planeswalker
+
+[sos] Stirring Honormancer
+hash: d8f8e45d
+etb: search "Look at the top X cards of your library, where X is the number of creatures you control. Put one of those cards into your hand and the rest into your graveyard."
+
+[sos] Stirring Hopesinger
+hash: 8527c489
+kw: flying, lifelink
+on cast @spell.you.instant-or-sorcery.at-creature: put +1/+1 1 @creature.you#all
+
+[sos] Stone Docent
+hash: 03f9236f
+act(mana,exile(@self.gy)) sorcery: gain 2 @you ; surveil 1
+
+[sos] Stormcarved Coast
+hash: 070a3f5a
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana U|R
+
+[sos] Stress Dream
+hash: ca4e377c
+spell: damage 5 @creature#upto1 ; search "Look at the top two cards of your library. Put one of those cards into your hand and the other on the bottom of your library."
+
+[sos] Strife Scholar // Awaken the Ages
+hash: e511c1ef
+kw: ward(life(2))
+etb: prepare @self
+//
+spell: token 2 2/2 WR Spirit
+
+[sos] Strixhaven Skycoach
+hash: f66f1049
+kw: flying, crew(2)
+etb: may search "Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+
+[sos] Studious First-Year // Rampant Growth
+hash: 1bb731c9
+etb: prepare @self
+//
+spell: search "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+
+[sos] Summoned Dromedary
+hash: e27bd293
+kw: vigilance
+act(mana) sorcery: regrow @self
+
+[sos] Sundering Archaic
+hash: f5d1df62
+etb: todo "Exile target nonland permanent an opponent controls with mana value less than or equal to the number of colors of mana spent to cast this creature."
+act(mana): none "Put target card from a graveyard on the bottom of its owner's library."
+
+[sos] Sundown Pass
+hash: 2ec0ce76
+static: if(count(@land.you.other)<=1) enters-tapped
+act(tap): mana R|W
+
+[sos] Suspend Aggression
+hash: 574e90c6
+spell: exile @permanent.!land ; todo "Exile the top card of your library. For each of those cards, its owner may play it until the end of their next turn."
+
+[sos] Swamp
+hash: d9159cf1
+vanilla
+
+[sos] Tablet of Discovery
+hash: e53a8505
+etb: mill 1 @you ; none "You may play that card this turn."
+act(tap): mana R
+act(tap): mana RR
+
+[sos] Tackle Artist
+hash: 2b6f9fc3
+kw: trample
+on cast @spell.you.instant-or-sorcery: put +1/+1 1 @self ; if(spent>=5) instead put +1/+1 2 @self
+
+[sos] Tam, Observant Sequencer // Deep Sight
+hash: daf42c6d
+on enters @land.you: prepare @self
+//
+spell: draw 1 @you ; gain 1 @you
+
+[sos] Teacher's Pest
+hash: 341207b0
+kw: menace
+attacks: gain 1 @you
+act(mana): raise @self tapped
+
+[sos] Tenured Concocter
+hash: b740a70a
+kw: vigilance
+static: none "Whenever this creature becomes the target of a spell or ability an opponent controls, you may draw a card."
+static: if(life-gained>=1) pt +2/+0 @self
+
+[sos] Terramorphic Expanse
+hash: dd06d615
+act(tap,sac(@self)): search "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+
+[sos] Tester of the Tangential
+hash: 82e8147c
+on cast @spell.you: if(increment) put +1/+1 1 @self
+combat: todo "You may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature."
+
+[sos] Textbook Tabulator
+hash: 207edde1
+on cast @spell.you: if(increment) put +1/+1 1 @self
+etb: surveil 2
+
+[sos] The Dawning Archaic
+hash: 9c1b16c1
+static: cheaper @self
+kw: reach
+attacks: none "You may cast target instant or sorcery card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead."
+
+[sos] Thornfist Striker
+hash: d45667a1
+kw: ward(mana)
+static: if(life-gained>=1) pt +1/+0 @creature.you#all
+static: if(life-gained>=1) grant trample @creature.you#all
+
+[sos] Thunderdrum Soloist
+hash: e5a27ae3
+kw: reach
+on cast @spell.you.instant-or-sorcery: damage 1 @opp ; if(spent>=5) instead damage 3 @opp
+
+[sos] Titan's Grave
+hash: 8be3d446
+static: enters-tapped
+act(tap): mana B|G
+act(mana,tap): surveil 1
+
+[sos] Together as One
+hash: 8091d789
+spell: todo "Target player draws X cards, Together as One deals X damage to any target, and you gain X life, where X is the number of colors of mana spent to cast this spell."
+
+[sos] Tome Blast
+hash: e2a2e207
+spell: damage 2 @any
+kw: flashback(mana)
+
+[sos] Topiary Lecturer
+hash: 6bf9ca1b
+on cast @spell.you: if(increment) put +1/+1 1 @self
+act(tap): mana G
+
+[sos] Tragedy Feaster
+hash: 0cbe7458
+kw: trample, ward(discard(1))
+endstep: if(!life-gained>=1) sacrifice @permanent.you
+
+[sos] Transcendent Archaic
+hash: fb860e52
+kw: vigilance
+etb: none "You may draw X cards, where X is the number of colors of mana spent to cast this spell. If you draw one or more cards this way, discard two cards."
+
+[sos] Traumatic Critique
+hash: 11ef66da
+spell: damage X @any ; draw 2 @you ; discard 1 @you
+
+[sos] Ulna Alley Shopkeep
+hash: 5200bd2c
+kw: menace
+static: if(life-gained>=1) pt +2/+0 @self
+
+[sos] Unsubtle Mockery
+hash: f400a565
+spell: damage 4 @creature ; surveil 1
+
+[sos] Vastlands Scavenger // Bind to Life
+hash: 8098c3f7
+kw: deathtouch
+etb: prepare @self
+//
+spell: mill 7 @you ; none "Then put a creature card from among them onto the battlefield."
+
+[sos] Vibrant Outburst
+hash: d286f0df
+spell: damage 3 @any ; tap @creature#upto1
+
+[sos] Vicious Rivalry
+hash: 6c321129
+cost: life(X)
+spell: destroy @artifact+creature.mv<=X#all
+
+[sos] Visionary's Dance
+hash: 0d889b73
+spell: token 2 3/3 UR Elemental with=flying
+act(mana,discard(1)): search "Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard."
+
+[sos] Wander Off
+hash: 129eacf4
+spell: exile @creature
+
+[sos] Wild Hypothesis
+hash: 8dfeaae4
+spell: token 1 0/0 UG Fractal ; put +1/+1 X @it ; surveil 2
+
+[sos] Wildgrowth Archaic
+hash: 4d473671
+kw: reach, trample
+etb: todo "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it."
+on cast @spell.you.creature: todo "That creature enters with X additional +1/+1 counters on it, where X is the number of colors of mana spent to cast it."
+
+[sos] Wilt in the Heat
+hash: 2dbc64ad
+static: cheaper @self
+spell: damage 5 @creature ; todo "If that creature would die this turn, exile it instead."
+
+[sos] Wisdom of Ages
+hash: f7164454
+spell: regrow @card.instant-or-sorcery.gy#all ; none "You have no maximum hand size for the rest of the game." ; none "Exile Wisdom of Ages."
+
+[sos] Witherbloom Charm
+hash: cbabed34
+spell: choose 1
+mode: may sacrifice @permanent.you > draw 2 @you
+mode: gain 5 @you
+mode: destroy @permanent.!land.mv<=2
+
+[sos] Witherbloom, the Balancer
+hash: 845094b5
+kw: affinity(creature), flying, deathtouch
+static: cheaper @spell.you.instant-or-sorcery
+
+[sos] Withering Curse
+hash: fe4cd2b9
+spell: pt -2/-2 @creature#all eot ; if(life-gained>=1) instead destroy @creature#all
+
+[sos] Zaffai and the Tempests
+hash: b31e08df
+static: none "Once during each of your turns, you may cast an instant or sorcery spell from your hand without paying its mana cost."
+
+[sos] Zealous Lorecaster
+hash: 5bf296fa
+etb: regrow @card.instant-or-sorcery.gy
+
+[sos] Zimone's Experiment
+hash: 621c6d68
+spell: search "Look at the top five cards of your library. You may reveal up to two creature and/or land cards from among them. Put all land cards revealed this way onto the battlefield tapped and all creature cards revealed this way into your hand."

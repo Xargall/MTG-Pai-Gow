@@ -304,8 +304,8 @@ namespace MtgPaiGow.Core.Tests
         {
             var words = new CardNotes(File.ReadAllText("Assets/Data/card-words.txt"));
             var random = new System.Random(1);
-            var all = new[] { "fra", "fin", "hob" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
-            Assert.AreEqual(790, all.Count); // every distinct card of fra, fin and hob
+            var all = new[] { "fra", "fin", "hob", "sos" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
+            Assert.AreEqual(1061, all.Count); // every distinct card of fra, fin, hob and sos
             var notes = all.ToDictionary(p => p.Key, p => p.Value);
             Card Any()
             {
