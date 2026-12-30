@@ -55,6 +55,7 @@ namespace MtgPaiGow.Core
             if (s.Verb == "amass") return AmountSupported(s.Args[1]);
             if (s.Verb == "prepare") return s.Args[0] == "@self";
             if (s.Verb == "proliferate") return true;
+            if (s.Verb == "mobilize") return AmountSupported(s.Args[0]);
             // shortcut: "tapped" tokens come in untapped, build with tapping.
             if (s.Verb == "token") // not Treasure, Food or Heartwood: "1 Treasure" has no power and toughness
                 return s.Args.Length >= 4 && AmountSupported(s.Args[0])
@@ -138,7 +139,7 @@ namespace MtgPaiGow.Core
         private static bool Makes(NoteStep s) => s.Verb == "recruit" || s.Verb == "amass" || s.Verb == "token";
 
         // Steps without a target to look for.
-        private static bool Aimless(NoteStep s) => Makes(s) || s.Verb == "prepare" || s.Verb == "proliferate";
+        private static bool Aimless(NoteStep s) => Makes(s) || s.Verb == "prepare" || s.Verb == "proliferate" || s.Verb == "mobilize";
 
         private static bool OnIt(NoteStep s) => s.Args.Length > 0 && s.Args[s.Args.Length - 1].StartsWith("@it");
 
@@ -154,7 +155,7 @@ namespace MtgPaiGow.Core
         private static bool OnCast(Ability a) => a.Head == "on" && a.Event == "cast" && WatchSupported(a.Watched);
 
         private static readonly string[] SpellTypes = { "creature", "artifact", "legendary" };
-        private static readonly string[] SpellKinds = { "instant-or-sorcery", "at-creature" };
+        private static readonly string[] SpellKinds = { "instant-or-sorcery", "at-creature", "second" };
 
         // "@spell.you.!creature": whose spell and of which kind.
         private static bool WatchSupported(string watched)
@@ -165,12 +166,13 @@ namespace MtgPaiGow.Core
                                                                  || SpellTypes.Contains(f.TrimStart('!')));
         }
 
-        private static bool Watches(string watched, Card spell, bool ownSpell) =>
+        private static bool Watches(string watched, Card spell, bool ownSpell, int number) =>
             watched.Substring(1).Split('.').Skip(1).All(f =>
                 f == "you" ? ownSpell : f == "opp" ? !ownSpell
                 : f.StartsWith("mv<=") ? spell.ManaValue <= int.Parse(f.Substring(4))
                 : f == "instant-or-sorcery" ? !Stays(spell)
                 : f == "at-creature" ? AimsAtCreatures(spell)
+                : f == "second" ? number == 2 // flurry: the caster's second card
                 : spell.FrontType.IndexOf(f.TrimStart('!'), StringComparison.OrdinalIgnoreCase) >= 0 != f.StartsWith("!"));
 
         // Repartee, house rule: the spell's printed text can target a creature (author, 2026-12-30).
@@ -236,6 +238,7 @@ namespace MtgPaiGow.Core
             private readonly Card[] _lastToken = new Card[2];
             private readonly HashSet<(bool, int)> _prepared = new HashSet<(bool, int)>(); // once per card
             private readonly int[] _gained = new int[2]; // life gained since the round began
+            private readonly int[] _casts = new int[2];  // cards cast so far
 
             private bool Over => Round.Pending != null || Round.PlayerLife == 0 || Round.AiLife == 0;
 
@@ -287,12 +290,13 @@ namespace MtgPaiGow.Core
             // Every permanent watches, except the card being cast. True = the round stops here.
             private bool CastTriggers(Card spell, bool caster)
             {
+                int number = ++_casts[caster ? 0 : 1];
                 foreach (bool mine in new[] { PlayerStarts, !PlayerStarts })
                     foreach (var (lane, card) in Permanents(mine))
                     {
                         if (card == spell) continue;
                         foreach (var ability in TextOf(card, _notes, OnCast))
-                            if (Watches(ability.Watched, spell, mine == caster) && (!ability.Once || _fired.Add((mine, lane, ability))))
+                            if (Watches(ability.Watched, spell, mine == caster, number) && (!ability.Once || _fired.Add((mine, lane, ability))))
                                 Queue(card, mine, lane, ability, spell: spell);
                     }
                 return Drain();
@@ -528,6 +532,24 @@ namespace MtgPaiGow.Core
                     if (step.Verb == "prepare")
                     {
                         Prepare(cast);
+                        continue;
+                    }
+                    // Mobilize, house rule: the warriors have no lane to attack in, so they hit the opponent directly (author,
+                    // 2026-12-30). shortcut: a creature that stays at home for lack of a good attack does not mobilize.
+                    if (step.Verb == "mobilize")
+                    {
+                        int warriors = Value(step.Args[0], cast, it);
+                        if (warriors <= 0) continue;
+                        first = false;
+                        happened = true;
+                        it = new List<Target> { new Target(!cast.Mine, -1) };
+                        if (cast.Mine) Round.AiLife -= warriors; else Round.PlayerLife -= warriors;
+                        var rush = new CombatStep
+                        {
+                            PlayerAttacks = cast.Mine,
+                            Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Step = step, Amount = warriors, Targets = it }
+                        };
+                        if (Settle(rush)) return;
                         continue;
                     }
                     if (step.Verb == "proliferate")

@@ -196,6 +196,20 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void Fight_MobilizeHitsDirectly_AndFlurryWaitsForTheSecondCard()
+        {
+            var notes = Notes(("Horde", "attacks: mobilize 2"), ("Monk", "on cast @spell.you.second: gain 2 @you"));
+
+            var rush = Battle.Fight(new[] { Creature(1, 1, "Horde"), Land, Land }, Lands, true, notes);
+            Assert.AreEqual(3, rush.Steps[0].AiLife);
+            Assert.AreEqual(2, rush.Steps[1].AiLife);
+
+            var flurry = Battle.Fight(new[] { Creature(0, 1, "Monk"), Spell("one"), Spell("two") }, Lands, true, notes);
+            var gain = flurry.Steps.Single(s => s.Effect != null);
+            Assert.AreEqual(7, gain.PlayerLife);
+        }
+
+        [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {
             var notes = Notes(("Kill", "spell: destroy @creature"));

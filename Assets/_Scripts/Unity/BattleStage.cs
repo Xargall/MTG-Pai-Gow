@@ -552,7 +552,7 @@ namespace MtgPaiGow.Client
             {
                 var at = Point(Spot(target));
                 _fx.Burst(at, style, 20);
-                if (effect.Verb == "damage") _fx.Float(at, "-" + effect.Amount, Color.white, 90);
+                if (effect.Verb == "damage" || effect.Verb == "mobilize") _fx.Float(at, "-" + effect.Amount, Color.white, 90);
             }
             ShowStats(step);
             SetLife(step.PlayerLife, step.AiLife, _me, _him);

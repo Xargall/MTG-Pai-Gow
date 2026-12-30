@@ -79,6 +79,7 @@ verb empower N none
 verb mana MANA none
 verb cheaper S none
 verb proliferate - built
+verb mobilize N built
 verb recruit - built
 verb amass TYPE,N built
 verb todo Q S3
@@ -102,6 +103,7 @@ noun spell - S3
 noun ability - S3
 filter instant-or-sorcery - built
 filter at-creature - built
+filter second - built
 filter you - S1
 filter opp - S1
 filter other - S1
