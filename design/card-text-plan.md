@@ -169,4 +169,6 @@ Hand-written notes win where they exist. Measured on the 13 other sets cached on
 with patterns alone: most remaining lines occur once.
 `isd` is translated by hand like the first eight sets (254 cards, 2026-12-30, two agents, unproofread): 165 cards have
 steps, against 58 from the automatic translator.
+A hand-written entry is reused for every printing with the same name and text (`Core/NoteBook.cs`); across the other
+cached sets that covers between 0 and 80 cards per set.
 

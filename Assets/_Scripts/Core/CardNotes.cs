@@ -69,8 +69,18 @@ namespace MtgPaiGow.Core
             return cards;
         }
 
-        private List<string> Check(string file, Dictionary<string, List<Ability>> cards)
+        /// <summary>Like Parse; also files every card under "name|hash", to find the same text in another set.</summary>
+        public Dictionary<string, List<Ability>> Parse(string file, Dictionary<string, List<Ability>> byText)
         {
+            var cards = new Dictionary<string, List<Ability>>();
+            Check(file, cards, byText);
+            return cards;
+        }
+
+        private List<string> Check(string file, Dictionary<string, List<Ability>> cards,
+                                   Dictionary<string, List<Ability>> byText = null)
+        {
+            string name = null;
             List<Ability> card = null;
             bool back = false; // below the "//" of a card
             var errors = new List<string>();
@@ -90,9 +100,14 @@ namespace MtgPaiGow.Core
                         choosing = null;
                         back = false;
                         card = new List<Ability>();
+                        name = title.Groups[2].Value;
                         if (cards != null) cards[title.Groups[1].Value + "|" + title.Groups[2].Value] = card;
                     }
-                    else if (line.StartsWith("hash: ")) Require(Regex.IsMatch(line.Substring(6), @"^([0-9a-f]{8}|\?)$"), "hash");
+                    else if (line.StartsWith("hash: "))
+                    {
+                        Require(Regex.IsMatch(line.Substring(6), @"^([0-9a-f]{8}|\?)$"), "hash");
+                        if (byText != null && card != null && line != "hash: ?") byText[name + "|" + line.Substring(6)] = card;
+                    }
                     else if (line.StartsWith("kw: "))
                     {
                         foreach (var k in line.Substring(4).Split(new[] { ", " }, StringSplitOptions.None)) Keyword(k);
