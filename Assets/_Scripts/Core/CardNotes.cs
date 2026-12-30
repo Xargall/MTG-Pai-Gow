@@ -227,6 +227,7 @@ namespace MtgPaiGow.Core
             var result = new NoteStep { Verb = verb, Args = t.GetRange(first, i - first).ToArray(), Condition = condition, Instead = instead, May = may };
             var last = result.Args.LastOrDefault();
             if (verb == "token" && last.StartsWith("{")) result.Given = Ability(last.Substring(1, last.Length - 2));
+            if (verb == "grant" && result.Args[0].StartsWith("{")) result.Given = Ability(result.Args[0].Substring(1, result.Args[0].Length - 2));
             if (i < t.Count && _words.ContainsKey("duration " + t[i])) result.Duration = t[i];
             for (; i < t.Count; i++)
                 if (t[i].StartsWith("each(") && verb == "pt")

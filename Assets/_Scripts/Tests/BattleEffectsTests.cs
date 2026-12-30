@@ -33,6 +33,16 @@ namespace MtgPaiGow.Core.Tests
         private static int[] AiLifeAfterEachHit(Round round) => round.Steps.Where(s => s.Effect == null).Select(s => s.AiLife).ToArray();
 
         [Test]
+        public void Fight_AGivenAbilityWorksForTheCreatureThatGotIt()
+        {
+            var notes = Notes(("Pact", "spell: grant {dies: damage 3 @opp} @creature.you eot"), ("Bolt", "spell: destroy @creature.opp"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1), Spell("Pact"), Land }, new[] { Spell("Bolt"), Land, Land }, true, notes);
+
+            Assert.AreEqual(Battle.Life - 3, round.Steps.Last().AiLife);
+        }
+
+        [Test]
         public void Fight_AUselessKeywordDoesNotSwallowTheUsefulOne_AndACopyJoins()
         {
             var notes = Notes(("Banner", "static: grant haste,flying @creature.you#all"), ("Twin", "spell: copy @creature.you"));

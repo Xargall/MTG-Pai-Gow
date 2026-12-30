@@ -80,7 +80,7 @@ namespace MtgPaiGow.Core
             if ((s.Verb == "destroy" || s.Verb == "exile") && RemovesPermanent(s.Args[0])) return s.Duration == null;
             // a sacrifice hits the opponent's side or the card itself; giving up an own creature for a bonus is left out
             if (s.Verb == "sacrifice" && !(s.Args[0] == "@self" ? !s.May : s.Args[0].Contains(".opp"))) return false;
-            if (s.Verb == "grant" && !Grants(s.Args[0])) return false;
+            if (s.Verb == "grant" && !(s.Given != null ? Gives(s.Given) : Grants(s.Args[0]))) return false;
             if (s.Verb == "mult" && s.Args[1] != "power" && s.Args[1] != "pt") return false;
             var amount = AmountOf(s);
             if (amount != null && !AmountSupported(amount)) return false;
@@ -328,7 +328,7 @@ namespace MtgPaiGow.Core
         private static bool IsEquipment(Card card) => card.FrontType.Contains("Equipment");
 
         private static bool IsBonus(NoteStep s) => (s.Condition == null || ConditionSupported(s.Condition)) &&
-           (s.Verb == "pt" && (s.Each == null || CountSupported(s.Each)) || s.Verb == "grant" && Grants(s.Args[0])
+           (s.Verb == "pt" && (s.Each == null || CountSupported(s.Each)) || s.Verb == "grant" && (s.Given != null ? Gives(s.Given) : Grants(s.Args[0]))
                            || s.Verb == "forbid" && Forbidden.Contains(s.Args[0]));
 
         private static bool IsAura(Card card) => card.FrontType.Contains("Aura");
@@ -365,6 +365,9 @@ namespace MtgPaiGow.Core
             var words = keywords.Split(',');
             return words.All(k => CanGrant(k) || Idle(k)) && words.Any(CanGrant);
         }
+
+        // a given ability works when it is one of the moments a creature is asked at
+        private static bool Gives(Ability a) => (a.Head == "dies" || a.Head == "hits" || a.Head == "attacks") && Usable(a);
 
         private static int ToxicOf(string keyword)
         {
@@ -680,7 +683,7 @@ namespace MtgPaiGow.Core
                 step.Fallen.Add((mine, lane));
                 _died = true;
                 if (Deck(mine)[lane] == creature.Card) _fallen.Add((mine, lane));
-                foreach (var ability in TextOf(creature.Card, _notes, OnDeath)) Queue(creature.Card, mine, lane, ability, creature);
+                foreach (var ability in TextOf(creature.Card, _notes, OnDeath).Concat(creature.AllGiven.Where(OnDeath))) Queue(creature.Card, mine, lane, ability, creature);
                 Watch("dies", (a, watching, at, watcher) => IsSubject(a.Watched, creature.Card, mine, creature, watching, at, watcher), null);
             }
 
@@ -748,6 +751,9 @@ namespace MtgPaiGow.Core
                     foreach (var ability in TextOf(card, _notes, a => OnEvent(a) && a.Event == "attacks"))
                         if (Fire(mine, lane, ability)) Queue(card, mine, lane, ability, about: new Target(mine, at));
                 }
+                foreach (int lane in attacking) // what was given to the attacker itself
+                    foreach (var ability in Side(mine)[lane].AllGiven.Where(a => a.Head == "attacks").ToList())
+                        Queue(Side(mine)[lane].Card, mine, lane, ability);
                 return Drain();
             }
 
@@ -771,7 +777,7 @@ namespace MtgPaiGow.Core
             private void Refresh()
             {
                 foreach (var c in Mine.Concat(His))
-                    if (c != null) { c.StaticAttack = c.StaticDefense = 0; c.StaticGranted = new HashSet<string>(); }
+                    if (c != null) { c.StaticAttack = c.StaticDefense = 0; c.StaticGranted = new HashSet<string>(); c.StaticGiven = new List<Ability>(); }
                 foreach (bool mine in new[] { true, false })
                 {
                     var deck = Deck(mine);
@@ -795,6 +801,7 @@ namespace MtgPaiGow.Core
                             {
                                 if (c == null) continue;
                                 if (step.Verb == "forbid") c.StaticGranted.Add(Flag(step.Args[0]));
+                                else if (step.Given != null) c.StaticGiven.Add(step.Given);
                                 else if (step.Verb == "grant") foreach (var k in step.Args[0].Split(',')) c.StaticGranted.Add(KeywordName(k));
                                 else
                                 {
@@ -948,7 +955,7 @@ namespace MtgPaiGow.Core
             public bool EndOfTurn()
             {
                 foreach (var c in Mine.Concat(His))
-                    if (c != null) { c.TempAttack = c.TempDefense = 0; c.TempGranted.Clear(); }
+                    if (c != null) { c.TempAttack = c.TempDefense = 0; c.TempGranted.Clear(); c.TempGiven.Clear(); }
                 Bury(Mine, true, new CombatStep());
                 Bury(His, false, new CombatStep());
                 return Drain();
@@ -1389,6 +1396,7 @@ namespace MtgPaiGow.Core
                     {
                         AddCounters(c, step.Args[0] == "+1/+1" ? amount : -amount);
                     }
+                    else if (step.Given != null && step.Verb == "grant") (temp ? c.TempGiven : c.Given).Add(step.Given);
                     else if (step.Verb == "grant")
                         foreach (var k in step.Args[0].Split(',')) (temp ? c.TempGranted : c.Granted).Add(KeywordName(k));
                 }

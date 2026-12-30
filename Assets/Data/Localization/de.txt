@@ -178,4 +178,5 @@ battle.fx.stun = betäubt
 battle.fx.base = Grundwerte {0}
 battle.fx.mult = verstärkt ×{0}
 battle.fx.copy = kopiert
+battle.fx.ability = eine Fähigkeit
 battle.fx.fight = kämpft

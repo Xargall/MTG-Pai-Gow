@@ -534,7 +534,8 @@ namespace MtgPaiGow.Client
         {
             string arg = step.Verb == "pt" ? step.Args[0].Replace("X", "3") : amount.ToString();
             if (step.Verb == "base" || step.Verb == "mult") arg = step.Args[0];
-            if (step.Verb == "grant") arg = string.Join(", ", step.Args[0].Split(',').Select(k => AbilityName(Battle.KeywordName(k))));
+            if (step.Verb == "grant") arg = step.Given != null ? Loc.Get("battle.fx.ability")
+                : string.Join(", ", step.Args[0].Split(',').Select(k => AbilityName(Battle.KeywordName(k))));
             if (step.Verb == "pt" && step.Each != null) // amount = how many were counted
                 arg = string.Join("/", step.Args[0].Split('/').Select(v => v[0] + (int.Parse(v.Substring(1)) * amount).ToString()));
             if (step.Verb == "put")

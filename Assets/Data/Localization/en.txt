@@ -178,4 +178,5 @@ battle.fx.stun = stunned
 battle.fx.base = base {0}
 battle.fx.mult = ×{0}
 battle.fx.copy = copy
+battle.fx.ability = an ability
 battle.fx.fight = fights

@@ -75,6 +75,10 @@ namespace MtgPaiGow.Core
             public int Defense => BaseDefense + TempDefense + StaticDefense;
             public int Counters;  // +1/+1 counters, negative for -1/-1; already part of the base values
             public int Oil;       // oil counters (only kept on creatures)
+            // abilities a card text gave it: for good, until end of turn, as long as their source stays
+            public readonly List<Ability> Given = new List<Ability>(), TempGiven = new List<Ability>();
+            public List<Ability> StaticGiven = new List<Ability>();
+            public IEnumerable<Ability> AllGiven => Given.Concat(TempGiven).Concat(StaticGiven);
             public bool Poisoned; // deathtouch: any damage is lethal
             public bool Falls => Defense <= 0 || (!Has("Indestructible") && (Poisoned || Damage >= Defense));
             public bool Has(string ability) => Card.Has(ability) || Granted.Contains(ability) || TempGranted.Contains(ability)
@@ -175,7 +179,9 @@ namespace MtgPaiGow.Core
                         if (hit.ToLife > 0)
                         {
                             var source = Side(hit.ByPlayer)[hit.Lane].Card;
-                            foreach (var ability in TextOf(source, _notes, a => a.Head == "hits")) Queue(source, hit.ByPlayer, hit.Lane, ability);
+                            var given = Side(hit.ByPlayer)[hit.Lane].AllGiven;
+                            foreach (var ability in TextOf(source, _notes, a => a.Head == "hits").Concat(given.Where(a => a.Head == "hits")))
+                                Queue(source, hit.ByPlayer, hit.Lane, ability);
                         }
                     }
                     if (Settle(step)) break;
