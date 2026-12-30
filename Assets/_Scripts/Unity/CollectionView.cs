@@ -30,7 +30,6 @@ namespace MtgPaiGow.Client
         private readonly HashSet<string> _expanded = new HashSet<string>(); // the sets that are folded open (kept while the screen is closed)
         private IReadOnlyList<(string key, string name, bool special, List<Card> cards)> _sections;
         private Collection _collection;
-        private Action _save;
         private UiTheme _theme;
         private ICollection<string> _newIds;
         private ScrollRect _scroll;
@@ -40,11 +39,10 @@ namespace MtgPaiGow.Client
         private RawImage _detailImage;
         private TMP_Text _detailLabel, _detailInfo;
 
-        public void Show(IReadOnlyList<(string key, string name, bool special, List<Card> cards)> sections, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds, Action save)
+        public void Show(IReadOnlyList<(string key, string name, bool special, List<Card> cards)> sections, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds)
         {
             _foilFor = foilFor;
             _sections = sections;
-            _save = save;
             _collection = collection;
             _theme = theme;
             _newIds = newIds;
@@ -198,15 +196,6 @@ namespace MtgPaiGow.Client
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             layout.constraintCount = 3;
 
-            // the set's points, shared by its booster and special section
-            var points = Stretch("Points", panelRect, new Vector2(1, 0.52f), new Vector2(1, 1), new Vector2(-230, 0), new Vector2(-80, -10));
-            var pointsText = points.gameObject.AddComponent<TextMeshProUGUI>();
-            UiStyle.StyleText(pointsText, null, 30, UiStyle.Accent, TextAlignmentOptions.Right, bold: true, minSize: 22);
-            pointsText.raycastTarget = false;
-            string set = code.TrimEnd('+');
-            pointsText.text = Loc.Get("shop.points", PointShop.Balance(_collection, set, CardsOf(set)));
-            bool special = code != set;
-
             bool built = false;
             void Apply()
             {
@@ -222,9 +211,7 @@ namespace MtgPaiGow.Client
                         int n = _collection.CountOf(card.Id);
                         if (n > 0) CollectionCell.Create(grid, card, n, _theme, _newIds.Contains(card.Id)).Tapped += ShowDetail;
                     }
-                    foreach (var card in cards)
-                        if (_collection.CountOf(card.Id) == 0)
-                            CollectionCell.Create(grid, card, 0, _theme, false, PointShop.Price(card.Rarity, special)).Wanted += c => Offer(c, set, special);
+                    foreach (var card in cards) if (_collection.CountOf(card.Id) == 0) CollectionCell.Create(grid, card, 0, _theme, false);
                 }
             }
             button.onClick.AddListener(() =>
@@ -235,21 +222,6 @@ namespace MtgPaiGow.Client
             });
             Apply();
         }
-
-        private IEnumerable<Card> CardsOf(string set) => _sections.Where(s => s.key.TrimEnd('+') == set).SelectMany(s => s.cards);
-
-        private void Offer(Card card, string set, bool special) =>
-            ShopOverlay.Show(GetComponentInParent<Canvas>().rootCanvas.transform, _theme, card,
-                             PointShop.Price(card.Rarity, special), PointShop.Balance(_collection, set, CardsOf(set)), () =>
-            {
-                if (!PointShop.TryBuy(_collection, set, CardsOf(set), card, special)) return;
-                _save();
-                _newIds.Add(card.Id);
-                float y = _content.anchoredPosition.y; // shopping goes on where it was
-                Refresh();
-                Canvas.ForceUpdateCanvases();
-                _content.anchoredPosition = new Vector2(_content.anchoredPosition.x, y);
-            });
 
         private void SetFilter(int filter)
         {

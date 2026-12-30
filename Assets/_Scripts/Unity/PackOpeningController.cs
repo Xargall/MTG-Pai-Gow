@@ -61,6 +61,7 @@ namespace MtgPaiGow.Client
         private string _setName;
         private bool _tapped, _skip; // _skip: "reveal all" was pressed, the rest of the pack is shown without ceremony
         private Button _skipButton;
+        private TMP_Text _shopLabel;
         private MainMenu _menu;
         private TMP_Text _hint;
         private WonderPickView _wonder;
@@ -80,6 +81,7 @@ namespace MtgPaiGow.Client
         private void OnDisable()
         {
             Loc.LanguageChanged -= ApplyStatus;
+            Loc.LanguageChanged -= RefreshShopLabel;
             openPackButton.onClick.RemoveListener(OnButtonClicked);
             carousel.PackChosen -= OnPackChosen;
             cardStack.onClick.RemoveListener(OnStackTapped);
@@ -242,6 +244,23 @@ namespace MtgPaiGow.Client
             _skipButton.gameObject.SetActive(false);
         }
 
+        private void RefreshShopLabel()
+        {
+            if (_shopLabel == null || _current == null) return;
+            int points = PointShop.Balance(_collection, _current.code, _current.cards.Concat(_current.specials));
+            _shopLabel.text = Loc.Get("shop.button", points);
+        }
+
+        private void OpenShop() => ShopView.Open(statusText.canvas.transform, reveal.Theme, _current.code,
+            _current.cards.Where(_current.generator.InPacks).ToList(),
+            _current.cards.Where(c => !_current.generator.InPacks(c)).Concat(_current.specials).ToList(),
+            _collection, card =>
+            {
+                _newIds.Add(card.Id);
+                SaveCollection();
+                RefreshShopLabel();
+            });
+
         // "Other sets" under the carousel, like Pocket's "Andere Boosterpacks": back to the overview of all sets.
         private void CreateOtherSetsButton(UiTheme theme)
         {
@@ -265,7 +284,16 @@ namespace MtgPaiGow.Client
             LocalizedText.Bind(ratesLabel, () => Loc.Get("rates.button"));
             ratesButton.onClick.AddListener(() => rates.Open(_generator.HasMythics));
 
-            _screens.Register(AppScreen.PackCarousel, carousel.gameObject, button.gameObject, ratesButton.gameObject);
+            // bottom right above "other sets", as on Pocket: the points shop of this set
+            var shop = MainMenu.AddButton("Shop", (RectTransform)_safeArea.transform, theme, new Vector2(330, UiStyle.MinTouch), new Vector2(0.5f, 0f));
+            ((RectTransform)shop.transform).anchoredPosition = new Vector2(335, MainMenu.BarHeight + 48f + UiStyle.MinTouch * 1.5f);
+            shop.GetComponent<SmoothPanel>().Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Accent, UiStyle.CornerRadius, 2f, 20f, 0.4f);
+            _shopLabel = MainMenu.AddText("Label", (RectTransform)shop.transform, UiStyle.Body, UiStyle.Accent, new Vector2(0.5f, 0.5f), new Vector2(310, 100), theme.titleFont);
+            Loc.LanguageChanged += RefreshShopLabel;
+            shop.onClick.AddListener(OpenShop);
+
+            _screens.Register(AppScreen.PackCarousel, carousel.gameObject, button.gameObject, ratesButton.gameObject, shop.gameObject);
+            shop.gameObject.SetActive(false);
             button.gameObject.SetActive(false);
             ratesButton.gameObject.SetActive(false);
         }
@@ -332,7 +360,7 @@ namespace MtgPaiGow.Client
             _screens.Show(AppScreen.Collection);
             ClearGrid();
             _menu.SetTab(1);
-            collectionView.Show(CollectionSections(), _collection, reveal.Theme, reveal.FoilFor, _newIds, SaveCollection);
+            collectionView.Show(CollectionSections(), _collection, reveal.Theme, reveal.FoilFor, _newIds);
             SetStatus("status.collection");
         }
 
@@ -398,6 +426,7 @@ namespace MtgPaiGow.Client
         {
             if (!_pacing.CanOpenPack(DateTime.UtcNow)) { ShowHome(); return; } // no pack to open: show why instead
             _screens.Show(AppScreen.PackCarousel);
+            RefreshShopLabel();
             _menu.SetTab(0);
             ClearGrid();
             SetStatus("status.packs", "status.packsHint");

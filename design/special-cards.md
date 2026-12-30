@@ -41,8 +41,8 @@ Points are derived, so only what was spent has to be saved, and duplicates you a
 | rare | 5 | 50 | 50 |
 | mythic | 10 | 100 | 100 |
 
-The shop sells every missing card of a set, booster cards included (author, 2026-12-30). It lives in the collection:
-tap a missing card.
+The shop sells every missing card of a set, booster cards included (author, 2026-12-30). It is laid out like Pocket's
+point exchange and opens from a set's pack screen (bottom right); the collection only shows.
 
 ## Edge cases
 

@@ -6,7 +6,7 @@ using MtgPaiGow.Core;
 namespace MtgPaiGow.Client
 {
     /// <summary>
-    /// A missing card over a dimmed screen with a buy button; a tap beside the button closes it.
+    /// A missing card over a dimmed screen with a buy button; the cross or a tap beside closes it.
     /// Usage: <c>ShopOverlay.Show(canvas, theme, card, price, balance, () => Buy(card));</c>
     /// </summary>
     public static class ShopOverlay
@@ -20,6 +20,20 @@ namespace MtgPaiGow.Client
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             go.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.97f);
             go.GetComponent<Button>().onClick.AddListener(() => UnityEngine.Object.Destroy(go));
+
+            var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(CanvasRenderer), typeof(SmoothPanel));
+            panelGo.transform.SetParent(rect, false);
+            ((RectTransform)panelGo.transform).sizeDelta = new Vector2(940, 1540);
+            ((RectTransform)panelGo.transform).anchoredPosition = new Vector2(0, -20);
+            var panel = panelGo.GetComponent<SmoothPanel>();
+            panel.material = theme.smoothPanel;
+            panel.Style(UiStyle.SurfaceRaised, UiStyle.Surface, UiStyle.Border, UiStyle.CornerRadius, 2f, 20f, 0.4f);
+
+            var close = MainMenu.AddButton("Close", rect, theme, new Vector2(UiStyle.MinTouch, UiStyle.MinTouch), new Vector2(0.5f, 0.5f));
+            ((RectTransform)close.transform).anchoredPosition = new Vector2(0, -690);
+            var cross = MainMenu.AddText("Label", (RectTransform)close.transform, UiStyle.H1, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(100, 100), theme.titleFont);
+            cross.text = "X";
+            close.onClick.AddListener(() => UnityEngine.Object.Destroy(go));
 
             var cell = CollectionCell.Create(rect, card, 1, theme, false);
             cell.GetComponent<Image>().raycastTarget = false;
