@@ -564,7 +564,7 @@ namespace MtgPaiGow.Client
 
         private const string WinsKey = "winsToPromo"; // won battles since the last promo pack, kept across restarts
 
-        // A won battle; every third one brings a promo pack out of the special cards of all the player's sets.
+        // A won battle; every third one brings a promo pack out of the special cards of every set there is.
         // Returns the pack being drawn (null if none is due) and the wins still missing.
         private (Task<(List<Card> cards, HashSet<string> fresh)> pack, int missing) CountBattleWin()
         {
@@ -574,20 +574,42 @@ namespace MtgPaiGow.Client
             return wins >= SpecialSets.WinsPerPack ? (DrawPromoPack(), 0) : (null, SpecialSets.WinsPerPack - wins);
         }
 
-        // Draws by id out of every set, indexed ones too, then loads only the sets the drawn cards are from.
+        private const int PromoTries = 20; // older sets may have no special cards, then another one is drawn
+
+        // Every card: first a set out of the whole list, then one of its special cards. A set the player did not have yet
+        // joins their sets, so that the card has its place in the collection.
         private async Task<(List<Card> cards, HashSet<string> fresh)> DrawPromoPack()
         {
-            var fresh = new HashSet<string>(); // ids the player did not own before
+            var codes = SetList.Parse(reveal.Theme.setList.text).Select(s => s.code).ToList();
             var cards = new List<Card>();
-            var drawn = SpecialSets.PromoPack(_sets.SelectMany(s => s.special).ToList(), _random);
-            foreach (var pick in drawn)
+            var fresh = new HashSet<string>(); // ids the player did not own before
+            var newSets = new List<SetData>();
+            for (int i = 0; i < PromoTries && cards.Count < SpecialSets.CardsPerPack; i++)
             {
-                var set = _sets.First(s => s.special.Any(c => c.Id == pick.Id));
-                await EnsureLoaded(set.code);
-                var card = set.Loaded ? set.special.Find(c => c.Id == pick.Id) : null;
-                if (card != null) cards.Add(card);
+                var code = codes[_random.Next(codes.Count)];
+                var set = _sets.Concat(newSets).FirstOrDefault(s => s.code == code);
+                try
+                {
+                    if (set == null) set = await LoadSet(code);
+                    else if (!set.Loaded) await EnsureLoaded(code); // says itself why it failed
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    if (this != null) ShowLoadError();
+                }
+                if (set == null || !set.Loaded) return (new List<Card>(), fresh); // the pack stays due
+
+                var card = SpecialSets.PromoPack(set.special.Where(c => cards.All(d => d.Id != c.Id)).ToList(), _random, 1).FirstOrDefault();
+                if (card == null) continue;
+                cards.Add(card);
+                if (!_sets.Contains(set) && !newSets.Contains(set)) newSets.Add(set);
             }
-            if (cards.Count == 0 || cards.Count < drawn.Count) return (new List<Card>(), fresh); // a set could not be loaded: the pack stays due
+            if (cards.Count == 0) return (cards, fresh);
+
+            foreach (var set in newSets.Where(n => _sets.All(s => s.code != n.code))) _sets.Add(set);
+            GameSettings.Sets = GameSettings.Sets.Union(newSets.Select(s => s.code)).ToArray();
+            if (newSets.Count > 0) _battle.SetSets(SetCovers());
 
             PlayerPrefs.SetInt(WinsKey, 0);
             PlayerPrefs.Save();

@@ -47,7 +47,7 @@ point exchange and opens from a set's pack screen (bottom right); the collection
 ## Edge cases
 
 - A window without special cards (a set that is very new): no promo offer, no shop for it.
-- Battle reward: draws from the windows of all the player's sets (only the sets of the drawn cards are loaded); owned cards can come again and give points.
+- Battle reward: draws from the windows of every set in Assets/Data/sets.txt (a set the player lacked joins their sets); owned cards can come again and give points.
 - Offline with nothing cached: normal Wonder Pick instead of the promo one.
 
 ## Dependencies and known obstacles
