@@ -1,0 +1,1386 @@
+[otj] Abraded Bluffs
+hash: 8fd41e07
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana R|W
+
+[otj] Akul the Unrepentant
+hash: 6b05d9a5
+kw: flying, trample
+static: none "Sacrifice three other creatures: You may put a creature card from your hand onto the battlefield. Activate only as a sorcery and only once each turn."
+
+[otj] Aloe Alchemist
+hash: 8e626ed8
+kw: trample
+static: todo "When this card becomes plotted, target creature gets +3/+2 and gains trample until end of turn."
+static: none "Plot {1}{G}"
+
+[otj] Ambush Gigapede
+hash: bb5a1034
+kw: flash
+etb: pt -2/-2 @creature.opp eot
+
+[otj] Ankle Biter
+hash: f4d41ef0
+kw: deathtouch
+
+[otj] Annie Flash, the Veteran
+hash: c9582e26
+kw: flash
+etb: if(was-cast) raise @card.you.gy.mv<=3 tapped
+static: none "Whenever Annie Flash becomes tapped, exile the top two cards of your library. You may play those cards this turn."
+
+[otj] Annie Joins Up
+hash: 4b632067
+etb: damage 5 @creature+planeswalker.opp
+static: todo "If a triggered ability of a legendary creature you control triggers, that ability triggers an additional time."
+
+[otj] Another Round
+hash: 19696ebd
+spell: blink @creature.you#all ; todo "Then repeat this process X more times."
+
+[otj] Archangel of Tithes
+hash: b892a10c
+kw: flying
+static: none "As long as this creature is untapped, creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures."
+static: none "As long as this creature is attacking, creatures can't block unless their controller pays {1} for each of those creatures."
+
+[otj] Archmage's Newt
+hash: b957ce11
+hits: todo "Whenever this creature deals combat damage to a player, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. That card gains flashback {0} until end of turn instead if this creature is saddled."
+static: todo "Saddle 3"
+
+[otj] Arid Archway
+hash: 341989da
+static: enters-tapped
+etb: bounce @land.you ; none "If another Desert was returned this way, surveil 1."
+act(tap): mana CC
+
+[otj] Armored Armadillo
+hash: f135522d
+kw: ward(mana)
+act(mana): todo "This creature gets +X/+0 until end of turn, where X is its toughness."
+
+[otj] Assimilation Aegis
+hash: a2094bdd
+etb: exile @creature#upto1 while-source
+static: todo "Whenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, that creature becomes a copy of a creature card exiled with this Equipment."
+kw: equip(mana)
+
+[otj] At Knifepoint
+hash: d343584e
+static: todo "During your turn, outlaws you control have first strike."
+static: todo "Whenever you commit a crime, create a 1/1 red Mercenary creature token with '{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.' This ability triggers only once each turn."
+
+[otj] Aven Interrupter
+hash: 58980bde
+kw: flash, flying
+etb: none "When this creature enters, exile target spell. It becomes plotted."
+static: cheaper @spell.opp
+
+[otj] Badlands Revival
+hash: efc158f5
+spell: raise @card.creature.you.gy#upto1 ; regrow @card.you.gy#upto1
+
+[otj] Bandit's Haul
+hash: 56312a80
+static: none "Whenever you commit a crime, put a loot counter on this artifact. This ability triggers only once each turn."
+act(tap): mana any
+static: none "{2}, {T}, Remove two loot counters from this artifact: Draw a card."
+
+[otj] Baron Bertram Graywater
+hash: cd328ad0
+on enters @permanent.you.token once: token 1 1/1 B Vampire,Rogue with=lifelink
+act(mana,sac(@creature+artifact.you.other)): draw 1 @you
+
+[otj] Beastbond Outcaster
+hash: f83e6ef1
+etb: if(count(@creature.you.power>=4)>=1) draw 1 @you
+static: none "Plot {1}{G}"
+
+[otj] Betrayal at the Vault
+hash: da737873
+spell: damage power(@creature.you) @creature.other#2
+
+[otj] Binding Negotiation
+hash: 810439e4
+spell: none "Target opponent reveals their hand. You may choose a nonland card from it. If you do, they discard it. Otherwise, you may put a face-up exiled card they own into their graveyard."
+
+[otj] Blacksnag Buzzard
+hash: 7bc33a4a
+kw: flying
+etb: if(died) put +1/+1 1 @self
+static: none "Plot {1}{B}"
+
+[otj] Blood Hustler
+hash: 7d104ca8
+static: todo "Whenever you commit a crime, put a +1/+1 counter on this creature. This ability triggers only once each turn."
+act(mana): lose 1 @opp ; gain 1 @you
+
+[otj] Blooming Marsh
+hash: 8810ca1e
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana B|G
+
+[otj] Boneyard Desecrator
+hash: 9fcbddad
+kw: menace
+act(mana,sac(@creature.you.other)): put +1/+1 1 @self ; none "If an outlaw was sacrificed this way, create a Treasure token."
+
+[otj] Bonny Pall, Clearcutter
+hash: efcb2f4b
+kw: reach
+etb: todo "When Bonny Pall enters, create Beau, a legendary blue Ox creature token with 'Beau's power and toughness are each equal to the number of lands you control.'"
+static: none "Whenever you attack, draw a card, then you may put a land card from your hand or graveyard onto the battlefield."
+
+[otj] Boom Box
+hash: 60f8e282
+act(mana,tap,sac(@self)): destroy @artifact#upto1 ; destroy @creature#upto1 ; destroy @land#upto1
+
+[otj] Botanical Sanctum
+hash: ee5a523d
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana G|U
+
+[otj] Bounding Felidar
+hash: aabff256
+attacks: todo "Whenever this creature attacks while saddled, put a +1/+1 counter on each other creature you control. You gain 1 life for each of those creatures."
+static: todo "Saddle 2"
+
+[otj] Bovine Intervention
+hash: a0ec260f
+spell: todo "Destroy target artifact or creature. Its controller creates a 2/2 white Ox creature token."
+
+[otj] Breeches, the Blastmaker
+hash: d63d37a5
+kw: menace
+static: todo "Whenever you cast your second spell each turn, you may sacrifice an artifact. If you do, flip a coin. When you win the flip, copy that spell. You may choose new targets for the copy. When you lose the flip, Breeches deals damage equal to that spell's mana value to any target."
+
+[otj] Bridled Bighorn
+hash: e07fd09d
+kw: vigilance
+attacks: todo "Whenever this creature attacks while saddled, create a 1/1 white Sheep creature token."
+static: todo "Saddle 2"
+
+[otj] Brimstone Roundup
+hash: 8df0afa2
+on cast @spell.you.second: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+static: none "Plot {2}{R}"
+
+[otj] Bristlepack Sentry
+hash: 8a3e993c
+kw: defender
+static: todo "As long as you control a creature with power 4 or greater, this creature can attack as though it didn't have defender."
+
+[otj] Bristling Backwoods
+hash: a2566bf7
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana R|G
+
+[otj] Bristly Bill, Spine Sower
+hash: 88fcd812
+on enters @land.you: put +1/+1 1 @creature
+act(mana): todo "Double the number of +1/+1 counters on each creature you control."
+
+[otj] Bruse Tarl, Roving Rancher
+hash: f55ee5cf
+static: grant double-strike @creature.you.type=Ox#all
+etb: todo "Whenever Bruse Tarl enters or attacks, exile the top card of your library. If it's a land card, create a 2/2 white Ox creature token. Otherwise, you may cast it until the end of your next turn."
+attacks: todo "Whenever Bruse Tarl enters or attacks, exile the top card of your library. If it's a land card, create a 2/2 white Ox creature token. Otherwise, you may cast it until the end of your next turn."
+
+[otj] Bucolic Ranch
+hash: bac503d5
+act(tap): mana C
+act(tap): mana any
+static: none "{3}, {T}: Look at the top card of your library. If it's a Mount card, you may reveal it and put it into your hand. If you don't put it into your hand, you may put it on the bottom of your library."
+
+[otj] Cactarantula
+hash: 028de670
+static: cheaper @self
+kw: reach
+static: none "Whenever this creature becomes the target of a spell or ability an opponent controls, you may draw a card."
+
+[otj] Cactusfolk Sureshot
+hash: c3b1e85d
+kw: reach, ward(mana)
+combat: grant trample @creature.you.other.power>=4#all eot ; grant haste @it eot
+
+[otj] Calamity, Galloping Inferno
+hash: ea7e02f4
+kw: haste
+attacks: todo "Whenever Calamity attacks while saddled, choose a nonlegendary creature that saddled it this turn and create a tapped and attacking token that's a copy of it. Sacrifice that token at the beginning of the next end step. Repeat this process once."
+static: todo "Saddle 1"
+
+[otj] Canyon Crab
+hash: 7573b010
+act(mana): pt +2/-2 @self eot
+static: none "At the beginning of your end step, if you haven't cast a spell from your hand this turn, draw a card, then discard a card."
+
+[otj] Caught in the Crossfire
+hash: 0364e7fb
+spell: choose 1+
+mode(mana): todo "Caught in the Crossfire deals 2 damage to each outlaw creature."
+mode(mana): todo "Caught in the Crossfire deals 2 damage to each non-outlaw creature."
+
+[otj] Caustic Bronco
+hash: 3cb9dc0c
+attacks: todo "Whenever this creature attacks, reveal the top card of your library and put it into your hand. You lose life equal to that card's mana value if this creature isn't saddled. Otherwise, each opponent loses that much life."
+static: todo "Saddle 3"
+
+[otj] Claim Jumper
+hash: e1c0e7fe
+kw: vigilance
+etb: none "When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle."
+
+[otj] Colossal Rattlewurm
+hash: 2a502be8
+static: none "Colossal Rattlewurm has flash as long as you control a Desert."
+kw: trample
+static: none "{1}{G}, Exile this card from your graveyard: Search your library for a Desert card, put it onto the battlefield tapped, then shuffle."
+
+[otj] Concealed Courtyard
+hash: 2884e598
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana W|B
+
+[otj] Conduit Pylons
+hash: 87d02df9
+etb: surveil 1
+act(tap): mana C
+act(mana,tap): mana any
+
+[otj] Congregation Gryff
+hash: 7d24d0b0
+kw: flying, lifelink
+attacks: todo "Whenever this creature attacks while saddled, it gets +X/+X until end of turn, where X is the number of Mounts you control."
+static: todo "Saddle 3"
+
+[otj] Consuming Ashes
+hash: 9515e161
+spell: exile @creature ; if(mv(@it)<=3) surveil 2
+
+[otj] Corrupted Conviction
+hash: 434a6a36
+cost: sac(@creature.you)
+spell: draw 2 @you
+
+[otj] Creosote Heath
+hash: 7bd09102
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana G|W
+
+[otj] Cunning Coyote
+hash: 6012cd18
+kw: haste
+etb: pt +1/+1 @creature.you.other eot ; grant haste @it eot
+static: none "Plot {1}{R}"
+
+[otj] Dance of the Tumbleweeds
+hash: 97e47fca
+spell: choose 1+
+mode(mana): search "a basic land card or a Desert card"
+mode(mana): todo "Create an X/X green Elemental creature token, where X is the number of lands you control."
+
+[otj] Daring Thunder-Thief
+hash: 3f06b3fd
+kw: flash
+static: enters-tapped
+
+[otj] Deadeye Duelist
+hash: 8337892a
+kw: reach
+act(mana,tap): damage 1 @opp
+
+[otj] Deepmuck Desperado
+hash: 2df103a3
+static: none "Whenever you commit a crime, each opponent mills three cards. This ability triggers only once each turn."
+
+[otj] Demonic Ruckus
+hash: 1c185456
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: grant menace,trample @attached
+dies: draw 1 @you
+static: none "Plot {R}"
+
+[otj] Desert's Due
+hash: 394097c7
+spell: pt -2/-2 @creature eot ; pt -1/-1 @it eot each(@land.you.type=Desert)
+
+[otj] Desperate Bloodseeker
+hash: 03206f15
+kw: lifelink
+etb: mill 2 @player
+
+[otj] Discerning Peddler
+hash: 61a5cb66
+etb: may discard 1 @you > draw 1 @you
+
+[otj] Djinn of Fool's Fall
+hash: 61c823b4
+kw: flying
+static: none "Plot {3}{U}"
+
+[otj] Doc Aurlock, Grizzled Genius
+hash: a531d9b3
+static: cheaper @spell.you
+static: none "Plotting cards from your hand costs {2} less."
+
+[otj] Double Down
+hash: 463da964
+static: todo "Whenever you cast an outlaw spell, copy that spell."
+
+[otj] Drover Grizzly
+hash: 5fde260e
+attacks: todo "Whenever this creature attacks while saddled, creatures you control gain trample until end of turn."
+static: todo "Saddle 1"
+
+[otj] Duelist of the Mind
+hash: fe693524
+kw: flying, vigilance
+static: none "Duelist of the Mind's power is equal to the number of cards you've drawn this turn."
+static: none "Whenever you commit a crime, you may draw a card. If you do, discard a card. This ability triggers only once each turn."
+
+[otj] Dust Animus
+hash: b04e0af6
+kw: flying
+etb: if(count(@land.you.!tapped)>=5) put +1/+1 2 @self ; if(count(@land.you.!tapped)>=5) grant lifelink @self
+static: none "Plot {1}{W}"
+
+[otj] Emergent Haunting
+hash: 099f4f81
+endstep: todo "At the beginning of your end step, if you haven't cast a spell from your hand this turn and this enchantment isn't a creature, it becomes a 3/3 Spirit creature with flying in addition to its other types."
+act(mana): surveil 1
+
+[otj] Eriette's Lullaby
+hash: 7803335b
+spell: destroy @creature.tapped ; gain 2 @you
+
+[otj] Eriette, the Beguiler
+hash: 1376fbca
+kw: lifelink
+static: todo "Whenever an Aura you control becomes attached to a nonland permanent an opponent controls with mana value less than or equal to that Aura's mana value, gain control of that permanent for as long as that Aura is attached to it."
+
+[otj] Eroded Canyon
+hash: a54da4b7
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana U|R
+
+[otj] Ertha Jo, Frontier Mentor
+hash: ec9408a1
+etb: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+static: todo "Whenever you activate an ability that targets a creature or player, copy that ability. You may choose new targets for the copy."
+
+[otj] Explosive Derailment
+hash: 4e12fc83
+spell: choose 1+
+mode(mana): damage 4 @creature
+mode(mana): destroy @artifact
+
+[otj] Failed Fording
+hash: c0d3996f
+spell: bounce @permanent.!land ; if(count(@land.you.type=Desert)>=1) surveil 1
+
+[otj] Fblthp, Lost on the Range
+hash: 3049a946
+kw: ward(mana)
+static: none "You may look at the top card of your library any time."
+static: none "The top card of your library has plot. The plot cost is equal to its mana cost."
+static: none "You may plot nonland cards from the top of your library."
+
+[otj] Ferocification
+hash: 17fbd576
+combat: choose 1
+mode: pt +2/+0 @creature.you eot
+mode: grant menace,haste @creature.you eot
+
+[otj] Festering Gulch
+hash: dc2d03e7
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana B|G
+
+[otj] Final Showdown
+hash: 4a78e1fa
+spell: choose 1+
+mode(mana): lose-abilities @creature#all eot
+mode(mana): grant indestructible @creature.you eot
+mode(mana): destroy @creature#all
+
+[otj] Fleeting Reflection
+hash: 4b23cf60
+spell: grant hexproof @creature.you eot ; untap @it ; todo "Until end of turn, it becomes a copy of up to one other target creature."
+
+[otj] Forlorn Flats
+hash: c6aa528d
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana W|B
+
+[otj] Form a Posse
+hash: 070bf523
+spell: token X 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] Forsaken Miner
+hash: 186162d3
+static: forbid block @self
+static: none "Whenever you commit a crime, you may pay {B}. If you do, return this card from your graveyard to the battlefield."
+
+[otj] Fortune, Loyal Steed
+hash: e105344c
+etb: scry 2
+attacks: todo "Whenever Fortune attacks while saddled, at end of combat, exile it and up to one creature that saddled it this turn, then return those cards to the battlefield under their owner's control."
+static: todo "Saddle 1"
+
+[otj] Freestrider Commando
+hash: 343399f7
+static: none "This creature enters with two +1/+1 counters on it if it wasn't cast or no mana was spent to cast it."
+static: none "Plot {3}{G}"
+
+[otj] Freestrider Lookout
+hash: 95cbae85
+kw: reach
+static: none "Whenever you commit a crime, look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order. This ability triggers only once each turn."
+
+[otj] Frontier Seeker
+hash: db07a2e6
+etb: none "When this creature enters, look at the top five cards of your library. You may reveal a Mount creature card or a Plains card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[otj] Full Steam Ahead
+hash: ec9a8d36
+spell: pt +2/+2 @creature.you#all eot ; grant trample @creature.you#all eot ; todo "Until end of turn, each creature you control gains 'This creature can't be blocked by more than one creature.'"
+
+[otj] Geralf, the Fleshwright
+hash: bf3f9ce0
+static: todo "Whenever you cast a spell during your turn other than your first spell that turn, create a 2/2 blue and black Zombie Rogue creature token."
+static: todo "Whenever a Zombie you control enters, put a +1/+1 counter on it for each other Zombie that entered the battlefield under your control this turn."
+
+[otj] Getaway Glamer
+hash: 05be9867
+spell: choose 1+
+mode(mana): todo "Exile target nontoken creature. Return it to the battlefield under its owner's control at the beginning of the next end step."
+mode(mana): todo "Destroy target creature if no other creature has greater power."
+
+[otj] Geyser Drake
+hash: 85498b2c
+kw: flying
+static: if(!your-turn) cheaper @spell.you
+
+[otj] Ghired, Mirror of the Wilds
+hash: f558bd71
+kw: haste
+static: todo "Nontoken creatures you control have '{T}: Create a token that's a copy of target token you control that entered this turn.'"
+
+[otj] Giant Beaver
+hash: 26c74ac5
+kw: vigilance
+attacks: todo "Whenever this creature attacks while saddled, put a +1/+1 counter on target creature that saddled it this turn."
+static: todo "Saddle 3"
+
+[otj] Gila Courser
+hash: af27da60
+attacks: none "Whenever this creature attacks while saddled, exile the top card of your library. Until the end of your next turn, you may play that card."
+static: none "Saddle 1"
+
+[otj] Gisa, the Hellraiser
+hash: 0b7f88da
+kw: ward(mana,life(2))
+static: pt +1/+1 @creature.you.type=Skeleton#all ; grant menace @it
+static: pt +1/+1 @creature.you.type=Zombie#all ; grant menace @it
+static: todo "Whenever you commit a crime, create two tapped 2/2 blue and black Zombie Rogue creature tokens. This ability triggers only once each turn."
+
+[otj] Gold Pan
+hash: 363a7a03
+etb: token 1 Treasure
+static: pt +1/+1 @attached
+kw: equip(mana)
+
+[otj] Gold Rush
+hash: 75ea4f3a
+spell: token 1 Treasure ; pt +2/+2 @creature#upto1 eot each(@artifact.you.type=Treasure)
+
+[otj] Goldvein Hydra
+hash: 1d1af065
+kw: vigilance, trample, haste
+etb: put +1/+1 X @self
+dies: token power(@self) Treasure tapped
+
+[otj] Great Train Heist
+hash: 16922b24
+spell: choose 1+
+mode(mana): untap @creature.you#all ; todo "If it's your combat phase, there is an additional combat phase after this phase."
+mode(mana): pt +1/+0 @creature.you#all eot ; grant first-strike @it eot
+mode(mana): todo "Choose target opponent. Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token."
+
+[otj] Hardbristle Bandit
+hash: 134f1068
+act(tap): mana any
+static: todo "Whenever you commit a crime, untap this creature. This ability triggers only once each turn."
+
+[otj] Harrier Strix
+hash: f292baf0
+kw: flying
+etb: tap @permanent
+act(mana): draw 1 @you ; discard 1 @you
+
+[otj] Hell to Pay
+hash: cc34a567
+spell: damage X @creature ; none "Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way."
+
+[otj] Hellspur Brute
+hash: a7954535
+kw: affinity(outlaws), trample
+
+[otj] Hellspur Posse Boss
+hash: ee5f71cb
+static: none "Other outlaws you control have haste."
+etb: token 2 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] High Noon
+hash: 5e545ef3
+static: todo "Each player can't cast more than one spell each turn."
+act(mana,sac(@self)): damage 5 @any
+
+[otj] Highway Robbery
+hash: 6e60ad06
+spell: none "You may discard a card or sacrifice a land. If you do, draw two cards."
+static: none "Plot {1}{R}"
+
+[otj] Hollow Marauder
+hash: 0ad3744e
+static: cheaper @self
+kw: flying
+etb: discard 1 @opp ; none "For each of those opponents who didn't discard a card with mana value 4 or greater, draw a card."
+
+[otj] Holy Cow
+hash: b8196478
+kw: flash, flying
+etb: gain 2 @you ; scry 1
+
+[otj] Honest Rutstein
+hash: e1ca7aff
+etb: regrow @card.creature.you.gy
+static: cheaper @spell.creature.you
+
+[otj] Insatiable Avarice
+hash: d8431a88
+spell: choose 1+
+mode(mana): search "a card, put on top"
+mode(mana): draw 3 @player ; lose 3 @it
+
+[otj] Inspiring Vantage
+hash: 736fc39e
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana R|W
+
+[otj] Intimidation Campaign
+hash: 5eb36837
+etb: lose 1 @opp ; gain 1 @you ; draw 1 @you
+static: todo "Whenever you commit a crime, you may return this enchantment to its owner's hand."
+
+[otj] Intrepid Stablemaster
+hash: a82abdea
+kw: reach
+act(tap): mana G
+act(tap): none "{T}: Add two mana of any one color. Spend this mana only to cast Mount or Vehicle spells."
+
+[otj] Inventive Wingsmith
+hash: 9e5b5a8e
+endstep: todo "At the beginning of your end step, if you haven't cast a spell from your hand this turn and this creature doesn't have a flying counter on it, put a flying counter on it."
+
+[otj] Irascible Wolverine
+hash: 3d1f9025
+etb: none "When this creature enters, exile the top card of your library. Until end of turn, you may play that card."
+static: none "Plot {2}{R}"
+
+[otj] Iron-Fist Pulverizer
+hash: ba159d6a
+kw: reach
+on cast @spell.you.second: damage 2 @opp ; scry 1
+
+[otj] Jace Reawakened
+hash: 126c3fc0
+static: todo "You can't cast Jace Reawakened during your first, second, or third turns of the game."
+loyalty +1: draw 1 @you ; discard 1 @you
+loyalty +1: none "You may exile a nonland card with mana value 3 or less from your hand. If you do, it becomes plotted."
+loyalty -6: none "Until end of turn, whenever you cast a spell, copy it. You may choose new targets for the copy."
+
+[otj] Jagged Barrens
+hash: 24a5ebac
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana B|R
+
+[otj] Jailbreak Scheme
+hash: 65d289b4
+spell: choose 1+
+mode(mana): put +1/+1 1 @creature ; forbid be-blocked @it eot
+mode(mana): tuck @artifact+creature
+
+[otj] Jem Lightfoote, Sky Explorer
+hash: 2c983b0d
+kw: flying, vigilance
+endstep: none "At the beginning of your end step, if you haven't cast a spell from your hand this turn, draw a card."
+
+[otj] Jolene, Plundering Pugilist
+hash: f9db753f
+static: none "Whenever you attack with one or more creatures with power 4 or greater, create a Treasure token."
+act(mana,sac(@artifact.you.type=Treasure)): damage 1 @any
+
+[otj] Kaervek, the Punisher
+hash: b3a14233
+static: todo "Whenever you commit a crime, exile up to one target black card from your graveyard and copy it. You may cast the copy. If you do, you lose 2 life."
+
+[otj] Kambal, Profiteering Mayor
+hash: 21556e10
+static: todo "Whenever one or more tokens your opponents control enter, for each of them, create a tapped token that's a copy of it. This ability triggers only once each turn."
+static: todo "Whenever one or more tokens you control enter, each opponent loses 1 life and you gain 1 life."
+
+[otj] Kellan Joins Up
+hash: 807b1bb4
+etb: none "You may exile a nonland card with mana value 3 or less from your hand. If you do, it becomes plotted."
+on enters @creature.you.legendary: put +1/+1 1 @creature.you#all
+
+[otj] Kellan, the Kid
+hash: 68889f0c
+kw: flying, lifelink
+static: none "Whenever you cast a spell from anywhere other than your hand, you may cast a permanent spell with equal or lesser mana value from your hand without paying its mana cost. If you don't, you may put a land card from your hand onto the battlefield."
+
+[otj] Kraum, Violent Cacophony
+hash: bb8bddb7
+kw: flying
+on cast @spell.you.second: put +1/+1 1 @self ; draw 1 @you
+
+[otj] Lassoed by the Law
+hash: 74d591b3
+etb: exile @permanent.opp.!land while-source
+etb: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] Laughing Jasper Flint
+hash: a49d4b0c
+static: todo "Creatures you control but don't own are Mercenaries in addition to their other types."
+upkeep: none "At the beginning of your upkeep, exile the top X cards of target opponent's library, where X is the number of outlaws you control. Until end of turn, you may cast spells from among those cards, and mana of any type can be spent to cast those spells."
+
+[otj] Lavaspur Boots
+hash: 1e7c072b
+static: pt +1/+0 @attached
+static: grant haste @attached
+static: none "Equipped creature has ward {1}."
+kw: equip(mana)
+
+[otj] Lazav, Familiar Stranger
+hash: 670a8b64
+static: todo "Whenever you commit a crime, put a +1/+1 counter on Lazav. Then you may exile a card from a graveyard. If a creature card was exiled this way, you may have Lazav become a copy of that card until end of turn. This ability triggers only once each turn."
+
+[otj] Lilah, Undefeated Slickshot
+hash: 34f0a00e
+kw: prowess
+static: todo "Whenever you cast a multicolored instant or sorcery spell from your hand, exile that spell instead of putting it into your graveyard as it resolves. If you do, it becomes plotted."
+
+[otj] Lively Dirge
+hash: 34a136dc
+spell: choose 1+
+mode(mana): search "a card, put into graveyard"
+mode(mana): none "Return up to two creature cards with total mana value 4 or less from your graveyard to the battlefield."
+
+[otj] Loan Shark
+hash: 2c12c183
+etb: none "When this creature enters, if you've cast two or more spells this turn, draw a card."
+static: none "Plot {3}{U}"
+
+[otj] Lonely Arroyo
+hash: 1cc6ee38
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana W|U
+
+[otj] Longhorn Sharpshooter
+hash: a3dbdb71
+kw: reach
+static: todo "When this card becomes plotted, it deals 2 damage to any target."
+static: none "Plot {3}{R}"
+
+[otj] Lush Oasis
+hash: a2c90cc8
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana G|U
+
+[otj] Luxurious Locomotive
+hash: 497054c4
+attacks: none "Whenever this Vehicle attacks, create a Treasure token for each creature that crewed it this turn."
+kw: crew(1)
+
+[otj] Magda, the Hoardmaster
+hash: 57a0f6f6
+static: none "Whenever you commit a crime, create a tapped Treasure token. This ability triggers only once each turn."
+static: none "Sacrifice three Treasures: Create a 4/4 red Scorpion Dragon creature token with flying and haste. Activate only as a sorcery."
+
+[otj] Magebane Lizard
+hash: 1b243b37
+static: todo "Whenever a player casts a noncreature spell, this creature deals damage to that player equal to the number of noncreature spells they've cast this turn."
+
+[otj] Make Your Own Luck
+hash: 0e2854a7
+spell: none "Look at the top three cards of your library. You may exile a nonland card from among them. If you do, it becomes plotted. Put the rest into your hand."
+
+[otj] Malcolm, the Eyes
+hash: ec3928ca
+kw: flying, haste
+on cast @spell.you.second: none "Investigate."
+
+[otj] Map the Frontier
+hash: 0edf3601
+spell: search "up to two basic land cards and/or Desert cards, put them onto the battlefield tapped, then shuffle"
+
+[otj] Marauding Sphinx
+hash: 8f368980
+kw: flying, vigilance, ward(mana)
+static: none "Whenever you commit a crime, surveil 2. This ability triggers only once each turn."
+
+[otj] Marchesa, Dealer of Death
+hash: 28938bab
+static: none "Whenever you commit a crime, you may pay {1}. If you do, look at the top two cards of your library. Put one of them into your hand and the other into your graveyard."
+
+[otj] Metamorphic Blast
+hash: 8ab7f7c1
+spell: choose 1+
+mode(mana): base 0/1 @creature eot ; todo "It becomes a white Rabbit."
+mode(mana): draw 2 @player
+
+[otj] Mine Raider
+hash: 528219f1
+kw: trample
+etb: none "When this creature enters, if you control another outlaw, create a Treasure token."
+
+[otj] Mirage Mesa
+hash: b6316857
+static: enters-tapped
+static: none "As it enters, choose a color."
+act(tap): mana any
+
+[otj] Miriam, Herd Whisperer
+hash: 6eec916c
+static: if(your-turn) grant hexproof @permanent.you.type=Mount#all
+static: if(your-turn) grant hexproof @permanent.you.type=Vehicle#all
+on attacks @creature.you.type=Mount: put +1/+1 1 @it
+on attacks @creature.you.type=Vehicle: put +1/+1 1 @it
+
+[otj] Mobile Homestead
+hash: 0edc9984
+static: none "This Vehicle has haste as long as you control a Mount."
+attacks: none "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
+kw: crew(2)
+
+[otj] Mourner's Surprise
+hash: 717b9412
+spell: regrow @card.creature.gy.you#upto1 ; token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] Mystical Tether
+hash: 1d25dc67
+static: none "You may cast this spell as though it had flash if you pay {2} more to cast it."
+etb: exile @artifact+creature.opp while-source
+
+[otj] Neutralize the Guards
+hash: 8a435be4
+spell: pt -1/-1 @creature.opp#all eot ; surveil 2
+
+[otj] Nezumi Linkbreaker
+hash: 2bd79f37
+dies: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] Nimble Brigand
+hash: d8fa7ef8
+static: todo "This creature can't be blocked if you've committed a crime this turn."
+hits: draw 1 @you
+
+[otj] Nurturing Pixie
+hash: 42726b3e
+kw: flying
+etb: bounce @permanent.!type=Faerie.!land.you#upto1 > put +1/+1 1 @self
+
+[otj] Oasis Gardener
+hash: 435d4091
+etb: gain 2 @you
+act(tap): mana any
+
+[otj] Obeka, Splitter of Seconds
+hash: 95e4e6bd
+kw: menace
+hits: todo "Whenever Obeka deals combat damage to a player, you get that many additional upkeep steps after this phase."
+
+[otj] Oko, the Ringleader
+hash: 4af9cfc7
+combat: none "At the beginning of combat on your turn, Oko becomes a copy of up to one target creature you control until end of turn, except he has hexproof."
+loyalty +1: draw 2 @you ; none "If you've committed a crime this turn, discard a card. Otherwise, discard two cards."
+loyalty -1: token 1 3/3 G Elk
+loyalty -5: copy @permanent.you.other.!land#all
+
+[otj] Omenport Vigilante
+hash: f496e9e5
+static: todo "This creature has double strike as long as you've committed a crime this turn."
+
+[otj] One Last Job
+hash: d87534b7
+spell: choose 1+
+mode(mana): raise @card.creature.gy.you
+mode(mana): none "Return target Mount or Vehicle card from your graveyard to the battlefield."
+mode(mana): none "Return target Aura or Equipment card from your graveyard to the battlefield attached to a creature you control."
+
+[otj] Ornery Tumblewagg
+hash: 31a0421f
+combat: put +1/+1 1 @creature
+attacks: todo "Whenever this creature attacks while saddled, double the number of +1/+1 counters on target creature."
+static: todo "Saddle 2"
+
+[otj] Outcaster Greenblade
+hash: 62b1b37d
+etb: search "a basic land card or a Desert card, reveal it, put it into your hand, then shuffle"
+static: pt +1/+1 @self each(@land.you.type=Desert)
+
+[otj] Outcaster Trailblazer
+hash: 4c3798e5
+etb: mana any
+on enters @creature.you.other.power>=4: draw 1 @you
+static: none "Plot {2}{G}"
+
+[otj] Outlaw Medic
+hash: 506eca28
+kw: lifelink
+dies: draw 1 @you
+
+[otj] Outlaw Stitcher
+hash: e3c6535d
+etb: token 1 2/2 UB Zombie,Rogue ; todo "Then put two +1/+1 counters on that token for each spell you've cast this turn other than the first."
+static: none "Plot {4}{U}"
+
+[otj] Outlaws' Fury
+hash: e02340fc
+spell: pt +2/+0 @creature.you#all eot ; none "If you control an outlaw, exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[otj] Overzealous Muscle
+hash: 14601f9e
+static: todo "Whenever you commit a crime during your turn, this creature gains indestructible until end of turn."
+
+[otj] Patient Naturalist
+hash: 83fcf0a4
+etb: mill 3 @you ; none "Put a land card from among the milled cards into your hand. If you can't, create a Treasure token."
+
+[otj] Peerless Ropemaster
+hash: c859ce5a
+etb: bounce @creature.tapped#upto1
+
+[otj] Phantom Interference
+hash: 9e868b1e
+spell: choose 1+
+mode(mana): token 1 2/2 W Spirit with=flying
+mode(mana): cancel @spell unless(mana)
+
+[otj] Pillage the Bog
+hash: d571e0d8
+spell: none "Look at the top X cards of your library, where X is twice the number of lands you control. Put one of them into your hand and the rest on the bottom of your library in a random order."
+static: none "Plot {1}{B}{G}"
+
+[otj] Pitiless Carnage
+hash: f1986ae5
+spell: todo "Sacrifice any number of permanents you control, then draw that many cards."
+static: none "Plot {1}{B}{B}"
+
+[otj] Plan the Heist
+hash: 16fb8175
+spell: none "Surveil 3 if you have no cards in hand." ; draw 3 @you
+static: none "Plot {3}{U}"
+
+[otj] Prairie Dog
+hash: 376ef7dc
+kw: lifelink
+endstep: todo "At the beginning of your end step, if you haven't cast a spell from your hand this turn, put a +1/+1 counter on this creature."
+act(mana): todo "Until end of turn, if you would put one or more +1/+1 counters on a creature you control, put that many plus one +1/+1 counters on it instead."
+
+[otj] Prickly Pair
+hash: cda6789f
+etb: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] Prosperity Tycoon
+hash: a9799a47
+etb: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+act(mana,sac(@permanent.you.token)): grant indestructible @self eot ; tap @self
+
+[otj] Quick Draw
+hash: 08b2ad57
+spell: pt +1/+1 @creature.you eot ; grant first-strike @it eot ; todo "Creatures target opponent controls lose first strike and double strike until end of turn."
+
+[otj] Quilled Charger
+hash: 5d6a27d8
+attacks: todo "Whenever this creature attacks while saddled, it gets +1/+2 and gains menace until end of turn."
+static: todo "Saddle 2"
+
+[otj] Railway Brawler
+hash: bd1fcbd1
+kw: reach, trample
+on enters @creature.you.other: put +1/+1 power(@it) @it
+static: none "Plot {3}{G}"
+
+[otj] Rakdos Joins Up
+hash: 4e866f8c
+etb: none "When Rakdos Joins Up enters, return target creature card from your graveyard to the battlefield with two additional +1/+1 counters on it."
+on dies @creature.you.legendary: damage power(@it) @opp
+
+[otj] Rakdos, the Muscle
+hash: 30e78234
+kw: flying, trample
+static: none "Whenever you sacrifice another creature, exile cards equal to its mana value from the top of target player's library. Until your next end step, you may play those cards, and mana of any type can be spent to cast those spells."
+act(sac(@creature.you.other)) once: grant indestructible @self eot ; tap @self
+
+[otj] Rakish Crew
+hash: 333d1ef8
+etb: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+static: todo "Whenever an outlaw you control dies, each opponent loses 1 life and you gain 1 life."
+
+[otj] Rambling Possum
+hash: 3a7ab6e4
+attacks: todo "Whenever this creature attacks while saddled, it gets +1/+2 until end of turn. Then you may return any number of creatures that saddled it this turn to their owner's hand."
+static: todo "Saddle 1"
+
+[otj] Rattleback Apothecary
+hash: 7688dd26
+kw: deathtouch
+static: todo "Whenever you commit a crime, target creature you control gains your choice of menace or lifelink until end of turn."
+
+[otj] Raucous Entertainer
+hash: b74374d1
+act(mana,tap): todo "Put a +1/+1 counter on each creature you control that entered this turn."
+
+[otj] Raven of Fell Omens
+hash: 4608f0f9
+kw: flying
+static: todo "Whenever you commit a crime, each opponent loses 1 life and you gain 1 life. This ability triggers only once each turn."
+
+[otj] Razzle-Dazzler
+hash: 44b36a49
+on cast @spell.you.second: put +1/+1 1 @self ; forbid be-blocked @self eot
+
+[otj] Reach for the Sky
+hash: 6059cb1d
+kw: flash, enchant(creature)
+static: pt +3/+2 @attached
+static: grant reach @attached
+dies: draw 1 @you
+
+[otj] Reckless Lackey
+hash: adb060bc
+kw: first-strike, haste
+act(mana,sac(@self)): draw 1 @you ; token 1 Treasure
+
+[otj] Redrock Sentinel
+hash: 069fc157
+kw: defender
+act(mana,tap,sac(@land.you)): draw 1 @you ; token 1 Treasure
+
+[otj] Requisition Raid
+hash: cdc1606e
+spell: choose 1+
+mode(mana): destroy @artifact
+mode(mana): destroy @enchantment
+mode(mana): put +1/+1 1 @creature.you#all
+
+[otj] Resilient Roadrunner
+hash: 916ba0ef
+kw: haste
+static: todo "Protection from Coyotes"
+act(mana): todo "This creature can't be blocked this turn except by creatures with haste."
+
+[otj] Return the Favor
+hash: 989c91f1
+spell: choose 1+
+mode(mana): none "Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy."
+mode(mana): none "Change the target of target spell or ability with a single target."
+
+[otj] Rictus Robber
+hash: 5ba07657
+etb: if(died) token 1 2/2 UB Zombie,Rogue
+static: none "Plot {2}{B}"
+
+[otj] Riku of Many Paths
+hash: 87094ac0
+static: todo "Whenever you cast a modal spell, choose up to X, where X is the number of times you chose a mode for that spell - exile the top card of your library and you may play it until the end of your next turn; put a +1/+1 counter on Riku and it gains trample until end of turn; create a 1/1 blue Bird creature token with flying."
+
+[otj] Rise of the Varmints
+hash: 7c1e9177
+spell: token count(@card.creature.gy.you) 2/1 G Varmint
+static: none "Plot {2}{G}"
+
+[otj] Rodeo Pyromancers
+hash: 078490e1
+static: none "Whenever you cast your first spell each turn, add {R}{R}."
+
+[otj] Rooftop Assassin
+hash: b81ae01a
+kw: flash, flying, lifelink
+etb: destroy @creature.opp.damaged
+
+[otj] Roxanne, Starfall Savant
+hash: ff90b1b1
+static: todo "Whenever Roxanne enters or attacks, create a tapped colorless artifact token named Meteorite with 'When this token enters, it deals 2 damage to any target' and '{T}: Add one mana of any color.'"
+static: none "Whenever you tap an artifact token for mana, add one mana of any type that artifact token produced."
+
+[otj] Rush of Dread
+hash: f5a08109
+spell: choose 1+
+mode(mana): todo "Target opponent sacrifices half the creatures they control of their choice, rounded up."
+mode(mana): none "Target opponent discards half the cards in their hand, rounded up."
+mode(mana): todo "Target opponent loses half their life, rounded up."
+
+[otj] Rustler Rampage
+hash: d5185b5e
+spell: choose 1+
+mode(mana): untap @creature.you#all
+mode(mana): grant double-strike @creature eot
+
+[otj] Ruthless Lawbringer
+hash: a85ed38b
+etb: may sacrifice @creature.you.other > destroy @permanent.!land
+
+[otj] Sandstorm Verge
+hash: cefdab6c
+act(tap): mana C
+act(mana,tap) sorcery: forbid block @creature eot
+
+[otj] Satoru, the Infiltrator
+hash: 7c7ad542
+kw: menace
+static: none "Whenever Satoru and/or one or more other nontoken creatures you control enter, if none of them were cast or no mana was spent to cast them, draw a card."
+
+[otj] Scalestorm Summoner
+hash: 56cfb99c
+attacks: if(count(@creature.you.power>=4)>=1) token 1 3/1 R Dinosaur
+
+[otj] Scorching Shot
+hash: d5237889
+spell: damage 5 @creature
+
+[otj] Seize the Secrets
+hash: f197f19f
+static: cheaper @self
+spell: draw 2 @you
+
+[otj] Selvala, Eager Trailblazer
+hash: 743bcc57
+kw: vigilance
+on cast @spell.you.creature: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+act(tap): none "{T}: Choose a color. Add one mana of that color for each different power among creatures you control."
+
+[otj] Seraphic Steed
+hash: 0b2e9570
+kw: first-strike, lifelink
+attacks: todo "Whenever this creature attacks while saddled, create a 3/3 white Angel creature token with flying."
+static: todo "Saddle 4"
+
+[otj] Servant of the Stinger
+hash: 03605894
+kw: deathtouch
+hits: none "Whenever this creature deals combat damage to a player, if you've committed a crime this turn, you may sacrifice this creature. If you do, search your library for a card, put it into your hand, then shuffle."
+
+[otj] Shackle Slinger
+hash: 37c54f21
+on cast @spell.you.second: todo "Choose target creature an opponent controls. If it's tapped, put a stun counter on it. Otherwise, tap it."
+
+[otj] Shepherd of the Clouds
+hash: a23a0173
+kw: flying, vigilance
+etb: none "When this creature enters, return target permanent card with mana value 3 or less from your graveyard to your hand. Return that card to the battlefield instead if you control a Mount."
+
+[otj] Sheriff of Safe Passage
+hash: 225092d9
+etb: put +1/+1 1 @self ; put +1/+1 count(@creature.you.other) @self
+static: none "Plot {1}{W}"
+
+[otj] Shifting Grift
+hash: 6e99a5fd
+spell: choose 1+
+mode(mana): todo "Exchange control of two target creatures."
+mode(mana): todo "Exchange control of two target artifacts."
+mode(mana): todo "Exchange control of two target enchantments."
+
+[otj] Shoot the Sheriff
+hash: 92b213ef
+spell: destroy @creature.!type=Assassin.!type=Mercenary.!type=Pirate.!type=Rogue.!type=Warlock
+
+[otj] Silver Deputy
+hash: aead11dd
+etb: may search "a basic land card or a Desert card, reveal it, then shuffle and put it on top"
+act(tap) sorcery: pt +1/+0 @creature.you eot
+
+[otj] Skulduggery
+hash: f2c0786b
+spell: pt +1/+1 @creature.you eot ; pt -1/-1 @creature.opp eot
+
+[otj] Slick Sequence
+hash: bd1f54d0
+spell: damage 2 @any ; none "If you've cast another spell this turn, draw a card."
+
+[otj] Slickshot Lockpicker
+hash: 43d138f7
+etb: none "When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost."
+static: none "Plot {2}{U}"
+
+[otj] Slickshot Show-Off
+hash: 74f78538
+kw: flying, haste
+on cast @spell.you.!creature: pt +2/+0 @self eot
+static: none "Plot {1}{R}"
+
+[otj] Slickshot Vault-Buster
+hash: 8663b346
+kw: vigilance
+static: todo "This creature gets +2/+0 as long as you've committed a crime this turn."
+
+[otj] Smuggler's Surprise
+hash: 4bf6915a
+spell: choose 1+
+mode(mana): mill 4 @you ; none "You may put up to two creature and/or land cards from among the milled cards into your hand."
+mode(mana): none "You may put up to two creature cards from your hand onto the battlefield."
+mode(mana): grant hexproof,indestructible @creature.you.power>=4#all eot
+
+[otj] Soured Springs
+hash: 92cb56c7
+static: enters-tapped
+etb: damage 1 @opp
+act(tap): mana U|B
+
+[otj] Spinewoods Armadillo
+hash: 10bbc154
+kw: reach, ward(mana)
+static: none "{1}{G}, Discard this card: Search your library for a basic land card or a Desert card, reveal it, put it into your hand, then shuffle. You gain 3 life."
+
+[otj] Spinewoods Paladin
+hash: a59866f3
+kw: trample
+etb: gain 3 @you
+static: none "Plot {3}{G}"
+
+[otj] Spirebluff Canal
+hash: faa6c602
+static: if(count(@land.you.other)>=3) enters-tapped
+act(tap): mana U|R
+
+[otj] Spring Splasher
+hash: 9c9442ee
+attacks: pt -3/-0 @creature.opp eot
+
+[otj] Stagecoach Security
+hash: 3b490117
+etb: pt +1/+1 @creature.you#all eot ; grant vigilance @creature.you#all eot
+static: none "Plot {3}{W}"
+
+[otj] Steer Clear
+hash: e0fc263b
+spell: todo "Steer Clear deals 2 damage to target attacking or blocking creature. Steer Clear deals 4 damage to that creature instead if you controlled a Mount as you cast this spell."
+
+[otj] Step Between Worlds
+hash: 0b6b04f9
+spell: none "Each player may shuffle their hand and graveyard into their library. Each player who does draws seven cards. Exile Step Between Worlds."
+static: none "Plot {4}{U}{U}"
+
+[otj] Sterling Hound
+hash: c5f9f1b6
+etb: surveil 2
+
+[otj] Sterling Keykeeper
+hash: 8e763869
+act(mana,tap): tap @creature.!type=Mount
+
+[otj] Sterling Supplier
+hash: 867f69eb
+kw: flying
+etb: put +1/+1 1 @creature.you.other
+
+[otj] Stingerback Terror
+hash: f8ca27e1
+kw: flying, trample
+static: pt -1/-1 @self each(@card.hand.you)
+static: none "Plot {2}{R}"
+
+[otj] Stoic Sphinx
+hash: d22a2ca1
+kw: flash, flying
+static: todo "This creature has hexproof as long as you haven't cast a spell this turn."
+
+[otj] Stop Cold
+hash: 8f901392
+kw: flash, enchant(artifact+creature)
+etb: tap @attached
+static: lose-abilities @attached
+static: forbid untap @attached
+
+[otj] Stubborn Burrowfiend
+hash: 7959df2d
+static: todo "Whenever this creature becomes saddled for the first time each turn, mill two cards, then this creature gets +X/+X until end of turn, where X is the number of creature cards in your graveyard."
+static: todo "Saddle 2"
+
+[otj] Taii Wakeen, Perfect Shot
+hash: f3145b15
+static: none "Whenever a source you control deals noncombat damage to a creature equal to that creature's toughness, draw a card."
+act(mana,tap): todo "If a source you control would deal noncombat damage to a permanent or player this turn, it deals that much damage plus X instead."
+
+[otj] Take Up the Shield
+hash: 0169704f
+spell: put +1/+1 1 @creature ; grant lifelink,indestructible @it eot
+
+[otj] Take for a Ride
+hash: fd515dc7
+static: none "Take for a Ride has flash as long as you've committed a crime this turn."
+spell: control @creature eot ; untap @it ; grant haste @it eot
+
+[otj] Take the Fall
+hash: 79249686
+spell: todo "Target creature gets -1/-0 until end of turn. It gets -4/-0 until end of turn instead if you control an outlaw." ; draw 1 @you
+
+[otj] Terror of the Peaks
+hash: acb30b42
+kw: flying
+static: todo "Spells your opponents cast that target this creature cost an additional 3 life to cast."
+on enters @creature.you.other: damage power(@it) @any
+
+[otj] The Gitrog, Ravenous Ride
+hash: 684815e2
+kw: trample, haste
+hits: none "Whenever The Gitrog deals combat damage to a player, you may sacrifice a creature that saddled it this turn. If you do, draw X cards, then put up to X land cards from your hand onto the battlefield tapped, where X is the sacrificed creature's power."
+static: none "Saddle 1"
+
+[otj] The Key to the Vault
+hash: 6bb22ee7
+static: todo "Whenever equipped creature deals combat damage to a player, look at that many cards from the top of your library. You may exile a nonland card from among them. Put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost."
+kw: equip(mana)
+
+[otj] This Town Ain't Big Enough
+hash: b8ac6cac
+static: cheaper @self
+spell: bounce @permanent.!land#upto2
+
+[otj] Three Steps Ahead
+hash: 66260e08
+spell: choose 1+
+mode(mana): cancel @spell
+mode(mana): copy @artifact+creature.you
+mode(mana): draw 2 @you ; discard 1 @you
+
+[otj] Throw from the Saddle
+hash: 53d73414
+spell: pt +1/+1 @creature.you eot ; if(count(@it.type=Mount)>=1) instead put +1/+1 1 @it ; damage power(@it) @creature.opp
+
+[otj] Thunder Lasso
+hash: 6dff6d42
+etb: attach @self @creature.you
+static: pt +1/+1 @attached
+on attacks @attached: tap @creature.opp
+kw: equip(mana)
+
+[otj] Thunder Salvo
+hash: cec50b1f
+spell: todo "Thunder Salvo deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn."
+
+[otj] Tinybones Joins Up
+hash: ed73174a
+etb: discard 1 @player#upto2
+on enters @creature.you.legendary: lose 1 @player#upto2 ; mill 1 @it
+
+[otj] Tinybones, the Pickpocket
+hash: f03021f6
+kw: deathtouch
+hits: none "Whenever Tinybones deals combat damage to a player, you may cast target nonland permanent card from that player's graveyard, and mana of any type can be spent to cast that spell."
+
+[otj] Tomb Trawler
+hash: 9c89f7af
+act(mana): none "Put target card from your graveyard on the bottom of your library."
+
+[otj] Trained Arynx
+hash: 96414c7e
+attacks: todo "Whenever this creature attacks while saddled, it gains first strike until end of turn. Scry 1."
+static: todo "Saddle 2"
+
+[otj] Trash the Town
+hash: 63ff9d5e
+spell: choose 1+
+mode(mana): put +1/+1 2 @creature
+mode(mana): grant trample @creature eot
+mode(mana): grant {hits: draw 2 @you} @creature eot
+
+[otj] Treasure Dredger
+hash: 0bae45d5
+act(mana,tap,life(1)): token 1 Treasure
+
+[otj] Trick Shot
+hash: 57e0307b
+spell: damage 6 @creature ; damage 2 @creature.other.token#upto1
+
+[otj] Tumbleweed Rising
+hash: 0ce37bbf
+spell: todo "Create an X/X green Elemental creature token, where X is the greatest power among creatures you control."
+static: none "Plot {2}{G}"
+
+[otj] Unfortunate Accident
+hash: 32f2ecaa
+spell: choose 1+
+mode(mana): destroy @creature
+mode(mana): token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] Unscrupulous Contractor
+hash: 19ae865b
+etb: may sacrifice @creature.you > draw 2 @player ; lose 2 @it
+static: none "Plot {2}{B}"
+
+[otj] Vadmir, New Blood
+hash: 55f58936
+static: todo "Whenever you commit a crime, put a +1/+1 counter on Vadmir. This ability triggers only once each turn."
+static: if(counters(+1/+1,@self)>=4) grant menace,lifelink @self
+
+[otj] Vault Plunderer
+hash: 25b82bbb
+etb: draw 1 @player ; lose 1 @it
+
+[otj] Vengeful Townsfolk
+hash: dd89034c
+on dies @creature.you.other: put +1/+1 1 @self
+
+[otj] Vial Smasher, Gleeful Grenadier
+hash: 327f0986
+static: todo "Whenever another outlaw you control enters, Vial Smasher deals 1 damage to target opponent."
+
+[otj] Visage Bandit
+hash: 3f6707c9
+static: todo "You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types."
+static: none "Plot {2}{U}"
+
+[otj] Voracious Varmint
+hash: 4369d575
+kw: vigilance
+act(mana,sac(@self)): destroy @artifact+enchantment
+
+[otj] Vraska Joins Up
+hash: 180bab33
+etb: grant deathtouch @creature.you#all
+static: none "Whenever a legendary creature you control deals combat damage to a player, draw a card."
+
+[otj] Vraska, the Silencer
+hash: 5e0a1d8c
+kw: deathtouch
+on dies @creature.opp.!token: none "Whenever a nontoken creature an opponent controls dies, you may pay {1}. If you do, return that card to the battlefield tapped under your control. It's a Treasure artifact with '{T}, Sacrifice this artifact: Add one mana of any color,' and it loses all other card types."
+
+[otj] Wanted Griffin
+hash: 3fec08e6
+kw: flying
+dies: token 1 1/1 R Mercenary {act(tap) sorcery: pt +1/+0 @creature.you eot}
+
+[otj] Wrangler of the Damned
+hash: 1eb4f850
+kw: flash
+endstep: todo "At the beginning of your end step, if you haven't cast a spell from your hand this turn, create a 2/2 white Spirit creature token with flying."
+
+[otj] Wylie Duke, Atiin Hero
+hash: d3eebc11
+kw: vigilance
+static: todo "Whenever Wylie Duke becomes tapped, you gain 1 life and draw a card."
