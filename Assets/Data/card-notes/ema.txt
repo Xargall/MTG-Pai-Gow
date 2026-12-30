@@ -1,0 +1,1006 @@
+[ema] Abundant Growth
+hash: f561ee91
+kw: enchant(land)
+etb: draw 1 @you
+static: grant {act(tap): mana any} @attached
+
+[ema] Ancestral Mask
+hash: 4fc1d1a5
+kw: enchant(creature)
+static: pt +2/+2 @attached each(@enchantment.other)
+
+[ema] Animate Dead
+hash: 6398bb8d
+static: none "Enchant creature card in a graveyard. When this Aura enters, if it's on the battlefield, it loses 'enchant creature card in a graveyard' and gains 'enchant creature put onto the battlefield with this Aura.' Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it. Enchanted creature gets -1/-0."
+
+[ema] Annihilate
+hash: 72416133
+spell: destroy @creature.!color=B ; none "It can't be regenerated." ; draw 1 @you
+
+[ema] Argothian Enchantress
+hash: 14f8ca8c
+static: todo "Shroud"
+static: none "Whenever you cast an enchantment spell, draw a card."
+
+[ema] Armadillo Cloak
+hash: 043f01d9
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant trample @attached
+static: grant {deals: gain damage-dealt @you} @attached
+
+[ema] Ashnod's Altar
+hash: 95309dc7
+act(sac(@creature.you)): mana CC
+
+[ema] Avarax
+hash: f14bbf54
+kw: haste
+etb: may search "card named Avarax"
+act(mana): pt +1/+0 @self eot
+
+[ema] Aven Riftwatcher
+hash: 86500e7c
+kw: flying
+static: todo "Vanishing 3"
+etb: gain 2 @you
+on leaves @self: gain 2 @you
+
+[ema] Balance
+hash: 83db0324
+spell: todo "Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players discard cards and sacrifice creatures the same way."
+
+[ema] Baleful Strix
+hash: 1cb2718c
+kw: flying, deathtouch
+etb: draw 1 @you
+
+[ema] Ballynock Cohort
+hash: 5b2fc981
+kw: first-strike
+static: if(count(@creature.you.other.color=W)>=1) pt +1/+1 @self
+
+[ema] Battle Squadron
+hash: 1487eb76
+kw: flying
+static: pt +1/+1 @self each(@creature.you)
+
+[ema] Beetleback Chief
+hash: d271e965
+etb: token 2 1/1 R Goblin
+
+[ema] Benevolent Bodyguard
+hash: 17615516
+act(sac(@self)): todo "Target creature you control gains protection from the color of your choice until end of turn."
+
+[ema] Blightsoil Druid
+hash: 9e2873f6
+act(tap,life(1)): mana G
+
+[ema] Blood Artist
+hash: e84780f1
+on dies @creature: lose 1 @player ; gain 1 @you
+
+[ema] Bloodbraid Elf
+hash: 6c3c3f3b
+kw: haste
+static: todo "Cascade"
+
+[ema] Borderland Marauder
+hash: 63bf74dd
+attacks: pt +2/+0 @self eot
+
+[ema] Brago, King Eternal
+hash: e2aadda8
+kw: flying
+hits: may blink @permanent.you.!land#all
+
+[ema] Braids, Cabal Minion
+hash: af2f9245
+upkeep each: todo "That player sacrifices an artifact, creature, or land of their choice."
+
+[ema] Brainstorm
+hash: 69fdddbf
+spell: draw 3 @you ; none "Then put two cards from your hand on top of your library in any order."
+
+[ema] Brawn
+hash: 9cb10817
+kw: trample
+static: none "As long as this card is in your graveyard and you control a Forest, creatures you control have trample."
+
+[ema] Cabal Therapy
+hash: b69f25a9
+spell: none "Choose a nonland card name. Target player reveals their hand and discards all cards with that name."
+kw: flashback(sac(@creature.you))
+
+[ema] Calciderm
+hash: 72662a48
+static: todo "Shroud"
+static: todo "Vanishing 4"
+
+[ema] Call the Skybreaker
+hash: 08fee46a
+spell: token 1 5/5 UR Elemental with=flying
+static: none "Retrace"
+
+[ema] Carbonize
+hash: b9574b9c
+spell: damage 3 @any ; todo "If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead."
+
+[ema] Carrion Feeder
+hash: 9854aec4
+static: forbid block @self
+act(sac(@creature.you)): put +1/+1 1 @self
+
+[ema] Chain Lightning
+hash: 7a508de5
+spell: todo "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy."
+
+[ema] Chrome Mox
+hash: 1e8445fc
+etb: none "Imprint: you may exile a nonartifact, nonland card from your hand."
+act(tap): none "Add one mana of any of the exiled card's colors."
+
+[ema] Civic Wayfinder
+hash: 5f78ba5a
+etb: may search "basic land card"
+
+[ema] Coalition Honor Guard
+hash: 2b45ced8
+static: todo "While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one Flagbearer on the battlefield if able."
+
+[ema] Commune with the Gods
+hash: d0f469d9
+spell: none "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard."
+
+[ema] Control Magic
+hash: ba5a4ae6
+kw: enchant(creature)
+static: control @attached
+
+[ema] Counterspell
+hash: 96d8ab10
+spell: cancel @spell
+
+[ema] Crater Hellion
+hash: 5ca46e1a
+static: todo "Echo {4}{R}{R}"
+etb: damage 4 @creature.other#all
+
+[ema] Dack Fayden
+hash: 75137026
+loyalty +1: draw 2 @player ; discard 2 @it
+loyalty -2: control @artifact
+loyalty -6: emblem {on cast @spell.you: todo "If that spell targets one or more permanents, gain control of those permanents."}
+
+[ema] Daze
+hash: a00a9898
+static: none "You may return an Island you control to its owner's hand rather than pay this spell's mana cost."
+spell: cancel @spell unless(mana)
+
+[ema] Deadbridge Shaman
+hash: 82c9bb25
+dies: discard 1 @opp
+
+[ema] Deathrite Shaman
+hash: 629d6307
+act(tap): exile @card.land.gy > mana any
+act(mana,tap): exile @card.instant-or-sorcery.gy > lose 2 @opp
+act(mana,tap): exile @card.creature.gy > gain 2 @you
+
+[ema] Diminishing Returns
+hash: a28becf2
+spell: none "Each player shuffles their hand and graveyard into their library. You exile the top ten cards of your library. Then each player draws up to seven cards."
+
+[ema] Dragon Egg
+hash: e6212d49
+kw: defender
+dies: token 1 2/2 R Dragon with=flying {act(mana): pt +1/+0 @self eot}
+
+[ema] Dualcaster Mage
+hash: a1853228
+kw: flash
+etb: none "Copy target instant or sorcery spell. You may choose new targets for the copy."
+
+[ema] Duplicant
+hash: 055d75c9
+etb: may exile @creature.!token
+static: todo "As long as a card exiled with this creature is a creature card, this creature has the power, toughness, and creature types of the last creature card exiled with it. It's still a Shapeshifter."
+
+[ema] Eight-and-a-Half-Tails
+hash: 89f4eab2
+act(mana): todo "Target permanent you control gains protection from white until end of turn."
+act(mana): todo "Target spell or permanent becomes white until end of turn."
+
+[ema] Elephant Guide
+hash: 235c2e6c
+kw: enchant(creature)
+static: pt +3/+3 @attached
+on dies @attached: token 1 3/3 G Elephant
+
+[ema] Elite Vanguard
+hash: 811c9dc5
+vanilla
+
+[ema] Elvish Vanguard
+hash: ad936233
+on enters @permanent.other.type=Elf: put +1/+1 1 @self
+
+[ema] Emmessi Tome
+hash: 16d98301
+act(mana,tap): draw 2 @you ; discard 1 @you
+
+[ema] Emperor Crocodile
+hash: 452b2f84
+static: if(count(@creature.you.other)=0) sacrifice @self
+
+[ema] Enlightened Tutor
+hash: ebf4eb16
+spell: search "artifact or enchantment card"
+
+[ema] Entomb
+hash: e8720a87
+spell: search "a card, put it into your graveyard"
+
+[ema] Extract from Darkness
+hash: bda91deb
+spell: mill 2 @player#all ; raise @card.creature.gy
+
+[ema] Eyeblight's Ending
+hash: a0f957b4
+spell: destroy @creature.!type=Elf
+
+[ema] Fact or Fiction
+hash: 2e056132
+spell: none "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard."
+
+[ema] Faith's Fetters
+hash: cd5e8c15
+kw: enchant(permanent)
+etb: gain 4 @you
+static: forbid attack @attached
+static: forbid block @attached
+static: forbid activate @attached
+
+[ema] Faithless Looting
+hash: c1a50055
+spell: draw 2 @you ; discard 2 @you
+kw: flashback(mana)
+
+[ema] Fervent Cathar
+hash: 22c4481b
+kw: haste
+etb: forbid block @creature eot
+
+[ema] Field of Souls
+hash: 027693f6
+on dies @creature.you.!token: token 1 1/1 W Spirit with=flying
+
+[ema] Firebolt
+hash: 1029004d
+spell: damage 2 @any
+kw: flashback(mana)
+
+[ema] Flame Jab
+hash: 84edd949
+spell: damage 1 @any
+static: none "Retrace"
+
+[ema] Flame-Kin Zealot
+hash: 899b456c
+etb: pt +1/+1 @creature.you#all eot ; grant haste @creature.you#all eot
+
+[ema] Flinthoof Boar
+hash: 4404b72f
+static: if(count(@land.you.type=Mountain)>=1) pt +1/+1 @self
+act(mana): grant haste @self eot
+
+[ema] Fog
+hash: decdd307
+spell: todo "Prevent all combat damage that would be dealt this turn."
+
+[ema] Force of Will
+hash: 101d44d3
+static: none "You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost."
+spell: cancel @spell
+
+[ema] Future Sight
+hash: 0ceb3d00
+static: none "Play with the top card of your library revealed. You may play lands and cast spells from the top of your library."
+
+[ema] Gaea's Blessing
+hash: 903de258
+spell: none "Target player shuffles up to three target cards from their graveyard into their library." ; draw 1 @you
+static: none "When this card is put into your graveyard from your library, shuffle your graveyard into your library."
+
+[ema] Gamble
+hash: 35456f20
+spell: none "Search your library for a card, put that card into your hand, discard a card at random, then shuffle."
+
+[ema] Gaseous Form
+hash: 086192f4
+kw: enchant(creature)
+static: todo "Prevent all combat damage that would be dealt to and dealt by enchanted creature."
+
+[ema] Ghitu Slinger
+hash: 58da2ed7
+static: todo "Echo {2}{R}"
+etb: damage 2 @any
+
+[ema] Giant Solifuge
+hash: 0375505a
+kw: trample, haste
+static: todo "Shroud"
+
+[ema] Giant Tortoise
+hash: 848717bd
+static: if(count(@self.!tapped)>=1) pt +0/+3 @self
+
+[ema] Glacial Wall
+hash: 41da9613
+kw: defender
+
+[ema] Glare of Subdual
+hash: 50b363ab
+act(tap(@creature.you)): tap @artifact+creature
+
+[ema] Glimmerpoint Stag
+hash: 581096ec
+kw: vigilance
+etb: todo "Exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[ema] Goblin Charbelcher
+hash: cf0165a1
+act(mana,tap): todo "Reveal cards from the top of your library until you reveal a land card. This artifact deals damage equal to the number of nonland cards revealed this way to any target. If the revealed land card was a Mountain, this artifact deals double that damage instead. Put the revealed cards on the bottom of your library in any order."
+
+[ema] Goblin Trenches
+hash: 65f86bca
+act(mana,sac(@land.you)): token 2 1/1 RW Goblin,Soldier
+
+[ema] Gravedigger
+hash: 90f62f72
+etb: may regrow @card.creature.you.gy
+
+[ema] Green Sun's Zenith
+hash: 3e456456
+spell: none "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library."
+
+[ema] Harmonize
+hash: 16633eae
+spell: draw 3 @you
+
+[ema] Havoc Demon
+hash: c1bc45bd
+kw: flying
+dies: pt -5/-5 @creature#all eot
+
+[ema] Heritage Druid
+hash: 39a253cc
+act(tap(@creature.you.type=Elf#3)): mana GGG
+
+[ema] Honden of Cleansing Fire
+hash: f90272d7
+upkeep: gain count(@permanent.you.type=Shrine) @you ; gain count(@permanent.you.type=Shrine) @you
+
+[ema] Honden of Infinite Rage
+hash: e3bdd3b0
+upkeep: damage count(@permanent.you.type=Shrine) @any
+
+[ema] Honden of Life's Web
+hash: fa73882a
+upkeep: token count(@permanent.you.type=Shrine) 1/1 colorless Spirit
+
+[ema] Honden of Night's Reach
+hash: 2179fe2d
+upkeep: discard count(@permanent.you.type=Shrine) @opp
+
+[ema] Honden of Seeing Winds
+hash: 5e92eaf6
+upkeep: draw count(@permanent.you.type=Shrine) @you
+
+[ema] Humble
+hash: dcd3aa1f
+spell: lose-abilities @creature eot ; base 0/1 @it eot
+
+[ema] Hydroblast
+hash: 8dff88ac
+spell: choose 1
+mode: cancel @spell.color=R
+mode: destroy @permanent.color=R
+
+[ema] Hymn to Tourach
+hash: fc60f1f5
+spell: discard 2 @player
+
+[ema] Inkwell Leviathan
+hash: a3ae6a15
+kw: trample
+static: todo "Islandwalk"
+static: todo "Shroud"
+
+[ema] Innocent Blood
+hash: 7c1f5b5f
+spell: sacrifice @creature.you ; sacrifice @creature.opp
+
+[ema] Invigorate
+hash: 44df2386
+static: none "If you control a Forest, rather than pay this spell's mana cost, you may have an opponent gain 3 life."
+spell: pt +4/+4 @creature eot
+
+[ema] Isochron Scepter
+hash: 5d34cdc5
+etb: none "Imprint: you may exile an instant card with mana value 2 or less from your hand."
+act(mana,tap): none "You may copy the exiled card. If you do, you may cast the copy without paying its mana cost."
+
+[ema] Jace, the Mind Sculptor
+hash: 1f0ed7c9
+loyalty +2: none "Look at the top card of target player's library. You may put that card on the bottom of that player's library."
+loyalty +0: draw 3 @you ; none "Then put two cards from your hand on top of your library in any order."
+loyalty -1: bounce @creature
+loyalty -12: none "Exile all cards from target player's library, then that player shuffles their hand into their library."
+
+[ema] Jareth, Leonine Titan
+hash: d3b0339f
+static: todo "Whenever Jareth blocks, it gets +7/+7 until end of turn."
+act(mana): todo "Jareth gains protection from the color of your choice until end of turn."
+
+[ema] Jetting Glasskite
+hash: bbc85565
+kw: flying
+static: none "Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability."
+
+[ema] Karakas
+hash: 2577cff9
+act(tap): mana W
+act(tap): bounce @creature.legendary
+
+[ema] Karmic Guide
+hash: 573ae084
+kw: flying
+static: todo "Protection from black"
+static: todo "Echo {3}{W}{W}"
+etb: raise @card.creature.you.gy
+
+[ema] Keldon Champion
+hash: f7861e44
+kw: haste
+static: todo "Echo {2}{R}{R}"
+etb: damage 3 @opp+planeswalker
+
+[ema] Keldon Marauders
+hash: 623ffaa1
+static: todo "Vanishing 2"
+etb: damage 1 @opp+planeswalker
+on leaves @self: damage 1 @opp+planeswalker
+
+[ema] Kird Ape
+hash: 3526ad6f
+static: if(count(@land.you.type=Forest)>=1) pt +1/+2 @self
+
+[ema] Kor Hookmaster
+hash: 7c093a46
+etb: tap @creature.opp ; forbid untap @it next-turn
+
+[ema] Lys Alana Huntmaster
+hash: 1282a323
+on cast @spell.you.type=Elf: may token 1 1/1 G Elf,Warrior
+
+[ema] Lys Alana Scarblade
+hash: 275f8b65
+act(tap,discard(1)): none "Discard an Elf card: target creature gets -X/-X until end of turn, where X is the number of Elves you control."
+
+[ema] Maelstrom Wanderer
+hash: a4bda78a
+static: grant haste @creature.you#all
+static: todo "Cascade, cascade"
+
+[ema] Malicious Affliction
+hash: 5bcce874
+static: todo "When you cast this spell, if a creature died this turn, you may copy Malicious Affliction and may choose a new target for the copy."
+spell: destroy @creature.!color=B
+
+[ema] Man-o'-War
+hash: ccbd5ea2
+etb: bounce @creature
+
+[ema] Mana Crypt
+hash: c1dc1c60
+upkeep: todo "Flip a coin. If you lose the flip, this artifact deals 3 damage to you."
+act(tap): mana CC
+
+[ema] Maze of Ith
+hash: ca5abbd8
+act(tap): todo "Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn."
+
+[ema] Memory Lapse
+hash: 8e1c846d
+spell: cancel @spell ; none "If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard."
+
+[ema] Merfolk Looter
+hash: 1863f0fa
+act(tap): draw 1 @you ; discard 1 @you
+
+[ema] Mesa Enchantress
+hash: 26af58d0
+static: none "Whenever you cast an enchantment spell, you may draw a card."
+
+[ema] Millikin
+hash: 2f719b62
+act(tap): none "Mill a card: add {C}."
+
+[ema] Mindless Automaton
+hash: 165134d6
+etb: put +1/+1 2 @self
+act(mana,discard(1)): put +1/+1 1 @self
+act(remove(+1/+1,2)): draw 1 @you
+
+[ema] Mishra's Factory
+hash: b5ab00f1
+act(tap): mana C
+act(mana): todo "This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land."
+act(tap): todo "Target Assembly-Worker creature gets +1/+1 until end of turn."
+
+[ema] Mistral Charger
+hash: d41b671e
+kw: flying
+
+[ema] Mogg Fanatic
+hash: 3653d8d5
+act(sac(@self)): damage 1 @any
+
+[ema] Mogg War Marshal
+hash: a46380e3
+static: todo "Echo {1}{R}"
+etb+dies: token 1 1/1 R Goblin
+
+[ema] Monk Idealist
+hash: 5927759c
+etb: regrow @enchantment.you.gy
+
+[ema] Mother of Runes
+hash: ea36c76c
+act(tap): todo "Target creature you control gains protection from the color of your choice until end of turn."
+
+[ema] Mystical Tutor
+hash: df7499bd
+spell: search "instant or sorcery card"
+
+[ema] Natural Order
+hash: bcd48729
+spell: todo "As an additional cost to cast this spell, sacrifice a green creature. Search your library for a green creature card, put it onto the battlefield, then shuffle."
+
+[ema] Nature's Claim
+hash: 295880cc
+spell: destroy @artifact+enchantment ; gain 4 @controller
+
+[ema] Nausea
+hash: 2d0da6bc
+spell: pt -1/-1 @creature#all eot
+
+[ema] Necropotence
+hash: 46495bb6
+static: none "Skip your draw step."
+static: none "Whenever you discard a card, exile that card from your graveyard."
+act(life(1)): none "Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step."
+
+[ema] Nekrataal
+hash: a79d50ca
+kw: first-strike
+etb: destroy @creature.!artifact.!color=B ; none "That creature can't be regenerated."
+
+[ema] Nevinyrral's Disk
+hash: 2c727514
+static: enters-tapped
+act(mana,tap): destroy @artifact+creature+enchantment#all
+
+[ema] Night's Whisper
+hash: 51f29bbd
+spell: draw 2 @you ; lose 2 @you
+
+[ema] Nimble Mongoose
+hash: f3536f98
+static: todo "Shroud"
+static: if(count(@card.gy.you)>=7) pt +2/+2 @self
+
+[ema] Oona's Grace
+hash: a9e6ca74
+spell: draw 1 @player
+static: none "Retrace"
+
+[ema] Orcish Oriflamme
+hash: 5d303e3d
+static: pt +1/+0 @creature.you.attacking#all
+
+[ema] Peregrine Drake
+hash: bb378dfa
+kw: flying
+etb: untap @land#upto5
+
+[ema] Phantom Monster
+hash: d41b671e
+kw: flying
+
+[ema] Phyrexian Gargantua
+hash: 0fa63c42
+etb: draw 2 @you ; lose 2 @you
+
+[ema] Phyrexian Ingester
+hash: 81453aa0
+etb: may exile @creature.!token
+static: todo "This creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness."
+
+[ema] Phyrexian Rager
+hash: c1f088d1
+etb: draw 1 @you ; lose 1 @you
+
+[ema] Pilgrim's Eye
+hash: f69d6491
+kw: flying
+etb: may search "basic land card"
+
+[ema] Plague Witch
+hash: 86046be7
+act(mana,tap,discard(1)): pt -1/-1 @creature eot
+
+[ema] Price of Progress
+hash: 325ee27a
+spell: todo "Price of Progress deals damage to each player equal to twice the number of nonbasic lands that player controls."
+
+[ema] Prismatic Lens
+hash: 8ab79d2a
+act(tap): mana C
+act(mana,tap): mana any
+
+[ema] Prodigal Sorcerer
+hash: b4110ef5
+act(tap): damage 1 @any
+
+[ema] Prowling Pangolin
+hash: 8f7e846a
+etb: todo "Any player may sacrifice two creatures of their choice. If a player does, sacrifice this creature."
+
+[ema] Pyroblast
+hash: 9376a70e
+spell: choose 1
+mode: cancel @spell.color=U
+mode: destroy @permanent.color=U
+
+[ema] Pyrokinesis
+hash: 7b601337
+static: none "You may exile a red card from your hand rather than pay this spell's mana cost."
+spell: todo "Pyrokinesis deals 4 damage divided as you choose among any number of target creatures."
+
+[ema] Quiet Speculation
+hash: 6776d737
+spell: none "Search target player's library for up to three cards with flashback and put them into that player's graveyard. Then the player shuffles."
+
+[ema] Rancor
+hash: b845982f
+kw: enchant(creature)
+static: pt +2/+0 @attached
+static: grant trample @attached
+dies: regrow @self
+
+[ema] Reckless Charge
+hash: eb8da9a2
+spell: pt +3/+0 @creature eot ; grant haste @it eot
+kw: flashback(mana)
+
+[ema] Regal Force
+hash: 4841680c
+etb: draw count(@creature.you.color=G) @you
+
+[ema] Relic of Progenitus
+hash: 55d3ed3e
+act(tap): exile @card.gy
+act(mana,exile(@self)): exile @card.gy#all ; draw 1 @you
+
+[ema] Roar of the Wurm
+hash: 14d5f928
+spell: token 1 6/6 G Wurm
+kw: flashback(mana)
+
+[ema] Roots
+hash: ae4f99b8
+static: todo "Enchant creature without flying. When this Aura enters, tap enchanted creature. Enchanted creature doesn't untap during its controller's untap step."
+
+[ema] Rorix Bladewing
+hash: e8d2d95d
+kw: flying, haste
+
+[ema] Screeching Skaab
+hash: c0fbd04e
+etb: mill 2 @you
+
+[ema] Seal of Cleansing
+hash: 4ea30c52
+act(sac(@self)): destroy @artifact+enchantment
+
+[ema] Seal of Strength
+hash: 7a33b784
+act(sac(@self)): pt +3/+3 @creature eot
+
+[ema] Second Thoughts
+hash: ba5f222f
+spell: exile @creature.attacking ; draw 1 @you
+
+[ema] Seismic Stomp
+hash: a7752cb7
+spell: forbid block @creature.!has=flying#all eot
+
+[ema] Sengir Autocrat
+hash: 56d86169
+etb: token 3 0/1 B Serf
+on leaves @self: exile @creature.token.type=Serf#all
+
+[ema] Sensei's Divining Top
+hash: 52ff6e16
+act(mana): none "Look at the top three cards of your library, then put them back in any order."
+act(tap): draw 1 @you ; tuck @self
+
+[ema] Sentinel Spider
+hash: fed17664
+kw: reach, vigilance
+
+[ema] Serendib Efreet
+hash: 9c567b95
+kw: flying
+upkeep: damage 1 @you
+
+[ema] Shaman of the Pack
+hash: 073de7b6
+etb: lose count(@permanent.you.type=Elf) @opp
+
+[ema] Shardless Agent
+hash: 7cc5558e
+static: todo "Cascade"
+
+[ema] Shelter
+hash: 03a40b31
+spell: todo "Target creature you control gains protection from the color of your choice until end of turn." ; draw 1 @you
+
+[ema] Shoreline Ranger
+hash: 327f1d06
+kw: flying
+kw: typecycling(Island,mana)
+
+[ema] Siege-Gang Commander
+hash: 9a49353e
+etb: token 3 1/1 R Goblin
+act(mana,sac(@permanent.you.type=Goblin)): damage 2 @any
+
+[ema] Silvos, Rogue Elemental
+hash: ccc1aad9
+kw: trample
+act(mana): todo "Regenerate Silvos."
+
+[ema] Sinkhole
+hash: c178682b
+spell: destroy @land
+
+[ema] Skulking Ghost
+hash: ba85e5be
+kw: flying
+static: todo "When this creature becomes the target of a spell or ability, sacrifice it."
+
+[ema] Sneak Attack
+hash: ccdc3fb2
+act(mana): none "You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step."
+
+[ema] Soulcatcher
+hash: 8d380053
+kw: flying
+on dies @creature.has=flying: put +1/+1 1 @self
+
+[ema] Sphinx of the Steel Wind
+hash: 2dff5166
+kw: flying, first-strike, vigilance, lifelink
+static: todo "Protection from red and from green"
+
+[ema] Sprite Noble
+hash: a3b3e387
+kw: flying
+static: pt +0/+1 @creature.you.other.has=flying#all
+act(tap): pt +1/+0 @creature.you.other.has=flying#all eot
+
+[ema] Squadron Hawk
+hash: 3a5d2297
+kw: flying
+etb: may search "up to three cards named Squadron Hawk"
+
+[ema] Stingscourger
+hash: c992ccbe
+static: todo "Echo {3}{R}"
+etb: bounce @creature.opp
+
+[ema] Sulfuric Vortex
+hash: ec0bd831
+upkeep each: todo "This enchantment deals 2 damage to that player."
+static: todo "If a player would gain life, that player gains no life instead."
+
+[ema] Swords to Plowshares
+hash: 889e45c0
+spell: exile @creature ; gain power(@it) @controller
+
+[ema] Sylvan Library
+hash: 36b6d9dc
+static: none "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library."
+
+[ema] Sylvan Might
+hash: 00a488a5
+spell: pt +2/+2 @creature eot ; grant trample @it eot
+kw: flashback(mana)
+
+[ema] Thunderclap Wyvern
+hash: 798472f2
+kw: flash, flying
+static: pt +1/+1 @creature.you.other.has=flying#all
+
+[ema] Ticking Gnomes
+hash: 2e2a299b
+static: todo "Echo {3}"
+act(sac(@self)): damage 1 @any
+
+[ema] Tidal Wave
+hash: 565ed42f
+spell: todo "Create a 5/5 blue Wall creature token with defender. Sacrifice it at the beginning of the next end step."
+
+[ema] Timberwatch Elf
+hash: e4b1091d
+act(tap): todo "Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield."
+
+[ema] Tooth and Claw
+hash: fa47d798
+act(sac(@creature.you#2)): token 1 3/1 R Beast "Carnivore"
+
+[ema] Torrent of Souls
+hash: 58cbd4c3
+spell: todo "Return up to one target creature card from your graveyard to the battlefield if {B} was spent to cast this spell. Creatures target player controls get +2/+0 and gain haste until end of turn if {R} was spent to cast this spell. (Do both if {B}{R} was spent.)"
+
+[ema] Toxic Deluge
+hash: 8fb3e45f
+cost: life(X)
+spell: pt -X/-X @creature#all eot
+
+[ema] Tragic Slip
+hash: bb3aefb4
+spell: pt -1/-1 @creature eot ; if(died) instead pt -13/-13 @it eot
+
+[ema] Twisted Abomination
+hash: 258a9bb9
+act(mana): todo "Regenerate this creature."
+kw: typecycling(Swamp,mana)
+
+[ema] Undying Rage
+hash: 58970fb8
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: forbid block @attached
+dies: regrow @self
+
+[ema] Unexpectedly Absent
+hash: 3bfb0260
+spell: tuck @permanent.!land
+
+[ema] Urborg Uprising
+hash: 5e983300
+spell: regrow @card.creature.you.gy#upto2 ; draw 1 @you
+
+[ema] Vampiric Tutor
+hash: 5e6fecc2
+spell: search "a card, put it on top" ; lose 2 @you
+
+[ema] Victimize
+hash: 905e95c6
+spell: sacrifice @creature.you > raise @card.creature.you.gy#2 tapped
+
+[ema] Vindicate
+hash: 820f34f6
+spell: destroy @permanent
+
+[ema] Visara the Dreadful
+hash: 39c2dc49
+kw: flying
+act(tap): destroy @creature ; none "It can't be regenerated."
+
+[ema] Void
+hash: 2cb98349
+spell: todo "Choose a number. Destroy all artifacts and creatures with mana value equal to that number. Then target player reveals their hand and discards all nonland cards with mana value equal to the number."
+
+[ema] Wake of Vultures
+hash: 6bdaedcb
+kw: flying
+act(mana,sac(@creature.you)): todo "Regenerate this creature."
+
+[ema] Wakedancer
+hash: 7ee79199
+etb: if(died) token 1 2/2 B Zombie
+
+[ema] Wall of Omens
+hash: 631a470d
+kw: defender
+etb: draw 1 @you
+
+[ema] War Priest of Thune
+hash: dc395677
+etb: may destroy @enchantment
+
+[ema] Warden of Evos Isle
+hash: 758bb53e
+kw: flying
+static: cheaper @spell.creature.has=flying.you
+
+[ema] Wasteland
+hash: 417d0f6a
+act(tap): mana C
+act(tap,sac(@self)): todo "Destroy target nonbasic land."
+
+[ema] Wee Dragonauts
+hash: bb0c128a
+kw: flying
+on cast @spell.instant-or-sorcery.you: pt +2/+0 @self eot
+
+[ema] Welkin Guide
+hash: 56fbe8dd
+kw: flying
+etb: pt +2/+2 @creature eot ; grant flying @it eot
+
+[ema] Werebear
+hash: 7efffbda
+act(tap): mana G
+static: if(count(@card.gy.you)>=7) pt +3/+3 @self
+
+[ema] Whitemane Lion
+hash: 7996cb6c
+kw: flash
+etb: bounce @creature.you
+
+[ema] Wildfire Emissary
+hash: 481c4e6d
+static: todo "Protection from white"
+act(mana): pt +1/+0 @self eot
+
+[ema] Winter Orb
+hash: 95b0e0cc
+static: todo "As long as this artifact is untapped, players can't untap more than one land during their untap steps."
+
+[ema] Wirewood Symbiote
+hash: 239fd7fc
+act(return(@permanent.you.type=Elf)) once: untap @creature
+
+[ema] Wonder
+hash: 7c6373fd
+kw: flying
+static: none "As long as this card is in your graveyard and you control an Island, creatures you control have flying."
+
+[ema] Worldgorger Dragon
+hash: 60fa95cb
+kw: flying, trample
+etb: exile @permanent.you.other#all
+on leaves @self: todo "Return the exiled cards to the battlefield under their owners' control."
+
+[ema] Worn Powerstone
+hash: 507e3915
+static: enters-tapped
+act(tap): mana CC
+
+[ema] Wrath of God
+hash: e8a10ab2
+spell: destroy @creature#all ; none "They can't be regenerated."
+
+[ema] Xantid Swarm
+hash: df2b1b35
+kw: flying
+attacks: todo "Defending player can't cast spells this turn."
+
+[ema] Yavimaya Enchantress
+hash: ec5b3621
+static: pt +1/+1 @self each(@enchantment)
+
+[ema] Young Pyromancer
+hash: 484258bd
+on cast @spell.instant-or-sorcery.you: token 1 1/1 R Elemental
+
+[ema] Zealous Persecution
+hash: baa6f21d
+spell: pt +1/+1 @creature.you#all eot ; pt -1/-1 @creature.opp#all eot

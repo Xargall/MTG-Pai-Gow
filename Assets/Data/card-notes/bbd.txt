@@ -1,0 +1,958 @@
+[bbd] Aim High
+hash: 74271f53
+spell: untap @creature ; pt +2/+2 @it eot ; grant reach @it eot
+
+[bbd] Angelic Chorus
+hash: 3542a45b
+on enters @creature.you: gain toughness(@it) @you
+
+[bbd] Angelic Gift
+hash: 72d29e3a
+kw: enchant(creature)
+etb: draw 1 @you
+static: grant flying @attached
+
+[bbd] Arcane Artisan
+hash: 285f270c
+act(mana,tap): none "Target player draws a card, then exiles a card from their hand. If a creature card is exiled this way, that player creates a token that's a copy of that card."
+on leaves @self: none "Exile all tokens created with it at the beginning of the next end step."
+
+[bbd] Archfiend of Despair
+hash: 97932846
+kw: flying
+static: todo "Your opponents can't gain life."
+endstep each: todo "Each opponent loses life equal to the life that player lost this turn."
+
+[bbd] Archon of Valor's Reach
+hash: eca1ed82
+kw: flying, vigilance, trample
+static: todo "As this creature enters, choose artifact, enchantment, instant, sorcery, or planeswalker. Players can't cast spells of the chosen type."
+
+[bbd] Arena Rector
+hash: c149e32c
+dies: none "You may exile it. If you do, search your library for a planeswalker card, put it onto the battlefield, then shuffle."
+
+[bbd] Assassin's Strike
+hash: 4cca0c15
+spell: destroy @creature ; discard 1 @controller
+
+[bbd] Assassinate
+hash: 49a5dccd
+spell: destroy @creature.tapped
+
+[bbd] Auger Spree
+hash: 4600d284
+spell: pt +4/-4 @creature eot
+
+[bbd] Aurora Champion
+hash: 61d6f312
+attacks: if(count(@creature.you.other.type=Warrior)>=1) tap @creature
+
+[bbd] Azra Bladeseeker
+hash: bdae9d9a
+etb: may discard 1 @you > draw 1 @you
+
+[bbd] Azra Oddsmaker
+hash: bbf13073
+combat: none "You may discard a card. If you do, choose a creature. Whenever that creature deals combat damage to a player this turn, you draw two cards."
+
+[bbd] Bathe in Dragonfire
+hash: a77e9138
+spell: damage 4 @creature
+
+[bbd] Battle Mastery
+hash: 6e47786e
+kw: enchant(creature)
+static: grant double-strike @attached
+
+[bbd] Battle Rampart
+hash: e2069b96
+kw: defender
+act(tap): grant haste @creature eot
+
+[bbd] Beast Within
+hash: 01ef6d23
+spell: todo "Destroy target permanent. Its controller creates a 3/3 green Beast creature token."
+
+[bbd] Benthic Giant
+hash: bbd67d07
+kw: hexproof
+
+[bbd] Blaring Captain
+hash: bd183447
+static: none "Partner with Blaring Recruiter"
+attacks: pt +1/+1 @creature.attacking.type=Warrior#all eot
+
+[bbd] Blaring Recruiter
+hash: 1a28d73a
+static: none "Partner with Blaring Captain"
+act(mana): token 1 1/1 W Warrior
+
+[bbd] Blaze
+hash: 48b53a41
+spell: damage X @any
+
+[bbd] Blood Feud
+hash: 73d0facf
+spell: fight @creature @creature.other
+
+[bbd] Bloodborn Scoundrels
+hash: cfb528c1
+static: none "Assist {5}"
+etb: lose 2 @opp ; gain 2 @you
+
+[bbd] Boldwyr Intimidator
+hash: 9522e211
+static: todo "Cowards can't block Warriors."
+act(mana): add-type Coward @creature eot
+act(mana): add-type Warrior @creature eot
+
+[bbd] Bonus Round
+hash: 1c3aca4a
+spell: todo "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy."
+
+[bbd] Bountiful Promenade
+hash: adc9dbee
+static: none "This land enters tapped unless you have two or more opponents."
+act(tap): mana G|W
+
+[bbd] Bramble Sovereign
+hash: a19e5d78
+on enters @creature.other.!token: todo "You may pay {1}{G}. If you do, that creature's controller creates a token that's a copy of that creature."
+
+[bbd] Brightling
+hash: 3f7894f5
+act(mana): grant vigilance @self eot
+act(mana): grant lifelink @self eot
+act(mana): bounce @self
+act(mana): todo "This creature gets +1/-1 or -1/+1 until end of turn."
+
+[bbd] Bring Down
+hash: f77d8896
+static: none "Assist {3}"
+spell: destroy @creature.power>=4
+
+[bbd] Bull-Rush Bruiser
+hash: 7cc6735b
+attacks: if(count(@creature.you.other.type=Warrior)>=1) grant first-strike @self eot
+
+[bbd] Call to Heel
+hash: d812d212
+spell: bounce @creature ; draw 1 @controller
+
+[bbd] Canopy Spider
+hash: 65b3364a
+kw: reach
+
+[bbd] Centaur Healer
+hash: 1160b9a0
+etb: gain 3 @you
+
+[bbd] Chakram Retriever
+hash: 5dd9c202
+static: none "Partner with Chakram Slinger"
+on cast @spell.you: if(your-turn) untap @creature
+
+[bbd] Chakram Slinger
+hash: c63da344
+static: none "Partner with Chakram Retriever"
+act(mana,tap): damage 2 @player+planeswalker
+
+[bbd] Champion of Arashin
+hash: c7416cdb
+kw: lifelink
+
+[bbd] Charging Binox
+hash: 5172eda7
+static: none "Assist {7}"
+kw: trample
+
+[bbd] Charging Rhino
+hash: 673a0e30
+static: todo "This creature can't be blocked by more than one creature."
+
+[bbd] Cheering Fanatic
+hash: d048c48b
+attacks: none "Choose a card name. Spells with the chosen name cost {1} less to cast this turn."
+
+[bbd] Combo Attack
+hash: f46e0303
+spell: todo "Two target creatures your team controls each deal damage equal to their power to target creature."
+
+[bbd] Coralhelm Guide
+hash: a20697a1
+act(mana): forbid be-blocked @creature eot
+
+[bbd] Daggerback Basilisk
+hash: 1eb0abfd
+kw: deathtouch
+
+[bbd] Daggerdrome Imp
+hash: e4b36b4e
+kw: flying, lifelink
+
+[bbd] Decorated Champion
+hash: 4b786a5e
+on enters @creature.you.other.type=Warrior: put +1/+1 1 @self
+
+[bbd] Diabolic Intent
+hash: f8ef16c5
+cost: sac(@creature.you)
+spell: search "a card, put it into your hand, then shuffle"
+
+[bbd] Dinrova Horror
+hash: 907cc65e
+etb: bounce @permanent ; discard 1 @controller
+
+[bbd] Doomed Dissenter
+hash: 8f7136a0
+dies: token 1 2/2 B Zombie
+
+[bbd] Dragon Breath
+hash: 0996e903
+kw: enchant(creature)
+static: grant haste @attached
+act(mana): pt +1/+0 @attached eot
+static: none "When a creature with mana value 6 or greater enters, you may return this card from your graveyard to the battlefield attached to that creature."
+
+[bbd] Dragon Hatchling
+hash: 4da3d273
+kw: flying
+act(mana): pt +1/+0 @self eot
+
+[bbd] Dwarven Lightsmith
+hash: 4ca73f54
+static: none "Assist {5}"
+etb: pt +1/+1 @creature.you#all eot
+
+[bbd] Earth Elemental
+hash: 811c9dc5
+vanilla
+
+[bbd] Elvish Visionary
+hash: 66735f56
+etb: draw 1 @you
+
+[bbd] Ember Beast
+hash: 78af462e
+static: todo "This creature can't attack or block alone."
+
+[bbd] Enduring Scalelord
+hash: e37f444d
+kw: flying
+static: todo "Whenever one or more +1/+1 counters are put on another creature you control, you may put a +1/+1 counter on this creature."
+
+[bbd] Enthralling Victor
+hash: 1744e461
+etb: control @creature.opp.power<=2 eot ; untap @it ; grant haste @it eot
+
+[bbd] Eyeblight Assassin
+hash: 35163c66
+etb: pt -1/-1 @creature.opp eot
+
+[bbd] Fan Favorite
+hash: db2813bd
+static: none "Assist {3}"
+act(mana): todo "This creature gets +1/+1 until end of turn. Any player may activate this ability."
+
+[bbd] Feral Hydra
+hash: 5371f322
+etb: put +1/+1 X @self
+act(mana): todo "Put a +1/+1 counter on this creature. Any player may activate this ability."
+
+[bbd] Fertile Ground
+hash: ac9067a3
+kw: enchant(land)
+static: none "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color."
+
+[bbd] Fertilid
+hash: 1ca301f3
+etb: put +1/+1 2 @self
+act(mana,remove(+1/+1,1)): search "target player: a basic land card onto the battlefield tapped"
+
+[bbd] Fill with Fright
+hash: cd93f58f
+spell: discard 2 @player ; scry 2
+
+[bbd] Flamewave Invoker
+hash: 7d74e89b
+act(mana): damage 5 @player+planeswalker
+
+[bbd] Frost Lynx
+hash: 7c093a46
+etb: tap @creature.opp ; forbid untap @it next-turn
+
+[bbd] Fumble
+hash: 8bfd3854
+spell: bounce @creature ; todo "Gain control of all Auras and Equipment that were attached to it, then attach them to another creature."
+
+[bbd] Game Plan
+hash: cd3931a8
+static: none "Assist {5}"
+spell: none "Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile Game Plan."
+
+[bbd] Gang Up
+hash: ecbd2063
+static: none "Assist {X}"
+spell: destroy @creature.power<=X
+
+[bbd] Generous Patron
+hash: 4021ba35
+etb: put +1/+1 1 @creature.other#upto2
+static: none "Whenever you put one or more counters on a creature you don't control, draw a card."
+
+[bbd] Genesis Chamber
+hash: 1646fadb
+on enters @creature.!token: todo "If this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token."
+
+[bbd] Goblin Razerunners
+hash: c058d27d
+act(mana,sac(@land.you)): put +1/+1 1 @self
+endstep: may damage counters(+1/+1,@self) @player+planeswalker
+
+[bbd] Gorm the Great
+hash: 165e65a2
+static: none "Partner with Virtus the Veiled"
+kw: vigilance
+static: todo "Gorm must be blocked if able, and Gorm must be blocked by two or more creatures if able."
+
+[bbd] Greater Good
+hash: db37c79a
+act(sac(@creature.you)): draw power(@it) @you ; discard 3 @you
+
+[bbd] Grotesque Mutation
+hash: 25402579
+spell: pt +3/+1 @creature eot ; grant lifelink @it eot
+
+[bbd] Grothama, All-Devouring
+hash: 4d1b9ff4
+static: todo "Other creatures have 'Whenever this creature attacks, you may have it fight Grothama, All-Devouring.'"
+on leaves @self: todo "Each player draws cards equal to the amount of damage dealt to Grothama this turn by sources they controlled."
+
+[bbd] Gwafa Hazid, Profiteer
+hash: 897e24eb
+act(mana,tap): todo "Put a bribery counter on target creature you don't control. Its controller draws a card."
+static: todo "Creatures with bribery counters on them can't attack or block."
+
+[bbd] Hand of Silumgar
+hash: 1eb0abfd
+kw: deathtouch
+
+[bbd] Hexplate Golem
+hash: 811c9dc5
+vanilla
+
+[bbd] Huddle Up
+hash: b8ce7db2
+static: none "Assist {2}"
+spell: draw 1 @player#2
+
+[bbd] Hunted Wumpus
+hash: c7b3f43b
+etb: none "Each other player may put a creature card from their hand onto the battlefield."
+
+[bbd] Impetuous Protege
+hash: b8fb3844
+static: none "Partner with Proud Mentor"
+attacks: todo "It gets +X/+0 until end of turn, where X is the greatest power among tapped creatures your opponents control."
+
+[bbd] Impulse
+hash: 4717b200
+spell: search "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+
+[bbd] Inner Demon
+hash: b98c1407
+kw: enchant(creature)
+static: pt +2/+2 @attached ; grant flying @attached ; add-type Demon @attached
+etb: pt -2/-2 @creature.!type=Demon#all eot
+
+[bbd] Jelenn Sphinx
+hash: c5ab8e8a
+kw: flying, vigilance
+attacks: pt +1/+1 @creature.attacking.other#all eot
+
+[bbd] Jubilant Mascot
+hash: 7b432f74
+combat: todo "You may pay {3}{W}. If you do, support 2."
+
+[bbd] Jungle Wayfinder
+hash: 674e6acf
+etb: may search "each player: a basic land card to hand"
+
+[bbd] Karametra's Favor
+hash: 039286d1
+kw: enchant(creature)
+etb: draw 1 @you
+static: grant {act(tap): mana any} @attached
+
+[bbd] Khorvath Brightflame
+hash: a219426a
+static: none "Partner with Sylvia Brightspear"
+kw: flying, haste
+static: grant flying,haste @creature.you.type=Knight#all
+
+[bbd] Khorvath's Fury
+hash: f98fccea
+spell: todo "For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand."
+
+[bbd] Kiss of the Amesha
+hash: b9978845
+spell: gain 7 @player ; draw 2 @it
+
+[bbd] Kor Spiritdancer
+hash: a5ad1c5c
+static: todo "This creature gets +2/+2 for each Aura attached to it."
+on cast @spell.you.type=Aura: may draw 1 @you
+
+[bbd] Kraken Hatchling
+hash: 811c9dc5
+vanilla
+
+[bbd] Kraul Warrior
+hash: 415a3b35
+act(mana): pt +3/+3 @self eot
+
+[bbd] Krav, the Unredeemed
+hash: 2b50189c
+static: none "Partner with Regna, the Redeemer"
+act(mana): todo "{B}, Sacrifice X creatures: Target player draws X cards and gains X life. Put X +1/+1 counters on Krav."
+
+[bbd] Land Tax
+hash: 1a3ab70b
+upkeep: if(!count(@land.you)>=count(@land.opp)) may search "up to three basic land cards, reveal them, put them into your hand, then shuffle"
+
+[bbd] Last One Standing
+hash: fe9f1956
+spell: todo "Choose a creature at random, then destroy the rest."
+
+[bbd] Lava-Field Overlord
+hash: 6ade4027
+static: none "Assist {7}"
+kw: flying
+etb: damage 4 @creature.opp
+
+[bbd] Ley Weaver
+hash: c14f7175
+static: none "Partner with Lore Weaver"
+act(tap): untap @land#2
+
+[bbd] Lightning Talons
+hash: 1e1c8c25
+kw: enchant(creature)
+static: pt +3/+0 @attached ; grant first-strike @attached
+
+[bbd] Lightwalker
+hash: 47fc9b20
+static: if(counters(+1/+1,@self)>=1) grant flying @self
+
+[bbd] Liturgy of Blood
+hash: 8e30f28e
+spell: destroy @creature ; mana BBB
+
+[bbd] Long Road Home
+hash: 27695486
+spell: todo "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it."
+
+[bbd] Lore Weaver
+hash: f8069155
+static: none "Partner with Ley Weaver"
+act(mana): draw 2 @player
+
+[bbd] Loyal Pegasus
+hash: b4f2127f
+kw: flying
+static: todo "This creature can't attack or block alone."
+
+[bbd] Luxury Suite
+hash: de696fb8
+static: none "This land enters tapped unless you have two or more opponents."
+act(tap): mana B|R
+
+[bbd] Magma Hellion
+hash: e831c22b
+static: none "Assist {6}"
+kw: trample, haste
+
+[bbd] Magmatic Force
+hash: a52d5c1c
+upkeep each: damage 3 @any
+
+[bbd] Magus of the Candelabra
+hash: 79b3520e
+act(mana(X),tap): todo "Untap X target lands."
+
+[bbd] Mangara of Corondor
+hash: a1bf5c9d
+act(tap): exile @self ; exile @permanent
+
+[bbd] Midnight Guard
+hash: 24b35337
+on enters @creature.other: untap @self
+
+[bbd] Millennial Gargoyle
+hash: d41b671e
+kw: flying
+
+[bbd] Mind's Eye
+hash: b8f6e7d2
+static: none "Whenever an opponent draws a card, you may pay {1}. If you do, draw a card."
+
+[bbd] Mindblade Render
+hash: 60b971f0
+static: todo "Whenever your opponents are dealt combat damage, if any of that damage was dealt by a Warrior, you draw a card and you lose 1 life."
+
+[bbd] Morphic Pool
+hash: 6120144b
+static: none "This land enters tapped unless you have two or more opponents."
+act(tap): mana U|B
+
+[bbd] Mycosynth Lattice
+hash: 5637194c
+static: add-type Artifact @permanent#all
+static: todo "All cards that aren't on the battlefield, spells, and permanents are colorless."
+static: none "Players may spend mana as though it were mana of any color."
+
+[bbd] Mystic Confluence
+hash: 9ffd8c09
+spell: choose 3 ; todo "You may choose the same mode more than once."
+mode: cancel @spell unless(mana)
+mode: bounce @creature
+mode: draw 1 @you
+
+[bbd] Najeela, the Blade-Blossom
+hash: ea17743b
+on attacks @creature.type=Warrior: todo "You may have its controller create a 1/1 white Warrior creature token that's tapped and attacking."
+act(mana): todo "Untap all attacking creatures. They gain trample, lifelink, and haste until end of turn. After this phase, there is an additional combat phase. Activate only during combat."
+
+[bbd] Night Market Guard
+hash: 02302f49
+static: todo "This creature can block an additional creature each combat."
+
+[bbd] Nimbus Champion
+hash: 4e5207cf
+kw: flying
+attacks: todo "You may return target creature to its owner's hand if that creature's power is less than or equal to the number of Warriors your team controls."
+
+[bbd] Nimbus of the Isles
+hash: 06af7d03
+kw: flying
+
+[bbd] Nirkana Revenant
+hash: 879aeb83
+static: none "Whenever you tap a Swamp for mana, add an additional {B}."
+act(mana): pt +1/+1 @self eot
+
+[bbd] Noosegraf Mob
+hash: b97bb633
+etb: put +1/+1 5 @self
+on cast @spell: remove +1/+1 1 @self > token 1 2/2 B Zombie
+
+[bbd] Noxious Dragon
+hash: 235275cb
+kw: flying
+dies: may destroy @creature.mv<=3
+
+[bbd] Nyxathid
+hash: dcffa535
+static: todo "As this creature enters, choose an opponent. This creature gets -1/-1 for each card in the chosen player's hand."
+
+[bbd] Okaun, Eye of Chaos
+hash: 27ea8675
+static: none "Partner with Zndrsplt, Eye of Wisdom"
+combat: todo "Flip a coin until you lose a flip."
+static: todo "Whenever a player wins a coin flip, double Okaun's power and toughness until end of turn."
+
+[bbd] Omenspeaker
+hash: 5480721b
+etb: scry 2
+
+[bbd] Opportunity
+hash: 291ce9e5
+spell: draw 4 @player
+
+[bbd] Oracle's Insight
+hash: 3b13e551
+kw: enchant(creature)
+static: grant {act(tap): scry 1 ; draw 1 @you} @attached
+
+[bbd] Oreskos Explorer
+hash: ccc6340e
+etb: search "up to X Plains cards, where X is the number of players who control more lands than you, to hand"
+
+[bbd] Out of Bounds
+hash: 6c90577b
+static: none "Assist {3}"
+spell: cancel @spell
+
+[bbd] Painful Lesson
+hash: 38bc35d6
+spell: draw 2 @player ; lose 2 @it
+
+[bbd] Pathmaker Initiate
+hash: 334e46c1
+act(tap): forbid be-blocked @creature.power<=2 eot
+
+[bbd] Peace Strider
+hash: 1160b9a0
+etb: gain 3 @you
+
+[bbd] Phantom Warrior
+hash: 6619b07a
+static: forbid be-blocked @self
+
+[bbd] Pierce Strider
+hash: eb51b2d8
+etb: lose 3 @opp
+
+[bbd] Pir's Whim
+hash: 4e2dbc94
+spell: todo "For each player, choose friend or foe. Each friend searches their library for a land card, puts it onto the battlefield tapped, then shuffles. Each foe sacrifices an artifact or enchantment of their choice."
+
+[bbd] Pir, Imaginative Rascal
+hash: f7ec7eb4
+static: none "Partner with Toothy, Imaginary Friend"
+static: todo "If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead."
+
+[bbd] Plated Crusher
+hash: b5f0c626
+kw: trample, hexproof
+
+[bbd] Play of the Game
+hash: 439d4c52
+static: none "Assist {6}"
+spell: exile @permanent.!land#all
+
+[bbd] Primal Huntbeast
+hash: bbd67d07
+kw: hexproof
+
+[bbd] Proud Mentor
+hash: 85018ae8
+static: none "Partner with Impetuous Protege"
+act(mana,tap): tap @creature
+
+[bbd] Quest for the Gravelord
+hash: 9254d659
+on dies @creature: todo "You may put a quest counter on this enchantment."
+static: todo "Remove three quest counters from this enchantment and sacrifice it: Create a 5/5 black Zombie Giant creature token."
+
+[bbd] Raptor Companion
+hash: 811c9dc5
+vanilla
+
+[bbd] Reckless Reveler
+hash: b0447014
+act(mana,sac(@self)): destroy @artifact
+
+[bbd] Reckless Scholar
+hash: 9173d6e4
+act(tap): draw 1 @player ; discard 1 @it
+
+[bbd] Regna's Sanction
+hash: 03f2fc9d
+spell: todo "For each player, choose friend or foe. Each friend puts a +1/+1 counter on each creature they control. Each foe chooses one untapped creature they control, then taps the rest."
+
+[bbd] Regna, the Redeemer
+hash: de0b99f3
+static: none "Partner with Krav, the Unredeemed"
+kw: flying
+endstep each: if(life-gained>=1) token 2 1/1 W Warrior
+
+[bbd] Return to the Earth
+hash: 3015b0dc
+spell: choose 1
+mode: destroy @artifact+enchantment
+mode: destroy @creature.has=flying
+
+[bbd] Rhox Brute
+hash: 811c9dc5
+vanilla
+
+[bbd] Riptide Crab
+hash: 8b3b3dc8
+kw: vigilance
+dies: draw 1 @you
+
+[bbd] Rotfeaster Maggot
+hash: e346cbbe
+etb: none "Exile target creature card from a graveyard. You gain life equal to that card's toughness."
+
+[bbd] Rowan Kenrith
+hash: 70880833
+loyalty +2: todo "During target player's next turn, each creature that player controls attacks if able."
+loyalty -2: damage 3 @creature.opp.tapped#all
+loyalty -8: todo "Target player gets an emblem with 'Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.'"
+static: none "Partner with Will Kenrith"
+static: none "Rowan Kenrith can be your commander."
+
+[bbd] Royal Trooper
+hash: a05af568
+static: todo "Whenever this creature blocks, it gets +2/+2 until end of turn."
+
+[bbd] Rushblade Commander
+hash: f0bae215
+static: grant haste @creature.you.type=Warrior#all
+
+[bbd] Saltwater Stalwart
+hash: 7b1593f5
+static: none "Whenever this creature deals damage to an opponent, target player draws a card."
+
+[bbd] Screeching Buzzard
+hash: 1d793b62
+kw: flying
+dies: discard 1 @opp
+
+[bbd] Sea of Clouds
+hash: 5cc607a4
+static: none "This land enters tapped unless you have two or more opponents."
+act(tap): mana W|U
+
+[bbd] Seedborn Muse
+hash: ded32294
+static: todo "Untap all permanents you control during each other player's untap step."
+
+[bbd] Sentinel Tower
+hash: 80d68b74
+static: todo "Whenever an instant or sorcery spell is cast during your turn, this artifact deals damage to any target equal to 1 plus the number of instant and sorcery spells cast before that spell this turn."
+
+[bbd] Shambling Ghoul
+hash: 7a47acb1
+static: enters-tapped
+
+[bbd] Shock
+hash: d67ea8bd
+spell: damage 2 @any
+
+[bbd] Sickle Dancer
+hash: 72b54c3b
+attacks: if(count(@creature.you.other.type=Warrior)>=1) pt +1/+1 @self eot
+
+[bbd] Skyshroud Claim
+hash: 96699cd0
+spell: search "up to two Forest cards onto the battlefield"
+
+[bbd] Skystreamer
+hash: 925a5530
+static: none "Assist {4}"
+kw: flying
+etb: gain 4 @player
+
+[bbd] Slum Reaper
+hash: 1d06f791
+etb: sacrifice @creature.you ; sacrifice @creature.opp
+
+[bbd] Soaring Show-Off
+hash: e9f99ee6
+kw: flying
+etb: draw 1 @player#all
+
+[bbd] Solemn Offering
+hash: 3f8bdfe8
+spell: destroy @artifact+enchantment ; gain 4 @you
+
+[bbd] Soulblade Corrupter
+hash: ecd8011e
+static: none "Partner with Soulblade Renewer"
+kw: deathtouch
+on attacks @creature.you.countered: grant deathtouch @it eot
+
+[bbd] Soulblade Renewer
+hash: d9388ba9
+static: none "Partner with Soulblade Corrupter"
+etb: put +1/+1 1 @creature.other#upto2
+
+[bbd] Sower of Temptation
+hash: 64d5d0e2
+kw: flying
+etb: control @creature while-source
+
+[bbd] Sparring Mummy
+hash: 5d3b018b
+etb: untap @creature
+
+[bbd] Spectral Searchlight
+hash: 3fa2cb92
+act(tap): none "Choose a player. That player adds one mana of any color they choose."
+
+[bbd] Spell Snare
+hash: c2115524
+spell: cancel @spell.mv=2
+
+[bbd] Spellseeker
+hash: e550f5c0
+etb: may search "instant or sorcery card with mana value 2 or less"
+
+[bbd] Spellweaver Duo
+hash: 7de2e5fa
+static: none "Assist {6}"
+etb: may bounce @creature.tapped
+
+[bbd] Spire Garden
+hash: cf183aab
+static: none "This land enters tapped unless you have two or more opponents."
+act(tap): mana R|G
+
+[bbd] Stadium Vendors
+hash: 0c94bc8c
+etb: none "Choose a player. That player adds two mana of any one color they choose."
+
+[bbd] Stolen Strategy
+hash: 093397ef
+upkeep: todo "Exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells."
+
+[bbd] Stone Golem
+hash: 811c9dc5
+vanilla
+
+[bbd] Stunning Reversal
+hash: d83ea2f7
+spell: todo "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1." ; exile @self
+
+[bbd] Swarm of Bloodflies
+hash: ea9f6ef2
+kw: flying
+etb: put +1/+1 2 @self
+on dies @creature.other: put +1/+1 1 @self
+
+[bbd] Switcheroo
+hash: b33cf38b
+spell: todo "Exchange control of two target creatures."
+
+[bbd] Sylvia Brightspear
+hash: 2d1d4677
+static: none "Partner with Khorvath Brightflame"
+kw: double-strike
+static: grant double-strike @creature.you.type=Dragon#all
+
+[bbd] Take Up Arms
+hash: 2ad4d046
+spell: token 3 1/1 W Warrior
+
+[bbd] Tandem Tactics
+hash: 076a65c0
+spell: pt +1/+2 @creature#upto2 eot ; gain 2 @you
+
+[bbd] Tavern Swindler
+hash: e318905d
+act(tap,life(3)): todo "Flip a coin. If you win the flip, you gain 6 life."
+
+[bbd] Tenacious Dead
+hash: aa728214
+dies: none "You may pay {1}{B}. If you do, return it to the battlefield tapped under its owner's control."
+
+[bbd] The Crowd Goes Wild
+hash: 4c0c9daf
+static: none "Assist {X}"
+spell: todo "Support X." ; grant trample @creature.countered#all eot
+
+[bbd] Thrasher Brute
+hash: d46aef58
+etb: lose 1 @opp ; gain 1 @you
+on enters @creature.you.other.type=Warrior: lose 1 @opp ; gain 1 @you
+
+[bbd] Thrilling Encore
+hash: 21f128cf
+spell: none "Put onto the battlefield under your control all creature cards in all graveyards that were put there from the battlefield this turn."
+
+[bbd] Thunder Strike
+hash: 3b7507ee
+spell: pt +2/+0 @creature eot ; grant first-strike @it eot
+
+[bbd] Tidespout Tyrant
+hash: 5b74d5e3
+kw: flying
+on cast @spell.you: bounce @permanent
+
+[bbd] Together Forever
+hash: 4c0ef95f
+etb: put +1/+1 1 @creature#upto2
+act(mana): todo "Choose target creature with a counter on it. When that creature dies this turn, return that card to its owner's hand."
+
+[bbd] Toothy, Imaginary Friend
+hash: b8cb4845
+static: none "Partner with Pir, Imaginative Rascal"
+static: none "Whenever you draw a card, put a +1/+1 counter on Toothy."
+on leaves @self: draw counters(+1/+1,@self) @you
+
+[bbd] True-Name Nemesis
+hash: f798b3d4
+static: todo "As this creature enters, choose a player. This creature has protection from the chosen player."
+
+[bbd] Trumpet Blast
+hash: 0ec29539
+spell: pt +2/+0 @creature.attacking#all eot
+
+[bbd] Tyrant's Machine
+hash: c3484c28
+act(mana,tap): tap @creature
+
+[bbd] Urborg Drake
+hash: 14b87790
+kw: flying
+static: todo "This creature attacks each combat if able."
+
+[bbd] Vampire Charmseeker
+hash: aa1f66a6
+static: none "Assist {6}"
+kw: flying
+etb: none "Return target instant, sorcery, or creature card from a graveyard to its owner's hand."
+
+[bbd] Veteran Explorer
+hash: 65672ea8
+dies: may search "each player: up to two basic land cards onto the battlefield"
+
+[bbd] Victory Chimes
+hash: 6e6d4010
+static: none "Untap this artifact during each other player's untap step."
+act(tap): none "A player of your choice adds {C}."
+
+[bbd] Vigor
+hash: 5a09829e
+kw: trample
+static: todo "If damage would be dealt to another creature you control, prevent that damage. Put a +1/+1 counter on that creature for each 1 damage prevented this way."
+static: none "When Vigor is put into a graveyard from anywhere, shuffle it into its owner's library."
+
+[bbd] Virtus the Veiled
+hash: 01d51d1e
+static: none "Partner with Gorm the Great"
+kw: deathtouch
+hits: todo "That player loses half their life, rounded up."
+
+[bbd] Virtus's Maneuver
+hash: 1c03672e
+spell: todo "For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe sacrifices a creature of their choice."
+
+[bbd] Wandering Wolf
+hash: 7d22e02d
+static: todo "Creatures with power less than this creature's power can't block it."
+
+[bbd] War's Toll
+hash: 13db11e1
+static: none "Whenever an opponent taps a land for mana, tap all lands that player controls."
+static: todo "If a creature an opponent controls attacks, all creatures that opponent controls attack if able."
+
+[bbd] Watercourser
+hash: c45516a4
+act(mana): pt +1/-1 @self eot
+
+[bbd] Will Kenrith
+hash: aa858044
+loyalty +2: base 0/3 @creature#upto2 next-turn ; lose-abilities @it next-turn
+loyalty -2: draw 2 @player ; none "Until your next turn, instant, sorcery, and planeswalker spells that player casts cost {2} less to cast."
+loyalty -8: todo "Target player gets an emblem with 'Whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy.'"
+static: none "Partner with Rowan Kenrith"
+static: none "Will Kenrith can be your commander."
+
+[bbd] Yotian Soldier
+hash: c372b473
+kw: vigilance
+
+[bbd] Zndrsplt's Judgment
+hash: e8474035
+spell: todo "For each player, choose friend or foe. Each friend creates a token that's a copy of a creature they control. Each foe returns a creature they control to its owner's hand."
+
+[bbd] Zndrsplt, Eye of Wisdom
+hash: 3a7d9ce3
+static: none "Partner with Okaun, Eye of Chaos"
+combat: todo "Flip a coin until you lose a flip."
+static: none "Whenever a player wins a coin flip, draw a card."

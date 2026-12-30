@@ -1,0 +1,1150 @@
+[mm2] Aethersnipe
+hash: fd8d6155
+etb: bounce @permanent.!land
+static: none "Evoke {1}{U}{U}"
+
+[mm2] Agony Warp
+hash: 618fcb67
+spell: pt -3/-0 @creature eot ; pt -0/-3 @creature eot
+
+[mm2] Air Servant
+hash: 210d545f
+kw: flying
+act(mana): tap @creature.has=flying
+
+[mm2] Algae Gharial
+hash: 754eca1b
+static: todo "Shroud"
+on dies @creature.other: may put +1/+1 1 @self
+
+[mm2] All Is Dust
+hash: 86fc6af7
+spell: sacrifice @permanent.color=W|U|B|R|G#all
+
+[mm2] All Suns' Dawn
+hash: 1fd24739
+spell: none "For each color, return up to one target card of that color from your graveyard to your hand. Exile All Suns' Dawn."
+
+[mm2] Alloy Myr
+hash: 29d1b013
+act(tap): mana any
+
+[mm2] Ant Queen
+hash: 91b6a80e
+act(mana): token 1 1/1 G Insect
+
+[mm2] Apocalypse Hydra
+hash: c0e0b8b3
+etb: put +1/+1 X @self ; if(X>=5) put +1/+1 X @self
+act(mana,remove(+1/+1,1)): damage 1 @any
+
+[mm2] Apostle's Blessing
+hash: b2fd0972
+spell: todo "Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
+
+[mm2] Aquastrand Spider
+hash: 8a835159
+etb: put +1/+1 2 @self
+on enters @creature.other: todo "Graft: you may move a +1/+1 counter from this creature onto it."
+act(mana): todo "Target creature with a +1/+1 counter on it gains reach until end of turn."
+
+[mm2] Argent Sphinx
+hash: 8ea92491
+kw: flying
+act(mana): todo "Metalcraft - Exile this creature. Return it to the battlefield under your control at the beginning of the next end step. Activate only if you control three or more artifacts."
+
+[mm2] Arrest
+hash: 4860175e
+kw: enchant(creature)
+static: forbid attack @attached
+static: forbid block @attached
+static: forbid activate @attached
+
+[mm2] Artisan of Kozilek
+hash: 7885935f
+static: none "When you cast this spell, you may return target creature card from your graveyard to the battlefield."
+attacks: sacrifice @permanent.opp#2
+
+[mm2] Ashenmoor Gouger
+hash: d2132b3c
+static: forbid block @self
+
+[mm2] Azorius Chancery
+hash: db5186b7
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana WU
+
+[mm2] Banefire
+hash: d9aa4dec
+spell: damage X @any
+static: none "If X is 5 or more, this spell can't be countered and the damage can't be prevented."
+
+[mm2] Battlegrace Angel
+hash: bbe71ded
+kw: flying
+on attacks @creature.you: if(count(@creature.you.attacking)=1) pt +1/+1 @it eot
+on attacks @creature.you: if(count(@creature.you.attacking)=1) grant lifelink @it eot
+
+[mm2] Bestial Menace
+hash: 44c25354
+spell: token 1 1/1 G Snake ; token 1 2/2 G Wolf ; token 1 3/3 G Elephant
+
+[mm2] Bitterblossom
+hash: 4d735752
+upkeep: lose 1 @you ; token 1 1/1 B Faerie,Rogue with=flying
+
+[mm2] Blades of Velis Vel
+hash: 7098ce39
+static: todo "Changeling"
+spell: pt +2/+0 @creature#upto2 eot ; todo "Those creatures gain all creature types until end of turn."
+
+[mm2] Blinding Souleater
+hash: b0cb6173
+act(mana,tap): tap @creature
+
+[mm2] Blinkmoth Nexus
+hash: d02d5089
+act(tap): mana C
+act(mana): todo "This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land."
+act(mana,tap): pt +1/+1 @creature.type=Blinkmoth eot
+
+[mm2] Blood Ogre
+hash: 7cbf8330
+static: todo "Bloodthirst 1"
+kw: first-strike
+
+[mm2] Bloodshot Trainee
+hash: 19b90ff6
+act(tap): if(power(@self)>=4) damage 4 @creature
+
+[mm2] Bloodthrone Vampire
+hash: fc5d64f6
+act(sac(@creature.you)): pt +2/+2 @self eot
+
+[mm2] Bone Splinters
+hash: 87d2dd31
+cost: sac(@creature.you)
+spell: destroy @creature
+
+[mm2] Boros Garrison
+hash: ad5fbcac
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana RW
+
+[mm2] Boros Swiftblade
+hash: 62dfbef2
+kw: double-strike
+
+[mm2] Brute Force
+hash: 34c9bb10
+spell: pt +3/+3 @creature eot
+
+[mm2] Cathodion
+hash: da76a0e9
+dies: mana CCC
+
+[mm2] Celestial Purge
+hash: 940aa518
+spell: exile @permanent.color=B|R
+
+[mm2] Chimeric Mass
+hash: 547581a9
+etb: put charge X @self
+act(mana): todo "Until end of turn, this artifact becomes a Construct artifact creature with 'This creature's power and toughness are each equal to the number of charge counters on it.'"
+
+[mm2] Cloud Elemental
+hash: 47a2b1a1
+kw: flying
+static: todo "This creature can block only creatures with flying."
+
+[mm2] Combust
+hash: d8bc7f88
+static: none "This spell can't be countered."
+spell: damage 5 @creature.color=W|U ; none "The damage can't be prevented."
+
+[mm2] Comet Storm
+hash: 56b863e5
+spell: damage X @any
+spell: todo "Multikicker {1}. Choose another target for each time this spell was kicked. Comet Storm deals X damage to each of them."
+
+[mm2] Commune with Nature
+hash: 5351a3a4
+spell: search "Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+
+[mm2] Conclave Phalanx
+hash: 3a86a2c9
+kw: convoke
+etb: gain count(@creature.you) @you
+
+[mm2] Copper Carapace
+hash: bc82dc2d
+static: pt +2/+2 @attached
+static: forbid block @attached
+kw: equip(mana)
+
+[mm2] Court Homunculus
+hash: 721076a9
+static: if(count(@artifact.you.other)>=1) pt +1/+1 @self
+
+[mm2] Cranial Plating
+hash: 6b4b148d
+static: pt +1/+0 @attached each(@artifact.you)
+act(mana): attach @self @creature.you
+kw: equip(mana)
+
+[mm2] Creakwood Liege
+hash: fca278c8
+static: pt +1/+1 @creature.you.other.color=B#all
+static: pt +1/+1 @creature.you.other.color=G#all
+upkeep: may token 1 1/1 BG Worm
+
+[mm2] Cryptic Command
+hash: 5bbdfca0
+spell: choose 2
+mode: cancel @spell
+mode: bounce @permanent
+mode: tap @creature.opp#all
+mode: draw 1 @you
+
+[mm2] Culling Dais
+hash: 78f9bbfd
+act(tap,sac(@creature.you)): put charge 1 @self
+act(mana,sac(@self)): draw counters(charge,@self) @you
+
+[mm2] Cytoplast Root-Kin
+hash: 87cee42e
+etb: put +1/+1 4 @self
+on enters @creature.other: todo "Graft: you may move a +1/+1 counter from this creature onto it."
+etb: todo "Put a +1/+1 counter on each other creature you control with a +1/+1 counter on it."
+act(mana): todo "Move a +1/+1 counter from target creature you control onto this creature."
+
+[mm2] Daggerclaw Imp
+hash: a83ad52d
+kw: flying
+static: forbid block @self
+
+[mm2] Dark Confidant
+hash: e26f4c18
+upkeep: todo "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value."
+
+[mm2] Darksteel Axe
+hash: 795c2bc7
+kw: indestructible
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[mm2] Darksteel Citadel
+hash: ee358c56
+kw: indestructible
+act(tap): mana C
+
+[mm2] Daybreak Coronet
+hash: 5844d9f0
+static: todo "Enchant creature with another Aura attached to it. Enchanted creature gets +3/+3 and has first strike, vigilance, and lifelink."
+
+[mm2] Death Denied
+hash: f0c6d751
+spell: none "Return X target creature cards from your graveyard to your hand."
+
+[mm2] Devouring Greed
+hash: 518a7b2c
+spell: lose 2 @player ; gain 2 @you
+spell: todo "As an additional cost to cast this spell, you may sacrifice any number of Spirits. The player loses 2 more life and you gain 2 more life for each Spirit sacrificed this way."
+
+[mm2] Dimir Aqueduct
+hash: 6915b210
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana UB
+
+[mm2] Dimir Guildmage
+hash: 4f0fe6c9
+act(mana) sorcery: draw 1 @player
+act(mana) sorcery: discard 1 @player
+
+[mm2] Dismember
+hash: dac88de1
+spell: pt -5/-5 @creature eot
+
+[mm2] Dispatch
+hash: cd7486fe
+spell: tap @creature ; if(count(@artifact.you)>=3) exile @it
+
+[mm2] Dragonsoul Knight
+hash: 9694fa9c
+kw: first-strike
+act(mana): add-type Dragon @self eot ; pt +5/+3 @self eot ; grant flying,trample @self eot
+
+[mm2] Dread Drone
+hash: 853d41c4
+etb: token 2 0/1 colorless Eldrazi,Spawn {act(sac(@self)): mana C}
+
+[mm2] Drooling Groodion
+hash: 4ca28ebe
+act(mana,sac(@creature.you)): pt +2/+2 @creature eot ; pt -2/-2 @creature eot
+
+[mm2] Duskhunter Bat
+hash: 61c76b3c
+static: todo "Bloodthirst 1"
+kw: flying
+
+[mm2] Eldrazi Temple
+hash: 1bfb1a53
+act(tap): mana C
+act(tap): mana CC ; none "Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi."
+
+[mm2] Electrolyze
+hash: 0cdb9de2
+spell: todo "Electrolyze deals 2 damage divided as you choose among one or two targets." ; draw 1 @you
+
+[mm2] Elesh Norn, Grand Cenobite
+hash: d3256785
+kw: vigilance
+static: pt +2/+2 @creature.you.other#all
+static: pt -2/-2 @creature.opp#all
+
+[mm2] Emrakul, the Aeons Torn
+hash: 92bd83f2
+static: none "This spell can't be countered."
+static: todo "When you cast this spell, take an extra turn after this one."
+kw: flying
+static: todo "Protection from spells that are one or more colors"
+attacks: sacrifice @permanent.opp#6
+static: none "When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library."
+
+[mm2] Endrek Sahr, Master Breeder
+hash: b088c482
+on cast @spell.creature.you: token mv(@it) 1/1 B Thrull
+static: if(count(@creature.you.type=Thrull)>=7) sacrifice @self
+
+[mm2] Etched Champion
+hash: 2c2e8f97
+static: todo "Metalcraft - This creature has protection from each color as long as you control three or more artifacts."
+
+[mm2] Etched Monstrosity
+hash: dca7f8a1
+etb: put -1/-1 5 @self
+act(mana,remove(-1/-1,5)): draw 3 @player
+
+[mm2] Etched Oracle
+hash: 1238cfdc
+static: todo "Sunburst"
+act(mana,remove(+1/+1,4)): draw 3 @player
+
+[mm2] Ethercaste Knight
+hash: 2e5a59c0
+on attacks @creature.you: if(count(@creature.you.attacking)=1) pt +1/+1 @it eot
+
+[mm2] Everflowing Chalice
+hash: 679c99db
+static: todo "Multikicker {2}. This artifact enters with a charge counter on it for each time it was kicked."
+act(tap): none "Add {C} for each charge counter on this artifact."
+
+[mm2] Eye of Ugin
+hash: d4b300c7
+static: cheaper @spell.you.type=Eldrazi
+act(mana,tap): search "Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle."
+
+[mm2] Faerie Mechanist
+hash: 8c9d87fe
+kw: flying
+etb: search "Look at the top three cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+
+[mm2] Fiery Fall
+hash: 77a08073
+spell: damage 5 @creature
+kw: typecycling(basic-land,mana)
+
+[mm2] Flayer Husk
+hash: 28cbcba6
+etb: token 1 0/0 B Phyrexian,Germ ; attach @self @it
+static: pt +1/+1 @attached
+kw: equip(mana)
+
+[mm2] Fortify
+hash: 9b26a59a
+spell: choose 1
+mode: pt +2/+0 @creature.you#all eot
+mode: pt +0/+2 @creature.you#all eot
+
+[mm2] Frogmite
+hash: 639d159e
+kw: affinity(artifact)
+
+[mm2] Fulminator Mage
+hash: 0c269a58
+act(sac(@self)): todo "Destroy target nonbasic land."
+
+[mm2] Ghost Council of Orzhova
+hash: 2c5c249e
+etb: lose 1 @opp ; gain 1 @you
+act(mana,sac(@creature.you)): todo "Exile Ghost Council of Orzhova. Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[mm2] Ghostly Changeling
+hash: fd8be105
+static: todo "Changeling"
+act(mana): pt +1/+1 @self eot
+
+[mm2] Glassdust Hulk
+hash: c1a1dde4
+on enters @artifact.you.other: pt +1/+1 @self eot ; forbid be-blocked @self eot
+kw: cycling(mana)
+
+[mm2] Glint Hawk Idol
+hash: 063f4fdb
+on enters @artifact.you.other: todo "You may have this artifact become a 2/2 Bird artifact creature with flying until end of turn."
+act(mana): todo "This artifact becomes a 2/2 Bird artifact creature with flying until end of turn."
+
+[mm2] Gnarlid Pack
+hash: 143ea82e
+static: todo "Multikicker {1}{G}. This creature enters with a +1/+1 counter on it for each time it was kicked."
+
+[mm2] Goblin Fireslinger
+hash: 91f4f7f0
+act(tap): damage 1 @player+planeswalker
+
+[mm2] Goblin War Paint
+hash: b8f83d78
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant haste @attached
+
+[mm2] Golgari Rot Farm
+hash: ea321fcc
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana BG
+
+[mm2] Gorehorn Minotaurs
+hash: 36898bb2
+static: todo "Bloodthirst 2"
+
+[mm2] Grim Affliction
+hash: 73103afb
+spell: put -1/-1 1 @creature ; proliferate
+
+[mm2] Gruul Turf
+hash: 1d570e3c
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana RG
+
+[mm2] Guile
+hash: 339392bb
+static: todo "This creature can't be blocked except by three or more creatures."
+static: none "If a spell or ability you control would counter a spell, instead exile that spell and you may play that card without paying its mana cost."
+static: none "When Guile is put into a graveyard from anywhere, shuffle it into its owner's library."
+
+[mm2] Gust-Skimmer
+hash: 59d284cf
+act(mana): grant flying @self eot
+
+[mm2] Gut Shot
+hash: 72008cb7
+spell: damage 1 @any
+
+[mm2] Hearthfire Hobgoblin
+hash: 62dfbef2
+kw: double-strike
+
+[mm2] Helium Squirter
+hash: 55dffdb4
+etb: put +1/+1 3 @self
+on enters @creature.other: todo "Graft: you may move a +1/+1 counter from this creature onto it."
+act(mana): todo "Target creature with a +1/+1 counter on it gains flying until end of turn."
+
+[mm2] Hellkite Charger
+hash: def0aa5f
+kw: flying, haste
+attacks: todo "You may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase."
+
+[mm2] Hikari, Twilight Guardian
+hash: 31fee2b1
+kw: flying
+static: todo "Whenever you cast a Spirit or Arcane spell, you may exile Hikari. If you do, return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[mm2] Horde of Notions
+hash: f8dd5ebe
+kw: vigilance, trample, haste
+act(mana): none "You may play target Elemental card from your graveyard without paying its mana cost."
+
+[mm2] Hurkyl's Recall
+hash: 67efa802
+spell: bounce @artifact.opp#all
+
+[mm2] Incandescent Soulstoke
+hash: e677db36
+static: pt +1/+1 @creature.you.other.type=Elemental#all
+act(mana,tap): none "You may put an Elemental creature card from your hand onto the battlefield. That creature gains haste until end of turn. Sacrifice it at the beginning of the next end step."
+
+[mm2] Indomitable Archangel
+hash: 9a855140
+kw: flying
+static: todo "Metalcraft - Artifacts you control have shroud as long as you control three or more artifacts."
+
+[mm2] Inexorable Tide
+hash: 6109b863
+on cast @spell.you: proliferate
+
+[mm2] Inner-Flame Igniter
+hash: bf182c29
+act(mana): pt +1/+0 @creature.you#all eot ; todo "If this is the third time this ability has resolved this turn, creatures you control gain first strike until end of turn."
+
+[mm2] Instill Infection
+hash: 0eb2dbde
+spell: put -1/-1 1 @creature ; draw 1 @you
+
+[mm2] Iona, Shield of Emeria
+hash: 414ba78e
+kw: flying
+static: todo "As Iona enters, choose a color. Your opponents can't cast spells of the chosen color."
+
+[mm2] Izzet Boilerworks
+hash: 190d6860
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana UR
+
+[mm2] Kami of Ancient Law
+hash: 910e7db7
+act(sac(@self)): destroy @enchantment
+
+[mm2] Karn Liberated
+hash: 791723c1
+loyalty +4: none "Target player exiles a card from their hand."
+loyalty -3: exile @permanent
+loyalty -14: todo "Restart the game, leaving in exile all non-Aura permanent cards exiled with Karn. Then put those cards onto the battlefield under your control."
+
+[mm2] Karplusan Strider
+hash: bfd7ceb4
+static: todo "This creature can't be the target of blue or black spells."
+
+[mm2] Kavu Primarch
+hash: e9450cb3
+kw: kicker(mana), convoke
+etb: if(kicked) put +1/+1 4 @self
+
+[mm2] Kiki-Jiki, Mirror Breaker
+hash: d0d996f0
+kw: haste
+act(tap): copy @creature.you.!legendary ; grant haste @it ; grant {endstep each: sacrifice @self} @it
+
+[mm2] Kitesail
+hash: 9c73b003
+static: pt +1/+0 @attached
+static: grant flying @attached
+kw: equip(mana)
+
+[mm2] Kor Duelist
+hash: 088ec552
+static: todo "As long as this creature is equipped, it has double strike."
+
+[mm2] Kozilek's Predator
+hash: 853d41c4
+etb: token 2 0/1 colorless Eldrazi,Spawn {act(sac(@self)): mana C}
+
+[mm2] Kozilek, Butcher of Truth
+hash: e59a9480
+static: none "When you cast this spell, draw four cards."
+attacks: sacrifice @permanent.opp#4
+static: none "When Kozilek is put into a graveyard from anywhere, its owner shuffles their graveyard into their library."
+
+[mm2] Leyline of Sanctity
+hash: 77edf1df
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: grant hexproof @you
+
+[mm2] Lightning Bolt
+hash: 3eb6ccfb
+spell: damage 3 @any
+
+[mm2] Lodestone Golem
+hash: d3d93a20
+static: cheaper @spell.!artifact
+
+[mm2] Lodestone Myr
+hash: dc61ae1d
+kw: trample
+act(tap(@artifact.you)): pt +1/+1 @self eot
+
+[mm2] Long-Forgotten Gohei
+hash: ef0bd9fb
+static: cheaper @spell.you.type=Arcane
+static: pt +1/+1 @creature.you.type=Spirit#all
+
+[mm2] Lorescale Coatl
+hash: fd8eff1c
+static: none "Whenever you draw a card, put a +1/+1 counter on this creature."
+
+[mm2] Mana Leak
+hash: b23186f6
+spell: cancel @spell unless(mana)
+
+[mm2] Matca Rioters
+hash: d48cbdb8
+static: todo "Domain - Matca Rioters's power and toughness are each equal to the number of basic land types among lands you control."
+
+[mm2] Midnight Banshee
+hash: 656b6f26
+static: todo "Wither"
+upkeep: put -1/-1 1 @creature.!color=B#all
+
+[mm2] Mirran Crusader
+hash: ec094edc
+kw: double-strike
+static: todo "Protection from black and from green"
+
+[mm2] Mirror Entity
+hash: 3c352044
+static: todo "Changeling"
+act(mana): todo "Until end of turn, creatures you control have base power and toughness X/X and gain all creature types."
+
+[mm2] Moonlit Strider
+hash: bf6f80f5
+act(sac(@self)): todo "Target creature you control gains protection from the color of your choice until end of turn."
+dies: may regrow @card.type=Spirit.mv<=3.gy.you
+
+[mm2] Mortarpod
+hash: 45f9c4a6
+etb: token 1 0/0 B Phyrexian,Germ ; attach @self @it
+static: pt +0/+1 @attached
+static: grant {act(sac(@self)): damage 1 @any} @attached
+kw: equip(mana)
+
+[mm2] Mox Opal
+hash: 29fcd1b7
+act(tap): if(count(@artifact.you)>=3) mana any
+
+[mm2] Mulldrifter
+hash: ab34cce7
+kw: flying
+etb: draw 2 @you
+static: none "Evoke {2}{U}"
+
+[mm2] Mutagenic Growth
+hash: 2853bc23
+spell: pt +2/+2 @creature eot
+
+[mm2] Myr Enforcer
+hash: 639d159e
+kw: affinity(artifact)
+
+[mm2] Myrsmith
+hash: 875277dc
+on cast @spell.artifact.you: todo "You may pay {1}. If you do, create a 1/1 colorless Myr artifact creature token."
+
+[mm2] Mystic Snake
+hash: fa7cbb52
+kw: flash
+etb: cancel @spell
+
+[mm2] Nameless Inversion
+hash: 42174259
+static: todo "Changeling"
+spell: pt +3/-3 @creature eot ; todo "That creature loses all creature types until end of turn."
+
+[mm2] Narcolepsy
+hash: b84d164f
+kw: enchant(creature)
+upkeep each: tap @attached
+
+[mm2] Necrogenesis
+hash: bd8e0742
+act(mana): none "Exile target creature card from a graveyard. Create a 1/1 green Saproling creature token."
+
+[mm2] Necroskitter
+hash: a5e13fbb
+static: todo "Wither"
+on dies @creature.opp: none "If it had a -1/-1 counter on it, you may return that card to the battlefield under your control."
+
+[mm2] Nest Invader
+hash: 22548aa7
+etb: token 1 0/1 colorless Eldrazi,Spawn {act(sac(@self)): mana C}
+
+[mm2] Niv-Mizzet, the Firemind
+hash: 67995e6b
+kw: flying
+static: none "Whenever you draw a card, Niv-Mizzet deals 1 damage to any target."
+act(tap): draw 1 @you
+
+[mm2] Nobilis of War
+hash: ed4776cd
+kw: flying
+static: pt +2/+0 @creature.you.attacking#all
+
+[mm2] Noble Hierarch
+hash: a54adc27
+on attacks @creature.you: if(count(@creature.you.attacking)=1) pt +1/+1 @it eot
+act(tap): mana G|W|U
+
+[mm2] Novijen Sages
+hash: dc23da06
+etb: put +1/+1 4 @self
+on enters @creature.other: todo "Graft: you may move a +1/+1 counter from this creature onto it."
+act(mana): none "Remove two +1/+1 counters from among creatures you control: Draw a card."
+
+[mm2] Oblivion Ring
+hash: e59f3050
+etb: exile @permanent.!land.other while-source
+
+[mm2] Orzhov Basilica
+hash: da462cd6
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana WB
+
+[mm2] Otherworldly Journey
+hash: 27695486
+spell: todo "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it."
+
+[mm2] Overwhelm
+hash: a414ff55
+kw: convoke
+spell: pt +3/+3 @creature.you#all eot
+
+[mm2] Overwhelming Stampede
+hash: 4e8e0ace
+spell: grant trample @creature.you#all eot ; todo "Creatures you control get +X/+X until end of turn, where X is the greatest power among creatures you control."
+
+[mm2] Pillory of the Sleepless
+hash: 25001962
+kw: enchant(creature)
+static: forbid attack @attached
+static: forbid block @attached
+static: grant {upkeep: lose 1 @you} @attached
+
+[mm2] Plagued Rusalka
+hash: 81a00105
+act(mana,sac(@creature.you)): pt -1/-1 @creature eot
+
+[mm2] Plaxcaster Frogling
+hash: 2fd3cf48
+etb: put +1/+1 3 @self
+on enters @creature.other: todo "Graft: you may move a +1/+1 counter from this creature onto it."
+act(mana): todo "Target creature with a +1/+1 counter on it gains shroud until end of turn."
+
+[mm2] Plummet
+hash: 4001a282
+spell: destroy @creature.has=flying
+
+[mm2] Precursor Golem
+hash: 7631badd
+etb: token 2 3/3 colorless Artifact,Golem
+static: todo "Whenever a player casts an instant or sorcery spell that targets only a single Golem, that player copies that spell for each other Golem that spell could target. Each copy targets a different one of those Golems."
+
+[mm2] Primeval Titan
+hash: f6393cb9
+kw: trample
+etb: search "You may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle."
+attacks: search "You may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle."
+
+[mm2] Profane Command
+hash: 5a1dc4f1
+spell: choose 2
+mode: lose X @player
+mode: none "Return target creature card with mana value X or less from your graveyard to the battlefield."
+mode: pt -X/-X @creature eot
+mode: todo "Up to X target creatures gain fear until end of turn."
+
+[mm2] Puppeteer Clique
+hash: bf236886
+kw: flying
+etb: none "Put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. At the beginning of your next end step, exile it."
+dies: none "Persist"
+
+[mm2] Qumulox
+hash: 5ce1d3b3
+kw: affinity(artifact), flying
+
+[mm2] Raise the Alarm
+hash: f02678f4
+spell: token 2 1/1 W Soldier
+
+[mm2] Rakdos Carnarium
+hash: 1f3f9887
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana BR
+
+[mm2] Rampant Growth
+hash: 0218834b
+spell: search "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+
+[mm2] Remand
+hash: 133bc629
+spell: cancel @spell ; none "If that spell is countered this way, put it into its owner's hand instead of into that player's graveyard." ; draw 1 @you
+
+[mm2] Repeal
+hash: acadc10c
+spell: bounce @permanent.!land.mv=X ; draw 1 @you
+
+[mm2] Restless Apparition
+hash: 18da807f
+act(mana): pt +3/+3 @self eot
+dies: none "Persist"
+
+[mm2] Root-Kin Ally
+hash: 21228bb9
+kw: convoke
+act(tap(@creature.you#2)): pt +2/+2 @self eot
+
+[mm2] Runed Servitor
+hash: b56be413
+dies: draw 1 @player#all
+
+[mm2] Rusted Relic
+hash: d8b82524
+static: todo "Metalcraft - This artifact is a 5/5 Golem artifact creature as long as you control three or more artifacts."
+
+[mm2] Savage Twister
+hash: f8b6558b
+spell: damage X @creature#all
+
+[mm2] Scatter the Seeds
+hash: 19e0cbe9
+kw: convoke
+spell: token 3 1/1 G Saproling
+
+[mm2] Scavenger Drake
+hash: 25ea3c02
+kw: flying
+on dies @creature.other: may put +1/+1 1 @self
+
+[mm2] Scion of the Wild
+hash: 79973ed0
+static: pt +1/+1 @self each(@creature.you)
+
+[mm2] Scute Mob
+hash: 58383570
+upkeep: if(count(@land.you)>=5) put +1/+1 4 @self
+
+[mm2] Scuttling Death
+hash: 739bdf8b
+act(sac(@self)): pt -1/-1 @creature eot
+dies: may regrow @card.type=Spirit.mv<=4.gy.you
+
+[mm2] Selesnya Guildmage
+hash: aef29041
+act(mana): token 1 1/1 G Saproling
+act(mana): pt +1/+1 @creature.you#all eot
+
+[mm2] Selesnya Sanctuary
+hash: f2aa92f9
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana GW
+
+[mm2] Shadowmage Infiltrator
+hash: e10c5484
+static: todo "Fear"
+hits: may draw 1 @you
+
+[mm2] Shrewd Hatchling
+hash: 173ce24e
+etb: put -1/-1 4 @self
+act(mana): todo "Target creature can't block this creature this turn."
+on cast @spell.you.color=U: remove -1/-1 1 @self
+on cast @spell.you.color=R: remove -1/-1 1 @self
+
+[mm2] Shrivel
+hash: 2d0da6bc
+spell: pt -1/-1 @creature#all eot
+
+[mm2] Sickle Ripper
+hash: fc10b707
+static: todo "Wither"
+
+[mm2] Sickleslicer
+hash: eef48756
+etb: token 1 0/0 B Phyrexian,Germ ; attach @self @it
+static: pt +2/+2 @attached
+kw: equip(mana)
+
+[mm2] Sigil Blessing
+hash: f6923d1e
+spell: pt +1/+1 @creature.you#all eot ; pt +2/+2 @creature.you eot
+
+[mm2] Sign in Blood
+hash: 38bc35d6
+spell: draw 2 @player ; lose 2 @it
+
+[mm2] Simic Growth Chamber
+hash: 37155067
+static: enters-tapped
+etb: bounce @land.you
+act(tap): mana GU
+
+[mm2] Simic Initiate
+hash: c3755563
+etb: put +1/+1 1 @self
+on enters @creature.other: todo "Graft: you may move a +1/+1 counter from this creature onto it."
+
+[mm2] Skarrgan Firebird
+hash: bc7aaf30
+static: todo "Bloodthirst 3"
+kw: flying
+act(mana): none "Return this card from your graveyard to your hand. Activate only if an opponent was dealt damage this turn."
+
+[mm2] Skyhunter Skirmisher
+hash: b409e647
+kw: flying, double-strike
+
+[mm2] Skyreach Manta
+hash: 9766feb3
+static: todo "Sunburst"
+kw: flying
+
+[mm2] Smash to Smithereens
+hash: 1381337b
+spell: destroy @artifact ; damage 3 @controller
+
+[mm2] Smokebraider
+hash: c8c3a7b8
+act(tap): none "Add two mana in any combination of colors. Spend this mana only to cast Elemental spells or activate abilities of Elementals."
+
+[mm2] Somber Hoverguard
+hash: 5ce1d3b3
+kw: affinity(artifact), flying
+
+[mm2] Soulbright Flamekin
+hash: e9d673cf
+act(mana): grant trample @creature eot ; none "If this is the third time this ability has resolved this turn, you may add {R}{R}{R}{R}{R}{R}{R}{R}."
+
+[mm2] Spectral Procession
+hash: b6557e9c
+spell: token 3 1/1 W Spirit with=flying
+
+[mm2] Spellskite
+hash: e994291f
+act(mana): todo "Change a target of target spell or ability to this creature."
+
+[mm2] Sphere of the Suns
+hash: dd59cfeb
+static: enters-tapped
+etb: put charge 3 @self
+act(tap,remove(charge,1)): mana any
+
+[mm2] Spikeshot Elder
+hash: a8d71c1d
+act(mana): damage power(@self) @any
+
+[mm2] Spitebellows
+hash: 1f43d68f
+on leaves @self: damage 6 @creature
+static: none "Evoke {1}{R}{R}"
+
+[mm2] Splinter Twin
+hash: 787719e2
+kw: enchant(creature)
+static: todo "Enchanted creature has '{T}: Create a token that's a copy of this creature, except it has haste. Exile that token at the beginning of the next end step.'"
+
+[mm2] Spread the Sickness
+hash: 7158c89f
+spell: destroy @creature ; proliferate
+
+[mm2] Steady Progress
+hash: 78d4ee0f
+spell: proliferate ; draw 1 @you
+
+[mm2] Stoic Rebuttal
+hash: 6117174f
+static: cheaper @self
+spell: cancel @spell
+
+[mm2] Stormblood Berserker
+hash: 62d7467b
+static: todo "Bloodthirst 2"
+kw: menace
+
+[mm2] Sundering Vitae
+hash: ba2ad800
+kw: convoke
+spell: destroy @artifact+enchantment
+
+[mm2] Sunforger
+hash: a164a256
+static: pt +4/+0 @attached
+act(mana): search "Unattach this Equipment: Search your library for a red or white instant card with mana value 4 or less and cast that card without paying its mana cost. Then shuffle."
+kw: equip(mana)
+
+[mm2] Sunlance
+hash: bb904c52
+spell: damage 3 @creature.!color=W
+
+[mm2] Sunspear Shikari
+hash: cacc535b
+static: todo "As long as this creature is equipped, it has first strike and lifelink."
+
+[mm2] Surgical Extraction
+hash: be6a75f5
+spell: none "Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles."
+
+[mm2] Surrakar Spellblade
+hash: 1b99a147
+on cast @spell.you.instant-or-sorcery: may put charge 1 @self
+hits: may draw counters(charge,@self) @you
+
+[mm2] Swans of Bryn Argoll
+hash: 8c50dc6e
+kw: flying
+static: todo "If a source would deal damage to this creature, prevent that damage. The source's controller draws cards equal to the damage prevented this way."
+
+[mm2] Sylvan Bounty
+hash: 789bf829
+spell: gain 8 @player
+kw: typecycling(basic-land,mana)
+
+[mm2] Taj-Nar Swordsmith
+hash: c15c122d
+etb: search "You may pay {X}. If you do, search your library for an Equipment card with mana value X or less, put that card onto the battlefield, then shuffle."
+
+[mm2] Tarmogoyf
+hash: 0af1fd0b
+static: todo "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1."
+
+[mm2] Telling Time
+hash: 5167ef9b
+spell: search "Look at the top three cards of your library. Put one of those cards into your hand, one on top of your library, and one on the bottom of your library."
+
+[mm2] Terashi's Grasp
+hash: e49d737d
+spell: destroy @artifact+enchantment ; gain mv(@it) @you
+
+[mm2] Tezzeret the Seeker
+hash: 3b2d6922
+loyalty +1: untap @artifact#upto2
+loyalty -X: search "Search your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle."
+loyalty -5: todo "Artifacts you control become artifact creatures with base power and toughness 5/5 until end of turn."
+
+[mm2] Tezzeret's Gambit
+hash: 0732116d
+spell: draw 2 @you ; proliferate
+
+[mm2] Thief of Hope
+hash: 642c6bc2
+static: todo "Whenever you cast a Spirit or Arcane spell, target opponent loses 1 life and you gain 1 life."
+dies: may regrow @card.type=Spirit.mv<=2.gy.you
+
+[mm2] Thoughtcast
+hash: a33cc4d3
+kw: affinity(artifact)
+spell: draw 2 @you
+
+[mm2] Thrive
+hash: 6266bb3c
+spell: todo "Put a +1/+1 counter on each of X target creatures."
+
+[mm2] Thunderblust
+hash: 3d0843e9
+kw: haste
+static: if(counters(-1/-1,@self)>=1) grant trample @self
+dies: none "Persist"
+
+[mm2] Tribal Flames
+hash: 56762049
+spell: todo "Domain - Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control."
+
+[mm2] Tukatongue Thallid
+hash: 3d5d9875
+dies: token 1 1/1 G Saproling
+
+[mm2] Tumble Magnet
+hash: 43b0fdf0
+etb: put charge 3 @self
+act(tap,remove(charge,1)): tap @artifact+creature
+
+[mm2] Ulamog's Crusher
+hash: 593dfbc1
+attacks: sacrifice @permanent.opp#2
+static: todo "This creature attacks each combat if able."
+
+[mm2] Ulamog, the Infinite Gyre
+hash: b4fbf44b
+static: todo "When you cast this spell, destroy target permanent."
+kw: indestructible
+attacks: sacrifice @permanent.opp#4
+static: none "When Ulamog is put into a graveyard from anywhere, its owner shuffles their graveyard into their library."
+
+[mm2] Vampire Lacerator
+hash: bfeafd2a
+upkeep: if(life(@opp)>=11) lose 1 @you
+
+[mm2] Vampire Outcasts
+hash: db2b646a
+static: todo "Bloodthirst 2"
+kw: lifelink
+
+[mm2] Vapor Snag
+hash: 62de787b
+spell: bounce @creature ; lose 1 @controller
+
+[mm2] Vendilion Clique
+hash: 8759ca53
+kw: flash, flying
+etb: none "Look at target player's hand. You may choose a nonland card from it. If you do, that player reveals the chosen card, puts it on the bottom of their library, then draws a card."
+
+[mm2] Vengeful Rebirth
+hash: e8f47529
+spell: none "Return target card from your graveyard to your hand. If you return a nonland card to your hand this way, Vengeful Rebirth deals damage equal to that card's mana value to any target. Exile Vengeful Rebirth."
+
+[mm2] Viashino Slaughtermaster
+hash: e932e861
+kw: double-strike
+act(mana) once: pt +1/+1 @self eot
+
+[mm2] Vigean Graftmage
+hash: 917f382c
+etb: put +1/+1 2 @self
+on enters @creature.other: todo "Graft: you may move a +1/+1 counter from this creature onto it."
+act(mana): todo "Untap target creature with a +1/+1 counter on it."
+
+[mm2] Vines of Vastwood
+hash: f807b739
+kw: kicker(mana)
+spell: grant hexproof @creature eot ; if(kicked) pt +4/+4 @it eot
+
+[mm2] Waking Nightmare
+hash: fe94f761
+spell: discard 2 @player
+
+[mm2] Water Servant
+hash: 595e5813
+act(mana): pt +1/-1 @self eot
+act(mana): pt -1/+1 @self eot
+
+[mm2] Waxmane Baku
+hash: d8feded5
+static: todo "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature."
+act(mana): todo "Remove X ki counters from this creature: Tap X target creatures."
+
+[mm2] Wayfarer's Bauble
+hash: ed1e87e4
+act(mana,tap,sac(@self)): search "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+
+[mm2] Wildfire
+hash: 8b49383e
+spell: sacrifice @land.you#4 ; sacrifice @land.opp#4 ; damage 4 @creature#all
+
+[mm2] Wings of Velis Vel
+hash: 7ded2ed2
+static: todo "Changeling"
+spell: base 4/4 @creature eot ; grant flying @it eot ; todo "It gains all creature types until end of turn."
+
+[mm2] Wolfbriar Elemental
+hash: 9f17d395
+static: todo "Multikicker {G}. When this creature enters, create a 2/2 green Wolf creature token for each time it was kicked."
+
+[mm2] Worldheart Phoenix
+hash: e3875e4b
+kw: flying
+static: none "You may cast this card from your graveyard by paying {W}{U}{B}{R}{G} rather than paying its mana cost. If you do, it enters with two +1/+1 counters on it."
+
+[mm2] Wrap in Flames
+hash: 865abe49
+spell: damage 1 @creature#upto3 ; forbid block @it eot
+
+[mm2] Wrecking Ball
+hash: 8a251c7d
+spell: destroy @creature+land

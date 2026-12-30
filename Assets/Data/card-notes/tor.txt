@@ -1,0 +1,681 @@
+[tor] Accelerate
+hash: 33b2917e
+spell: grant haste @creature eot ; draw 1 @you
+
+[tor] Acorn Harvest
+hash: f9211c0d
+spell: token 2 1/1 G Squirrel
+kw: flashback(mana,life(3))
+
+[tor] Alter Reality
+hash: 571bad74
+spell: none "Change the text of target spell or permanent by replacing all instances of one color word with another."
+kw: flashback(mana)
+
+[tor] Ambassador Laquatus
+hash: 7e282e6c
+act(mana): mill 3 @player
+
+[tor] Angel of Retribution
+hash: 472e7572
+kw: flying, first-strike
+
+[tor] Anurid Scavenger
+hash: 44b2878b
+static: todo "Protection from black"
+upkeep: todo "Sacrifice this creature unless you put a card from your graveyard on the bottom of your library."
+
+[tor] Aquamoeba
+hash: a6d9eaf2
+act(discard(1)): todo "Switch this creature's power and toughness until end of turn."
+
+[tor] Arrogant Wurm
+hash: 4005dc17
+kw: trample
+static: none "Madness {2}{G}"
+
+[tor] Aven Trooper
+hash: 646839b9
+kw: flying
+act(mana,discard(1)): pt +1/+2 @self eot
+
+[tor] Balshan Collaborator
+hash: a888bcaa
+kw: flying
+act(mana): pt +1/+1 @self eot
+
+[tor] Balthor the Stout
+hash: c6e43549
+static: pt +1/+1 @creature.other.type=Barbarian#all
+act(mana): pt +1/+0 @creature.other.type=Barbarian eot
+
+[tor] Barbarian Outcast
+hash: fad16e05
+static: if(count(@land.you.type=Swamp)=0) sacrifice @self
+
+[tor] Basking Rootwalla
+hash: 5935a6c5
+act(mana) once: pt +2/+2 @self eot
+static: none "Madness {0}"
+
+[tor] Boneshard Slasher
+hash: 85d36858
+kw: flying
+static: todo "Threshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has 'When this creature becomes the target of a spell or ability, sacrifice it.'"
+
+[tor] Breakthrough
+hash: c16ca520
+spell: none "Draw four cards, then choose X cards in your hand and discard the rest."
+
+[tor] Cabal Coffers
+hash: 9f0f82fc
+act(mana,tap): none "Add {B} for each Swamp you control."
+
+[tor] Cabal Ritual
+hash: f701635e
+spell: mana BBB ; if(count(@card.you.gy)>=7) instead mana BBBBB
+
+[tor] Cabal Surgeon
+hash: c1d9cc9c
+act(mana,tap,exile(@card.you.gy#2)): regrow @card.creature.you.gy
+
+[tor] Cabal Torturer
+hash: e8845bc8
+act(mana,tap): pt -1/-1 @creature eot
+act(mana,tap): if(count(@card.you.gy)>=7) pt -2/-2 @creature eot
+
+[tor] Carrion Rats
+hash: 94146525
+static: todo "Whenever this creature attacks or blocks, any player may exile a card from their graveyard. If a player does, this creature assigns no combat damage this turn."
+
+[tor] Carrion Wurm
+hash: 449664ff
+static: todo "Whenever this creature attacks or blocks, any player may exile three cards from their graveyard. If a player does, this creature assigns no combat damage this turn."
+
+[tor] Centaur Chieftain
+hash: 64435a74
+kw: haste
+etb: if(count(@card.you.gy)>=7) pt +1/+1 @creature.you#all eot ; if(count(@card.you.gy)>=7) grant trample @creature.you#all eot
+
+[tor] Centaur Veteran
+hash: d237499b
+kw: trample
+act(mana,discard(1)): todo "Regenerate this creature."
+
+[tor] Cephalid Aristocrat
+hash: 09121624
+static: none "Whenever this creature becomes the target of a spell or ability, mill two cards."
+
+[tor] Cephalid Illusionist
+hash: 178e58f6
+static: none "Whenever this creature becomes the target of a spell or ability, mill three cards."
+act(mana,tap): todo "Prevent all combat damage that would be dealt to and dealt by target creature you control this turn."
+
+[tor] Cephalid Sage
+hash: 6fa4fceb
+etb: if(count(@card.you.gy)>=7) draw 3 @you ; if(count(@card.you.gy)>=7) discard 2 @you
+
+[tor] Cephalid Snitch
+hash: 7bd7190a
+act(sac(@self)): todo "Target creature loses protection from black until end of turn."
+
+[tor] Cephalid Vandal
+hash: 9a4aed98
+upkeep: none "Put a shred counter on this creature. Then mill a card for each shred counter on this creature."
+
+[tor] Chainer's Edict
+hash: 567120c3
+spell: sacrifice @creature.opp
+kw: flashback(mana)
+
+[tor] Chainer, Dementia Master
+hash: 813a31eb
+static: pt +1/+1 @creature.type=Nightmare#all
+act(mana,life(3)): raise @card.creature.gy ; add-type Nightmare @it ; none "That creature is black."
+on leaves @self: exile @creature.type=Nightmare#all
+
+[tor] Churning Eddy
+hash: 04ed9f4e
+spell: bounce @creature ; bounce @land
+
+[tor] Circular Logic
+hash: 6a0541e8
+spell: none "Counter target spell unless its controller pays {1} for each card in your graveyard."
+static: none "Madness {U}"
+
+[tor] Cleansing Meditation
+hash: ec2cd4f8
+spell: destroy @enchantment#all ; if(count(@card.you.gy)>=7) none "Then return all cards in your graveyard destroyed this way to the battlefield."
+
+[tor] Compulsion
+hash: f081876a
+act(mana,discard(1)): draw 1 @you
+act(mana,sac(@self)): draw 1 @you
+
+[tor] Coral Net
+hash: 4e070366
+static: todo "Enchant green or white creature"
+static: todo "Enchanted creature has 'At the beginning of your upkeep, sacrifice this creature unless you discard a card.'"
+
+[tor] Crackling Club
+hash: 9779b1cc
+kw: enchant(creature)
+static: pt +1/+0 @attached
+act(sac(@self)): damage 1 @creature
+
+[tor] Crazed Firecat
+hash: b45f2be1
+etb: todo "Flip a coin until you lose a flip. Put a +1/+1 counter on this creature for each flip you won."
+
+[tor] Crippling Fatigue
+hash: 8afe610f
+spell: pt -2/-2 @creature eot
+kw: flashback(mana,life(3))
+
+[tor] Dawn of the Dead
+hash: 5ebcc8c3
+upkeep: lose 1 @you
+upkeep: none "You may return target creature card from your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step."
+
+[tor] Deep Analysis
+hash: 215523d7
+spell: draw 2 @player
+kw: flashback(mana,life(3))
+
+[tor] Devastating Dreams
+hash: 0bd454e8
+cost: discard(X)
+spell: todo "Each player sacrifices X lands of their choice." ; damage X @creature#all
+
+[tor] Dwell on the Past
+hash: f841f7bb
+spell: none "Target player shuffles up to four target cards from their graveyard into their library."
+
+[tor] Enslaved Dwarf
+hash: e3b3af41
+act(mana,sac(@self)): pt +1/+0 @creature.color=B eot ; grant first-strike @it eot
+
+[tor] Equal Treatment
+hash: 93427287
+spell: todo "If any source would deal 1 or more damage to a permanent or player this turn, it deals 2 damage to that permanent or player instead." ; draw 1 @you
+
+[tor] Faceless Butcher
+hash: abfcb3a5
+etb: exile @creature.other while-source
+
+[tor] False Memories
+hash: 430f635d
+spell: mill 7 @you ; none "At the beginning of the next end step, exile seven cards from your graveyard."
+
+[tor] Far Wanderings
+hash: 15c2606b
+spell: search "a basic land card, put it onto the battlefield tapped" ; if(count(@card.you.gy)>=7) instead search "up to three basic land cards, put them onto the battlefield tapped"
+
+[tor] Fiery Temper
+hash: 5cd16a4c
+spell: damage 3 @any
+static: none "Madness {R}"
+
+[tor] Flaming Gambit
+hash: bdc54878
+spell: todo "Flaming Gambit deals X damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have Flaming Gambit deal that damage to it instead."
+kw: flashback(mana(X))
+
+[tor] Flash of Defiance
+hash: 41e059be
+spell: forbid block @creature.color=G|W#all eot
+kw: flashback(mana,life(3))
+
+[tor] Floating Shield
+hash: 2f2efecc
+kw: enchant(creature)
+static: todo "As this Aura enters, choose a color. Enchanted creature has protection from the chosen color. This effect doesn't remove this Aura."
+act(sac(@self)): todo "Target creature gains protection from the chosen color until end of turn."
+
+[tor] Frantic Purification
+hash: ca583572
+spell: destroy @enchantment
+static: none "Madness {W}"
+
+[tor] Ghostly Wings
+hash: 25b73e93
+kw: enchant(creature)
+static: pt +1/+1 @attached ; grant flying @attached
+act(discard(1)): bounce @attached
+
+[tor] Gloomdrifter
+hash: defdd3fd
+kw: flying
+etb: if(count(@card.you.gy)>=7) pt -2/-2 @creature.!color=B#all eot
+
+[tor] Gravegouger
+hash: a42c927e
+etb: none "Exile up to two target cards from a single graveyard."
+on leaves @self: none "Return the exiled cards to their owner's graveyard."
+
+[tor] Grim Lavamancer
+hash: 32920b78
+act(mana,tap,exile(@card.you.gy#2)): damage 2 @any
+
+[tor] Grotesque Hybrid
+hash: bf7e046f
+static: todo "Whenever this creature deals combat damage to a creature, destroy that creature. It can't be regenerated."
+act(discard(1)): todo "This creature gains flying and protection from green and from white until end of turn."
+
+[tor] Gurzigost
+hash: d4134d72
+upkeep: todo "Sacrifice this creature unless you put two cards from your graveyard on the bottom of your library."
+act(mana,discard(1)): todo "You may have this creature assign its combat damage this turn as though it weren't blocked."
+
+[tor] Hell-Bent Raider
+hash: 8ffb443b
+kw: first-strike, haste
+act(discard(1)): todo "This creature gains protection from white until end of turn."
+
+[tor] Hydromorph Guardian
+hash: 6e977d54
+act(mana,sac(@self)): none "Counter target spell that targets a creature you control."
+
+[tor] Hydromorph Gull
+hash: d7d0c253
+kw: flying
+act(mana,sac(@self)): none "Counter target spell that targets a creature you control."
+
+[tor] Hypnox
+hash: 7af384e2
+kw: flying
+etb: none "If you cast it from your hand, exile all cards from target opponent's hand."
+on leaves @self: none "Return the exiled cards to their owner's hand."
+
+[tor] Hypochondria
+hash: d2380a4e
+act(mana,discard(1)): todo "Prevent the next 3 damage that would be dealt to any target this turn."
+act(mana,sac(@self)): todo "Prevent the next 3 damage that would be dealt to any target this turn."
+
+[tor] Ichorid
+hash: 6093b959
+kw: haste
+endstep each: sacrifice @self
+upkeep: none "If this card is in your graveyard, you may exile a black creature card other than this card from your graveyard. If you do, return this card to the battlefield."
+
+[tor] Insidious Dreams
+hash: 763cc072
+cost: discard(X)
+spell: search "X cards, then shuffle and put those cards on top in any order"
+
+[tor] Insist
+hash: 47fd90d9
+spell: none "The next creature spell you cast this turn can't be countered." ; draw 1 @you
+
+[tor] Invigorating Falls
+hash: 4e6d25eb
+spell: none "You gain life equal to the number of creature cards in all graveyards."
+
+[tor] Kamahl's Sledge
+hash: 56d17bcd
+spell: damage 4 @creature ; if(count(@card.you.gy)>=7) damage 4 @controller
+
+[tor] Krosan Constrictor
+hash: 361e9a18
+static: todo "Swampwalk"
+act(tap): pt -2/-0 @creature.color=B eot
+
+[tor] Krosan Restorer
+hash: c694fcaa
+act(tap): untap @land
+act(tap): if(count(@card.you.gy)>=7) untap @land#upto3
+
+[tor] Laquatus's Champion
+hash: c272801c
+etb: lose 6 @player
+on leaves @self: todo "That player gains 6 life."
+act(mana): todo "Regenerate this creature."
+
+[tor] Last Laugh
+hash: 04450c8f
+on dies @permanent.other: damage 1 @creature#all ; damage 1 @player#all
+static: if(count(@creature)=0) sacrifice @self
+
+[tor] Liquify
+hash: ba3afe14
+spell: none "Counter target spell with mana value 3 or less. If that spell is countered this way, exile it instead of putting it into its owner's graveyard."
+
+[tor] Llawan, Cephalid Empress
+hash: 3c7168a7
+etb: bounce @creature.opp.color=U#all
+static: todo "Your opponents can't cast blue creature spells."
+
+[tor] Longhorn Firebeast
+hash: 7251bf3f
+etb: todo "Any opponent may have it deal 5 damage to them. If a player does, sacrifice this creature."
+
+[tor] Major Teroh
+hash: f8b3c8a2
+kw: flying
+act(mana,sac(@self)): exile @creature.color=B#all
+
+[tor] Mesmeric Fiend
+hash: 6302e7ac
+etb: none "Target opponent reveals their hand and you choose a nonland card from it. Exile that card."
+on leaves @self: none "Return the exiled card to its owner's hand."
+
+[tor] Militant Monk
+hash: ee6d0cfd
+kw: vigilance
+act(tap): todo "Prevent the next 1 damage that would be dealt to any target this turn."
+
+[tor] Mind Sludge
+hash: 186578b3
+spell: discard count(@land.you.type=Swamp) @player
+
+[tor] Morningtide
+hash: 18651d9f
+spell: none "Exile all graveyards."
+
+[tor] Mortal Combat
+hash: 456dd161
+upkeep: todo "If twenty or more creature cards are in your graveyard, you win the game."
+
+[tor] Mortiphobia
+hash: a1b0b910
+act(mana,discard(1)): exile @card.gy
+act(mana,sac(@self)): exile @card.gy
+
+[tor] Mutilate
+hash: 4cd231de
+spell: pt -1/-1 @creature#all eot each(@land.you.type=Swamp)
+
+[tor] Mystic Familiar
+hash: 48afb6a0
+kw: flying
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self
+static: todo "Threshold — As long as there are seven or more cards in your graveyard, this creature has protection from black."
+
+[tor] Nantuko Blightcutter
+hash: f6689dd7
+static: todo "Protection from black"
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self each(@permanent.opp.color=B)
+
+[tor] Nantuko Calmer
+hash: c0f8ce25
+act(mana,tap,sac(@self)): destroy @enchantment
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self
+
+[tor] Nantuko Cultivator
+hash: a83214a2
+etb: todo "You may discard any number of land cards. Put that many +1/+1 counters on this creature and draw that many cards."
+
+[tor] Nantuko Shade
+hash: 379a3543
+act(mana): pt +1/+1 @self eot
+
+[tor] Narcissism
+hash: 20b70ef2
+act(mana,discard(1)): pt +2/+2 @creature eot
+act(mana,sac(@self)): pt +2/+2 @creature eot
+
+[tor] Nostalgic Dreams
+hash: d8df4d7f
+cost: discard(X)
+spell: none "Return X target cards from your graveyard to your hand. Exile Nostalgic Dreams."
+
+[tor] Obsessive Search
+hash: bdceb2eb
+spell: draw 1 @you
+static: none "Madness {U}"
+
+[tor] Organ Grinder
+hash: e7dc3bfc
+act(tap,exile(@card.you.gy#3)): lose 3 @player
+
+[tor] Overmaster
+hash: 004bc1a7
+spell: none "The next instant or sorcery spell you cast this turn can't be countered." ; draw 1 @you
+
+[tor] Parallel Evolution
+hash: 8bda463a
+spell: todo "For each creature token on the battlefield, its controller creates a token that's a copy of that creature."
+kw: flashback(mana)
+
+[tor] Pardic Arsonist
+hash: c1276942
+etb: if(count(@card.you.gy)>=7) damage 3 @any
+
+[tor] Pardic Collaborator
+hash: d6d0b52f
+kw: first-strike
+act(mana): pt +1/+1 @self eot
+
+[tor] Pardic Lancer
+hash: 8e736d16
+act(discard(1)): pt +1/+0 @self eot ; grant first-strike @self eot
+
+[tor] Pay No Heed
+hash: 1ba66664
+spell: todo "Prevent all damage a source of your choice would deal this turn."
+
+[tor] Petradon
+hash: ab622eb5
+etb: exile @land#2 while-source
+act(mana): pt +1/+0 @self eot
+
+[tor] Petravark
+hash: aa304234
+etb: exile @land while-source
+
+[tor] Pitchstone Wall
+hash: dbe18fef
+kw: defender
+static: none "Whenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand."
+
+[tor] Plagiarize
+hash: c806570b
+spell: none "Until end of turn, if target player would draw a card, instead that player skips that draw and you draw a card."
+
+[tor] Possessed Aven
+hash: f2dbd761
+kw: flying
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self ; if(count(@card.you.gy)>=7) todo "This creature is black."
+act(mana,tap): if(count(@card.you.gy)>=7) destroy @creature.color=U
+
+[tor] Possessed Barbarian
+hash: d1c52dfb
+kw: first-strike
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self ; if(count(@card.you.gy)>=7) todo "This creature is black."
+act(mana,tap): if(count(@card.you.gy)>=7) destroy @creature.color=R
+
+[tor] Possessed Centaur
+hash: bc490392
+kw: trample
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self ; if(count(@card.you.gy)>=7) todo "This creature is black."
+act(mana,tap): if(count(@card.you.gy)>=7) destroy @creature.color=G
+
+[tor] Possessed Nomad
+hash: 2014825f
+kw: vigilance
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self ; if(count(@card.you.gy)>=7) todo "This creature is black."
+act(mana,tap): if(count(@card.you.gy)>=7) destroy @creature.color=W
+
+[tor] Psychotic Haze
+hash: b683334d
+spell: damage 1 @creature#all ; damage 1 @player#all
+static: none "Madness {1}{B}"
+
+[tor] Putrid Imp
+hash: 7750f733
+act(discard(1)): grant flying @self eot
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self ; if(count(@card.you.gy)>=7) forbid block @self
+
+[tor] Pyromania
+hash: ae2cab86
+act(mana,discard(1)): damage 1 @any
+act(mana,sac(@self)): damage 1 @any
+
+[tor] Radiate
+hash: 2cfcc05d
+spell: none "Choose target instant or sorcery spell that targets only a single permanent or player. Copy that spell for each other permanent or player the spell could target. Each copy targets a different one of those permanents and players."
+
+[tor] Rancid Earth
+hash: d8813a99
+spell: destroy @land ; if(count(@card.you.gy)>=7) damage 1 @creature#all ; if(count(@card.you.gy)>=7) damage 1 @player#all
+
+[tor] Reborn Hero
+hash: e8b69341
+kw: vigilance
+dies: none "Threshold — If there are seven or more cards in your graveyard, you may pay {W}{W}. If you do, return this card to the battlefield under your control."
+
+[tor] Restless Dreams
+hash: c19ededd
+cost: discard(X)
+spell: none "Return X target creature cards from your graveyard to your hand."
+
+[tor] Retraced Image
+hash: ce4bd9d5
+spell: none "Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent."
+
+[tor] Sengir Vampire
+hash: 6b2d7fc3
+kw: flying
+static: todo "Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature."
+
+[tor] Seton's Scout
+hash: 562e489b
+kw: reach
+static: if(count(@card.you.gy)>=7) pt +2/+2 @self
+
+[tor] Shade's Form
+hash: f2055bc1
+kw: enchant(creature)
+static: grant {act(mana): pt +1/+1 @self eot} @attached
+on dies @attached: raise @it
+
+[tor] Shambling Swarm
+hash: 6f01de5e
+dies: todo "Distribute three -1/-1 counters among one, two, or three target creatures. For each -1/-1 counter you put on a creature this way, remove a -1/-1 counter from that creature at the beginning of the next end step."
+
+[tor] Sickening Dreams
+hash: c6d0c996
+cost: discard(X)
+spell: damage X @creature#all ; damage X @player#all
+
+[tor] Skullscorch
+hash: cb563fd2
+spell: todo "Target player discards two cards at random unless that player has Skullscorch deal 4 damage to them."
+
+[tor] Skywing Aven
+hash: 7783621b
+kw: flying
+act(discard(1)): bounce @self
+
+[tor] Slithery Stalker
+hash: d753aa96
+static: todo "Swampwalk"
+etb: exile @creature.opp.color=G|W while-source
+
+[tor] Sonic Seizure
+hash: 0dc7c917
+cost: discard(1)
+spell: damage 3 @any
+
+[tor] Soul Scourge
+hash: 5d87f144
+kw: flying
+etb: lose 3 @player
+on leaves @self: todo "That player gains 3 life."
+
+[tor] Spirit Flare
+hash: 80d97d22
+spell: todo "Tap target untapped creature you control. If you do, it deals damage equal to its power to target attacking or blocking creature an opponent controls."
+kw: flashback(mana,life(3))
+
+[tor] Stern Judge
+hash: ebf4d6e3
+act(tap): lose count(@land.you.type=Swamp) @you ; lose count(@land.opp.type=Swamp) @opp
+
+[tor] Strength of Isolation
+hash: 5cd35aef
+kw: enchant(creature)
+static: pt +1/+2 @attached
+static: todo "Enchanted creature has protection from black."
+static: none "Madness {W}"
+
+[tor] Strength of Lunacy
+hash: 3e698a4a
+kw: enchant(creature)
+static: pt +2/+1 @attached
+static: todo "Enchanted creature has protection from white."
+static: none "Madness {B}"
+
+[tor] Stupefying Touch
+hash: 43c6fe27
+kw: enchant(creature)
+etb: draw 1 @you
+static: forbid activate @attached
+
+[tor] Tainted Field
+hash: 805ff395
+act(tap): mana C
+act(tap): if(count(@land.you.type=Swamp)>=1) mana W|B
+
+[tor] Tainted Isle
+hash: 78f9b527
+act(tap): mana C
+act(tap): if(count(@land.you.type=Swamp)>=1) mana U|B
+
+[tor] Tainted Peak
+hash: 8d0a7488
+act(tap): mana C
+act(tap): if(count(@land.you.type=Swamp)>=1) mana B|R
+
+[tor] Tainted Wood
+hash: 226ed2e3
+act(tap): mana C
+act(tap): if(count(@land.you.type=Swamp)>=1) mana B|G
+
+[tor] Temporary Insanity
+hash: 9cda2a6b
+spell: todo "Untap target creature with power less than the number of cards in your graveyard and gain control of it until end of turn. That creature gains haste until end of turn."
+
+[tor] Teroh's Faithful
+hash: 1b00d845
+etb: gain 4 @you
+
+[tor] Teroh's Vanguard
+hash: 7a6ef0a6
+kw: flash
+etb: todo "Threshold — If there are seven or more cards in your graveyard, creatures you control gain protection from black until end of turn."
+
+[tor] Transcendence
+hash: cdc30309
+static: todo "You don't lose the game for having 0 or less life."
+static: todo "When you have 20 or more life, you lose the game."
+static: todo "Whenever you lose life, you gain 2 life for each 1 life you lost."
+
+[tor] Turbulent Dreams
+hash: bec48909
+cost: discard(X)
+spell: todo "Return X target nonland permanents to their owners' hands."
+
+[tor] Unhinge
+hash: dee20856
+spell: discard 1 @player ; draw 1 @you
+
+[tor] Vengeful Dreams
+hash: ceb2dc77
+cost: discard(X)
+spell: todo "Exile X target attacking creatures."
+
+[tor] Violent Eruption
+hash: b883099a
+spell: todo "Violent Eruption deals 4 damage divided as you choose among any number of targets."
+static: none "Madness {1}{R}{R}"
+
+[tor] Waste Away
+hash: 7d807384
+cost: discard(1)
+spell: pt -5/-5 @creature eot
+
+[tor] Zombie Trailblazer
+hash: c3f76ba1
+act(tap(@creature.you.type=Zombie)): todo "Target land becomes a Swamp until end of turn."
+act(tap(@creature.you.type=Zombie)): todo "Target creature gains swampwalk until end of turn."
