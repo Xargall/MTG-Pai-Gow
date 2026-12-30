@@ -25,6 +25,7 @@ namespace MtgPaiGow.Core
         public string Cost;
         public string Event, Watched; // "on attacks @creature.you": the event and whom it watches
         public bool Once;             // at most once a turn
+        public bool Back;             // a line of the back face
         public readonly List<NoteStep> Steps = new List<NoteStep>();
         public readonly List<Ability> Modes = new List<Ability>();
     }
@@ -57,7 +58,7 @@ namespace MtgPaiGow.Core
         /// <summary>One message per bad line, "line N: ..."; empty when the file is fine.</summary>
         public List<string> Check(string file) => Check(file, null);
 
-        /// <summary>The abilities of the front face of every card, by "set|name". Bad lines are left out.</summary>
+        /// <summary>The abilities of every card, by "set|name"; those of the back face are marked. Bad lines are left out.</summary>
         public Dictionary<string, List<Ability>> Parse(string file)
         {
             var cards = new Dictionary<string, List<Ability>>();
@@ -67,7 +68,8 @@ namespace MtgPaiGow.Core
 
         private List<string> Check(string file, Dictionary<string, List<Ability>> cards)
         {
-            List<Ability> card = null; // null on a back face
+            List<Ability> card = null;
+            bool back = false; // below the "//" of a card
             var errors = new List<string>();
             var lines = file.Split('\n');
             Ability choosing = null; // the last ability with "choose", the mode lines belong to it
@@ -76,13 +78,14 @@ namespace MtgPaiGow.Core
                 var line = lines[i].Trim();
                 try
                 {
-                    if (line == "//") card = null;
+                    if (line == "//") { back = true; choosing = null; }
                     if (line == "" || line.StartsWith("#") || line == "//" || line == "vanilla") continue;
                     if (line.StartsWith("["))
                     {
                         var title = Regex.Match(line, @"^\[(\w+)\] (\S.*)$");
                         Require(title.Success, "title");
                         choosing = null;
+                        back = false;
                         card = new List<Ability>();
                         if (cards != null) cards[title.Groups[1].Value + "|" + title.Groups[2].Value] = card;
                     }
@@ -90,18 +93,19 @@ namespace MtgPaiGow.Core
                     else if (line.StartsWith("kw: "))
                     {
                         foreach (var k in line.Substring(4).Split(new[] { ", " }, StringSplitOptions.None)) Keyword(k);
-                        card?.Add(new Ability { Head = "kw", Cost = line.Substring(4) });
+                        if (!back) card?.Add(new Ability { Head = "kw", Cost = line.Substring(4) });
                     }
                     else if (line.StartsWith("cost: "))
                     {
                         Costs(line.Substring(6), '|');
-                        card?.Add(new Ability { Head = "cost", Cost = line.Substring(6) });
+                        if (!back) card?.Add(new Ability { Head = "cost", Cost = line.Substring(6) });
                     }
                     else
                     {
                         bool mode = line.StartsWith("mode");
                         if (mode) Require(choosing != null, "mode without choose");
                         var ability = Ability(line);
+                        ability.Back = back;
                         if (mode) choosing.Modes.Add(ability);
                         else { choosing = ability.Steps.Any(s => s.Verb == "choose") ? ability : null; card?.Add(ability); }
                     }

@@ -53,6 +53,7 @@ namespace MtgPaiGow.Core
             if (s.Condition != null && !ConditionSupported(s.Condition)) return false;
             if (s.Verb == "recruit") return true;
             if (s.Verb == "amass") return AmountSupported(s.Args[1]);
+            if (s.Verb == "prepare") return s.Args[0] == "@self";
             // shortcut: "tapped" tokens come in untapped, build with tapping.
             if (s.Verb == "token") // not Treasure, Food or Heartwood: "1 Treasure" has no power and toughness
                 return s.Args.Length >= 4 && AmountSupported(s.Args[0])
@@ -84,7 +85,7 @@ namespace MtgPaiGow.Core
         // Numbers, X, and what can be counted on a table of creatures.
         private static bool AmountSupported(string amount)
         {
-            if (amount == "X" || amount == "half-start" || int.TryParse(amount, out _)) return true;
+            if (amount == "X" || amount == "half-start" || amount == "spent" || amount == "life-gained" || int.TryParse(amount, out _)) return true;
             var m = Regex.Match(amount, @"^(count|power|toughness|life)\((@.+)\)$");
             if (!m.Success) return false;
             var selector = m.Groups[2].Value;
@@ -98,7 +99,7 @@ namespace MtgPaiGow.Core
         private static bool ConditionSupported(string condition)
         {
             var c = condition.TrimStart('!');
-            if (c == "kicked" || c == "was-cast" || c == "your-turn" || c == "story") return true;
+            if (c == "kicked" || c == "was-cast" || c == "your-turn" || c == "story" || c == "increment") return true;
             var m = Comparison.Match(c);
             return m.Success && AmountSupported(m.Groups[1].Value) && AmountSupported(m.Groups[3].Value);
         }
@@ -123,8 +124,9 @@ namespace MtgPaiGow.Core
             return false;
         }
 
+        // The front face; the back only matters when a card is "prepared".
         private static IReadOnlyList<Ability> Read(Card card, Func<Card, IReadOnlyList<Ability>> notes) =>
-            notes?.Invoke(card) ?? new Ability[0];
+            notes?.Invoke(card)?.Where(a => !a.Back).ToList() ?? (IReadOnlyList<Ability>)new Ability[0];
 
         private static bool Playable(Ability mode) =>
             (mode.Cost == null || mode.Cost.Split(',').All(c => c.StartsWith("mana"))) && mode.Steps.Any(Standalone);
@@ -133,6 +135,9 @@ namespace MtgPaiGow.Core
         private static bool Standalone(NoteStep s) => Supported(s) && !OnIt(s);
 
         private static bool Makes(NoteStep s) => s.Verb == "recruit" || s.Verb == "amass" || s.Verb == "token";
+
+        // Steps without a target to look for.
+        private static bool Aimless(NoteStep s) => Makes(s) || s.Verb == "prepare";
 
         private static bool OnIt(NoteStep s) => s.Args.Length > 0 && s.Args[s.Args.Length - 1].StartsWith("@it");
 
@@ -148,12 +153,14 @@ namespace MtgPaiGow.Core
         private static bool OnCast(Ability a) => a.Head == "on" && a.Event == "cast" && WatchSupported(a.Watched);
 
         private static readonly string[] SpellTypes = { "creature", "artifact", "legendary" };
+        private static readonly string[] SpellKinds = { "instant-or-sorcery", "at-creature" };
 
         // "@spell.you.!creature": whose spell and of which kind.
         private static bool WatchSupported(string watched)
         {
             var words = watched.Substring(1).Split('.');
             return words[0] == "spell" && words.Skip(1).All(f => f == "you" || f == "opp" || f.StartsWith("mv<=")
+                                                                 || SpellKinds.Contains(f)
                                                                  || SpellTypes.Contains(f.TrimStart('!')));
         }
 
@@ -161,7 +168,14 @@ namespace MtgPaiGow.Core
             watched.Substring(1).Split('.').Skip(1).All(f =>
                 f == "you" ? ownSpell : f == "opp" ? !ownSpell
                 : f.StartsWith("mv<=") ? spell.ManaValue <= int.Parse(f.Substring(4))
+                : f == "instant-or-sorcery" ? !Stays(spell)
+                : f == "at-creature" ? AimsAtCreatures(spell)
                 : spell.FrontType.IndexOf(f.TrimStart('!'), StringComparison.OrdinalIgnoreCase) >= 0 != f.StartsWith("!"));
+
+        // Repartee, house rule: the spell's printed text can target a creature (author, 2026-12-30).
+        private static bool AimsAtCreatures(Card spell) =>
+            Regex.IsMatch(spell.OracleText?.Split(new[] { "\n//\n" }, StringSplitOptions.None)[0] ?? "",
+                          @"target [^.]*creature|any target|up to \w+ targets?\b", RegexOptions.IgnoreCase);
 
         // Instants and sorceries are never on the table, so their text cannot watch for anything.
         private static bool Stays(Card card) => !card.FrontType.Contains("Instant") && !card.FrontType.Contains("Sorcery");
@@ -208,6 +222,7 @@ namespace MtgPaiGow.Core
                 public bool Mine;
                 public int Lane;
                 public Creature Dead; // a "dies" trigger remembers what it was
+                public Card Spell;    // a cast trigger: what was cast
                 public Ability Ability;
                 public List<Ability> All;
             }
@@ -218,6 +233,8 @@ namespace MtgPaiGow.Core
             private readonly HashSet<(bool, int, Ability)> _fired = new HashSet<(bool, int, Ability)>(); // "once"
             private readonly Dictionary<Card, Ability[]> _tokenTexts = new Dictionary<Card, Ability[]>(); // every token made
             private readonly Card[] _lastToken = new Card[2];
+            private readonly HashSet<(bool, int)> _prepared = new HashSet<(bool, int)>(); // once per card
+            private readonly int[] _gained = new int[2]; // life gained since the round began
 
             private bool Over => Round.Pending != null || Round.PlayerLife == 0 || Round.AiLife == 0;
 
@@ -227,8 +244,22 @@ namespace MtgPaiGow.Core
             private Creature Own(bool mine, int lane, Card card) =>
                 lane < Side(mine).Length && Side(mine)[lane]?.Card == card ? Side(mine)[lane] : null;
 
-            private void Queue(Card card, bool mine, int lane, Ability ability, Creature dead = null) =>
-                _triggers.Enqueue(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Dead = dead, All = Read(card, _notes).ToList() });
+            private void Queue(Card card, bool mine, int lane, Ability ability, Creature dead = null, Card spell = null) =>
+                _triggers.Enqueue(new Cast { Card = card, Mine = mine, Lane = lane, Ability = ability, Dead = dead, Spell = spell, All = Read(card, _notes).ToList() });
+
+            private void GainLife(bool mine, int life)
+            {
+                if (mine) Round.PlayerLife += life; else Round.AiLife += life;
+                if (life > 0) _gained[mine ? 0 : 1] += life;
+            }
+
+            // "Prepared": the spell on the back face resolves, once per card.
+            private void Prepare(Cast cast)
+            {
+                if (!_prepared.Add((cast.Mine, cast.Lane))) return;
+                foreach (var spell in (_notes(cast.Card) ?? new Ability[0]).Where(a => a.Back && a.Head == "spell" && Usable(a)))
+                    Queue(cast.Card, cast.Mine, cast.Lane, spell);
+            }
 
             /// <summary>Resolves the waiting triggers one by one. True = the round stops here.</summary>
             public bool Drain()
@@ -261,7 +292,7 @@ namespace MtgPaiGow.Core
                         if (card == spell) continue;
                         foreach (var ability in TextOf(card, _notes, OnCast))
                             if (Watches(ability.Watched, spell, mine == caster) && (!ability.Once || _fired.Add((mine, lane, ability))))
-                                Queue(card, mine, lane, ability);
+                                Queue(card, mine, lane, ability, spell: spell);
                     }
                 return Drain();
             }
@@ -459,7 +490,7 @@ namespace MtgPaiGow.Core
             private bool HasTarget(Cast cast, Ability mode)
             {
                 var step = mode.Steps.First(Standalone);
-                if (Makes(step)) return true;
+                if (Aimless(step)) return true;
                 var selector = step.Args[step.Verb == "fight" ? 0 : step.Args.Length - 1];
                 return Find(selector, cast, new List<Target>(), out bool pick).Count > 0 || !pick;
             }
@@ -484,6 +515,11 @@ namespace MtgPaiGow.Core
                     var next = i + 1 < steps.Count ? steps[i + 1] : null;
                     if (next != null && next.Instead && Supported(next) && Holds(next.Condition, cast, it)) { happened = before; continue; }
 
+                    if (step.Verb == "prepare")
+                    {
+                        Prepare(cast);
+                        continue;
+                    }
                     if (Makes(step))
                     {
                         // recruit: one soldier; amass N: one Army of size N; token N: N tokens, one after the other
@@ -563,6 +599,12 @@ namespace MtgPaiGow.Core
                 if (c == "kicked" || c == "was-cast") return !not; // costs are paid, cards are cast
                 if (c == "your-turn") return (cast.Mine == PlayerStarts) != not; // the opening is the starter's turn
                 if (c == "story") return HasStory(Deck(cast.Mine)) != not;
+                if (c == "increment")
+                {
+                    var self = Own(cast.Mine, cast.Lane, cast.Card);
+                    int spent = cast.Spell?.ManaValue ?? 0;
+                    return (self != null && (spent > self.Attack || spent > self.Defense)) != not;
+                }
                 var m = Comparison.Match(c);
                 int left = Value(m.Groups[1].Value, cast, it), right = Value(m.Groups[3].Value, cast, it);
                 bool holds = m.Groups[2].Value == ">=" ? left >= right : m.Groups[2].Value == "<=" ? left <= right : left == right;
@@ -573,6 +615,8 @@ namespace MtgPaiGow.Core
             {
                 if (amount == "X") return X;
                 if (amount == "half-start") return Life / 2;
+                if (amount == "spent") return cast.Spell?.ManaValue ?? 0; // house rule: the mana value (author, 2026-12-30)
+                if (amount == "life-gained") return _gained[cast.Mine ? 0 : 1];
                 if (int.TryParse(amount, out int number)) return number;
                 int open = amount.IndexOf('(');
                 string name = amount.Substring(0, open), selector = amount.Substring(open + 1, amount.Length - open - 2);
@@ -645,7 +689,7 @@ namespace MtgPaiGow.Core
                     if (t.Lane < 0)
                     {
                         int life = step.Verb == "gain" ? amount : step.Verb == "lose" || step.Verb == "damage" ? -amount : 0;
-                        if (t.Mine) Round.PlayerLife += life; else Round.AiLife += life;
+                        GainLife(t.Mine, life);
                         continue;
                     }
                     var c = At(t);

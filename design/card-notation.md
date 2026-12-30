@@ -253,6 +253,7 @@ Catalogue names in lowercase, spaces become `-`. A new set adds its keywords to 
 | `flying`, `reach`, `first-strike`, `double-strike`, `deathtouch`, `lifelink`, `trample`, `defender`, `crew(N)` | built |
 | `storied` (condition `story`) | two or more artifacts, legendaries or Sagas in the deck; static `pt` bonuses only | built |
 | `on cast @spell...` | filters `you`, `opp`, `creature`, `artifact`, `legendary`, `!`, `mv<=N`; cast = the card's turn in the opening | built |
+| `.instant-or-sorcery`, `.at-creature`, `spent`, `if(increment)`, `life-gained`, `prepare @self` | repartee, opus, increment, infusion, prepared | built |
 | `menace`, `hexproof`, `indestructible`, `kicker(cost)`, `tiered` | S1 |
 | `prowess`, `equip(cost)`, `enchant(what)`, `flashback(cost)`, `job-select` | S2 |
 | `vigilance`, `exhaust`, `saga(N)` (N = last chapter) | S3 |

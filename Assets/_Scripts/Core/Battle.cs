@@ -148,8 +148,8 @@ namespace MtgPaiGow.Core
                     foreach (var hit in step.Hits)
                     {
                         int healed = Side(hit.ByPlayer)[hit.Lane].Has("Lifelink") ? hit.ToCreature + hit.ToLife : 0;
-                        Round.PlayerLife += hit.ByPlayer ? healed : -hit.ToLife;
-                        Round.AiLife += hit.ByPlayer ? -hit.ToLife : healed;
+                        GainLife(hit.ByPlayer, healed);
+                        if (hit.ByPlayer) Round.AiLife -= hit.ToLife; else Round.PlayerLife -= hit.ToLife;
                     }
                     if (Settle(step)) break;
                 }

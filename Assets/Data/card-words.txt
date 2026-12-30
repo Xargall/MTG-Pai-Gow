@@ -68,7 +68,7 @@ verb control S S3
 verb cancel S,UNLESS? none
 verb prevent DMG,S S3
 verb transform S S3
-verb prepare S S2
+verb prepare S built
 verb draw N,S none
 verb discard N,S none
 verb mill N,S none
@@ -99,6 +99,8 @@ noun land - S2
 noun card - S2
 noun spell - S3
 noun ability - S3
+filter instant-or-sorcery - built
+filter at-creature - built
 filter you - S1
 filter opp - S1
 filter other - S1
@@ -122,9 +124,10 @@ filter mv N S1
 filter gy - S2
 filter exile - S2
 filter hand - none
+amount spent - built
 amount X - S1
 amount half-start - S1
-amount life-gained - S2
+amount life-gained - built
 amount damage-dealt - S2
 amount count S S1
 amount power S S1
@@ -134,6 +137,7 @@ amount counters K,S S1
 amount life S S1
 cond story - built
 cond your-turn - S2
+cond increment - built
 cond kicked - S1
 cond from-gy - S2
 cond was-cast - S1

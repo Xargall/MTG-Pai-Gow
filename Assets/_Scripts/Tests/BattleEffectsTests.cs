@@ -142,6 +142,47 @@ namespace MtgPaiGow.Core.Tests
             CollectionAssert.AreEqual(new[] { "token", "damage", "gain" }, round.Steps.Select(s => s.Effect.Verb));
         }
 
+        private static Card Spell(string name, int manaValue, string text = "") =>
+            new Card(name, name, "fra", "Reality Fracture", Rarity.Common, "Sorcery", "", oracleText: text, manaValue: manaValue);
+
+        [Test]
+        public void Fight_ACastTriggerKnowsTheSpentMana_AndWhetherACreatureWasAimedAt()
+        {
+            var notes = Notes(("Opus", "on cast @spell.you.instant-or-sorcery: damage 1 @opp ; if(spent>=5) instead damage 2 @opp"),
+                              ("Rep", "on cast @spell.you.instant-or-sorcery.at-creature: gain 1 @you"));
+
+            var round = Battle.Fight(new[] { Creature(0, 1, "Opus"), Creature(0, 1, "Rep"), Spell("Big", 5, "Destroy target creature.") },
+                                     Lands, true, notes);
+            CollectionAssert.AreEqual(new[] { "damage", "gain" }, round.Steps.Where(s => s.Effect != null).Select(s => s.Effect.Verb));
+            Assert.AreEqual(2, round.Steps[0].Effect.Amount);
+
+            var small = Battle.Fight(new[] { Creature(0, 1, "Opus"), Creature(0, 1, "Rep"), Spell("Small", 1, "Draw a card.") }, Lands, true, notes);
+            Assert.AreEqual(1, small.Steps.Single(s => s.Effect != null).Effect.Amount);
+        }
+
+        [Test]
+        public void Fight_IncrementAndInfusion()
+        {
+            var notes = Notes(("Frac", "on cast @spell.you: if(increment) put +1/+1 1 @self"),
+                              ("Heal", "spell: gain 1 @you"), ("Infuse", "spell: if(life-gained>=1) damage 2 @opp"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Frac"), Spell("Heal", 2), Spell("Infuse", 1) }, Lands, true, notes);
+
+            // the 2 mana spell is bigger than the 1/1, the 1 mana one is not bigger than the 2/2 it has become
+            CollectionAssert.AreEqual(new[] { "put", "gain", "damage" }, round.Steps.Where(s => s.Effect != null).Select(s => s.Effect.Verb));
+        }
+
+        [Test]
+        public void Fight_APreparedCardCastsItsBackFaceOnce()
+        {
+            var notes = Notes(("Twin", "etb: prepare @self\nattacks: prepare @self\n//\nspell: damage 1 @opp"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1, "Twin"), Land, Land }, Lands, true, notes);
+
+            Assert.AreEqual(1, round.Steps.Count(s => s.Effect != null));
+            Assert.AreEqual(3, round.Steps.First(s => s.Effect == null).AiLife);
+        }
+
         [Test]
         public void Fight_ASpellRemovesTheMostValuableEnemy_AndGivesNoBonus()
         {
