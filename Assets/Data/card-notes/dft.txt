@@ -1,0 +1,1390 @@
+[dft] Aatchik, Emerald Radian
+hash: b2248c61
+etb: token count(@artifact+creature.you.gy) 1/1 G Insect
+on dies @creature.you.other.type=Insect: put +1/+1 1 @self ; lose 1 @opp
+
+[dft] Adrenaline Jockey
+hash: 5f06281a
+static: todo "Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them."
+static: todo "Whenever you activate an exhaust ability, put a +1/+1 counter on this creature."
+
+[dft] Aether Syphon
+hash: 154f13a8
+static: none "Start your engines!"
+act(mana,tap): draw 1 @you
+static: none "Max speed — Whenever you draw a card, each opponent mills two cards."
+
+[dft] Aetherjacket
+hash: ec0a480b
+kw: flying, vigilance
+act(mana,tap,sac(@self)) sorcery: destroy @artifact.other
+
+[dft] Afterburner Expert
+hash: 32a6db4b
+kw: exhaust
+act(mana): put +1/+1 2 @self
+static: none "Whenever you activate an exhaust ability, return this card from your graveyard to the battlefield."
+
+[dft] Agonasaur Rex
+hash: 3cd171ae
+kw: trample
+kw: cycling(mana)
+static: none "When you cycle this card, put two +1/+1 counters on up to one target creature or Vehicle. It gains trample and indestructible until end of turn."
+
+[dft] Air Response Unit
+hash: 2ee041a5
+kw: flying, vigilance, crew(1)
+
+[dft] Alacrian Armory
+hash: aae7f746
+static: pt +0/+1 @creature.you#all
+static: grant vigilance @creature.you#all
+combat: todo "At the beginning of combat on your turn, choose up to one target Mount or Vehicle you control. Until end of turn, that permanent becomes saddled if it's a Mount and becomes an artifact creature if it's a Vehicle."
+
+[dft] Alacrian Jaguar
+hash: 2b73eed3
+kw: vigilance
+attacks: todo "Whenever this creature attacks while saddled, it gets +2/+2 until end of turn."
+static: todo "Saddle 1"
+
+[dft] Amonkhet Raceway
+hash: 7fd48cda
+static: none "Start your engines!"
+act(tap): mana C
+static: none "Max speed — {T}: Target creature gains haste until end of turn."
+
+[dft] Ancient Vendetta
+hash: b82d1ff9
+spell: none "Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles."
+
+[dft] Apocalypse Runner
+hash: 99303726
+static: todo "{T}: Target creature you control with power 2 or less gains lifelink until end of turn and can't be blocked this turn."
+kw: crew(3)
+
+[dft] Autarch Mammoth
+hash: 1dd836d8
+etb: token 1 3/3 G Elephant
+attacks: todo "Whenever this creature attacks while saddled, create a 3/3 green Elephant creature token."
+static: todo "Saddle 5"
+
+[dft] Avishkar Raceway
+hash: fe2aed83
+static: none "Start your engines!"
+act(tap): mana C
+static: none "Max speed — {3}, {T}, Discard a card: Draw a card."
+
+[dft] Back on Track
+hash: e0144f6a
+spell: raise @creature+artifact.you.gy ; token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Basri, Tomorrow's Champion
+hash: ac0ea204
+static: todo "{W}, {T}, Exert Basri: Create a 1/1 white Cat creature token with lifelink."
+kw: cycling(mana)
+static: none "When you cycle this card, Cats you control gain hexproof and indestructible until end of turn."
+
+[dft] Beastrider Vanguard
+hash: 7b480bdc
+act(mana): search "the top three cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+
+[dft] Bestow Greatness
+hash: 79224fc0
+spell: pt +4/+4 @creature eot ; grant trample @it eot
+
+[dft] Bleachbone Verge
+hash: cc55bdd4
+act(tap): mana B
+act(tap): mana W
+static: none "Activate the second mana ability only if you control a Plains or a Swamp."
+
+[dft] Bloodghast
+hash: 2d6b192e
+static: forbid block @self
+static: none "This creature has haste as long as an opponent has 10 or less life."
+static: none "Whenever a land you control enters, you may return this card from your graveyard to the battlefield."
+
+[dft] Boom Scholar
+hash: f7f98578
+static: none "Exhaust abilities of other permanents you control cost {2} less to activate."
+kw: exhaust
+act(mana): grant trample @creature.you#all eot ; put +1/+1 2 @self
+
+[dft] Boommobile
+hash: 892371ae
+etb: none "When this Vehicle enters, add four mana of any one color. Spend this mana only to activate abilities."
+kw: exhaust
+act(mana(X)): damage X @any ; put +1/+1 1 @self
+kw: crew(2)
+
+[dft] Boosted Sloop
+hash: 0285e92f
+kw: menace
+static: none "Whenever you attack, draw a card, then discard a card."
+kw: crew(1)
+
+[dft] Bounce Off
+hash: b3e350dd
+spell: bounce @creature
+
+[dft] Brightfield Glider
+hash: f58152da
+kw: vigilance
+attacks: todo "Whenever this creature attacks while saddled, it gets +1/+2 and gains flying until end of turn."
+static: todo "Saddle 3"
+
+[dft] Brightfield Mustang
+hash: 2051bcee
+attacks: todo "Whenever this creature attacks while saddled, untap it and put a +1/+1 counter on it."
+static: todo "Saddle 1"
+
+[dft] Brightglass Gearhulk
+hash: 2c5f1196
+kw: first-strike, trample
+etb: search "your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle."
+
+[dft] Broadcast Rambler
+hash: a0e7661c
+etb: token 1 1/1 colorless Thopter,Artifact with=flying
+kw: crew(1)
+
+[dft] Broadside Barrage
+hash: 87ff8c0b
+spell: damage 5 @creature+planeswalker ; draw 1 @you ; discard 1 @you
+
+[dft] Broodheart Engine
+hash: e429bf11
+upkeep: surveil 1
+act(mana,tap,sac(@self)) sorcery: raise @creature+artifact.you.gy
+
+[dft] Bulwark Ox
+hash: 8f4ca17e
+attacks: todo "Whenever this creature attacks while saddled, put a +1/+1 counter on target creature."
+static: todo "Sacrifice this creature: Creatures you control with counters on them gain hexproof and indestructible until end of turn."
+static: todo "Saddle 1"
+
+[dft] Burner Rocket
+hash: a3eecb22
+kw: flash
+etb: pt +2/+0 @creature.you eot ; grant trample @it eot
+kw: crew(1)
+
+[dft] Burnout Bashtronaut
+hash: 54d8d150
+kw: menace
+static: none "Start your engines!"
+act(mana): pt +1/+0 @self eot
+static: todo "Max speed — This creature has double strike."
+
+[dft] Caelorna, Coral Tyrant
+hash: 811c9dc5
+vanilla
+
+[dft] Camera Launcher
+hash: 2c133de8
+kw: exhaust
+act(mana): put +1/+1 1 @self ; token 1 1/1 colorless Thopter,Artifact with=flying
+
+[dft] Canyon Vaulter
+hash: 47487991
+static: todo "Whenever this creature saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gains flying until end of turn."
+
+[dft] Captain Howler, Sea Scourge
+hash: 852e1112
+kw: ward(mana,life(2))
+static: none "Whenever you discard one or more cards, target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat damage to a player this turn, you draw a card."
+
+[dft] Caradora, Heart of Alacria
+hash: 10bfb3c4
+etb: search "your library for a Mount or Vehicle card, reveal it, put it into your hand, then shuffle."
+static: todo "If one or more +1/+1 counters would be put on a creature or Vehicle you control, that many plus one +1/+1 counters are put on it instead."
+
+[dft] Carrion Cruiser
+hash: 2b64f8bd
+etb: mill 2 @you ; regrow @creature+artifact.you.gy
+kw: crew(1)
+
+[dft] Chandra, Spark Hunter
+hash: 98570945
+combat: todo "At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste."
+loyalty +2: may sacrifice @artifact.you > draw 1 @you ; none "You may discard a card instead. If you do, draw a card."
+loyalty +0: todo "Create a 3/2 colorless Vehicle artifact token with crew 1."
+loyalty -7: emblem {on enters @artifact.you: damage 3 @any}
+
+[dft] Chitin Gravestalker
+hash: 518932cb
+static: none "This spell costs {1} less to cast for each artifact and/or creature card in your graveyard."
+kw: cycling(mana)
+
+[dft] Clamorous Ironclad
+hash: c90ccda4
+kw: menace, crew(3)
+kw: cycling(mana)
+
+[dft] Cloudspire Captain
+hash: 5a13f806
+static: todo "Mounts and Vehicles you control get +1/+1."
+static: todo "This creature saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Cloudspire Coordinator
+hash: 5f58fd95
+etb: scry 2
+static: todo "{T}: Create X 1/1 colorless Pilot creature tokens, where X is the number of Mounts and/or Vehicles that entered the battlefield under your control this turn. The tokens have 'This token saddles Mounts and crews Vehicles as though its power were 2 greater.'"
+
+[dft] Cloudspire Skycycle
+hash: de3f2424
+kw: flying
+etb: todo "When this Vehicle enters, distribute two +1/+1 counters among one or two other target Vehicles and/or creatures you control."
+kw: crew(1)
+
+[dft] Coalstoke Gearhulk
+hash: 09ae92d4
+kw: menace, deathtouch
+etb: todo "When this creature enters, put target creature card with mana value 4 or less from a graveyard onto the battlefield under your control with a finality counter on it. That creature gains menace, deathtouch, and haste. At the beginning of your next end step, exile that creature."
+
+[dft] Collision Course
+hash: 1f067bff
+spell: choose 1
+mode: todo "Collision Course deals X damage to target creature, where X is the number of permanents you control that are creatures and/or Vehicles."
+mode: destroy @artifact
+
+[dft] Count on Luck
+hash: 9e361aae
+upkeep: none "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn."
+
+[dft] Country Roads
+hash: 95881b9b
+static: none "This land enters tapped unless you control a Mount or Vehicle."
+act(tap): mana W
+act(mana,tap,sac(@self)) sorcery: token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Crash and Burn
+hash: b62615a7
+spell: choose 1
+mode: destroy @artifact.type=Vehicle
+mode: damage 6 @creature+planeswalker
+
+[dft] Cryptcaller Chariot
+hash: a052d0d2
+kw: menace
+static: none "Whenever you discard one or more cards, create that many tapped 2/2 black Zombie creature tokens."
+kw: crew(2)
+
+[dft] Cursecloth Wrappings
+hash: 0ac0c577
+static: pt +1/+1 @creature.you.type=Zombie#all
+static: none "{T}: Target creature card in your graveyard gains embalm until end of turn. The embalm cost is equal to its mana cost."
+
+[dft] Daretti, Rocketeer Engineer
+hash: 3e5b1348
+static: todo "Daretti's power is equal to the greatest mana value among artifacts you control."
+static: none "Whenever Daretti enters or attacks, choose target artifact card in your graveyard. You may sacrifice an artifact. If you do, return the chosen card to the battlefield."
+
+[dft] Daring Mechanic
+hash: 2ba0b81e
+static: todo "{3}{W}: Put a +1/+1 counter on target Mount or Vehicle."
+
+[dft] Deathless Pilot
+hash: ec79220f
+static: todo "This creature saddles Mounts and crews Vehicles as though its power were 2 greater."
+act(mana): regrow @self
+
+[dft] Debris Beetle
+hash: bcbb75cd
+kw: trample
+etb: lose 3 @opp ; gain 3 @you
+kw: crew(2)
+
+[dft] Defend the Rider
+hash: 98673341
+spell: choose 1
+mode: grant hexproof,indestructible @permanent.you eot
+mode: token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Demonic Junker
+hash: 251ea83a
+kw: affinity(artifact)
+etb: todo "When this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle."
+kw: crew(2)
+
+[dft] Detention Chariot
+hash: bec7cc27
+etb: exile @artifact+creature.opp while-source
+kw: crew(3)
+kw: cycling(mana)
+
+[dft] District Mascot
+hash: 3b6c5674
+etb: put +1/+1 1 @self
+act(mana,remove(+1/+1,2)): destroy @artifact
+attacks: todo "Whenever this creature attacks while saddled, put a +1/+1 counter on it."
+static: todo "Saddle 1"
+
+[dft] Diversion Unit
+hash: 3e20ed77
+kw: flying
+act(mana,sac(@self)): cancel @spell unless(mana) ; none "Only instant or sorcery spells."
+
+[dft] Draconautics Engineer
+hash: 39b2bb90
+kw: exhaust
+act(mana): grant haste @creature.you.other#all eot ; put +1/+1 1 @self
+act(mana): token 1 4/4 R Dinosaur,Dragon with=flying
+
+[dft] Dracosaur Auxiliary
+hash: b8afccb8
+kw: flying, haste
+attacks: todo "Whenever this creature attacks while saddled, it deals 2 damage to any target."
+static: todo "Saddle 3"
+
+[dft] Dredger's Insight
+hash: 461ae65b
+static: none "Whenever one or more artifact and/or creature cards leave your graveyard, you gain 1 life."
+etb: mill 4 @you ; none "You may put an artifact, creature, or land card from among the milled cards into your hand."
+
+[dft] Dune Drifter
+hash: 268fdc0c
+etb: raise @artifact+creature.you.gy.mv<=X
+kw: crew(2)
+
+[dft] Dynamite Diver
+hash: b6e9f1eb
+static: todo "This creature saddles Mounts and crews Vehicles as though its power were 2 greater."
+dies: damage 1 @any
+
+[dft] Earthrumbler
+hash: d1e29d44
+kw: vigilance, trample
+static: todo "Exile an artifact or creature card from your graveyard: This Vehicle becomes an artifact creature until end of turn."
+kw: crew(3)
+
+[dft] Elvish Refueler
+hash: e660c846
+static: todo "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated."
+kw: exhaust
+act(mana): put +1/+1 1 @self
+
+[dft] Embalmed Ascendant
+hash: 936f2fab
+static: none "Start your engines!"
+etb: token 1 2/2 B Zombie
+static: todo "Max speed — Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life."
+
+[dft] Endrider Catalyzer
+hash: 3a476657
+static: none "Start your engines!"
+static: none "Max speed — {T}: Add {R}{R}."
+
+[dft] Endrider Spikespitter
+hash: fb2b3f90
+kw: reach
+static: none "Start your engines!"
+static: none "Max speed — At the beginning of your upkeep, exile the top card of your library. You may play that card this turn."
+
+[dft] Engine Rat
+hash: 3f4553b9
+kw: deathtouch
+act(mana): lose 2 @opp
+
+[dft] Explosive Getaway
+hash: 539878e1
+spell: todo "Exile up to one target artifact or creature. Return it to the battlefield under its owner's control at the beginning of the next end step." ; damage 4 @creature#all
+
+[dft] Fang Guardian
+hash: ff5f2124
+kw: flash
+etb: pt +2/+2 @creature.you.other eot
+
+[dft] Fang-Druid Summoner
+hash: dabcc0db
+kw: reach
+etb: search "your library and/or graveyard for a creature card with no abilities, reveal it, and put it into your hand. If you search your library this way, shuffle."
+
+[dft] Far Fortune, End Boss
+hash: 67414ccf
+static: none "Start your engines!"
+static: todo "Whenever you attack, Far Fortune deals 1 damage to each opponent."
+static: todo "Max speed — If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead."
+
+[dft] Fearless Swashbuckler
+hash: 47a914c4
+kw: haste
+static: grant haste @artifact.you.type=Vehicle#all
+static: none "Whenever you attack, if a Pirate and a Vehicle attacked this combat, draw three cards, then discard two cards."
+
+[dft] Flood the Engine
+hash: 8e737c40
+kw: enchant(creature)
+etb: tap @attached
+static: lose-abilities @attached
+static: forbid untap @attached
+
+[dft] Foul Roads
+hash: 7a12102f
+static: none "This land enters tapped unless you control a Mount or Vehicle."
+act(tap): mana B
+act(mana,tap,sac(@self)) sorcery: token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Fuel the Flames
+hash: d8a8621a
+spell: damage 2 @creature#all
+kw: cycling(mana)
+
+[dft] Full Throttle
+hash: ca24a0e4
+spell: todo "After this main phase, there are two additional combat phases. At the beginning of each combat this turn, untap all creatures that attacked this turn."
+
+[dft] Gallant Strike
+hash: 9e8203d5
+spell: destroy @creature.toughness>=4
+kw: cycling(mana)
+
+[dft] Gas Guzzler
+hash: cf80a589
+static: none "Start your engines!"
+static: enters-tapped
+static: none "Max speed — {B}, Sacrifice another creature or Vehicle: Draw a card."
+
+[dft] Gastal Blockbuster
+hash: e26f34fa
+etb: may sacrifice @creature.you > destroy @artifact.opp
+
+[dft] Gastal Raider
+hash: 05b154ac
+static: none "Start your engines!"
+etb: none "When this creature enters, target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card."
+static: todo "Max speed — This creature gets +1/+1 and has menace."
+
+[dft] Gastal Thrillroller
+hash: 6c0b2168
+kw: trample, haste
+etb: todo "When this Vehicle enters, it becomes an artifact creature until end of turn."
+kw: crew(2)
+static: none "{2}{R}, Discard a card: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only as a sorcery."
+
+[dft] Gastal Thrillseeker
+hash: 1196bee9
+static: none "Start your engines!"
+etb: damage 1 @opp ; gain 1 @you
+static: todo "Max speed — This creature has deathtouch and haste."
+
+[dft] Gilded Ghoda
+hash: 7701049b
+attacks: none "Whenever this creature attacks while saddled, create a Treasure token."
+static: todo "Saddle 1"
+
+[dft] Glitch Ghost Surveyor
+hash: f26be7ce
+kw: flying
+static: none "Start your engines!"
+static: none "Max speed — {3}, Exile this card from your graveyard: Draw a card."
+
+[dft] Gloryheath Lynx
+hash: f5887350
+kw: lifelink
+attacks: none "Whenever this creature attacks while saddled, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle."
+static: todo "Saddle 2"
+
+[dft] Goblin Surveyor
+hash: 26f5e47c
+kw: trample
+static: none "Start your engines!"
+static: none "Max speed — {3}, Exile this card from your graveyard: Draw a card."
+
+[dft] Gonti, Night Minister
+hash: 61546ad8
+static: none "Whenever a player casts a spell they don't own, that player creates a Treasure token."
+static: none "Whenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way."
+
+[dft] Greasewrench Goblin
+hash: 6db4da65
+kw: exhaust
+act(mana): discard 2 @you ; draw 2 @you ; put +1/+1 1 @self
+
+[dft] Greenbelt Guardian
+hash: f8d8af79
+act(mana): grant trample @creature eot
+kw: exhaust
+act(mana): put +1/+1 3 @self
+
+[dft] Grim Bauble
+hash: 4d739479
+etb: pt -2/-2 @creature.opp eot
+act(mana,tap,sac(@self)): surveil 2
+
+[dft] Grim Javelineer
+hash: e507babb
+static: todo "Whenever you attack, target attacking creature gets +1/+0 until end of turn. When that creature dies this turn, surveil 1."
+
+[dft] Guardian Sunmare
+hash: 29152cfe
+kw: ward(mana)
+attacks: todo "Whenever this creature attacks while saddled, search your library for a nonland permanent card with mana value 3 or less, put it onto the battlefield, then shuffle."
+static: todo "Saddle 4"
+
+[dft] Guidelight Matrix
+hash: 1cec7fe4
+etb: draw 1 @you
+static: todo "{2}, {T}: Target Mount you control becomes saddled until end of turn. Activate only as a sorcery."
+static: todo "{2}, {T}: Target Vehicle you control becomes an artifact creature until end of turn."
+
+[dft] Guidelight Optimizer
+hash: f5f0463e
+act(tap): mana U
+
+[dft] Guidelight Pathmaker
+hash: e393e07e
+kw: vigilance
+etb: todo "When this Vehicle enters, you may search your library for an artifact card and reveal it. Put it onto the battlefield if its mana value is 2 or less. Otherwise, put it into your hand. If you search your library this way, shuffle."
+kw: crew(2)
+
+[dft] Guidelight Synergist
+hash: 55cc957e
+kw: flying
+static: pt +1/+0 @self each(@artifact.you)
+
+[dft] Haunt the Network
+hash: 11a46a74
+spell: token 2 1/1 colorless Thopter,Artifact with=flying ; lose count(@artifact.you) @opp ; gain count(@artifact.you) @you
+
+[dft] Haunted Hellride
+hash: a8a76964
+static: todo "Whenever you attack, target creature you control gets +1/+0 and gains deathtouch until end of turn. Untap it."
+kw: crew(1)
+
+[dft] Hazard of the Dunes
+hash: 70bd68b1
+kw: reach, trample
+kw: exhaust
+act(mana): put +1/+1 3 @self
+
+[dft] Hazoret, Godseeker
+hash: b09c91f0
+kw: indestructible, haste
+static: none "Start your engines!"
+static: todo "{1}, {T}: Target creature with power 2 or less can't be blocked this turn."
+static: todo "Hazoret can't attack or block unless you have max speed."
+
+[dft] Hellish Sideswipe
+hash: 1d3b5e7f
+cost: sac(@artifact+creature.you)
+spell: destroy @creature ; none "If the sacrificed permanent was a Vehicle, draw a card."
+
+[dft] Hour of Victory
+hash: 1e2c8108
+static: none "Start your engines!"
+etb: token 1 2/2 B Zombie
+static: none "Max speed — {1}{B}, Sacrifice this enchantment: Search your library for a card, put it into your hand, then shuffle. Activate only as a sorcery."
+
+[dft] Howler's Heavy
+hash: 3b8427c6
+kw: cycling(mana)
+static: none "When you cycle this card, target creature or Vehicle an opponent controls gets -3/-0 until end of turn."
+
+[dft] Howlsquad Heavy
+hash: 97af9d8f
+static: none "Start your engines!"
+static: grant haste @creature.you.other.type=Goblin#all
+combat: todo "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token attacks this combat if able."
+static: none "Max speed — {T}: Add {R} for each Goblin you control."
+
+[dft] Hulldrifter
+hash: 60f624d5
+kw: flying
+etb: draw 2 @you
+kw: crew(3)
+
+[dft] Interface Ace
+hash: ac19fbc7
+static: todo "This creature saddles Mounts and crews Vehicles using its toughness rather than its power."
+static: todo "Whenever this creature becomes tapped during your turn, untap it. This ability triggers only once each turn."
+
+[dft] Intimidation Tactics
+hash: 43f43485
+spell: none "Target opponent reveals their hand. You choose an artifact or creature card from it. Exile that card."
+kw: cycling(mana)
+
+[dft] Jibbirik Omnivore
+hash: 811c9dc5
+vanilla
+
+[dft] Kalakscion, Hunger Tyrant
+hash: 811c9dc5
+vanilla
+
+[dft] Keen Buccaneer
+hash: 8bfdb7a9
+kw: vigilance
+kw: exhaust
+act(mana): draw 1 @you ; discard 1 @you ; put +1/+1 1 @self
+
+[dft] Ketramose, the New Dawn
+hash: 609baa0c
+kw: menace, lifelink, indestructible
+static: todo "Ketramose can't attack or block unless there are seven or more cards in exile."
+static: todo "Whenever one or more cards are put into exile from graveyards and/or the battlefield during your turn, you draw a card and lose 1 life."
+
+[dft] Kickoff Celebrations
+hash: 62d6ec7e
+static: none "Start your engines!"
+etb: may discard 1 @you > draw 2 @you
+static: none "Max speed — Sacrifice this enchantment: Creatures and Vehicles you control gain haste until end of turn."
+
+[dft] Kolodin, Triumph Caster
+hash: eab93580
+static: none "Mounts and Vehicles you control have haste."
+static: todo "Whenever a Mount you control enters, it becomes saddled until end of turn."
+static: todo "Whenever a Vehicle you control enters, it becomes an artifact creature until end of turn."
+
+[dft] Lagorin, Soul of Alacria
+hash: 5ad7af8a
+kw: flying
+attacks: todo "Whenever this creature attacks while saddled, put a +1/+1 counter on each of up to two target Mounts and/or Vehicles."
+static: todo "Saddle 1"
+
+[dft] Leonin Surveyor
+hash: 27086859
+static: none "Start your engines!"
+static: if(your-turn) grant first-strike @self
+static: none "Max speed — {3}, Exile this card from your graveyard: Draw a card."
+
+[dft] Lifecraft Engine
+hash: af84cb5f
+static: todo "As this Vehicle enters, choose a creature type. Vehicle creatures you control are the chosen creature type in addition to their other types."
+static: todo "Each creature you control of the chosen type other than this Vehicle gets +1/+1."
+kw: crew(3)
+
+[dft] Lightshield Parry
+hash: 8a435881
+spell: pt +2/+2 @creature eot
+kw: cycling(mana)
+
+[dft] Lightwheel Enhancements
+hash: 2a6738ad
+kw: enchant(creature)
+static: none "Start your engines!"
+static: pt +1/+1 @attached
+static: grant vigilance @attached
+static: none "Max speed — You may cast this card from your graveyard."
+
+[dft] Locust Spray
+hash: d84ba583
+spell: pt -1/-1 @creature eot
+kw: cycling(mana)
+
+[dft] Loot, the Pathfinder
+hash: 083f2545
+kw: double-strike, vigilance, haste
+kw: exhaust
+act(mana,tap): mana any
+act(mana,tap): draw 3 @you
+act(mana,tap): damage 3 @any
+
+[dft] Lotusguard Disciple
+hash: fe14cdfc
+kw: flying
+etb: grant lifelink,indestructible @creature eot
+
+[dft] Loxodon Surveyor
+hash: 11cd8e95
+static: none "Start your engines!"
+static: none "Max speed — {3}, Exile this card from your graveyard: Draw a card."
+
+[dft] Lumbering Worldwagon
+hash: d2aab44c
+static: pt +1/+0 @self each(@land.you)
+etb: none "Whenever this Vehicle enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+kw: crew(4)
+
+[dft] Magmakin Artillerist
+hash: 4bba4f4c
+static: none "Whenever you discard one or more cards, this creature deals that much damage to each opponent."
+kw: cycling(mana)
+static: none "When you cycle this card, it deals 1 damage to each opponent."
+
+[dft] Marauding Mako
+hash: 0b6a36b1
+static: none "Whenever you discard one or more cards, put that many +1/+1 counters on this creature."
+kw: cycling(mana)
+
+[dft] March of the World Ooze
+hash: af13a027
+static: base 6/6 @creature.you#all
+static: add-type Ooze @creature.you#all
+static: todo "Whenever an opponent casts a spell, if it's not their turn, you create a 3/3 green Elephant creature token."
+
+[dft] Marketback Walker
+hash: ecb6eaa8
+etb: put +1/+1 X @self
+act(mana): put +1/+1 1 @self
+dies: draw counters(+1/+1,@self) @you
+
+[dft] Marshals' Pathcruiser
+hash: 69e5ac31
+etb: search "your library for a basic land card, reveal it, put it into your hand, then shuffle."
+kw: exhaust
+act(mana): todo "This Vehicle becomes an artifact creature." ; put +1/+1 2 @self
+kw: crew(5)
+
+[dft] Maximum Overdrive
+hash: 1446486a
+spell: put +1/+1 1 @creature ; grant deathtouch,indestructible @it eot
+
+[dft] Memory Guardian
+hash: 5ce1d3b3
+kw: affinity(artifact), flying
+
+[dft] Mendicant Core, Guidelight
+hash: 2b332234
+static: pt +1/+0 @self each(@artifact.you)
+static: none "Start your engines!"
+static: todo "Max speed — Whenever you cast an artifact spell, you may pay {1}. If you do, copy it."
+
+[dft] Midnight Mangler
+hash: 888896ae
+static: todo "During turns other than yours, this Vehicle is an artifact creature."
+kw: crew(2)
+
+[dft] Migrating Ketradon
+hash: d0858b23
+kw: reach
+etb: gain 4 @you
+kw: cycling(mana)
+
+[dft] Mimeoplasm, Revered One
+hash: 38fc5973
+static: todo "As Mimeoplasm enters, exile up to X creature cards from your graveyard. It enters with three +1/+1 counters on it for each creature card exiled this way."
+static: none "{2}: Mimeoplasm becomes a copy of target creature card exiled with it, except it's 0/0 and has this ability."
+
+[dft] Mindspring Merfolk
+hash: 5f7040aa
+kw: exhaust
+act(mana(X),tap): draw X @you ; put +1/+1 1 @creature.you.type=Merfolk#all
+
+[dft] Molt Tender
+hash: debf007b
+act(tap): mill 1 @you
+act(tap,exile(@card.you.gy)): mana any
+
+[dft] Momentum Breaker
+hash: c6ec62a0
+static: none "Start your engines!"
+etb: todo "Each opponent sacrifices a creature or Vehicle of their choice. Each opponent who can't discards a card."
+static: todo "{2}, Sacrifice this enchantment: You gain life equal to your speed."
+
+[dft] Monument to Endurance
+hash: faaaf290
+static: none "Whenever you discard a card, choose one that hasn't been chosen this turn — Draw a card; Create a Treasure token; Each opponent loses 3 life."
+
+[dft] Mu Yanling, Wind Rider
+hash: 04c1f266
+etb: todo "When Mu Yanling enters, create a 3/2 colorless Vehicle artifact token with crew 1."
+static: grant flying @artifact.you.type=Vehicle#all
+static: none "Whenever one or more creatures you control with flying deal combat damage to a player, draw a card."
+
+[dft] Muraganda Raceway
+hash: f4d5605f
+static: none "Start your engines!"
+act(tap): mana C
+static: none "Max speed — {T}: Add {C}{C}."
+
+[dft] Mutant Surveyor
+hash: d1ca46b7
+static: none "Start your engines!"
+act(mana): pt +1/+1 @self eot
+static: none "Max speed — {3}, Exile this card from your graveyard: Draw a card."
+
+[dft] Nesting Bot
+hash: 983e658d
+static: none "Start your engines!"
+dies: token 1 1/1 colorless Servo,Artifact
+static: todo "Max speed — This creature gets +1/+0."
+
+[dft] Night Market
+hash: 74bcc6e8
+static: enters-tapped
+act(tap): mana any
+kw: cycling(mana)
+
+[dft] Nimble Thopterist
+hash: 5b2bce64
+etb: token 1 1/1 colorless Thopter,Artifact with=flying
+
+[dft] Oildeep Gearhulk
+hash: 2f0e52ee
+kw: lifelink, ward(mana)
+etb: none "When this creature enters, look at target player's hand. You may choose a card from it. If you do, that player discards that card, then draws a card."
+
+[dft] Ooze Patrol
+hash: 4414e20d
+etb: mill 2 @you ; put +1/+1 count(@artifact+creature.you.gy) @self
+
+[dft] Outpace Oblivion
+hash: a0e6875f
+static: none "Start your engines!"
+etb: damage 5 @creature+planeswalker#upto1
+static: todo "{2}, Sacrifice this enchantment: It deals 2 damage to each player who doesn't have max speed."
+
+[dft] Oviya, Automech Artisan
+hash: d357bd04
+static: todo "Each creature that's attacking one of your opponents has trample."
+static: none "{G}, {T}: You may put a creature or Vehicle card from your hand onto the battlefield. If you put an artifact onto the battlefield this way, put two +1/+1 counters on it."
+
+[dft] Pacesetter Paragon
+hash: 04cae927
+kw: exhaust
+act(mana): put +1/+1 1 @self ; grant double-strike @self eot
+
+[dft] Pactdoll Terror
+hash: bf490f8c
+etb: lose 1 @opp ; gain 1 @you
+on enters @artifact.you.other: lose 1 @opp ; gain 1 @you
+
+[dft] Pedal to the Metal
+hash: c1d7756d
+spell: pt +X/+0 @creature eot ; grant first-strike @it eot
+
+[dft] Perilous Snare
+hash: f616a044
+static: none "Start your engines!"
+etb: exile @permanent.!land.opp while-source
+static: todo "Max speed — {T}: Put a +1/+1 counter on target creature or Vehicle you control. Activate only as a sorcery."
+
+[dft] Pit Automaton
+hash: c4395011
+kw: defender
+act(tap): mana CC
+static: todo "{2}, {T}: When you next activate an exhaust ability that isn't a mana ability this turn, copy it. You may choose new targets for the copy."
+
+[dft] Plow Through
+hash: baff891a
+spell: choose 1
+mode: fight @creature.you @creature.opp
+mode: destroy @artifact.type=Vehicle
+
+[dft] Point the Way
+hash: 691f29bd
+static: none "Start your engines!"
+static: none "{3}{G}, Sacrifice this enchantment: Search your library for up to X basic land cards, where X is your speed. Put those cards onto the battlefield tapped, then shuffle."
+
+[dft] Possession Engine
+hash: 7a661ba2
+etb: control @creature.opp while-source ; forbid attack @it ; forbid block @it
+kw: crew(3)
+
+[dft] Pothole Mole
+hash: de8bf628
+etb: mill 3 @you ; none "You may return a land card from your graveyard to your hand."
+
+[dft] Pride of the Road
+hash: 5937e2ae
+kw: vigilance
+static: none "Start your engines!"
+static: todo "Max speed — At the beginning of combat on your turn, target creature or Vehicle you control gains double strike until end of turn."
+
+[dft] Prowcatcher Specialist
+hash: 8897e486
+kw: haste
+kw: exhaust
+act(mana): put +1/+1 2 @self
+
+[dft] Push the Limit
+hash: 15fa74fd
+spell: todo "Return all Mount and Vehicle cards from your graveyard to the battlefield. Sacrifice them at the beginning of the next end step. Vehicles you control become artifact creatures until end of turn." ; grant haste @creature.you#all eot
+
+[dft] Pyrewood Gearhulk
+hash: 0b171059
+kw: vigilance, menace
+etb: pt +2/+2 @creature.you.other#all eot ; grant vigilance,menace @creature.you.other#all eot ; none "Damage can't be prevented this turn."
+
+[dft] Quag Feast
+hash: 0256d9fd
+spell: todo "Choose target creature, planeswalker, or Vehicle. Mill two cards, then destroy the chosen permanent if its mana value is less than or equal to the number of cards in your graveyard."
+
+[dft] Racers' Scoreboard
+hash: dd1958ea
+static: none "Start your engines!"
+etb: draw 2 @you ; discard 1 @you
+static: none "Max speed — Spells you cast cost {1} less to cast."
+
+[dft] Radiant Lotus
+hash: 78dbb75c
+static: none "{T}, Sacrifice one or more artifacts: Choose a color. Target player adds three mana of the chosen color for each artifact sacrificed this way."
+
+[dft] Rangers' Aetherhive
+hash: 665cf712
+kw: vigilance
+static: todo "Whenever you activate an exhaust ability, create a 1/1 colorless Thopter artifact creature token with flying."
+kw: crew(1)
+
+[dft] Rangers' Refueler
+hash: 0bc92f1f
+static: none "Whenever you activate an exhaust ability, draw a card."
+kw: exhaust
+act(mana): todo "This Vehicle becomes an artifact creature." ; put +1/+1 1 @self
+kw: crew(2)
+
+[dft] Reckless Velocitaur
+hash: ba757312
+static: todo "Whenever this creature saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gets +2/+0 and gains trample until end of turn."
+
+[dft] Redshift, Rocketeer Chief
+hash: 753e8dca
+kw: vigilance
+static: none "{T}: Add X mana of any one color, where X is Redshift's power. Spend this mana only to activate abilities."
+kw: exhaust
+act(mana): none "Put any number of permanent cards from your hand onto the battlefield."
+
+[dft] Reef Roads
+hash: c07cd3f7
+static: none "This land enters tapped unless you control a Mount or Vehicle."
+act(tap): mana U
+act(mana,tap,sac(@self)) sorcery: token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Regal Imperiosaur
+hash: 8a09a030
+static: pt +1/+1 @creature.you.other.type=Dinosaur#all
+
+[dft] Repurposing Bay
+hash: 58bc9011
+static: todo "{2}, {T}, Sacrifice another artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery."
+
+[dft] Ride's End
+hash: 6096a0cc
+static: none "This spell costs {3} less to cast if it targets a tapped permanent."
+spell: exile @creature
+
+[dft] Ripclaw Wrangler
+hash: 408c9f8b
+etb: discard 1 @opp
+kw: crew(2)
+
+[dft] Riptide Gearhulk
+hash: 75db330d
+kw: double-strike, prowess
+etb: tuck @permanent.!land.opp#upto1
+
+[dft] Rise from the Wreck
+hash: 47a577ff
+spell: regrow @creature.you.gy#upto1 ; none "Also up to one Mount card, up to one Vehicle card, and up to one creature card with no abilities."
+
+[dft] Risen Necroregent
+hash: 28f2b5a9
+static: none "Start your engines!"
+endstep: todo "Max speed — At the beginning of your end step, create a 2/2 black Zombie creature token."
+
+[dft] Risky Shortcut
+hash: ef4978d6
+spell: draw 2 @you ; lose 2 @player#all
+
+[dft] Riverchurn Monument
+hash: 7fc9d222
+act(mana,tap): mill 2 @player#all
+kw: exhaust
+act(mana,tap): none "Any number of target players each mill cards equal to the number of cards in their graveyard."
+
+[dft] Riverpyre Verge
+hash: 7bd77bdf
+act(tap): mana R
+act(tap): mana U
+static: none "Activate the second mana ability only if you control an Island or a Mountain."
+
+[dft] Road Rage
+hash: 6d484a49
+spell: todo "Road Rage deals X damage to target creature or planeswalker, where X is 2 plus the number of Mounts and Vehicles you control."
+
+[dft] Roadside Assistance
+hash: c837d87f
+kw: enchant(creature)
+etb: token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+static: pt +1/+1 @attached
+static: grant lifelink @attached
+
+[dft] Roadside Blowout
+hash: 6887d6fb
+static: none "This spell costs {2} less to cast if it targets a permanent with mana value 1."
+spell: bounce @creature.opp ; draw 1 @you
+
+[dft] Rocketeer Boostbuggy
+hash: adabe0bc
+attacks: none "Whenever this Vehicle attacks, create a Treasure token."
+kw: exhaust
+act(mana): todo "This Vehicle becomes an artifact creature." ; put +1/+1 1 @self
+kw: crew(1)
+
+[dft] Rocky Roads
+hash: e1caec4f
+static: none "This land enters tapped unless you control a Mount or Vehicle."
+act(tap): mana R
+act(mana,tap,sac(@self)) sorcery: token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Rover Blades
+hash: b0e443ba
+kw: double-strike
+static: grant double-strike @attached
+kw: equip(mana), crew(2)
+
+[dft] Run Over
+hash: 105c50f3
+static: none "This spell costs {1} less to cast if it targets a Mount or Vehicle you control."
+spell: damage power(@creature.you) @creature.opp
+
+[dft] Sab-Sunen, Luxa Embodied
+hash: f21a9121
+kw: reach, trample, indestructible
+static: todo "Sab-Sunen can't attack or block unless it has an even number of counters on it."
+static: todo "At the beginning of your first main phase, put a +1/+1 counter on Sab-Sunen. Then if it has an odd number of counters on it, draw two cards."
+
+[dft] Sabotage Strategist
+hash: ae92114d
+kw: flying, vigilance
+static: todo "Whenever one or more creatures attack you, those creatures get -1/-0 until end of turn."
+kw: exhaust
+act(mana): put +1/+1 3 @self
+
+[dft] Salvation Engine
+hash: f400af25
+static: pt +2/+2 @creature.you.artifact.other#all
+attacks: raise @artifact.you.gy#upto1
+kw: crew(6)
+
+[dft] Samut, the Driving Force
+hash: 3bb64b3e
+kw: first-strike, vigilance, haste
+static: none "Start your engines!"
+static: todo "Other creatures you control get +X/+0, where X is your speed."
+static: none "Noncreature spells you cast cost {X} less to cast, where X is your speed."
+
+[dft] Scrap Compactor
+hash: 09dd44ca
+act(mana,tap,sac(@self)): damage 3 @creature
+act(mana,tap,sac(@self)): destroy @creature
+
+[dft] Scrounging Skyray
+hash: 43f834de
+kw: flying
+static: none "Whenever you discard one or more cards, put that many +1/+1 counters on this creature."
+kw: cycling(mana)
+
+[dft] Shefet Archfiend
+hash: b93d0834
+kw: flying
+etb: pt -2/-2 @creature.other#all eot
+kw: cycling(mana)
+
+[dft] Silken Strength
+hash: a29043ab
+kw: flash, enchant(creature)
+etb: untap @attached
+static: pt +1/+2 @attached
+static: grant reach @attached
+
+[dft] Sita Varma, Masked Racer
+hash: b8223474
+kw: exhaust
+act(mana(X)): put +1/+1 X @self ; todo "Then you may have the base power and toughness of each other creature you control become equal to Sita Varma's power until end of turn."
+
+[dft] Skybox Ferry
+hash: e4ed6c6c
+kw: flying, crew(2)
+kw: cycling(mana)
+
+[dft] Skycrash
+hash: d7bd4e0d
+spell: destroy @artifact
+kw: cycling(mana)
+
+[dft] Skyseer's Chariot
+hash: de6270f7
+kw: flying
+static: none "As this Vehicle enters, choose a nonland card name. Activated abilities of sources with the chosen name cost {2} more to activate."
+kw: crew(2)
+
+[dft] Skyserpent Seeker
+hash: cfddd49d
+kw: flying, deathtouch
+kw: exhaust
+act(mana): search "cards from the top of your library until you reveal two land cards. Put those onto the battlefield tapped and the rest on the bottom." ; put +1/+1 1 @self
+
+[dft] Skystreak Engineer
+hash: 37fb91da
+kw: flying
+kw: exhaust
+act(mana): put +1/+1 2 @self
+
+[dft] Slick Imitator
+hash: 30415d60
+static: none "Start your engines!"
+static: todo "Max speed — {1}, Sacrifice this creature: Copy target spell you control. You may choose new targets for the copy."
+
+[dft] Spectacular Pileup
+hash: de5ab2d2
+spell: todo "All creatures and Vehicles lose indestructible until end of turn, then destroy all creatures and Vehicles."
+kw: cycling(mana)
+
+[dft] Spectral Interference
+hash: f09e8c93
+spell: cancel @spell unless(mana) ; none "Only artifact or creature spells."
+
+[dft] Spell Pierce
+hash: b7de00fb
+spell: cancel @spell unless(mana) ; none "Only noncreature spells."
+
+[dft] Spikeshell Harrier
+hash: bf098845
+etb: bounce @creature.opp ; none "If that opponent's speed is greater than each other player's speed, reduce that opponent's speed by 1."
+
+[dft] Spin Out
+hash: 5b1b0036
+spell: destroy @creature
+
+[dft] Spire Mechcycle
+hash: 02473b44
+kw: haste
+static: todo "Exhaust — Tap another untapped Mount or Vehicle you control: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it for each Mount and/or Vehicle you control other than this Vehicle."
+kw: crew(2)
+
+[dft] Spotcycle Scouter
+hash: 8c0f255d
+etb: scry 2
+kw: crew(1)
+
+[dft] Stall Out
+hash: dd48850f
+spell: tap @creature ; put stun 3 @it
+kw: cycling(mana)
+
+[dft] Stampeding Scurryfoot
+hash: b88cd8d8
+kw: exhaust
+act(mana): put +1/+1 1 @self ; token 1 3/3 G Elephant
+
+[dft] Starting Column
+hash: a6d0b5ee
+static: none "Start your engines!"
+act(tap): mana any
+static: none "Max speed — {T}, Sacrifice this artifact: Draw two cards, then discard a card."
+
+[dft] Stock Up
+hash: 565fdc6e
+spell: search "the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order."
+
+[dft] Streaking Oilgorger
+hash: be337e1b
+kw: flying, haste
+static: none "Start your engines!"
+static: todo "Max speed — This creature has lifelink."
+
+[dft] Sunbillow Verge
+hash: 2883dc89
+act(tap): mana W
+act(tap): mana R
+static: none "Activate the second mana ability only if you control a Mountain or a Plains."
+
+[dft] Sundial, Dawn Tyrant
+hash: 811c9dc5
+vanilla
+
+[dft] Swiftwing Assailant
+hash: 1cc8218c
+kw: flying
+static: none "Start your engines!"
+static: todo "Max speed — This creature gets +0/+1 and has vigilance."
+
+[dft] Syphon Fuel
+hash: a238235a
+spell: pt -6/-6 @creature eot ; gain 2 @you
+
+[dft] Terrian, World Tyrant
+hash: 811c9dc5
+vanilla
+
+[dft] The Aetherspark
+hash: ffa96f54
+static: todo "As long as The Aetherspark is attached to a creature, The Aetherspark can't be attacked and has 'Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on The Aetherspark.'"
+loyalty +1: attach @self @creature.you#upto1 ; put +1/+1 1 @it
+loyalty -5: draw 2 @you
+loyalty -10: mana any
+
+[dft] The Last Ride
+hash: be021ff6
+static: todo "The Last Ride gets -X/-X, where X is your life total."
+act(mana,life(2)): draw 1 @you
+kw: crew(2)
+
+[dft] The Speed Demon
+hash: ab762a04
+kw: flying, trample
+static: none "Start your engines!"
+endstep: todo "At the beginning of your end step, you draw X cards and lose X life, where X is your speed."
+
+[dft] Thopter Fabricator
+hash: 08ed3a5a
+kw: flying
+static: todo "Whenever you draw your second card each turn, create a 1/1 colorless Thopter artifact creature token with flying."
+kw: crew(2)
+
+[dft] Thunderhead Gunner
+hash: 629ff44f
+kw: reach
+static: none "Discard a card: Draw a card. Activate only as a sorcery and only once each turn."
+
+[dft] Thundering Broodwagon
+hash: d9020146
+kw: reach, menace
+etb: destroy @permanent.!land.opp.mv<=4
+kw: crew(3)
+kw: cycling(mana)
+
+[dft] Thunderous Velocipede
+hash: 0158a861
+kw: trample
+static: todo "Each other Vehicle and creature you control enters with an additional +1/+1 counter on it if its mana value is 4 or less. Otherwise, it enters with three additional +1/+1 counters on it."
+kw: crew(3)
+
+[dft] Ticket Tortoise
+hash: b28830af
+kw: defender
+etb: none "When this creature enters, if an opponent controls more lands than you, you create a Treasure token."
+
+[dft] Trade the Helm
+hash: 4f1e6450
+spell: todo "Exchange control of target artifact or creature you control and target artifact or creature an opponent controls."
+kw: cycling(mana)
+
+[dft] Transit Mage
+hash: 4450fdd1
+etb: search "your library for an artifact card with mana value 4 or 5, reveal it, put it into your hand, then shuffle."
+
+[dft] Trip Up
+hash: a9000776
+spell: tuck @permanent.!land
+kw: cycling(mana)
+
+[dft] Tune Up
+hash: 78729e98
+spell: raise @artifact.you.gy ; none "If it's a Vehicle, it becomes an artifact creature."
+
+[dft] Tyrox, Saurid Tyrant
+hash: 811c9dc5
+vanilla
+
+[dft] Unstoppable Plan
+hash: 76992ecf
+endstep: untap @permanent.!land.you#all
+
+[dft] Unswerving Sloth
+hash: 76aa718f
+attacks: todo "Whenever this creature attacks while saddled, it gains indestructible until end of turn. Untap all creatures you control."
+static: todo "Saddle 4"
+
+[dft] Valor's Flagship
+hash: 62908d60
+kw: flying, first-strike, lifelink, crew(3)
+kw: cycling(mana)
+static: none "When you cycle this card, create X 1/1 colorless Pilot creature tokens."
+
+[dft] Veloheart Bike
+hash: 48c40a67
+etb: gain 2 @you
+act(tap): mana any
+kw: crew(2)
+
+[dft] Venomsac Lagac
+hash: 563d64fd
+kw: deathtouch
+attacks: todo "Whenever this creature attacks while saddled, it gets +0/+3 until end of turn."
+static: todo "Saddle 2"
+
+[dft] Veteran Beastrider
+hash: 9cc61223
+endstep: untap @creature.you#all
+act(mana): pt +1/+1 @creature.you#all eot
+
+[dft] Vnwxt, Verbose Host
+hash: e217c977
+static: none "Start your engines!"
+static: none "You have no maximum hand size."
+static: none "Max speed — If you would draw a card, draw two cards instead."
+
+[dft] Voyage Home
+hash: a229a17d
+kw: affinity(artifact)
+spell: draw 3 @you ; gain 3 @you
+
+[dft] Voyager Glidecar
+hash: 9818dbc4
+etb: scry 1
+act(tap(@creature.you.other#3)): todo "Until end of turn, this Vehicle becomes an artifact creature." ; grant flying @self eot ; put +1/+1 1 @self
+kw: crew(1)
+
+[dft] Voyager Quickwelder
+hash: ccffedd7
+static: cheaper @spell.you.artifact
+
+[dft] Walking Sarcophagus
+hash: faebee16
+static: none "Start your engines!"
+static: todo "Max speed — This creature gets +1/+2."
+
+[dft] Wastewood Verge
+hash: 378be1ca
+act(tap): mana G
+act(tap): mana B
+static: none "Activate the second mana ability only if you control a Swamp or a Forest."
+
+[dft] Waxen Shapethief
+hash: b1ca1821
+kw: flash
+static: todo "You may have this creature enter as a copy of an artifact or creature you control."
+kw: cycling(mana)
+
+[dft] Webstrike Elite
+hash: 9e385951
+kw: reach
+kw: cycling(mana)
+static: none "When you cycle this card, destroy up to one target artifact or enchantment with mana value X."
+
+[dft] Wickerfolk Indomitable
+hash: 94954f53
+static: none "You may cast this card from your graveyard by paying 2 life and sacrificing an artifact or creature in addition to paying its other costs."
+
+[dft] Wild Roads
+hash: f26819bb
+static: none "This land enters tapped unless you control a Mount or Vehicle."
+act(tap): mana G
+act(mana,tap,sac(@self)) sorcery: token 1 1/1 colorless Pilot ; todo "The token saddles Mounts and crews Vehicles as though its power were 2 greater."
+
+[dft] Willowrush Verge
+hash: bbb49aa0
+act(tap): mana U
+act(tap): mana G
+static: none "Activate the second mana ability only if you control a Forest or an Island."
+
+[dft] Winter, Cursed Rider
+hash: 825aeb57
+kw: ward(life(2))
+static: todo "Artifacts you control have 'Ward—Pay 2 life.'"
+kw: exhaust
+act(mana,tap): todo "Exile X artifact cards from your graveyard: Each other nonartifact creature gets -X/-X until end of turn."
+
+[dft] Wreck Remover
+hash: fe59fa93
+etb: exile @card.gy#upto1 ; gain 1 @you
+attacks: exile @card.gy#upto1 ; gain 1 @you
+kw: cycling(mana)
+
+[dft] Wreckage Wickerfolk
+hash: 5d388f23
+kw: flying
+etb: surveil 2
+
+[dft] Wretched Doll
+hash: 43b10192
+act(mana,tap): surveil 1
+
+[dft] Zahur, Glory's Past
+hash: f6b608b0
+static: none "Start your engines!"
+act(sac(@creature.you.other)) once: surveil 1
+static: todo "Max speed — Whenever a nontoken creature you control dies, create a tapped 2/2 black Zombie creature token."

@@ -1,0 +1,1287 @@
+[eoe] Adagia, Windswept Bastion
+hash: 3221f78f
+static: enters-tapped
+act(tap): mana W
+static: none "Station"
+static: todo "12+ | {3}{W}, {T}: Create a token that's a copy of target artifact or enchantment you control, except it's legendary. Activate only as a sorcery."
+
+[eoe] All-Fates Scroll
+hash: 51f0962d
+act(tap): mana any
+act(mana,tap,sac(@self)): todo "{7}, {T}, Sacrifice this artifact: Draw X cards, where X is the number of differently named lands you control."
+
+[eoe] All-Fates Stalker
+hash: 682a1717
+etb: exile @creature.!type=Assassin#upto1 while-source
+static: none "Warp {1}{W}"
+
+[eoe] Alpharael, Dreaming Acolyte
+hash: 8d3ce7a9
+etb: draw 2 @you ; discard 2 @you
+static: if(your-turn) grant deathtouch @self
+
+[eoe] Alpharael, Stonechosen
+hash: 9fa24a75
+static: none "Ward—Discard a card at random."
+attacks: todo "Void — Whenever Alpharael attacks, if a nonland permanent left the battlefield this turn or a spell was warped this turn, defending player loses half their life, rounded up."
+
+[eoe] Annul
+hash: a4c8666a
+spell: cancel @spell
+
+[eoe] Anticausal Vestige
+hash: 09dbd7ad
+on leaves @self: draw 1 @you ; none "You may put a permanent card with mana value less than or equal to the number of lands you control from your hand onto the battlefield tapped."
+static: none "Warp {4}"
+
+[eoe] Archenemy's Charm
+hash: 3f7ddc28
+spell: choose 1
+mode: exile @creature+planeswalker
+mode: regrow @creature+planeswalker.you.gy#1-2
+mode: put +1/+1 2 @creature.you ; grant lifelink @it eot
+
+[eoe] Astelli Reclaimer
+hash: 87df4b89
+kw: flying
+etb: none "When this creature enters, return target noncreature, nonland permanent card with mana value X or less from your graveyard to the battlefield, where X is the amount of mana spent to cast this creature."
+static: none "Warp {2}{W}"
+
+[eoe] Atmospheric Greenhouse
+hash: 55a76105
+etb: put +1/+1 1 @creature.you#all
+static: todo "Station"
+static: todo "8+ | Flying, trample"
+
+[eoe] Atomic Microsizer
+hash: dd790b27
+static: pt +1/+0 @attached
+on attacks @attached: forbid be-blocked @creature#upto1 eot ; base 1/1 @it eot
+kw: equip(mana)
+
+[eoe] Auxiliary Boosters
+hash: 5896be32
+etb: token 1 2/2 colorless Robot,Artifact ; attach @self @it
+static: pt +1/+2 @attached ; grant flying @attached
+kw: equip(mana)
+
+[eoe] Beamsaw Prospector
+hash: ffb7ff98
+dies: none "Create a Lander token."
+
+[eoe] Beyond the Quiet
+hash: 450361da
+spell: exile @creature#all
+
+[eoe] Bioengineered Future
+hash: 02b6e191
+etb: none "Create a Lander token."
+static: todo "Each creature you control enters with an additional +1/+1 counter on it for each land that entered the battlefield under your control this turn."
+
+[eoe] Biomechan Engineer
+hash: 9ed997f2
+etb: none "Create a Lander token."
+act(mana): draw 2 @you ; token 1 2/2 colorless Robot,Artifact
+
+[eoe] Biosynthic Burst
+hash: f93e3b6c
+spell: put +1/+1 1 @creature.you ; grant reach,trample,indestructible @it eot ; untap @it
+
+[eoe] Biotech Specialist
+hash: d1ae4799
+etb: none "Create a Lander token."
+static: todo "Whenever you sacrifice an artifact, this creature deals 2 damage to target opponent."
+
+[eoe] Blade of the Swarm
+hash: 92bfe2c6
+etb: choose 1
+mode: put +1/+1 2 @self
+mode: none "Put target exiled card with warp on the bottom of its owner's library."
+
+[eoe] Blooming Stinger
+hash: de88bb6f
+kw: deathtouch
+etb: grant deathtouch @creature.you.other eot
+
+[eoe] Bombard
+hash: d3938269
+spell: damage 4 @creature
+
+[eoe] Brightspear Zealot
+hash: 2edf6160
+kw: vigilance
+static: todo "This creature gets +2/+0 as long as you've cast two or more spells this turn."
+
+[eoe] Broodguard Elite
+hash: 09df5e11
+etb: put +1/+1 X @self
+on leaves @self: put +1/+1 counters(+1/+1,@self) @creature.you
+static: none "Warp {X}{G}"
+
+[eoe] Bygone Colossus
+hash: 1ce75256
+static: none "Warp {3}"
+
+[eoe] Cerebral Download
+hash: fcca4762
+spell: none "Surveil X, where X is the number of artifacts you control." ; draw 3 @you
+
+[eoe] Chorale of the Void
+hash: 8dce6c1b
+kw: enchant(creature)
+on attacks @attached: raise @creature.opp.gy tapped
+endstep: todo "Void — At the beginning of your end step, sacrifice this Aura unless a nonland permanent left the battlefield this turn or a spell was warped this turn."
+
+[eoe] Chrome Companion
+hash: 8f758813
+static: todo "Whenever this creature becomes tapped, you gain 1 life."
+act(mana,tap): none "Put target card from a graveyard on the bottom of its owner's library."
+
+[eoe] Close Encounter
+hash: 15b1799b
+spell: damage power(@creature.you) @creature
+
+[eoe] Cloudsculpt Technician
+hash: 5e258d3b
+kw: flying
+static: if(count(@artifact.you)>=1) pt +1/+0 @self
+
+[eoe] Codecracker Hound
+hash: c05fcd63
+etb: none "When this creature enters, look at the top two cards of your library. Put one into your hand and the other into your graveyard."
+static: none "Warp {2}{U}"
+
+[eoe] Comet Crawler
+hash: 599f8ece
+kw: lifelink
+attacks: may sacrifice @creature+artifact.you.other > pt +2/+0 @self eot
+
+[eoe] Command Bridge
+hash: 8b540611
+static: enters-tapped
+etb: todo "When this land enters, sacrifice it unless you tap an untapped permanent you control."
+act(tap): mana any
+
+[eoe] Consult the Star Charts
+hash: 37743f67
+kw: kicker(mana)
+spell: none "Look at the top X cards of your library, where X is the number of lands you control. Put one of those cards into your hand, or two if kicked. Put the rest on the bottom in a random order."
+
+[eoe] Cosmogoyf
+hash: 207d7c99
+static: todo "Cosmogoyf's power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1."
+
+[eoe] Cosmogrand Zenith
+hash: 58d817f7
+on cast @spell.you.second: choose 1
+mode: token 2 1/1 W Human,Soldier
+mode: put +1/+1 1 @creature.you#all
+
+[eoe] Cryogen Relic
+hash: 383a05a7
+etb: draw 1 @you
+on leaves @self: draw 1 @you
+act(mana,sac(@self)): put stun 1 @creature.tapped#upto1
+
+[eoe] Cryoshatter
+hash: 6e69deb3
+kw: enchant(creature)
+static: pt -5/-0 @attached
+on damaged @attached: destroy @it
+static: todo "When enchanted creature becomes tapped, destroy it."
+
+[eoe] Cut Propulsion
+hash: 4dd0f800
+spell: todo "Target creature deals damage to itself equal to its power. If that creature has flying, it deals twice that much damage to itself instead."
+
+[eoe] Dark Endurance
+hash: 0f9b56ad
+static: cheaper @self
+spell: pt +2/+0 @creature eot ; grant indestructible @it eot
+
+[eoe] Dauntless Scrapbot
+hash: 0bf63c86
+etb: none "When this creature enters, exile each opponent's graveyard. Create a Lander token."
+
+[eoe] Dawnsire, Sunstar Dreadnought
+hash: 31915dc1
+static: todo "Station"
+static: todo "10+ | Whenever you attack, Dawnsire deals 100 damage to up to one target creature or planeswalker."
+static: todo "20+ | Flying"
+
+[eoe] Dawnstrike Vanguard
+hash: da672da4
+kw: lifelink
+endstep: if(count(@creature.you.tapped)>=2) put +1/+1 1 @creature.you.other#all
+
+[eoe] Debris Field Crusher
+hash: 0194c644
+etb: damage 3 @any
+static: todo "Station"
+static: todo "8+ | Flying"
+act(mana): pt +2/+0 @self eot
+
+[eoe] Decode Transmissions
+hash: 6a9449da
+spell: draw 2 @you ; lose 2 @you
+spell: todo "Void — If a nonland permanent left the battlefield this turn or a spell was warped this turn, instead you draw two cards and each opponent loses 2 life."
+
+[eoe] Depressurize
+hash: e3102f6d
+spell: pt -3/-0 @creature eot ; if(power(@it)<=0) destroy @it
+
+[eoe] Desculpting Blast
+hash: 47aa9131
+spell: bounce @permanent.!land ; todo "If it was attacking, create a 1/1 colorless Drone artifact creature token with flying and 'This token can block only creatures with flying.'"
+
+[eoe] Devastating Onslaught
+hash: 714fd711
+spell: todo "Create X tokens that are copies of target artifact or creature you control. Those tokens gain haste until end of turn. Sacrifice them at the beginning of the next end step."
+
+[eoe] Diplomatic Relations
+hash: 2cfe538a
+spell: pt +1/+0 @creature.you eot ; grant vigilance @it eot ; damage power(@it) @creature.opp
+
+[eoe] Divert Disaster
+hash: 7b23c24f
+spell: cancel @spell unless(mana) ; none "If they do, you create a Lander token."
+
+[eoe] Dockworker Drone
+hash: ca717314
+etb: put +1/+1 1 @self
+dies: put +1/+1 counters(+1/+1,@self) @creature.you
+
+[eoe] Drill Too Deep
+hash: f7ebfb24
+spell: choose 1
+mode: none "Put five charge counters on target Spacecraft or Planet you control."
+mode: destroy @artifact
+
+[eoe] Drix Fatemaker
+hash: 44760410
+etb: put +1/+1 1 @creature
+static: grant trample @creature.you.countered#all
+static: none "Warp {1}{G}"
+
+[eoe] Dual-Sun Adepts
+hash: 5868d70f
+kw: double-strike
+act(mana): pt +1/+1 @creature.you#all eot
+
+[eoe] Dual-Sun Technique
+hash: 6a1f5cf2
+spell: grant double-strike @creature.you eot ; if(counters(+1/+1,@it)>=1) draw 1 @you
+
+[eoe] Dubious Delicacy
+hash: 4930b3e9
+kw: flash
+etb: pt -3/-3 @creature#upto1 eot
+act(mana,tap,sac(@self)): gain 3 @you
+act(mana,tap,sac(@self)): lose 3 @opp
+
+[eoe] Dyadrine, Synthesis Amalgam
+hash: d5e1e78b
+kw: trample
+etb: todo "Dyadrine enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it."
+static: todo "Whenever you attack, you may remove a +1/+1 counter from each of two creatures you control. If you do, draw a card and create a 2/2 colorless Robot artifact creature token."
+
+[eoe] Edge Rover
+hash: 60abe72e
+kw: reach
+dies: none "Each player creates a Lander token."
+
+[eoe] Elegy Acolyte
+hash: 8144986a
+kw: lifelink
+static: todo "Whenever one or more creatures you control deal combat damage to a player, you draw a card and lose 1 life."
+endstep: todo "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, create a 2/2 colorless Robot artifact creature token."
+
+[eoe] Embrace Oblivion
+hash: d5fbd227
+cost: sac(@artifact+creature.you)
+spell: destroy @creature
+
+[eoe] Emergency Eject
+hash: b4f433b8
+spell: destroy @permanent.!land ; none "Its controller creates a Lander token."
+
+[eoe] Emissary Escort
+hash: 54b3e91c
+static: todo "This creature gets +X/+0, where X is the greatest mana value among other artifacts you control."
+
+[eoe] Entropic Battlecruiser
+hash: 5bbf583f
+static: todo "Station"
+static: todo "1+ | Whenever an opponent discards a card, they lose 3 life."
+static: todo "8+ | Flying, deathtouch"
+static: todo "Whenever this Spacecraft attacks, each opponent discards a card. Each opponent who can't loses 3 life."
+
+[eoe] Eumidian Terrabotanist
+hash: 52fa4971
+on enters @land.you: gain 1 @you
+
+[eoe] Eusocial Engineering
+hash: 0fb6fd1e
+on enters @land.you: token 1 2/2 colorless Robot,Artifact
+static: none "Warp {1}{G}"
+
+[eoe] Evendo, Waking Haven
+hash: 3d6dc29a
+static: enters-tapped
+act(tap): mana G
+static: none "Station"
+static: none "12+ | {G}, {T}: Add {G} for each creature you control."
+
+[eoe] Exalted Sunborn
+hash: 12c78e53
+kw: flying, lifelink
+static: todo "If one or more tokens would be created under your control, twice that many of those tokens are created instead."
+static: none "Warp {1}{W}"
+
+[eoe] Exosuit Savior
+hash: 68c412ee
+kw: flying
+etb: bounce @permanent.you.other#upto1
+
+[eoe] Extinguisher Battleship
+hash: dc681168
+etb: destroy @permanent.!creature ; damage 4 @creature.other#all
+static: todo "Station"
+static: todo "5+ | Flying, trample"
+
+[eoe] Faller's Faithful
+hash: 6f9a81fa
+etb: destroy @creature.other#upto1 ; none "If that creature wasn't dealt damage this turn, its controller draws two cards."
+
+[eoe] Famished Worldsire
+hash: 3f7b8e4a
+kw: ward(mana)
+static: todo "Devour land 3"
+etb: none "When this creature enters, look at the top X cards of your library, where X is this creature's power. Put any number of land cards from among them onto the battlefield tapped, then shuffle."
+
+[eoe] Fell Gravship
+hash: 952a71aa
+etb: mill 3 @you ; regrow @creature+artifact.you.gy
+static: todo "Station"
+static: todo "8+ | Flying, lifelink"
+
+[eoe] Flight-Deck Coordinator
+hash: cbff35c0
+endstep: if(count(@creature.you.tapped)>=2) gain 2 @you
+
+[eoe] Focus Fire
+hash: e34e7ed7
+spell: todo "Focus Fire deals X damage to target attacking or blocking creature, where X is 2 plus the number of creatures and/or Spacecraft you control."
+
+[eoe] Frenzied Baloth
+hash: 180a7469
+static: none "This spell can't be countered."
+kw: trample, haste
+static: none "Creature spells you control can't be countered."
+static: none "Combat damage can't be prevented."
+
+[eoe] Frontline War-Rager
+hash: 01bf33dd
+endstep: if(count(@creature.you.tapped)>=2) put +1/+1 1 @self
+
+[eoe] Full Bore
+hash: 5ad01f1c
+spell: pt +3/+2 @creature.you eot ; todo "If that creature was cast for its warp cost, it also gains trample and haste until end of turn."
+
+[eoe] Fungal Colossus
+hash: 583775cf
+static: cheaper @self
+
+[eoe] Galactic Wayfarer
+hash: dd4a25a0
+etb: none "Create a Lander token."
+
+[eoe] Galvanizing Sawship
+hash: 10a286e0
+static: todo "Station"
+static: todo "3+ | Flying, haste"
+
+[eoe] Gene Pollinator
+hash: ca660a8c
+act(tap,tap(@permanent.you)): mana any
+
+[eoe] Genemorph Imago
+hash: 01a69600
+kw: flying
+on enters @land.you: base 3/3 @creature eot ; if(count(@land.you)>=6) instead base 6/6 @creature eot
+
+[eoe] Germinating Wurm
+hash: 1b14e0d9
+etb: gain 2 @you
+static: none "Warp {1}{G}"
+
+[eoe] Gigastorm Titan
+hash: 60e460d4
+static: cheaper @self
+
+[eoe] Glacier Godmaw
+hash: ddd79ed8
+kw: trample
+etb: none "Create a Lander token."
+on enters @land.you: pt +1/+1 @creature.you#all eot ; grant vigilance,haste @creature.you#all eot
+
+[eoe] Gravblade Heavy
+hash: 34f9231a
+static: if(count(@artifact.you)>=1) pt +1/+0 @self
+static: if(count(@artifact.you)>=1) grant deathtouch @self
+
+[eoe] Gravkill
+hash: a5a530a1
+spell: exile @creature
+
+[eoe] Gravpack Monoist
+hash: 66632336
+kw: flying
+dies: token 1 2/2 colorless Robot,Artifact tapped
+
+[eoe] Haliya, Ascendant Cadet
+hash: 29de257e
+etb: put +1/+1 1 @creature.you
+attacks: put +1/+1 1 @creature.you
+static: none "Whenever one or more creatures you control with +1/+1 counters on them deal combat damage to a player, draw a card."
+
+[eoe] Haliya, Guided by Light
+hash: 5ff232d5
+on enters @creature+artifact.you: gain 1 @you
+endstep: if(life-gained>=3) draw 1 @you
+static: none "Warp {W}"
+
+[eoe] Hardlight Containment
+hash: f3988444
+kw: enchant(artifact)
+etb: exile @creature.opp while-source
+static: none "Enchanted permanent has ward {1}."
+
+[eoe] Harmonious Grovestrider
+hash: 4f8eb502
+kw: ward(mana)
+static: pt +1/+1 @self each(@land.you)
+
+[eoe] Hemosymbic Mite
+hash: c62bea71
+static: todo "Whenever this creature becomes tapped, another target creature you control gets +X/+X until end of turn, where X is this creature's power."
+
+[eoe] Honor
+hash: 38898b3e
+spell: put +1/+1 1 @creature ; draw 1 @you
+
+[eoe] Honored Knight-Captain
+hash: 97730f8e
+etb: token 1 1/1 W Human,Soldier
+act(mana,sac(@self)): search "an Equipment card"
+
+[eoe] Hullcarver
+hash: f4d41ef0
+kw: deathtouch
+
+[eoe] Hylderblade
+hash: 663cc39a
+static: pt +3/+1 @attached
+endstep: todo "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, attach this Equipment to target creature you control."
+kw: equip(mana)
+
+[eoe] Hymn of the Faller
+hash: bd303829
+spell: surveil 1 ; draw 1 @you ; lose 1 @you
+spell: none "Void — If a nonland permanent left the battlefield this turn or a spell was warped this turn, draw another card."
+
+[eoe] Icecave Crasher
+hash: 3440d76e
+kw: trample
+on enters @land.you: pt +1/+0 @self eot
+
+[eoe] Icetill Explorer
+hash: ea47f972
+static: none "You may play an additional land on each of your turns."
+static: none "You may play lands from your graveyard."
+on enters @land.you: mill 1 @you
+
+[eoe] Illvoi Galeblade
+hash: b58609b7
+kw: flash, flying
+act(mana,sac(@self)): draw 1 @you
+
+[eoe] Illvoi Infiltrator
+hash: d9a18164
+static: todo "This creature can't be blocked if you've cast two or more spells this turn."
+hits: draw 1 @you
+
+[eoe] Illvoi Light Jammer
+hash: 77efbd08
+kw: flash
+etb: attach @self @creature.you ; grant hexproof @attached eot
+static: pt +1/+2 @attached
+kw: equip(mana)
+
+[eoe] Illvoi Operative
+hash: 58879c83
+on cast @spell.you.second: put +1/+1 1 @self
+
+[eoe] Infinite Guideline Station
+hash: 84add440
+etb: todo "When Infinite Guideline Station enters, create a tapped 2/2 colorless Robot artifact creature token for each multicolored permanent you control."
+static: todo "Station"
+static: todo "12+ | Flying"
+static: none "Whenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control."
+
+[eoe] Insatiable Skittermaw
+hash: 9f402417
+kw: menace
+endstep: todo "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, put a +1/+1 counter on this creature."
+
+[eoe] Interceptor Mechan
+hash: 3bc5172b
+kw: flying
+etb: regrow @artifact+creature.you.gy
+endstep: todo "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, put a +1/+1 counter on this creature."
+
+[eoe] Intrepid Tenderfoot
+hash: f8527e5c
+act(mana) sorcery: put +1/+1 1 @self
+
+[eoe] Invasive Maneuvers
+hash: fee46b36
+spell: damage 3 @creature ; if(count(@artifact.you.type=Spacecraft)>=1) instead damage 5 @creature
+
+[eoe] Kav Landseeker
+hash: aba3e796
+kw: menace
+etb: none "Create a Lander token. At the beginning of the end step on your next turn, sacrifice that token."
+
+[eoe] Kavaron Harrier
+hash: ed0276ea
+attacks: todo "Whenever this creature attacks, you may pay {2}. If you do, create a 2/2 colorless Robot artifact creature token that's tapped and attacking. Sacrifice that token at end of combat."
+
+[eoe] Kavaron Skywarden
+hash: 6633b795
+kw: reach
+endstep: todo "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, put a +1/+1 counter on this creature."
+
+[eoe] Kavaron Turbodrone
+hash: 555c591f
+act(tap) sorcery: pt +1/+1 @creature.you eot ; grant haste @it eot
+
+[eoe] Kavaron, Memorial World
+hash: 1c5aa7ee
+static: enters-tapped
+act(tap): mana R
+static: none "Station"
+static: todo "12+ | {1}{R}, {T}, Sacrifice a land: Create a 2/2 colorless Robot artifact creature token, then creatures you control get +1/+0 and gain haste until end of turn."
+
+[eoe] Knight Luminary
+hash: fb8786d1
+etb: token 1 1/1 W Human,Soldier
+static: none "Warp {1}{W}"
+
+[eoe] Larval Scoutlander
+hash: 5acfe144
+etb: none "When this Spacecraft enters, you may sacrifice a land or Lander. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle."
+static: todo "Station"
+static: todo "7+ | Flying"
+
+[eoe] Lashwhip Predator
+hash: cb065fe6
+static: cheaper @self
+kw: reach
+
+[eoe] Lightless Evangel
+hash: aeb0af8d
+static: todo "Whenever you sacrifice another creature or artifact, put a +1/+1 counter on this creature."
+
+[eoe] Lightstall Inquisitor
+hash: 4bc076ca
+kw: vigilance
+etb: none "When this creature enters, each opponent exiles a card from their hand and may play that card for as long as it remains exiled. Each spell cast this way costs {1} more to cast. Each land played this way enters tapped."
+
+[eoe] Lithobraking
+hash: cab3e729
+spell: none "Create a Lander token." ; may sacrifice @artifact.you > damage 2 @creature#all
+
+[eoe] Loading Zone
+hash: b7d1f451
+static: todo "If one or more counters would be put on a creature, Spacecraft, or Planet you control, twice that many of each of those kinds of counters are put on it instead."
+static: none "Warp {G}"
+
+[eoe] Lost in Space
+hash: de34f94a
+spell: tuck @artifact+creature ; surveil 1
+
+[eoe] Lumen-Class Frigate
+hash: 697f3355
+static: todo "Station"
+static: todo "2+ | Other creatures you control get +1/+1."
+static: todo "12+ | Flying, lifelink"
+
+[eoe] Luxknight Breacher
+hash: 81875ba5
+etb: put +1/+1 count(@creature+artifact.you.other) @self
+
+[eoe] Mechan Assembler
+hash: 4b8a5d39
+on enters @artifact.you.other once: token 1 2/2 colorless Robot,Artifact
+
+[eoe] Mechan Navigator
+hash: da7d4817
+static: none "Whenever this creature becomes tapped, draw a card, then discard a card."
+
+[eoe] Mechan Shieldmate
+hash: 7b5ffc9e
+kw: defender
+static: todo "As long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have defender."
+
+[eoe] Mechanozoa
+hash: 33067383
+etb: tap @artifact+creature.opp ; put stun 1 @it
+static: none "Warp {2}{U}"
+
+[eoe] Melded Moxite
+hash: c06ad617
+etb: may discard 1 @you > draw 2 @you
+act(mana,sac(@self)): token 1 2/2 colorless Robot,Artifact tapped
+
+[eoe] Meltstrider Eulogist
+hash: 1855324b
+on dies @creature.you.countered: draw 1 @you
+
+[eoe] Meltstrider's Gear
+hash: 55380a4f
+etb: attach @self @creature.you
+static: pt +2/+1 @attached ; grant reach @attached
+kw: equip(mana)
+
+[eoe] Meltstrider's Resolve
+hash: 32c4b707
+kw: enchant(creature)
+etb: fight @attached @creature.opp#upto1
+static: pt +0/+2 @attached
+static: todo "Enchanted creature can't be blocked by more than one creature."
+
+[eoe] Memorial Team Leader
+hash: c5712f57
+static: if(your-turn) pt +1/+0 @creature.you.other#all
+static: none "Warp {1}{R}"
+
+[eoe] Memorial Vault
+hash: 4de3df50
+act(tap,sac(@artifact.you.other)): none "Exile the top X cards of your library, where X is one plus the mana value of the sacrificed artifact. You may play those cards this turn."
+
+[eoe] Mental Modulation
+hash: e31fe5fd
+static: cheaper @self
+spell: tap @artifact+creature ; draw 1 @you
+
+[eoe] Mightform Harmonizer
+hash: 8d343b84
+on enters @land.you: mult 2 power @creature.you eot
+static: none "Warp {2}{G}"
+
+[eoe] Mm'menon, Uthros Exile
+hash: 8f554384
+kw: flying
+on enters @artifact.you: put +1/+1 1 @creature
+
+[eoe] Mm'menon, the Right Hand
+hash: 3f3a748c
+kw: flying
+static: none "You may look at the top card of your library any time."
+static: none "You may cast artifact spells from the top of your library."
+static: none "Artifacts you control have '{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand.'"
+
+[eoe] Molecular Modifier
+hash: 46b59615
+combat: pt +1/+0 @creature.you eot ; grant first-strike @it eot
+
+[eoe] Monoist Circuit-Feeder
+hash: 1a32a6fd
+kw: flying
+etb: pt +1/+0 @creature.you each(@artifact.you) eot ; pt -0/-1 @creature.opp each(@artifact.you) eot
+
+[eoe] Monoist Sentry
+hash: d2ee4e1a
+kw: defender
+
+[eoe] Moonlit Meditation
+hash: 9b2ab927
+kw: enchant(artifact+creature)
+static: todo "The first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of enchanted permanent."
+
+[eoe] Mouth of the Storm
+hash: 9f9a0786
+kw: flying, ward(mana)
+etb: pt -3/-0 @creature.opp#all next-turn
+
+[eoe] Mutinous Massacre
+hash: 38a05f3b
+spell: todo "Choose odd or even. Destroy each creature with mana value of the chosen quality. Then gain control of all creatures until end of turn. Untap them. They gain haste until end of turn."
+
+[eoe] Nanoform Sentinel
+hash: 836f0aaa
+static: todo "Whenever this creature becomes tapped, untap another target permanent. This ability triggers only once each turn."
+
+[eoe] Nebula Dragon
+hash: a41c3086
+kw: flying
+etb: damage 3 @any
+
+[eoe] Nova Hellkite
+hash: cef413e6
+kw: flying, haste
+etb: damage 1 @creature.opp
+static: none "Warp {2}{R}"
+
+[eoe] Nutrient Block
+hash: 2a257e3a
+kw: indestructible
+act(mana,tap,sac(@self)): gain 3 @you
+dies: draw 1 @you
+
+[eoe] Orbital Plunge
+hash: b1f94342
+spell: damage 6 @creature ; none "If excess damage was dealt this way, create a Lander token."
+
+[eoe] Oreplate Pangolin
+hash: 14dda944
+on enters @artifact.you.other: may put +1/+1 1 @self
+
+[eoe] Ouroboroid
+hash: 85888f6b
+combat: put +1/+1 power(@self) @creature.you#all
+
+[eoe] Pain for All
+hash: 67efa540
+kw: enchant(creature)
+etb: damage power(@attached) @any
+on damaged @attached: damage damage-dealt @opp
+
+[eoe] Perigee Beckoner
+hash: 2360f792
+etb: pt +2/+0 @creature.you.other eot ; none "It gains 'When this creature dies, return it to the battlefield tapped under its owner's control.'"
+static: none "Warp {1}{B}"
+
+[eoe] Pinnacle Emissary
+hash: 24ca1153
+on cast @spell.you.artifact: todo "Whenever you cast an artifact spell, create a 1/1 colorless Drone artifact creature token with flying and 'This token can block only creatures with flying.'"
+static: none "Warp {U/R}"
+
+[eoe] Pinnacle Kill-Ship
+hash: 7d1ce29d
+etb: damage 10 @creature#upto1
+static: todo "Station"
+static: todo "7+ | Flying"
+
+[eoe] Pinnacle Starcage
+hash: 79f5374a
+etb: exile @artifact+creature.mv<=2#all while-source
+act(mana): todo "{6}{W}{W}: Put each card exiled with this artifact into its owner's graveyard, then create a 2/2 colorless Robot artifact creature token for each card put into a graveyard this way. Sacrifice this artifact."
+
+[eoe] Plasma Bolt
+hash: f062d560
+spell: damage 2 @any
+spell: todo "Void — Plasma Bolt deals 3 damage instead if a nonland permanent left the battlefield this turn or a spell was warped this turn."
+
+[eoe] Possibility Technician
+hash: db526051
+on enters @creature.you.type=Kavu: none "Exile the top card of your library. For as long as that card remains exiled, you may play it if you control a Kavu."
+static: none "Warp {1}{R}"
+
+[eoe] Pull Through the Weft
+hash: 2513d25a
+spell: regrow @permanent.!land.you.gy#upto2 ; raise @land.you.gy#upto2 tapped
+
+[eoe] Pulsar Squadron Ace
+hash: 25b6eb9b
+etb: todo "When this creature enters, look at the top five cards of your library. You may reveal a Spacecraft card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, put a +1/+1 counter on this creature."
+
+[eoe] Quantum Riddler
+hash: 8147c06d
+kw: flying
+etb: draw 1 @you
+static: none "As long as you have one or fewer cards in hand, if you would draw one or more cards, you draw that many cards plus one instead."
+static: none "Warp {1}{U}"
+
+[eoe] Radiant Strike
+hash: 9ca5c56b
+spell: choose 1
+mode: destroy @artifact ; gain 3 @you
+mode: destroy @creature.tapped ; gain 3 @you
+
+[eoe] Ragost, Deft Gastronaut
+hash: 90802f75
+static: none "Artifacts you control are Foods in addition to their other types and have '{2}, {T}, Sacrifice this artifact: You gain 3 life.'"
+act(mana,tap,sac(@artifact.you)): damage 3 @opp
+endstep each: if(life-gained>=1) untap @self
+
+[eoe] Rayblade Trooper
+hash: 7bee2dbc
+etb: put +1/+1 1 @creature.you
+on dies @creature.you.countered.!token: token 1 1/1 W Human,Soldier
+static: none "Warp {1}{W}"
+
+[eoe] Red Tiger Mechan
+hash: b8a167e7
+kw: haste
+static: none "Warp {1}{R}"
+
+[eoe] Remnant Elemental
+hash: 2ac2cadf
+kw: reach
+on enters @land.you: pt +2/+0 @self eot
+
+[eoe] Requiem Monolith
+hash: 41fb5aee
+act(tap) sorcery: todo "{T}: Until end of turn, target creature gains 'Whenever this creature is dealt damage, you draw that many cards and lose that much life.' That creature's controller may have this artifact deal 1 damage to it. Activate only as a sorcery."
+
+[eoe] Reroute Systems
+hash: c6ab9ade
+spell: choose 1
+mode: grant indestructible @artifact+creature eot
+mode: damage 2 @creature.tapped
+
+[eoe] Rescue Skiff
+hash: 93ada29e
+etb: raise @creature+enchantment.you.gy
+static: todo "Station"
+static: todo "10+ | Flying"
+
+[eoe] Rig for War
+hash: 716c5768
+spell: pt +3/+0 @creature eot ; grant reach,first-strike @it eot
+
+[eoe] Roving Actuator
+hash: 68235ac9
+etb: none "Void — When this creature enters, if a nonland permanent left the battlefield this turn or a spell was warped this turn, exile up to one target instant or sorcery card with mana value 2 or less from your graveyard. Copy it. You may cast the copy without paying its mana cost."
+
+[eoe] Ruinous Rampage
+hash: f41f7bda
+spell: choose 1
+mode: damage 3 @opp
+mode: exile @artifact.mv<=3#all
+
+[eoe] Rust Harvester
+hash: 1ed018d5
+kw: menace
+act(mana,tap): todo "{2}, {T}, Exile an artifact card from your graveyard: Put a +1/+1 counter on this creature, then it deals damage equal to its power to any target."
+
+[eoe] Sami's Curiosity
+hash: db97429c
+spell: gain 2 @you ; none "Create a Lander token."
+
+[eoe] Sami, Ship's Engineer
+hash: 1448fbfe
+endstep: if(count(@creature.you.tapped)>=2) token 1 2/2 colorless Robot,Artifact tapped
+
+[eoe] Sami, Wildcat Captain
+hash: fe783ffd
+kw: double-strike, vigilance
+static: none "Spells you cast have affinity for artifacts."
+
+[eoe] Scour for Scrap
+hash: 9e14c7ea
+spell: choose 1+
+mode: search "an artifact card"
+mode: regrow @artifact.you.gy
+
+[eoe] Scout for Survivors
+hash: 0ab2c51f
+spell: none "Return up to three target creature cards with total mana value 3 or less from your graveyard to the battlefield. Put a +1/+1 counter on each of them."
+
+[eoe] Scrounge for Eternity
+hash: 6e5dfb96
+cost: sac(@artifact+creature.you)
+spell: raise @creature.you.gy.mv<=5 ; none "Then create a Lander token."
+
+[eoe] Seam Rip
+hash: 15e1fb6d
+etb: exile @permanent.!land.opp.mv<=2 while-source
+
+[eoe] Secluded Starforge
+hash: f527bc07
+act(tap): mana C
+act(mana,tap) sorcery: todo "{2}, {T}, Tap X untapped artifacts you control: Target creature gets +X/+0 until end of turn. Activate only as a sorcery."
+act(mana,tap): token 1 2/2 colorless Robot,Artifact
+
+[eoe] Seedship Agrarian
+hash: 863760e1
+static: none "Whenever this creature becomes tapped, create a Lander token."
+on enters @land.you: put +1/+1 1 @self
+
+[eoe] Seedship Broodtender
+hash: 05fc0df2
+etb: mill 3 @you
+act(mana,sac(@self)) sorcery: raise @creature.you.gy
+
+[eoe] Seedship Impact
+hash: 438af7bb
+spell: destroy @artifact+enchantment ; none "If its mana value was 2 or less, create a Lander token."
+
+[eoe] Selfcraft Mechan
+hash: 03796707
+etb: may sacrifice @artifact.you > put +1/+1 1 @creature ; draw 1 @you
+
+[eoe] Shattered Wings
+hash: 12f1b4db
+spell: choose 1
+mode: destroy @artifact+enchantment ; surveil 1
+mode: destroy @creature.has=flying ; surveil 1
+
+[eoe] Singularity Rupture
+hash: e492fabe
+spell: destroy @creature#all ; none "Then any number of target players each mill half their library, rounded down."
+
+[eoe] Sinister Cryologist
+hash: 1073bdb4
+etb: pt -3/-0 @creature.opp eot
+static: none "Warp {U}"
+
+[eoe] Skystinger
+hash: d7ebb76f
+kw: reach
+static: todo "Whenever this creature blocks a creature with flying, this creature gets +5/+0 until end of turn."
+
+[eoe] Slagdrill Scrapper
+hash: 4fe0464a
+act(mana,tap,sac(@artifact+land.you.other)): draw 1 @you
+
+[eoe] Sledge-Class Seedship
+hash: 86d4082e
+static: todo "Station"
+static: todo "7+ | Flying"
+static: todo "Whenever this Spacecraft attacks, you may put a creature card from your hand onto the battlefield."
+
+[eoe] Sothera, the Supervoid
+hash: e91ec0ae
+on dies @creature.you: todo "Whenever a creature you control dies, each opponent chooses a creature they control and exiles it."
+endstep: todo "At the beginning of your end step, if a player controls no creatures, sacrifice Sothera, then put a creature card exiled with it onto the battlefield under your control with two additional +1/+1 counters on it."
+
+[eoe] Space-Time Anomaly
+hash: 2c0c885f
+spell: mill life(@you) @player
+
+[eoe] Specimen Freighter
+hash: 213e3e95
+etb: bounce @creature.!type=Spacecraft#upto2
+static: todo "Station"
+static: todo "9+ | Flying"
+static: none "Whenever this Spacecraft attacks, defending player mills four cards."
+
+[eoe] Squire's Lightblade
+hash: 869b1502
+kw: flash
+etb: attach @self @creature.you ; grant first-strike @attached eot
+static: pt +1/+0 @attached
+kw: equip(mana)
+
+[eoe] Starbreach Whale
+hash: f0f8366f
+kw: flying
+etb: surveil 2
+static: none "Warp {1}{U}"
+
+[eoe] Starfield Shepherd
+hash: e4242e9f
+kw: flying
+etb: search "a basic Plains card or a creature card with mana value 1 or less"
+static: none "Warp {1}{W}"
+
+[eoe] Starfield Vocalist
+hash: f43e6494
+static: todo "If a permanent entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+static: none "Warp {1}{U}"
+
+[eoe] Starfighter Pilot
+hash: 56a91683
+static: none "Whenever this creature becomes tapped, surveil 1."
+
+[eoe] Starport Security
+hash: 792b0235
+act(mana,tap): tap @creature.other
+
+[eoe] Starwinder
+hash: 47949a75
+static: none "Whenever a creature you control deals combat damage to a player, you may draw that many cards."
+static: none "Warp {2}{U}{U}"
+
+[eoe] Station Monitor
+hash: 3fc25df5
+on cast @spell.you.second: todo "Whenever you cast your second spell each turn, create a 1/1 colorless Drone artifact creature token with flying and 'This token can block only creatures with flying.'"
+
+[eoe] Steelswarm Operator
+hash: 45588c65
+kw: flying
+act(tap): mana U
+act(tap): mana UU
+
+[eoe] Sunset Saboteur
+hash: 3f5c67cf
+kw: menace
+static: none "Ward—Discard a card."
+attacks: put +1/+1 1 @creature.opp
+
+[eoe] Sunstar Chaplain
+hash: d4990a12
+endstep: if(count(@creature.you.tapped)>=2) put +1/+1 1 @creature.you
+act(mana): todo "{2}, Remove a +1/+1 counter from a creature you control: Tap target artifact or creature."
+
+[eoe] Sunstar Expansionist
+hash: f5a5cc16
+etb: none "When this creature enters, if an opponent controls more lands than you, create a Lander token."
+on enters @land.you: pt +1/+0 @self eot
+
+[eoe] Sunstar Lightsmith
+hash: 84474683
+on cast @spell.you.second: put +1/+1 1 @self ; draw 1 @you
+
+[eoe] Survey Mechan
+hash: a5fa1cf3
+kw: flying, hexproof
+act(mana,sac(@self)): damage 3 @any ; draw 3 @you ; gain 3 @you
+
+[eoe] Susur Secundi, Void Altar
+hash: 6cef2f38
+static: enters-tapped
+act(tap): mana B
+static: none "Station"
+static: none "12+ | {1}{B}, {T}, Pay 2 life, Sacrifice a creature: Draw cards equal to the sacrificed creature's power. Activate only as a sorcery."
+
+[eoe] Susurian Dirgecraft
+hash: 09aad21e
+etb: sacrifice @creature.!token.opp
+static: todo "Station"
+static: todo "7+ | Flying"
+
+[eoe] Susurian Voidborn
+hash: 03d453ee
+on dies @creature+artifact.you: lose 1 @opp ; gain 1 @you
+static: none "Warp {B}"
+
+[eoe] Swarm Culler
+hash: c4be382b
+kw: flying
+static: todo "Whenever this creature becomes tapped, you may sacrifice another creature or artifact. If you do, draw a card."
+
+[eoe] Synthesizer Labship
+hash: f5826f27
+static: todo "Station"
+static: todo "2+ | At the beginning of combat on your turn, up to one other target artifact you control becomes an artifact creature with base power and toughness 2/2 and gains flying until end of turn."
+static: todo "9+ | Flying, vigilance"
+
+[eoe] Syr Vondam, Sunstar Exemplar
+hash: 16e94804
+kw: vigilance, menace
+on dies @creature.you.other: put +1/+1 1 @self ; gain 1 @you
+dies: if(power(@self)>=4) destroy @permanent.!land#upto1
+
+[eoe] Syr Vondam, the Lucent
+hash: a1b9a45e
+kw: deathtouch, lifelink
+etb: pt +1/+0 @creature.you.other#all eot ; grant deathtouch @creature.you.other#all eot
+attacks: pt +1/+0 @creature.you.other#all eot ; grant deathtouch @creature.you.other#all eot
+
+[eoe] Systems Override
+hash: 8e8b4d33
+spell: control @artifact+creature eot ; untap @it ; grant haste @it eot ; none "If it's a Spacecraft, put ten charge counters on it. If you do, remove ten charge counters from it at the beginning of the next end step."
+
+[eoe] Tannuk, Memorial Ensign
+hash: 6fa3120c
+on enters @land.you: damage 1 @opp ; none "If this is the second time this ability has resolved this turn, draw a card."
+
+[eoe] Tannuk, Steadfast Second
+hash: 9f76358f
+static: grant haste @creature.you.other#all
+static: none "Artifact cards and red creature cards in your hand have warp {2}{R}."
+
+[eoe] Tapestry Warden
+hash: ad26b16d
+kw: vigilance
+static: todo "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power."
+static: none "Each creature you control with toughness greater than its power stations permanents using its toughness rather than its power."
+
+[eoe] Temporal Intervention
+hash: c4f9939f
+static: cheaper @self
+spell: none "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card."
+
+[eoe] Terminal Velocity
+hash: 3c85d268
+spell: none "You may put an artifact or creature card from your hand onto the battlefield. It gains haste, 'When this permanent leaves the battlefield, it deals damage equal to its mana value to each creature,' and 'At the beginning of your end step, sacrifice this permanent.'"
+
+[eoe] Terrapact Intimidator
+hash: 92c2a0f9
+etb: todo "When this creature enters, target opponent may have you create two Lander tokens. If they don't, put two +1/+1 counters on this creature."
+
+[eoe] Terrasymbiosis
+hash: 44ec7b7f
+static: none "Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this only once each turn."
+
+[eoe] Territorial Bruntar
+hash: b7a9d9a0
+kw: reach
+on enters @land.you: none "Exile cards from the top of your library until you exile a nonland card. You may cast that card this turn."
+
+[eoe] Tezzeret, Cruel Captain
+hash: 51d1291d
+on enters @artifact.you: put loyalty 1 @self
+loyalty +0: none "0: Untap target artifact or creature. If it's an artifact creature, put a +1/+1 counter on it."
+loyalty -3: search "an artifact card with mana value 1 or less"
+loyalty -7: none "−7: You get an emblem with 'At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature.'"
+
+[eoe] Thaumaton Torpedo
+hash: 09d5ee46
+act(mana,tap,sac(@self)): destroy @permanent.!land
+
+[eoe] Thawbringer
+hash: 3ac7baf0
+etb+dies: surveil 1
+
+[eoe] The Dominion Bracelet
+hash: 5ba7d4ad
+static: pt +1/+1 @attached
+static: none "Equipped creature has '{15}, Exile The Dominion Bracelet: You control target opponent during their next turn.'"
+kw: equip(mana)
+
+[eoe] The Endstone
+hash: 19c6a749
+static: none "Whenever you play a land or cast a spell, draw a card."
+endstep: todo "At the beginning of your end step, your life total becomes half your starting life total, rounded up."
+
+[eoe] The Eternity Elevator
+hash: 25543d98
+act(tap): mana CCC
+static: none "Station"
+static: none "20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator."
+
+[eoe] The Seriema
+hash: 1a712c0b
+etb: search "a legendary creature card"
+static: todo "Station"
+static: todo "7+ | Flying"
+static: todo "Other tapped legendary creatures you control have indestructible."
+
+[eoe] Thrumming Hivepool
+hash: c3181e15
+kw: affinity(Sliver)
+static: grant double-strike,haste @creature.you.type=Sliver#all
+upkeep: token 2 1/1 colorless Sliver
+
+[eoe] Timeline Culler
+hash: 89eee6d2
+kw: haste
+static: none "You may cast this card from your graveyard using its warp ability."
+static: none "Warp—{B}, Pay 2 life."
+
+[eoe] Tractor Beam
+hash: 8c9715e4
+kw: enchant(creature)
+etb: tap @attached
+static: control @attached
+static: forbid untap @attached
+
+[eoe] Tragic Trajectory
+hash: ca4e22db
+spell: pt -2/-2 @creature eot
+spell: todo "Void — That creature gets -10/-10 until end of turn instead if a nonland permanent left the battlefield this turn or a spell was warped this turn."
+
+[eoe] Umbral Collar Zealot
+hash: b7048726
+act(sac(@creature+artifact.you.other)): surveil 1
+
+[eoe] Unravel
+hash: 8c1aafa2
+spell: cancel @spell ; none "If the amount of mana spent to cast that spell was less than its mana value, you draw a card."
+
+[eoe] Uthros Psionicist
+hash: 1aa7c8f7
+static: cheaper @spell.you
+
+[eoe] Uthros Scanship
+hash: 45ec1f0f
+etb: draw 2 @you ; discard 1 @you
+static: todo "Station"
+static: todo "8+ | Flying"
+
+[eoe] Uthros, Titanic Godcore
+hash: 927e7041
+static: enters-tapped
+act(tap): mana U
+static: none "Station"
+static: none "12+ | {U}, {T}: Add {U} for each artifact you control."
+
+[eoe] Vaultguard Trooper
+hash: 4a2df7f2
+endstep: none "At the beginning of your end step, if you control two or more tapped creatures, you may discard your hand. If you do, draw two cards."
+
+[eoe] Virulent Silencer
+hash: a6bfaf10
+static: todo "Whenever a nontoken artifact creature you control deals combat damage to a player, that player gets two poison counters."
+
+[eoe] Virus Beetle
+hash: 1c98e471
+etb: discard 1 @opp
+
+[eoe] Voidforged Titan
+hash: cbbe580a
+endstep: todo "Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, you draw a card and lose 1 life."
+
+[eoe] Vote Out
+hash: 1d09a1d9
+kw: convoke
+spell: destroy @creature
+
+[eoe] Warmaker Gunship
+hash: 0eab2091
+etb: damage count(@artifact.you) @creature.opp
+static: todo "Station"
+static: todo "6+ | Flying"
+
+[eoe] Weapons Manufacturing
+hash: 4fbe0071
+static: todo "Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with 'When this token leaves the battlefield, it deals 2 damage to any target.'"
+
+[eoe] Wedgelight Rammer
+hash: d8c09448
+etb: token 1 2/2 colorless Robot,Artifact
+static: todo "Station"
+static: todo "9+ | Flying, first strike"
+
+[eoe] Weftblade Enhancer
+hash: c32fbb8d
+etb: put +1/+1 1 @creature#upto2
+static: none "Warp {2}{W}"
+
+[eoe] Weftstalker Ardent
+hash: c9dad132
+on enters @creature+artifact.you.other: damage 1 @opp
+static: none "Warp {R}"
+
+[eoe] Weftwalking
+hash: 61281bca
+etb: none "When this enchantment enters, if you cast it, shuffle your hand and graveyard into your library, then draw seven cards."
+static: none "The first spell each player casts during each of their turns may be cast without paying its mana cost."
+
+[eoe] Wurmwall Sweeper
+hash: 73f4a386
+etb: surveil 2
+static: todo "Station"
+static: todo "4+ | Flying"
+
+[eoe] Xu-Ifit, Osteoharmonist
+hash: 726ab60e
+act(tap) sorcery: none "{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery."
+
+[eoe] Zealous Display
+hash: 6a4ac61d
+spell: pt +2/+0 @creature.you#all eot ; if(!your-turn) untap @creature.you#all
+
+[eoe] Zero Point Ballad
+hash: 7e186cc7
+spell: destroy @creature.toughness<=X#all ; lose X @you ; none "If X is 6 or more, return a creature card put into a graveyard this way to the battlefield under your control."
+
+[eoe] Zookeeper Mechan
+hash: ab70f20e
+act(tap): mana R
+act(mana) sorcery: pt +4/+0 @creature.you eot
