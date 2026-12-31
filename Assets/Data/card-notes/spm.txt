@@ -1,0 +1,974 @@
+[spm] Agent Venom
+hash: b38c0310
+kw: flash, menace
+on dies @creature.you.other.!token: draw 1 @you ; lose 1 @you
+
+[spm] Alien Symbiosis
+hash: be4bd287
+kw: enchant(creature)
+static: pt +1/+1 @attached ; grant menace @attached ; add-type Symbiote @attached
+static: none "You may cast this card from your graveyard by discarding a card in addition to paying its other costs."
+
+[spm] Amazing Acrobatics
+hash: 714d3c78
+spell: choose 1+
+mode: cancel @spell
+mode: tap @creature#1-2
+
+[spm] Angry Rabble
+hash: 85c32c24
+kw: trample
+on cast @spell.you.mv>=4: damage 1 @opp
+act(mana) sorcery: put +1/+1 2 @self
+
+[spm] Anti-Venom, Horrifying Healer
+hash: bfb8851a
+etb: if(was-cast) raise @card.creature.you.gy
+static: todo "If damage would be dealt to Anti-Venom, prevent that damage and put that many +1/+1 counters on him."
+
+[spm] Arachne, Psionic Weaver
+hash: d7003579
+static: none "Web-slinging {W}"
+static: none "As Arachne enters, look at an opponent's hand, then choose a card type other than creature."
+static: cheaper @spell
+
+[spm] Araña, Heart of the Spider
+hash: 014c7fcc
+on attacks @creature.you once: put +1/+1 1 @creature.you.attacking
+static: todo "Whenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn."
+
+[spm] Aunt May
+hash: 0d60dd44
+on enters @creature.you.other: gain 1 @you
+on enters @creature.you.other.type=Spider: put +1/+1 1 @it
+
+[spm] Bagel and Schmear
+hash: b4a2c61e
+act(mana,tap,sac(@self)) sorcery: put +1/+1 1 @creature#upto1 ; draw 1 @you
+act(mana,tap,sac(@self)): gain 3 @you ; draw 1 @you
+
+[spm] Beetle, Legacy Criminal
+hash: 1e58c80b
+kw: flying
+static: none "{1}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target creature. It gains flying until end of turn. Activate only as a sorcery."
+
+[spm] Behold the Sinister Six!
+hash: ca14b5c5
+spell: raise @card.creature.you.gy#upto6
+
+[spm] Biorganic Carapace
+hash: fcba8037
+etb: attach @self @creature.you
+static: pt +2/+2 @attached
+static: none "Equipped creature has 'Whenever this creature deals combat damage to a player, draw a card for each modified creature you control.'"
+kw: equip(mana)
+
+[spm] Black Cat, Cunning Thief
+hash: de6aa384
+etb: none "Look at the top nine cards of target opponent's library, exile two of them face down, then put the rest on the bottom in a random order. You may play the exiled cards for as long as they remain exiled. Mana of any type can be spent to cast spells this way."
+
+[spm] Carnage, Crimson Chaos
+hash: ffdcfc7e
+kw: trample
+etb: raise @card.creature.mv<=3.you.gy ; none "It gains 'This creature attacks each combat if able' and 'When this creature deals combat damage to a player, sacrifice it.'"
+static: none "Mayhem {B}{R}"
+
+[spm] Chameleon, Master of Disguise
+hash: 66826a8e
+static: todo "You may have Chameleon enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise."
+static: none "Mayhem {2}{U}"
+
+[spm] Cheering Crowd
+hash: 3f968919
+upkeep: may put +1/+1 1 @self
+static: none "At the beginning of each other player's first main phase, that player may put a +1/+1 counter on this creature. A player who puts a counter adds {C} for each counter on it."
+
+[spm] City Pigeon
+hash: 60fc2b46
+kw: flying
+on leaves @self: token 1 Food
+
+[spm] Common Crook
+hash: 5e3d187f
+dies: token 1 Treasure
+
+[spm] Cosmic Spider-Man
+hash: d82d1a57
+kw: flying, first-strike, trample, lifelink, haste
+combat: grant flying,first-strike,trample,lifelink,haste @creature.you.other.type=Spider#all eot
+
+[spm] Costume Closet
+hash: 98b677b4
+etb: put +1/+1 2 @self
+act(tap,remove(+1/+1,1)) sorcery: put +1/+1 1 @creature.you
+static: todo "Whenever a modified creature you control leaves the battlefield, put a +1/+1 counter on this artifact."
+
+[spm] Daily Bugle Building
+hash: 39f48c0b
+act(tap): mana C
+act(mana,tap): mana any
+act(mana,tap) sorcery: grant menace @creature.legendary eot
+
+[spm] Daily Bugle Reporters
+hash: 8610d8e9
+etb: choose 1
+mode: put +1/+1 1 @creature#upto2
+mode: regrow @card.creature.mv<=2.you.gy
+
+[spm] Damage Control Crew
+hash: 5b31060a
+etb: choose 1
+mode: regrow @card.mv>=4.you.gy
+mode: exile @artifact+enchantment
+
+[spm] Doc Ock's Henchmen
+hash: f4af8064
+kw: flash
+attacks: todo "Whenever this creature attacks, it connives."
+
+[spm] Doc Ock's Tentacles
+hash: a12c33e0
+static: none "Whenever a creature you control with mana value 5 or greater enters, you may attach this Equipment to it."
+static: pt +4/+4 @attached
+kw: equip(mana)
+
+[spm] Doc Ock, Sinister Scientist
+hash: a82df5b8
+static: if(count(@card.you.gy)>=8) base 8/8 @self
+static: if(count(@creature.you.other.type=Villain)>=1) grant hexproof @self
+
+[spm] Doctor Octopus, Master Planner
+hash: 40253cde
+static: pt +2/+2 @creature.you.other.type=Villain#all
+static: none "Your maximum hand size is eight."
+endstep: none "If you have fewer than eight cards in hand, draw cards equal to the difference."
+
+[spm] Eddie Brock // Venom, Lethal Protector
+hash: 0b5525ba
+etb: raise @card.creature.mv<=1.you.gy
+act(mana) sorcery: transform @self
+//
+kw: menace, trample, haste
+attacks: todo "Whenever Venom attacks, you may sacrifice another creature. If you do, draw X cards, then you may put a permanent card with mana value X or less from your hand onto the battlefield, where X is the sacrificed creature's mana value."
+
+[spm] Eerie Gravestone
+hash: 0afafc87
+etb: draw 1 @you
+act(mana,sac(@self)): mill 4 @you ; none "You may put a creature card from among them into your hand."
+
+[spm] Electro's Bolt
+hash: 9ecac0e1
+spell: damage 4 @creature
+static: none "Mayhem {1}{R}"
+
+[spm] Electro, Assaulting Battery
+hash: 79a41d3c
+kw: flying
+static: none "You don't lose unspent red mana as steps and phases end."
+on cast @spell.you.instant-or-sorcery: mana R
+static: todo "When Electro leaves the battlefield, you may pay {X}. When you do, he deals X damage to target player."
+
+[spm] Ezekiel Sims, Spider-Totem
+hash: 5f38be9a
+kw: reach
+combat: pt +2/+2 @creature.you.type=Spider eot
+
+[spm] Flash Thompson, Spider-Fan
+hash: 415f7a4c
+kw: flash
+etb: choose 1+
+mode: tap @creature
+mode: untap @creature
+
+[spm] Flying Octobot
+hash: 73477fd0
+kw: flying
+on enters @creature.you.other.type=Villain once: put +1/+1 1 @self
+
+[spm] Friendly Neighborhood
+hash: 0e2a2422
+kw: enchant(land)
+etb: token 3 1/1 GW Human,Citizen
+static: todo "Enchanted land has '{1}, {T}: Target creature gets +1/+1 until end of turn for each creature you control. Activate only as a sorcery.'"
+
+[spm] Gallant Citizen
+hash: 66735f56
+etb: draw 1 @you
+
+[spm] Green Goblin, Revenant
+hash: fa8d7834
+kw: flying, deathtouch
+attacks: discard 1 @you ; draw 1 @you ; none "Draw a card for each other card you've discarded this turn."
+
+[spm] Grow Extra Arms
+hash: aeb64684
+static: cheaper @self
+spell: pt +4/+4 @creature eot
+
+[spm] Guy in the Chair
+hash: 537556da
+act(tap): mana any
+act(mana,tap) sorcery: put +1/+1 1 @creature.type=Spider
+
+[spm] Gwen Stacy // Ghost-Spider
+hash: 909c6859
+etb: none "Exile the top card of your library. You may play that card for as long as you control this creature."
+act(mana) sorcery: transform @self
+//
+kw: flying, vigilance, haste
+static: none "Whenever you play a land from exile or cast a spell from exile, put a +1/+1 counter on Ghost-Spider."
+static: none "Remove two counters from Ghost-Spider: Exile the top card of your library. You may play that card this turn."
+
+[spm] Gwenom, Remorseless
+hash: 5d63c78f
+kw: deathtouch, lifelink
+attacks: none "Until end of turn, you may look at the top card of your library any time and you may play cards from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost."
+
+[spm] Heroes' Hangout
+hash: 3256e500
+spell: choose 1
+mode: none "Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card."
+mode: pt +1/+0 @creature#1-2 eot ; grant first-strike @it eot
+
+[spm] Hide on the Ceiling
+hash: f589f2a3
+spell: todo "Exile X target artifacts and/or creatures. Return the exiled cards to the battlefield under their owners' control at the beginning of the next end step."
+
+[spm] Hobgoblin, Mantled Marauder
+hash: 82f74106
+kw: flying, haste
+on discard @you: pt +2/+0 @self eot
+
+[spm] Hot Dog Cart
+hash: 550c62f8
+etb: token 1 Food
+act(tap): mana any
+
+[spm] Hydro-Man, Fluid Felon
+hash: 9c4906ae
+on cast @spell.you.color=U: pt +1/+1 @self eot
+endstep: todo "Untap Hydro-Man. Until your next turn, he becomes a land and gains '{T}: Add {U}.' He's not a creature during that time."
+
+[spm] Impostor Syndrome
+hash: e5763329
+static: todo "Whenever a nontoken creature you control deals combat damage to a player, create a token that's a copy of it, except it isn't legendary."
+
+[spm] Inner Demons Gangsters
+hash: 9ca7f93a
+act(discard(1)) sorcery: pt +1/+0 @self eot ; grant menace @self eot
+
+[spm] Interdimensional Web Watch
+hash: d5872a49
+etb: none "Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+act(tap): mana any ; none "Add two mana in any combination of colors. Spend this mana only to cast spells from exile."
+
+[spm] Iron Spider, Stark Upgrade
+hash: 110512c8
+kw: vigilance
+act(tap): put +1/+1 1 @artifact.creature.you#all ; none "Also on each Vehicle you control."
+static: none "{2}, Remove two +1/+1 counters from among artifacts you control: Draw a card."
+
+[spm] J. Jonah Jameson
+hash: a294f6e2
+etb: grant menace @creature#upto1 ; forbid block @it
+on attacks @creature.you.has=menace: token 1 Treasure
+
+[spm] Jackal, Genius Geneticist
+hash: 2868561d
+kw: trample
+static: todo "Whenever you cast a creature spell with mana value equal to Jackal's power, copy that spell, except the copy isn't legendary. Then put a +1/+1 counter on Jackal."
+
+[spm] Kapow!
+hash: 20fab405
+spell: put +1/+1 1 @creature.you ; fight @it @creature.opp
+
+[spm] Kraven the Hunter
+hash: 260667bc
+kw: trample
+static: todo "Whenever a creature an opponent controls with the greatest power among creatures that player controls dies, draw a card and put a +1/+1 counter on Kraven the Hunter."
+
+[spm] Kraven's Cats
+hash: 4b9fc860
+act(mana) once: pt +2/+2 @self eot
+
+[spm] Kraven's Last Hunt
+hash: 4d89b144
+kw: saga(3)
+chapter 1: mill 5 @you ; todo "When you do, this Saga deals damage equal to the greatest power among creature cards in your graveyard to target creature."
+chapter 2: pt +2/+2 @creature.you eot
+chapter 3: regrow @card.creature.you.gy
+
+[spm] Kraven, Proud Predator
+hash: 5d1b4607
+kw: vigilance
+static: todo "Kraven's power is equal to the greatest mana value among permanents you control."
+
+[spm] Lady Octopus, Inspired Inventor
+hash: e851ee78
+static: none "Whenever you draw your first or second card each turn, put an ingenuity counter on Lady Octopus."
+act(tap): none "You may cast an artifact spell from your hand with mana value less than or equal to the number of ingenuity counters on Lady Octopus without paying its mana cost."
+
+[spm] Living Brain, Mechanical Marvel
+hash: d909244b
+combat: todo "Target non-Equipment artifact you control becomes an artifact creature with base power and toughness 3/3 until end of turn. Untap it."
+
+[spm] Lizard, Connors's Curse
+hash: 463054c0
+kw: trample
+etb: lose-abilities @creature.other#upto1 ; base 4/4 @it ; add-type Lizard @it ; none "It becomes green."
+
+[spm] Lurking Lizards
+hash: 315c392b
+kw: trample
+on cast @spell.you.mv>=4: put +1/+1 1 @self
+
+[spm] Madame Web, Clairvoyant
+hash: 85600318
+static: none "You may look at the top card of your library any time."
+static: none "You may cast Spider spells and noncreature spells from the top of your library."
+static: none "Whenever you attack, you may mill a card."
+
+[spm] Mary Jane Watson
+hash: 8fc492f5
+on enters @creature.you.type=Spider once: draw 1 @you
+
+[spm] Masked Meower
+hash: 5afc607a
+kw: haste
+act(discard(1),sac(@self)): draw 1 @you
+
+[spm] Maximum Carnage
+hash: f403c2ed
+kw: saga(3)
+chapter 1: todo "Until your next turn, each creature attacks each combat if able and attacks a player other than you if able."
+chapter 2: mana RRR
+chapter 3: damage 5 @opp
+
+[spm] Mechanical Mobster
+hash: df013e88
+etb: none "Exile up to one target card from a graveyard." ; todo "Target creature you control connives."
+
+[spm] Merciless Enforcers
+hash: 6292bd9f
+kw: lifelink
+act(mana): damage 1 @opp
+
+[spm] Miles Morales // Ultimate Spider-Man
+hash: 0c4841d2
+etb: put +1/+1 1 @creature#upto2
+act(mana) sorcery: transform @self
+//
+kw: first-strike, haste
+act(mana): put +1/+1 1 @self ; grant hexproof @self eot ; none "He becomes colorless until end of turn."
+static: todo "Whenever you attack, double the number of each kind of counter on each Spider and legendary creature you control."
+
+[spm] Mister Negative
+hash: bb80a6e3
+kw: vigilance, lifelink
+etb: todo "You may exchange life totals with target opponent. If you lost life this way, draw that many cards."
+
+[spm] Mob Lookout
+hash: 7a7b4134
+etb: todo "Target creature you control connives."
+
+[spm] Molten Man, Inferno Incarnate
+hash: 544254f2
+etb: search "a basic Mountain card onto the battlefield tapped"
+static: pt +1/+1 @self each(@land.you.type=Mountain)
+on leaves @self: sacrifice @land.you
+
+[spm] Morbius the Living Vampire
+hash: ed47f60b
+kw: flying, vigilance, lifelink
+static: none "{U}{B}, Exile this card from your graveyard: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+
+[spm] Morlun, Devourer of Spiders
+hash: 22101f6c
+kw: lifelink
+etb: put +1/+1 X @self ; damage X @opp
+
+[spm] Multiversal Passage
+hash: 160c6e17
+static: none "As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped."
+static: none "This land is the chosen type."
+
+[spm] Mysterio's Phantasm
+hash: 1f31c402
+kw: flying, vigilance
+attacks: mill 1 @you
+
+[spm] Mysterio, Master of Illusion
+hash: 680304c4
+etb: todo "Create a 3/3 blue Illusion Villain creature token for each nontoken Villain you control. Exile those tokens when Mysterio leaves the battlefield."
+
+[spm] News Helicopter
+hash: fde55d10
+kw: flying
+etb: token 1 1/1 GW Human,Citizen
+
+[spm] Norman Osborn // Green Goblin
+hash: 675029e5
+static: forbid be-blocked @self
+hits: todo "Whenever Norman Osborn deals combat damage to a player, he connives."
+act(mana) sorcery: transform @self
+//
+kw: flying, menace
+static: none "Spells you cast from your graveyard cost {2} less to cast."
+static: none "Each nonland card in your graveyard has mayhem. The mayhem cost is equal to its mana cost."
+
+[spm] Ominous Asylum
+hash: 0f6e8b8a
+static: enters-tapped
+act(tap): mana B|R
+act(mana,tap): surveil 1
+
+[spm] Origin of Spider-Man
+hash: fc53cc66
+kw: saga(3)
+chapter 1: token 1 2/1 G Spider with=reach
+chapter 2: put +1/+1 1 @creature.you ; add-type Spider @it ; add-type Hero @it ; none "It becomes legendary."
+chapter 3: grant double-strike @creature.you eot
+
+[spm] Oscorp Industries
+hash: f3836b9c
+static: enters-tapped
+etb: if(from-gy) lose 2 @you
+act(tap): mana U|B|R
+static: none "Mayhem"
+
+[spm] Oscorp Research Team
+hash: 52ab2e83
+act(mana): draw 2 @you
+
+[spm] Parker Luck
+hash: 8daf70dc
+endstep: todo "Two target players each reveal the top card of their library. They each lose life equal to the mana value of the card revealed by the other player. Then they each put the card they revealed into their hand."
+
+[spm] Passenger Ferry
+hash: ee372f40
+attacks: todo "You may pay {U}. When you do, another target attacking creature can't be blocked this turn."
+kw: crew(2)
+
+[spm] Peter Parker // Amazing Spider-Man
+hash: ea74823d
+etb: token 1 2/1 G Spider with=reach
+act(mana) sorcery: transform @self
+//
+kw: vigilance, reach
+static: none "Each legendary spell you cast that's one or more colors has web-slinging {G}{W}{U}."
+
+[spm] Peter Parker's Camera
+hash: f75d99fd
+static: none "This artifact enters with three film counters on it."
+static: none "{2}, {T}, Remove a film counter from this artifact: Copy target activated or triggered ability you control. You may choose new targets for the copy."
+
+[spm] Pictures of Spider-Man
+hash: e7cdd9b2
+etb: search "the top five cards, up to two creature cards into your hand"
+act(mana,tap,sac(@self)): token 1 Treasure
+
+[spm] Prison Break
+hash: 09a6acee
+spell: raise @card.creature.you.gy ; put +1/+1 1 @it
+static: none "Mayhem {3}{B}"
+
+[spm] Professional Wrestler
+hash: d5c8a0ce
+etb: token 1 Treasure
+static: none "This creature can't be blocked by more than one creature."
+
+[spm] Prowler, Clawed Thief
+hash: d5a68460
+kw: menace
+on enters @creature.you.other.type=Villain: todo "Prowler connives."
+
+[spm] Pumpkin Bombardment
+hash: 2868b85f
+cost: discard(1)|mana
+spell: damage 3 @creature
+
+[spm] Radioactive Spider
+hash: 72492412
+kw: reach, deathtouch
+act(mana,sac(@self)) sorcery: search "a Spider Hero card into your hand"
+
+[spm] Raging Goblinoids
+hash: 6b12971a
+kw: haste
+static: none "Mayhem {2}{R}"
+
+[spm] Rent Is Due
+hash: e2460144
+endstep: todo "You may tap two untapped creatures and/or Treasures you control. If you do, draw a card. Otherwise, sacrifice this enchantment."
+
+[spm] Rhino's Rampage
+hash: 8546aae5
+spell: pt +1/+0 @creature.you eot ; fight @it @creature.opp ; todo "When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less."
+
+[spm] Rhino, Barreling Brute
+hash: 15c686c7
+kw: vigilance, trample, haste
+attacks: todo "If you've cast a spell with mana value 4 or greater this turn, draw a card."
+
+[spm] Risky Research
+hash: 3c851b1b
+spell: surveil 2 ; draw 2 @you ; lose 2 @you
+
+[spm] Robotics Mastery
+hash: 9a84b729
+kw: flash, enchant(creature)
+etb: token 2 1/1 colorless Robot,Artifact with=flying
+static: pt +2/+2 @attached
+
+[spm] Rocket-Powered Goblin Glider
+hash: 75b415d6
+etb: if(from-gy) attach @self @creature.you
+static: pt +2/+0 @attached ; grant flying,haste @attached
+kw: equip(mana)
+static: none "Mayhem {2}"
+
+[spm] Romantic Rendezvous
+hash: 23ee5e34
+spell: discard 1 @you ; draw 2 @you
+
+[spm] SP//dr, Piloted by Peni
+hash: edd667c8
+kw: vigilance
+etb: put +1/+1 1 @creature
+static: todo "Whenever a modified creature you control deals combat damage to a player, draw a card."
+
+[spm] Sandman's Quicksand
+hash: 401cc68c
+static: none "Mayhem {3}{B}"
+spell: pt -2/-2 @creature#all eot ; none "If this spell's mayhem cost was paid, only creatures your opponents control get -2/-2 instead."
+
+[spm] Sandman, Shifting Scoundrel
+hash: 75fe9788
+static: pt +1/+1 @self each(@land.you)
+static: forbid blocked-by-weak @self
+static: none "{3}{G}{G}: Return this card and target land card from your graveyard to the battlefield tapped."
+
+[spm] Savage Mansion
+hash: 4bc8da1b
+static: enters-tapped
+act(tap): mana R|G
+act(mana,tap): surveil 1
+
+[spm] Scarlet Spider, Ben Reilly
+hash: 6b9dfb44
+static: none "Web-slinging {R}{G}"
+kw: trample
+static: todo "If Scarlet Spider was cast using web-slinging, he enters with X +1/+1 counters on him, where X is the mana value of the returned creature."
+
+[spm] Scarlet Spider, Kaine
+hash: c27cbea2
+kw: menace
+etb: todo "You may discard a card. If you do, put a +1/+1 counter on him."
+static: none "Mayhem {B/R}"
+
+[spm] School Daze
+hash: 544c66c2
+spell: choose 1
+mode: draw 3 @you
+mode: cancel @spell ; draw 1 @you
+
+[spm] Scorpion's Sting
+hash: 37bc1844
+spell: pt -3/-3 @creature eot
+
+[spm] Scorpion, Seething Striker
+hash: 2e3ce95d
+kw: deathtouch
+endstep: todo "If a creature died this turn, target creature you control connives."
+
+[spm] Scout the City
+hash: d1ca0097
+spell: choose 1
+mode: mill 3 @you ; none "You may put a permanent card from among them into your hand." ; gain 3 @you
+mode: destroy @creature.has=flying
+
+[spm] Secret Identity
+hash: 7dbfb59e
+spell: choose 1
+mode: base 1/1 @creature.you eot ; add-type Citizen @it eot ; grant hexproof @it eot
+mode: base 3/4 @creature.you eot ; add-type Hero @it eot ; grant flying,vigilance @it eot
+
+[spm] Selfless Police Captain
+hash: d319d65d
+etb: put +1/+1 1 @self
+on leaves @self: put +1/+1 counters(+1/+1,@self) @creature.you
+
+[spm] Shadow of the Goblin
+hash: 7b42aa96
+upkeep: none "At the beginning of your first main phase, discard a card. If you do, draw a card."
+static: todo "Whenever you play a land or cast a spell from anywhere other than your hand, this enchantment deals 1 damage to each opponent."
+
+[spm] Shocker, Unshakable
+hash: 4b2d0db2
+static: if(your-turn) grant first-strike @self
+etb: damage 2 @creature ; damage 2 @controller
+
+[spm] Shriek, Treblemaker
+hash: f49df643
+upkeep: none "At the beginning of your first main phase, you may discard a card. When you do, target creature can't block this turn."
+on dies @creature.opp: damage 1 @opp
+
+[spm] Silk, Web Weaver
+hash: 2961709d
+static: none "Web-slinging {1}{G}{W}"
+on cast @spell.you.creature: token 1 1/1 GW Human,Citizen
+act(mana): pt +2/+2 @creature.you#all eot ; grant vigilance @creature.you#all eot
+
+[spm] Silver Sable, Mercenary Leader
+hash: 71a973e6
+etb: put +1/+1 1 @creature.other
+attacks: todo "Target modified creature you control gains lifelink until end of turn."
+
+[spm] Sinister Hideout
+hash: d73879fb
+static: enters-tapped
+act(tap): mana U|B
+act(mana,tap): surveil 1
+
+[spm] Skyward Spider
+hash: eeffdaee
+kw: ward(mana)
+static: todo "This creature has flying as long as it's modified."
+
+[spm] Spectacular Spider-Man
+hash: 9fc27c1d
+kw: flash
+act(mana): grant flying @self eot
+act(mana,sac(@self)): grant hexproof,indestructible @creature.you#all eot
+
+[spm] Spectacular Tactics
+hash: 9f01ae73
+spell: choose 1
+mode: put +1/+1 1 @creature.you ; grant hexproof @it eot
+mode: destroy @creature.power>=4
+
+[spm] Spider Manifestation
+hash: 8423bbaa
+kw: reach
+act(tap): mana R|G
+on cast @spell.you.mv>=4: untap @self
+
+[spm] Spider-Bot
+hash: 202e250c
+kw: reach
+etb: search "a basic land card onto the top of your library"
+
+[spm] Spider-Byte, Web Warden
+hash: 375af3d6
+etb: bounce @permanent.!land#upto1
+
+[spm] Spider-Girl, Legacy Hero
+hash: 7bcf0a06
+static: if(your-turn) grant flying @self
+on leaves @self: token 1 1/1 GW Human,Citizen
+
+[spm] Spider-Gwen, Free Spirit
+hash: 45267f8c
+kw: reach
+static: none "Whenever Spider-Gwen becomes tapped, you may discard a card. If you do, draw a card."
+
+[spm] Spider-Ham, Peter Porker
+hash: 813549ac
+etb: token 1 Food
+static: todo "Other Spiders, Boars, Bats, Bears, Birds, Cats, Dogs, Frogs, Jackals, Lizards, Mice, Otters, Rabbits, Raccoons, Rats, Squirrels, Turtles, and Wolves you control get +1/+1."
+
+[spm] Spider-Islanders
+hash: 3ea72603
+static: none "Mayhem {1}{R}"
+
+[spm] Spider-Man 2099
+hash: e1972004
+static: todo "You can't cast Spider-Man 2099 during your first, second, or third turns of the game."
+kw: double-strike, vigilance
+endstep: todo "If you've played a land or cast a spell this turn from anywhere other than your hand, Spider-Man 2099 deals damage equal to his power to any target."
+
+[spm] Spider-Man India
+hash: 1cfcdcfa
+static: none "Web-slinging {1}{G}{W}"
+on cast @spell.you.creature: put +1/+1 1 @creature.you ; grant flying @it eot
+
+[spm] Spider-Man No More
+hash: ea88cb9f
+kw: enchant(creature)
+static: lose-abilities @attached ; base 1/1 @attached ; grant defender @attached ; add-type Citizen @attached ; none "It also loses all other creature types."
+
+[spm] Spider-Man Noir
+hash: 1e9129cc
+kw: menace
+on attacks @creature.you: if(count(@creature.you.attacking)=1) put +1/+1 1 @it ; none "Then surveil X, where X is the number of counters on it."
+
+[spm] Spider-Man, Brooklyn Visionary
+hash: aa324baf
+static: none "Web-slinging {2}{G}"
+etb: search "a basic land card onto the battlefield tapped"
+
+[spm] Spider-Man, Web-Slinger
+hash: d2b805d0
+static: none "Web-slinging {W}"
+
+[spm] Spider-Mobile
+hash: 42f6db78
+kw: trample
+attacks: pt +1/+1 @self each(@creature.you.type=Spider) eot
+static: todo "Whenever this Vehicle blocks, it gets +1/+1 until end of turn for each Spider you control."
+kw: crew(2)
+
+[spm] Spider-Punk
+hash: 26b5f2d4
+etb: put +1/+1 1 @self
+static: todo "Other Spiders you control have riot."
+static: none "Spells and abilities can't be countered."
+static: todo "Damage can't be prevented."
+
+[spm] Spider-Rex, Daring Dino
+hash: 0a2e512e
+kw: reach, trample, ward(mana)
+
+[spm] Spider-Sense
+hash: 1d490c45
+static: none "Web-slinging {U}"
+spell: cancel @spell+ability
+
+[spm] Spider-Slayer, Hatred Honed
+hash: cecc2992
+static: todo "Whenever Spider-Slayer deals damage to a Spider, destroy that creature."
+static: none "{6}, Exile this card from your graveyard: Create two tapped 1/1 colorless Robot artifact creature tokens with flying."
+
+[spm] Spider-Suit
+hash: 87e4e87e
+static: pt +2/+2 @attached ; add-type Spider @attached ; add-type Hero @attached
+kw: equip(mana)
+
+[spm] Spider-UK
+hash: 3cbf3088
+static: none "Web-slinging {2}{W}"
+endstep: todo "If two or more creatures entered the battlefield under your control this turn, you draw a card and gain 2 life."
+
+[spm] Spider-Verse
+hash: c9a3a962
+static: none "The legend rule doesn't apply to Spiders you control."
+static: todo "Whenever you cast a spell from anywhere other than your hand, you may copy it. If you do, you may choose new targets for the copy. If the copy is a permanent spell, it gains haste. Do this only once each turn."
+
+[spm] Spider-Woman, Stunning Savior
+hash: 7b635845
+kw: flying
+static: todo "Artifacts and creatures your opponents control enter tapped."
+
+[spm] Spiders-Man, Heroic Horde
+hash: f838a73b
+static: none "Web-slinging {4}{G}{G}"
+etb: todo "If they were cast using web-slinging, you gain 3 life and create two 2/1 green Spider creature tokens with reach."
+
+[spm] Spinneret and Spiderling
+hash: c30269c7
+on attacks @creature.you.type=Spider once: if(count(@creature.you.attacking.type=Spider)>=2) put +1/+1 1 @self
+static: todo "Whenever Spinneret and Spiderling deals 4 or more damage, exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[spm] Starling, Aerial Ally
+hash: 744ac072
+kw: flying
+etb: grant flying @creature.you.other eot
+
+[spm] Steel Wrecking Ball
+hash: 2b68c6c3
+etb: damage 5 @creature
+static: none "{1}{R}, Discard this card: Destroy target artifact."
+
+[spm] Stegron the Dinosaur Man
+hash: 7f87eccb
+kw: menace
+static: none "{1}{R}, Discard this card: Until end of turn, target creature you control gets +3/+1 and becomes a Dinosaur in addition to its other types."
+
+[spm] Strength of Will
+hash: bba7a679
+spell: grant indestructible @creature.you eot ; grant {on damaged @self: put +1/+1 damage-dealt @self} @it eot
+
+[spm] Suburban Sanctuary
+hash: 7c4023c0
+static: enters-tapped
+act(tap): mana G|W
+act(mana,tap): surveil 1
+
+[spm] Subway Train
+hash: 80b00d16
+etb: search "a basic land card into your hand"
+kw: crew(2)
+
+[spm] Sudden Strike
+hash: 5ba3f8b7
+spell: destroy @creature.attacking ; none "Or a blocking creature."
+
+[spm] Sun-Spider, Nimble Webber
+hash: 829d3320
+static: if(your-turn) grant flying @self
+etb: search "an Aura or Equipment card into your hand"
+
+[spm] Superior Foes of Spider-Man
+hash: 9054446c
+kw: trample
+static: none "Whenever you cast a spell with mana value 4 or greater, you may exile the top card of your library. If you do, you may play that card until you exile another card with this creature."
+
+[spm] Superior Spider-Man
+hash: 6ea24d2e
+static: todo "You may have Superior Spider-Man enter as a copy of any creature card in a graveyard, except his name is Superior Spider-Man and he's a 4/4 Spider Human Hero in addition to his other types. When you do, exile that card."
+
+[spm] Supportive Parents
+hash: 191821eb
+act(tap(@creature.you#2)): mana any
+
+[spm] Swarm, Being of Bees
+hash: 0e47878c
+kw: flash, flying
+static: none "Mayhem {B}"
+
+[spm] Symbiote Spider-Man
+hash: c42db765
+hits: none "Look at that many cards from the top of your library. Put one of them into your hand and the rest into your graveyard."
+static: none "{2}{U/B}, Exile this card from your graveyard: Put a +1/+1 counter on target creature you control. It gains this card's other abilities. Activate only as a sorcery."
+
+[spm] Taxi Driver
+hash: d5b2100e
+act(mana,tap): grant haste @creature eot
+
+[spm] Terrific Team-Up
+hash: ed01b886
+static: cheaper @self
+spell: pt +1/+0 @creature.you#1-2 eot ; todo "They each deal damage equal to their power to target creature an opponent controls."
+
+[spm] The Clone Saga
+hash: 7f115ca5
+kw: saga(3)
+chapter 1: surveil 3
+chapter 2: todo "When you next cast a creature spell this turn, copy it, except the copy isn't legendary."
+chapter 3: todo "Choose a card name. Whenever a creature with the chosen name deals combat damage to a player this turn, draw a card."
+
+[spm] The Death of Gwen Stacy
+hash: 2d55a8d9
+kw: saga(3)
+chapter 1: destroy @creature
+chapter 2: todo "Each player may discard a card. Each player who doesn't loses 3 life."
+chapter 3: none "Exile any number of target players' graveyards."
+
+[spm] The Soul Stone
+hash: d8130709
+kw: indestructible
+act(tap): mana B
+act(mana,tap,exile(@creature.you)): none "Harness The Soul Stone."
+static: none "Once harnessed: At the beginning of your upkeep, return target creature card from your graveyard to the battlefield."
+
+[spm] The Spot's Portal
+hash: 6210fd52
+spell: tuck @creature ; if(count(@creature.you.type=Villain)=0) lose 2 @you
+
+[spm] The Spot, Living Portal
+hash: e3638390
+etb: exile @permanent.!land#upto1 while-source ; none "Also exile up to one target nonland permanent card from a graveyard."
+dies: none "Put him on the bottom of his owner's library. If you do, return the exiled cards to their owners' hands."
+
+[spm] Thwip!
+hash: d291dc22
+spell: pt +2/+2 @creature eot ; grant flying @it eot ; todo "If it's a Spider, you gain 2 life."
+
+[spm] Tombstone, Career Criminal
+hash: 210c7f81
+etb: regrow @card.type=Villain.you.gy
+static: cheaper @spell.you.type=Villain
+
+[spm] Ultimate Green Goblin
+hash: 3a2bfb55
+upkeep: discard 1 @you ; token 1 Treasure
+static: none "Mayhem {2}{B/R}"
+
+[spm] University Campus
+hash: b6f9321a
+static: enters-tapped
+act(tap): mana W|U
+act(mana,tap): surveil 1
+
+[spm] Unstable Experiment
+hash: a6a7bf6f
+spell: draw 1 @player ; todo "Up to one target creature you control connives."
+
+[spm] Urban Retreat
+hash: 8639dc12
+static: enters-tapped
+act(tap): mana G|W|U
+act(mana,return(@creature.you.tapped)) sorcery: none "Put this card from your hand onto the battlefield."
+
+[spm] Venom's Hunger
+hash: 75f14aff
+static: cheaper @self
+spell: destroy @creature ; gain 2 @you
+
+[spm] Venom, Evil Unleashed
+hash: b756722b
+kw: deathtouch
+static: none "{2}{B}, Exile this card from your graveyard: Put two +1/+1 counters on target creature. It gains deathtouch until end of turn. Activate only as a sorcery."
+
+[spm] Venomized Cat
+hash: 77e3e63d
+kw: deathtouch
+etb: mill 2 @you
+
+[spm] Vibrant Cityscape
+hash: dd06d615
+act(tap,sac(@self)): search "a basic land card onto the battlefield tapped"
+
+[spm] Villainous Wrath
+hash: 3abd9e4e
+spell: lose count(@creature.opp) @opp ; destroy @creature#all
+
+[spm] Vulture, Scheming Scavenger
+hash: e57cd8b3
+kw: flying
+attacks: grant flying @creature.you.other.type=Villain#all eot
+
+[spm] Wall Crawl
+hash: 6f88f396
+etb: token 1 2/1 G Spider with=reach ; gain count(@creature.you.type=Spider) @you
+static: pt +1/+1 @creature.you.type=Spider#all
+static: todo "Spiders you control can't be blocked by creatures with defender."
+
+[spm] Web of Life and Destiny
+hash: 8431d089
+kw: convoke
+combat: todo "Look at the top five cards of your library. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+
+[spm] Web-Shooters
+hash: 06850b1e
+static: pt +1/+1 @attached ; grant reach @attached
+on attacks @attached: tap @creature.opp
+kw: equip(mana)
+
+[spm] Web-Warriors
+hash: 6797a555
+etb: put +1/+1 1 @creature.you.other#all
+
+[spm] Whoosh!
+hash: 7f8fbfbd
+kw: kicker(mana)
+spell: bounce @permanent.!land ; if(kicked) draw 1 @you
+
+[spm] Wild Pack Squad
+hash: e49a66e0
+combat: grant first-strike,vigilance @creature#upto1 eot
+
+[spm] Wisecrack
+hash: 1c9b404f
+spell: todo "Target creature deals damage equal to its power to itself. If that creature is attacking, Wisecrack deals 2 damage to that creature's controller."
+
+[spm] With Great Power . . .
+hash: ee57b771
+kw: enchant(creature)
+static: todo "Enchanted creature gets +2/+2 for each Aura and Equipment attached to it."
+static: todo "All damage that would be dealt to you is dealt to enchanted creature instead."
+
+[spm] Wraith, Vicious Vigilante
+hash: d9abef68
+kw: double-strike
+static: forbid be-blocked @self

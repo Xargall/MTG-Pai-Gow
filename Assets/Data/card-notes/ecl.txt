@@ -1,0 +1,1316 @@
+[ecl] Abigale, Eloquent First-Year
+hash: e6b7629a
+kw: flying, first-strike, lifelink
+etb: todo "When Abigale enters, up to one other target creature loses all abilities. Put a flying counter, a first strike counter, and a lifelink counter on that creature."
+
+[ecl] Adept Watershaper
+hash: 9a2a5518
+static: grant indestructible @creature.you.other.tapped#all
+
+[ecl] Ajani, Outland Chaperone
+hash: f25c4a8c
+loyalty +1: token 1 1/1 GW Kithkin
+loyalty -2: damage 4 @creature.tapped
+loyalty -8: none "−8: Look at the top X cards of your library, where X is your life total. You may put any number of nonland permanent cards with mana value 3 or less from among them onto the battlefield. Then shuffle."
+
+[ecl] Appeal to Eirdu
+hash: a58c9bff
+kw: convoke
+spell: pt +2/+1 @creature#1-2 eot
+
+[ecl] Aquitect's Defenses
+hash: 63c3bee9
+kw: flash, enchant(creature)
+etb: grant hexproof @attached eot
+static: pt +1/+2 @attached
+
+[ecl] Ashling's Command
+hash: bf3b6b68
+spell: choose 2
+mode: copy @creature.you.type=Elemental
+mode: draw 2 @player
+mode: damage 2 @creature.opp#all
+mode: token 2 Treasure
+
+[ecl] Ashling, Rekindled // Ashling, Rimebound
+hash: ec953761
+static: none "Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card."
+static: todo "At the beginning of your first main phase, you may pay {U}. If you do, transform Ashling."
+//
+static: none "Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater."
+static: todo "At the beginning of your first main phase, you may pay {R}. If you do, transform Ashling."
+
+[ecl] Assert Perfection
+hash: 846c61d3
+spell: pt +1/+0 @creature.you eot ; damage power(@it) @creature.opp#upto1
+
+[ecl] Auntie's Sentence
+hash: 618d6282
+spell: choose 1
+mode: none "• Target opponent reveals their hand. You choose a nonland permanent card from it. That player discards that card."
+mode: pt -2/-2 @creature eot
+
+[ecl] Aurora Awakener
+hash: e39254de
+kw: trample
+etb: none "Vivid — When this creature enters, reveal cards from the top of your library until you reveal X permanent cards, where X is the number of colors among permanents you control. Put any number of those permanent cards onto the battlefield, then put the rest of the revealed cards on the bottom of your library in a random order."
+
+[ecl] Barbed Bloodletter
+hash: 0f9bb020
+kw: flash, equip(mana)
+etb: attach @self @creature.you ; todo "That creature gains wither until end of turn."
+static: pt +1/+2 @attached
+
+[ecl] Bark of Doran
+hash: a2da92d8
+static: pt +0/+1 @attached
+static: todo "As long as equipped creature's toughness is greater than its power, it assigns combat damage equal to its toughness rather than its power."
+kw: equip(mana)
+
+[ecl] Bile-Vial Boggart
+hash: 908402ff
+dies: put -1/-1 1 @creature#upto1
+
+[ecl] Bitterbloom Bearer
+hash: 38677a60
+kw: flash, flying
+upkeep: lose 1 @you ; token 1 1/1 UB Faerie with=flying
+
+[ecl] Blight Rot
+hash: 542d7943
+spell: put -1/-1 4 @creature
+
+[ecl] Blighted Blackthorn
+hash: 57f6d6c3
+etb: may put -1/-1 2 @creature.you > lose 1 @you ; draw 1 @you
+attacks: may put -1/-1 2 @creature.you > lose 1 @you ; draw 1 @you
+
+[ecl] Bloodline Bidding
+hash: 7f658ba3
+kw: convoke
+spell: none "Choose a creature type. Return all creature cards of the chosen type from your graveyard to the battlefield."
+
+[ecl] Bloom Tender
+hash: 9ba75b1a
+act(tap): none "Vivid — {T}: For each color among permanents you control, add one mana of that color."
+
+[ecl] Blossombind
+hash: 2777478b
+kw: enchant(creature)
+etb: tap @attached
+static: forbid untap @attached
+static: todo "Enchanted creature can't have counters put on it."
+
+[ecl] Boggart Cursecrafter
+hash: f4a60ca4
+kw: deathtouch
+on dies @creature.you.other.type=Goblin: damage 1 @opp
+
+[ecl] Boggart Mischief
+hash: 7777fe31
+etb: may put -1/-1 1 @creature.you > token 2 1/1 BR Goblin
+on dies @creature.you.type=Goblin: lose 1 @opp ; gain 1 @you
+
+[ecl] Boggart Prankster
+hash: df3b0a14
+static: todo "Whenever you attack, target attacking Goblin you control gets +1/+0 until end of turn."
+
+[ecl] Bogslither's Embrace
+hash: 235888e3
+cost: mana
+spell: exile @creature
+
+[ecl] Boldwyr Aggressor
+hash: a0ab032d
+kw: double-strike
+static: grant double-strike @creature.you.other.type=Giant#all
+
+[ecl] Boneclub Berserker
+hash: ea2e51bd
+static: pt +2/+0 @self each(@creature.you.other.type=Goblin)
+
+[ecl] Boulder Dash
+hash: d1381195
+spell: todo "Boulder Dash deals 2 damage to any target and 1 damage to any other target."
+
+[ecl] Brambleback Brute
+hash: d3c972d0
+etb: put -1/-1 2 @self
+act(mana,remove(-1/-1,1)) sorcery: forbid block @creature eot
+
+[ecl] Bre of Clan Stoutarm
+hash: 0976c424
+act(mana,tap): grant flying,lifelink @creature.you.other eot
+endstep: none "At the beginning of your end step, if you gained life this turn, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if the spell's mana value is less than or equal to the amount of life you gained this turn. Otherwise, put it into your hand."
+
+[ecl] Brigid's Command
+hash: 9d4fa26d
+spell: choose 2
+mode: copy @creature.you.type=Kithkin
+mode: token 1 1/1 GW Kithkin
+mode: pt +3/+3 @creature.you eot
+mode: fight @creature.you @creature.opp
+
+[ecl] Brigid, Clachan's Heart // Brigid, Doun's Mind
+hash: 93a4056d
+etb: token 1 1/1 GW Kithkin
+static: todo "At the beginning of your first main phase, you may pay {G}. If you do, transform Brigid."
+//
+act(tap): mana G|W
+static: todo "At the beginning of your first main phase, you may pay {W}. If you do, transform Brigid."
+
+[ecl] Bristlebane Battler
+hash: 6647b92a
+kw: trample, ward(mana)
+etb: put -1/-1 5 @self
+on enters @creature.you.other: remove -1/-1 1 @self
+
+[ecl] Bristlebane Outrider
+hash: b1c5db82
+static: forbid blocked-by-weak @self
+static: todo "As long as another creature entered the battlefield under your control this turn, this creature gets +2/+0."
+
+[ecl] Burdened Stoneback
+hash: 0d0b940d
+etb: put -1/-1 2 @self
+act(mana,remove(-1/-1,1)) sorcery: grant indestructible @creature eot
+
+[ecl] Burning Curiosity
+hash: d5863c35
+spell: none "Exile the top two cards of your library. If this spell's additional cost was paid, exile the top three cards instead. Until the end of your next turn, you may play those cards."
+
+[ecl] Catharsis
+hash: 5b4d594e
+etb: todo "When this creature enters, if {W}{W} was spent to cast it, create two 1/1 green and white Kithkin creature tokens."
+etb: todo "When this creature enters, if {R}{R} was spent to cast it, creatures you control get +1/+1 and gain haste until end of turn."
+static: none "Evoke {R/W}{R/W} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)"
+
+[ecl] Celestial Reunion
+hash: 5fafe432
+spell: none "Search your library for a creature card with mana value X or less, reveal it, put it into your hand, then shuffle. If this spell's additional cost was paid and the revealed card is the chosen type, put that card onto the battlefield instead of putting it into your hand."
+
+[ecl] Champion of the Clachan
+hash: 3d30d4cd
+kw: flash
+static: todo "As an additional cost to cast this spell, behold a Kithkin and exile it. (Exile a Kithkin you control or a Kithkin card from your hand.)"
+static: pt +1/+1 @creature.you.other.type=Kithkin#all
+static: none "When this creature leaves the battlefield, return the exiled card to its owner's hand."
+
+[ecl] Champion of the Path
+hash: 077846fa
+static: todo "As an additional cost to cast this spell, behold an Elemental and exile it. (Exile an Elemental you control or an Elemental card from your hand.)"
+on enters @creature.you.other.type=Elemental: damage power(@it) @opp
+static: none "When this creature leaves the battlefield, return the exiled card to its owner's hand."
+
+[ecl] Champion of the Weird
+hash: 77ca2f20
+static: todo "As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control or a Goblin card from your hand.)"
+static: todo "Pay 1 life, Blight 2: Target opponent blights 2. Activate only as a sorcery."
+static: none "When this creature leaves the battlefield, return the exiled card to its owner's hand."
+
+[ecl] Champions of the Perfect
+hash: a8615874
+static: todo "As an additional cost to cast this spell, behold an Elf and exile it. (Exile an Elf you control or an Elf card from your hand.)"
+on cast @spell.you.creature: draw 1 @you
+static: none "When this creature leaves the battlefield, return the exiled card to its owner's hand."
+
+[ecl] Champions of the Shoal
+hash: bb8a3cc9
+static: todo "As an additional cost to cast this spell, behold a Merfolk and exile it. (Exile a Merfolk you control or a Merfolk card from your hand.)"
+etb: tap @creature#upto1 ; put stun 1 @it
+static: todo "Whenever this creature becomes tapped, tap up to one target creature and put a stun counter on it."
+static: none "When this creature leaves the battlefield, return the exiled card to its owner's hand."
+
+[ecl] Changeling Wayfinder
+hash: 9649a7f1
+static: todo "Changeling"
+etb: none "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+
+[ecl] Chaos Spewer
+hash: 1cf5d62f
+etb: todo "When this creature enters, you may pay {2}. If you don't, blight 2. (To blight 2, put two -1/-1 counters on a creature you control.)"
+
+[ecl] Chitinous Graspling
+hash: fb52c287
+static: todo "Changeling"
+kw: reach
+
+[ecl] Chomping Changeling
+hash: 7a8277fb
+static: todo "Changeling"
+etb: destroy @artifact+enchantment#upto1
+
+[ecl] Chronicle of Victory
+hash: 25a04bf1
+static: todo "As Chronicle of Victory enters, choose a creature type."
+static: todo "Creatures you control of the chosen type get +2/+2 and have first strike and trample."
+static: todo "Whenever you cast a spell of the chosen type, draw a card."
+
+[ecl] Cinder Strike
+hash: b92178ce
+spell: damage 2 @creature ; todo "If this spell's additional cost (blight 1) was paid, it deals 4 damage instead."
+
+[ecl] Clachan Festival
+hash: acb25cc6
+etb: token 2 1/1 GW Kithkin
+act(mana): token 1 1/1 GW Kithkin
+
+[ecl] Collective Inferno
+hash: f5a0284f
+kw: convoke
+static: todo "As this enchantment enters, choose a creature type. Double all damage that sources you control of the chosen type would deal."
+
+[ecl] Creakwood Safewright
+hash: 3d99c514
+etb: put -1/-1 3 @self
+endstep: if(count(@card.type=Elf.you.gy)>=1) remove -1/-1 1 @self
+
+[ecl] Crossroads Watcher
+hash: 2c910fa4
+kw: trample
+on enters @creature.you.other: pt +1/+0 @self eot
+
+[ecl] Curious Colossus
+hash: 95e02721
+etb: lose-abilities @creature.opp#all ; base 1/1 @creature.opp#all ; add-type Coward @creature.opp#all
+
+[ecl] Darkness Descends
+hash: b43c23f5
+spell: put -1/-1 2 @creature#all
+
+[ecl] Dawn's Light Archer
+hash: 9ba059ac
+kw: flash, reach
+
+[ecl] Dawn-Blessed Pennant
+hash: b1b40ede
+static: todo "As this artifact enters, choose Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, or Treefolk."
+static: todo "Whenever a permanent you control of the chosen type enters, you gain 1 life."
+act(mana,tap,sac(@self)): none "{2}, {T}, Sacrifice this artifact: Return target card of the chosen type from your graveyard to your hand."
+
+[ecl] Dawnhand Dissident
+hash: a7e2b342
+act(tap): todo "Blight 1: Surveil 1."
+act(tap): todo "Blight 2: Exile target card from a graveyard."
+static: none "During your turn, you may cast creature spells from among cards you own exiled with this creature by removing three counters from among creatures you control in addition to paying their other costs."
+
+[ecl] Dawnhand Eulogist
+hash: 66d2f91d
+kw: menace
+etb: mill 3 @you ; if(count(@card.type=Elf.you.gy)>=1) lose 2 @opp ; if(count(@card.type=Elf.you.gy)>=1) gain 2 @you
+
+[ecl] Deceit
+hash: 171e1688
+etb: todo "When this creature enters, if {U}{U} was spent to cast it, return up to one other target nonland permanent to its owner's hand."
+etb: todo "When this creature enters, if {B}{B} was spent to cast it, target opponent reveals their hand. You choose a nonland card from it. That player discards that card."
+static: none "Evoke {U/B}{U/B}"
+
+[ecl] Deepchannel Duelist
+hash: b48bdddf
+endstep: untap @creature.you.type=Merfolk
+static: pt +1/+1 @creature.you.other.type=Merfolk#all
+
+[ecl] Deepway Navigator
+hash: e929956d
+kw: flash
+etb: untap @creature.you.other.type=Merfolk#all
+static: todo "As long as you attacked with three or more Merfolk this turn, Merfolk you control get +1/+0."
+
+[ecl] Disruptor of Currents
+hash: 6e492843
+kw: flash, convoke
+etb: bounce @permanent.other.!land#upto1
+
+[ecl] Doran, Besieged by Time
+hash: 87648bc0
+static: cheaper @spell.you.creature
+static: todo "Whenever a creature you control attacks or blocks, it gets +X/+X until end of turn, where X is the difference between its power and toughness."
+
+[ecl] Dose of Dawnglow
+hash: f7d481d7
+spell: none "Return target creature card from your graveyard to the battlefield. Then if it isn't your main phase, blight 2. (Put two -1/-1 counters on a creature you control.)"
+
+[ecl] Dream Harvest
+hash: a8fe6171
+spell: none "Each opponent exiles cards from the top of their library until they have exiled cards with total mana value 5 or greater this way. Until end of turn, you may cast cards exiled this way without paying their mana costs."
+
+[ecl] Dream Seizer
+hash: 66ed1399
+kw: flying
+etb: may put -1/-1 1 @creature.you > discard 1 @opp
+
+[ecl] Dundoolin Weaver
+hash: 8c45b0d0
+etb: none "When this creature enters, if you control three or more creatures, return target permanent card from your graveyard to your hand."
+
+[ecl] Eclipsed Boggart
+hash: 32d8a54c
+etb: none "When this creature enters, look at the top four cards of your library. You may reveal a Goblin, Swamp, or Mountain card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[ecl] Eclipsed Elf
+hash: 2e0cc866
+etb: none "When this creature enters, look at the top four cards of your library. You may reveal an Elf, Swamp, or Forest card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[ecl] Eclipsed Flamekin
+hash: 6f190847
+etb: none "When this creature enters, look at the top four cards of your library. You may reveal an Elemental, Island, or Mountain card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[ecl] Eclipsed Kithkin
+hash: 6d718664
+etb: none "When this creature enters, look at the top four cards of your library. You may reveal a Kithkin, Forest, or Plains card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[ecl] Eclipsed Merrow
+hash: 01a0f3b8
+etb: none "When this creature enters, look at the top four cards of your library. You may reveal a Merfolk, Plains, or Island card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[ecl] Eclipsed Realms
+hash: 46228549
+static: none "As this land enters, choose Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, or Treefolk."
+act(tap): mana C
+act(tap): mana any
+
+[ecl] Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight
+hash: 37211fc5
+kw: flying, lifelink
+static: none "Creature spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a creature spell pays for {1} or one mana of that creature's color.)"
+static: todo "At the beginning of your first main phase, you may pay {B}. If you do, transform Eirdu."
+//
+kw: flying, lifelink
+static: todo "Each other nontoken creature you control has persist. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+static: todo "At the beginning of your first main phase, you may pay {W}. If you do, transform Isilu."
+
+[ecl] Elder Auntie
+hash: 5640560b
+etb: token 1 1/1 BR Goblin
+
+[ecl] Emptiness
+hash: c879ed42
+etb: none "When this creature enters, if {W}{W} was spent to cast it, return target creature card with mana value 3 or less from your graveyard to the battlefield."
+etb: todo "When this creature enters, if {B}{B} was spent to cast it, put three -1/-1 counters on up to one target creature."
+static: none "Evoke {W/B}{W/B}"
+
+[ecl] Encumbered Reejerey
+hash: 6b2470e1
+etb: put -1/-1 3 @self
+static: todo "Whenever this creature becomes tapped while it has a -1/-1 counter on it, remove a -1/-1 counter from it."
+
+[ecl] End-Blaze Epiphany
+hash: 305ea800
+spell: todo "End-Blaze Epiphany deals X damage to target creature. When that creature dies this turn, exile a number of cards from the top of your library equal to its power, then choose a card exiled this way. Until the end of your next turn, you may play that card."
+
+[ecl] Enraged Flamecaster
+hash: 60971c8c
+kw: reach
+on cast @spell.you.mv>=4: damage 2 @opp
+
+[ecl] Evershrike's Gift
+hash: c7ad4f9d
+kw: enchant(creature)
+static: pt +1/+0 @attached
+static: grant flying @attached
+act(mana): none "{1}{W}, Blight 2: Return this card from your graveyard to your hand. Activate only as a sorcery. (To blight 2, put two -1/-1 counters on a creature you control.)"
+
+[ecl] Explosive Prodigy
+hash: 88e1643c
+etb: todo "Vivid — When this creature enters, it deals X damage to target creature an opponent controls, where X is the number of colors among permanents you control."
+
+[ecl] Feed the Flames
+hash: 676e98b7
+spell: damage 5 @creature ; todo "If that creature would die this turn, exile it instead."
+
+[ecl] Feisty Spikeling
+hash: 847562ae
+static: todo "Changeling"
+static: if(your-turn) grant first-strike @self
+
+[ecl] Figure of Fable
+hash: 35a2cf3a
+act(mana): base 2/3 @self ; add-type Scout @self
+act(mana): todo "{1}{G/W}{G/W}: If this creature is a Scout, it becomes a Kithkin Soldier with base power and toughness 4/5."
+act(mana): todo "{3}{G/W}{G/W}{G/W}: If this creature is a Soldier, it becomes a Kithkin Avatar with base power and toughness 7/8 and protection from each of your opponents."
+
+[ecl] Firdoch Core
+hash: 924e0342
+static: todo "Changeling"
+act(tap): mana any
+act(mana): todo "{4}: This artifact becomes a 4/4 artifact creature until end of turn."
+
+[ecl] Flame-Chain Mauler
+hash: 218ff265
+act(mana): pt +1/+0 @self eot ; grant menace @self eot
+
+[ecl] Flamebraider
+hash: 4b860483
+act(tap): none "{T}: Add two mana in any combination of colors. Spend this mana only to cast Elemental spells or activate abilities of Elemental sources."
+
+[ecl] Flamekin Gildweaver
+hash: e2e2e23a
+kw: trample
+etb: token 1 Treasure
+
+[ecl] Flaring Cinder
+hash: ccece539
+static: none "When this creature enters and whenever you cast a spell with mana value 4 or greater, you may discard a card. If you do, draw a card."
+
+[ecl] Flitterwing Nuisance
+hash: 2b0a5c86
+kw: flying
+etb: put -1/-1 1 @self
+act(mana,remove(-1/-1,1)): none "{2}{U}, Remove a counter from this creature: Whenever a creature you control deals combat damage to a player or planeswalker this turn, draw a card."
+
+[ecl] Flock Impostor
+hash: 88ab1bd2
+static: todo "Changeling"
+kw: flash, flying
+etb: bounce @creature.you.other#upto1
+
+[ecl] Foraging Wickermaw
+hash: ec67813f
+etb: surveil 1
+act(mana) once: none "{1}: Add one mana of any color. This creature becomes that color until end of turn. Activate only once each turn."
+
+[ecl] Formidable Speaker
+hash: 737c2533
+etb: none "When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle."
+act(mana,tap): untap @permanent.other
+
+[ecl] Gallant Fowlknight
+hash: 20922fd1
+etb: pt +1/+0 @creature.you#all eot ; grant first-strike @creature.you.type=Kithkin#all eot
+
+[ecl] Gangly Stompling
+hash: 9680c1c3
+static: todo "Changeling"
+kw: trample
+
+[ecl] Gathering Stone
+hash: bf89c705
+static: none "As this artifact enters, choose a creature type."
+static: cheaper @spell.you
+static: none "When this artifact enters and at the beginning of your upkeep, look at the top card of your library. If it's a card of the chosen type, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard."
+
+[ecl] Giantfall
+hash: 12972892
+spell: choose 1
+mode: damage power(@creature.you) @creature.opp
+mode: destroy @artifact
+
+[ecl] Gilt-Leaf's Embrace
+hash: df1d555c
+kw: flash, enchant(creature)
+etb: grant trample,indestructible @attached eot
+static: pt +2/+0 @attached
+
+[ecl] Glamer Gifter
+hash: 2f659af6
+kw: flash, flying
+etb: base 4/4 @creature.other#upto1 eot ; todo "That creature gains all creature types until end of turn."
+
+[ecl] Glamermite
+hash: 31c6627e
+kw: flash, flying
+etb: choose 1
+mode: tap @creature
+mode: untap @creature
+
+[ecl] Glen Elendra Guardian
+hash: 7618b25d
+kw: flash, flying
+etb: put -1/-1 1 @self
+act(mana,remove(-1/-1,1)): none "{1}{U}, Remove a counter from this creature: Counter target noncreature spell. Its controller draws a card."
+
+[ecl] Glen Elendra's Answer
+hash: f8339112
+static: none "This spell can't be countered."
+spell: none "Counter all spells your opponents control and all abilities your opponents control. Create a 1/1 blue and black Faerie creature token with flying for each spell and ability countered this way."
+
+[ecl] Glister Bairn
+hash: 9773add3
+combat: todo "Vivid — At the beginning of combat on your turn, another target creature you control gets +X/+X until end of turn, where X is the number of colors among permanents you control."
+
+[ecl] Gloom Ripper
+hash: f0e84141
+etb: todo "When this creature enters, target creature you control gets +X/+0 until end of turn and up to one target creature an opponent controls gets -0/-X until end of turn, where X is the number of Elves you control plus the number of Elf cards in your graveyard."
+
+[ecl] Gnarlbark Elm
+hash: dd477533
+etb: put -1/-1 2 @self
+act(mana,remove(-1/-1,2)) sorcery: pt -2/-2 @creature eot
+
+[ecl] Goatnap
+hash: cf2a3b4d
+spell: todo "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If that creature is a Goat, it also gets +3/+0 until end of turn."
+
+[ecl] Goldmeadow Nomad
+hash: 0c15b66d
+act(mana): none "{W}, Exile this card from your graveyard: Create a 1/1 green and white Kithkin creature token. Activate only as a sorcery."
+
+[ecl] Goliath Daydreamer
+hash: ae92bdb1
+static: none "Whenever you cast an instant or sorcery spell from your hand, exile that card with a dream counter on it instead of putting it into your graveyard as it resolves."
+attacks: none "Whenever this creature attacks, you may cast a spell from among cards you own in exile with dream counters on them without paying its mana cost."
+
+[ecl] Gravelgill Scoundrel
+hash: 08a02220
+kw: vigilance
+attacks: todo "Whenever this creature attacks, you may tap another untapped creature you control. If you do, this creature can't be blocked this turn."
+
+[ecl] Graveshifter
+hash: 332cfe8b
+static: todo "Changeling"
+etb: may regrow @card.creature.you.gy
+
+[ecl] Great Forest Druid
+hash: 29d1b013
+act(tap): mana any
+
+[ecl] Gristle Glutton
+hash: 89ae4066
+act(tap): none "{T}, Blight 1: Discard a card. If you do, draw a card. (To blight 1, put a -1/-1 counter on a creature you control.)"
+
+[ecl] Grub's Command
+hash: 0d2df930
+spell: choose 2
+mode: copy @creature.you.type=Goblin
+mode: pt +1/+1 @creature.you#all eot ; grant haste @creature.you#all eot
+mode: destroy @artifact+creature
+mode: none "• Target player mills five cards, then puts each Goblin card milled this way into their hand."
+
+[ecl] Grub, Storied Matriarch // Grub, Notorious Auntie
+hash: b24172d4
+kw: menace
+etb: none "Whenever this creature enters or transforms into Grub, Storied Matriarch, return up to one target Goblin card from your graveyard to your hand."
+static: todo "At the beginning of your first main phase, you may pay {R}. If you do, transform Grub."
+//
+kw: menace
+attacks: todo "Whenever Grub attacks, you may blight 1. If you do, create a tapped and attacking token that's a copy of the blighted creature, except it has 'At the beginning of the end step, sacrifice this token.'"
+static: todo "At the beginning of your first main phase, you may pay {B}. If you do, transform Grub."
+
+[ecl] Gutsplitter Gang
+hash: cc968341
+upkeep: todo "At the beginning of your first main phase, you may blight 2. If you don't, you lose 3 life. (To blight 2, put two -1/-1 counters on a creature you control.)"
+
+[ecl] Harmonized Crescendo
+hash: be00bdc3
+kw: convoke
+spell: none "Choose a creature type. Draw a card for each permanent you control of that type."
+
+[ecl] Heirloom Auntie
+hash: d3ba8355
+etb: put -1/-1 2 @self
+on dies @creature.you.other: surveil 1 ; remove -1/-1 1 @self
+
+[ecl] Hexing Squelcher
+hash: d1126624
+static: none "This spell can't be countered."
+kw: ward(life(2))
+static: none "Spells you control can't be countered."
+static: none "Other creatures you control have 'Ward—Pay 2 life.'"
+
+[ecl] High Perfect Morcant
+hash: 78e34c62
+on enters @creature.you.type=Elf: put -1/-1 1 @creature.opp
+act(tap(@creature.you.type=Elf#3)) sorcery: proliferate
+
+[ecl] Hovel Hurler
+hash: e1d58829
+etb: put -1/-1 2 @self
+act(mana,remove(-1/-1,1)) sorcery: pt +1/+0 @creature.you.other eot ; grant flying @it eot
+
+[ecl] Illusion Spinners
+hash: e9a8bd77
+static: none "You may cast this spell as though it had flash if you control a Faerie."
+kw: flying
+static: todo "This creature has hexproof as long as it's untapped. (It can't be the target of spells or abilities your opponents control.)"
+
+[ecl] Impolite Entrance
+hash: 47267fb8
+spell: grant trample,haste @creature eot ; draw 1 @you
+
+[ecl] Iron-Shield Elf
+hash: b1dbcfc4
+act(discard(1)): grant indestructible @self eot ; tap @self
+
+[ecl] Keep Out
+hash: 1aee31ca
+spell: choose 1
+mode: damage 4 @creature.tapped
+mode: destroy @enchantment
+
+[ecl] Kinbinding
+hash: 26a33286
+static: todo "Creatures you control get +X/+X, where X is the number of creatures that entered the battlefield under your control this turn."
+combat: token 1 1/1 GW Kithkin
+
+[ecl] Kindle the Inner Flame
+hash: e757c9f9
+spell: todo "Create a token that's a copy of target creature you control, except it has haste and 'At the beginning of the end step, sacrifice this token.'"
+static: todo "Flashback—{1}{R}, Behold three Elementals. (You may cast this card from your graveyard for its flashback cost. Then exile it. To behold an Elemental, choose an Elemental you control or reveal an Elemental card from your hand.)"
+
+[ecl] Kinsbaile Aspirant
+hash: de28935f
+cost: mana
+on enters @creature.you.other: pt +1/+1 @self eot
+
+[ecl] Kinscaer Sentry
+hash: c26f44a2
+kw: first-strike, lifelink
+attacks: none "Whenever this creature attacks, you may put a creature card with mana value X or less from your hand onto the battlefield tapped and attacking, where X is the number of attacking creatures you control."
+
+[ecl] Kirol, Attentive First-Year
+hash: daa0c5ea
+act(tap(@creature.you#2)) once: todo "Tap two untapped creatures you control: Copy target triggered ability you control. You may choose new targets for the copy. Activate only once each turn."
+
+[ecl] Kithkeeper
+hash: 09ccba20
+etb: todo "Vivid — When this creature enters, create X 1/1 green and white Kithkin creature tokens, where X is the number of colors among permanents you control."
+act(tap(@creature.you#3)): pt +3/+0 @self eot ; grant flying @self eot
+
+[ecl] Kulrath Mystic
+hash: f8c2b048
+on cast @spell.you.mv>=4: pt +2/+0 @self eot ; grant vigilance @self eot
+
+[ecl] Kulrath Zealot
+hash: 85c23b5c
+etb: none "When this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card."
+kw: typecycling(basic-land,mana)
+
+[ecl] Lasting Tarfire
+hash: 02731ce5
+endstep: todo "At the beginning of each end step, if you put a counter on a creature this turn, this enchantment deals 2 damage to each opponent."
+
+[ecl] Lavaleaper
+hash: c035afb3
+static: grant haste @creature#all
+static: none "Whenever a player taps a basic land for mana, that player adds one mana of any type that land produced."
+
+[ecl] Liminal Hold
+hash: 8e9a4673
+etb: exile @permanent.opp.!land#upto1 while-source ; gain 2 @you
+
+[ecl] Lluwen, Imperfect Naturalist
+hash: ed29dc30
+etb: mill 4 @you ; none "You may put a creature or land card from among the milled cards on top of your library."
+act(mana,tap,discard(1)): none "{2}{B/G}{B/G}{B/G}, {T}, Discard a land card: Create a 1/1 black and green Worm creature token for each land card in your graveyard."
+
+[ecl] Loch Mare
+hash: 6f5cb5f6
+etb: put -1/-1 3 @self
+act(mana,remove(-1/-1,1)): draw 1 @you
+act(mana,remove(-1/-1,2)): tap @creature ; put stun 1 @it
+
+[ecl] Lofty Dreams
+hash: bfeba5f5
+kw: convoke, enchant(creature)
+etb: draw 1 @you
+static: pt +2/+2 @attached
+static: grant flying @attached
+
+[ecl] Luminollusk
+hash: 17a5a7b1
+kw: deathtouch
+etb: todo "Vivid — When this creature enters, you gain life equal to the number of colors among permanents you control."
+
+[ecl] Lys Alana Dignitary
+hash: 32c8a7fe
+cost: mana
+act(tap): none "{T}: Add {G}{G}. Activate only if there is an Elf card in your graveyard."
+
+[ecl] Lys Alana Informant
+hash: 3ac7baf0
+etb+dies: surveil 1
+
+[ecl] Maralen, Fae Ascendant
+hash: 90a4c383
+kw: flying
+static: none "Whenever Maralen or another Elf or Faerie you control enters, exile the top two cards of target opponent's library."
+static: none "Once each turn, you may cast a spell with mana value less than or equal to the number of Elves and Faeries you control from among cards exiled with Maralen this turn without paying its mana cost."
+
+[ecl] Meanders Guide
+hash: b7afe365
+attacks: none "Whenever this creature attacks, you may tap another untapped Merfolk you control. When you do, return target creature card with mana value 3 or less from your graveyard to the battlefield."
+
+[ecl] Meek Attack
+hash: c5ecf944
+act(mana): none "{1}{R}: You may put a creature card with total power and toughness 5 or less from your hand onto the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice that creature."
+
+[ecl] Merrow Skyswimmer
+hash: 95402eee
+kw: convoke, flying, vigilance
+etb: token 1 1/1 WU Merfolk
+
+[ecl] Midnight Tilling
+hash: c24011ed
+spell: none "Mill four cards, then you may return a permanent card from among them to your hand. (To mill four cards, put the top four cards of your library into your graveyard.)"
+
+[ecl] Mirrorform
+hash: 408dc2a1
+spell: todo "Each nonland permanent you control becomes a copy of target non-Aura permanent."
+
+[ecl] Mirrormind Crown
+hash: 0844e78d
+static: todo "As long as this Equipment is attached to a creature, the first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of equipped creature."
+kw: equip(mana)
+
+[ecl] Mischievous Sneakling
+hash: 9539cc1e
+static: todo "Changeling"
+kw: flash
+
+[ecl] Mistmeadow Council
+hash: 0b1c7412
+static: cheaper @self
+etb: draw 1 @you
+
+[ecl] Moon-Vigil Adherents
+hash: 5563039c
+kw: trample
+static: pt +1/+1 @self each(@creature.you#all)
+static: pt +1/+1 @self each(@card.creature.you.gy)
+
+[ecl] Moonglove Extractor
+hash: 8004bd6a
+attacks: draw 1 @you ; lose 1 @you
+
+[ecl] Moonlit Lamenter
+hash: fed5209f
+etb: put -1/-1 1 @self
+act(mana,remove(-1/-1,1)) sorcery: draw 1 @you
+
+[ecl] Moonshadow
+hash: a19a225e
+kw: menace
+etb: put -1/-1 6 @self
+static: todo "Whenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature."
+
+[ecl] Morcant's Eyes
+hash: 8c825025
+upkeep: surveil 1
+act(mana,sac(@self)) sorcery: token count(@card.type=Elf.you.gy) 2/2 BG Elf
+
+[ecl] Morcant's Loyalist
+hash: c21a73f5
+static: pt +1/+1 @creature.you.other.type=Elf#all
+dies: regrow @card.type=Elf.you.gy.other
+
+[ecl] Morningtide's Light
+hash: be3de585
+spell: todo "Exile any number of target creatures. At the beginning of the next end step, return those cards to the battlefield tapped under their owners' control. Until your next turn, prevent all damage that would be dealt to you. Exile Morningtide's Light."
+
+[ecl] Mornsong Aria
+hash: c25f9f12
+static: todo "Players can't draw cards or gain life."
+static: todo "At the beginning of each player's draw step, that player loses 3 life, searches their library for a card, puts it into their hand, then shuffles."
+
+[ecl] Mudbutton Cursetosser
+hash: 7fe850e6
+cost: mana
+static: forbid block @self
+dies: destroy @creature.opp.power<=2
+
+[ecl] Mutable Explorer
+hash: 4a3f9094
+static: todo "Changeling"
+etb: todo "When this creature enters, create a tapped Mutavault token. (It's a land with '{T}: Add {C}' and '{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land.')"
+
+[ecl] Nightmare Sower
+hash: 078c0f7b
+kw: flying, lifelink
+static: todo "Whenever you cast a spell during an opponent's turn, put a -1/-1 counter on up to one target creature."
+
+[ecl] Noggle Robber
+hash: c167d253
+etb+dies: token 1 Treasure
+
+[ecl] Noggle the Mind
+hash: 6e58e166
+kw: flash, enchant(creature)
+static: lose-abilities @attached
+static: base 1/1 @attached
+static: add-type Noggle @attached
+static: none "Enchanted creature is colorless and loses all other creature types."
+
+[ecl] Oko, Lorwyn Liege // Oko, Shadowmoor Scion
+hash: cbd20e80
+static: todo "At the beginning of your first main phase, you may pay {G}. If you do, transform Oko."
+loyalty +2: none "+2: Up to one target creature gains all creature types. (This effect doesn't end.)"
+loyalty +1: pt -2/-0 @creature next-turn
+//
+static: todo "At the beginning of your first main phase, you may pay {U}. If you do, transform Oko."
+loyalty -1: mill 3 @you ; none "You may put a permanent card from among them into your hand."
+loyalty -3: token 2 3/3 G Elk
+loyalty -6: todo "−6: Choose a creature type. You get an emblem with 'Creatures you control of the chosen type get +3/+3 and have vigilance and hexproof.'"
+
+[ecl] Omni-Changeling
+hash: d48722b7
+static: todo "Changeling"
+kw: convoke
+static: todo "You may have this creature enter as a copy of any creature on the battlefield, except it has changeling."
+
+[ecl] Perfect Intimidation
+hash: a5820fda
+spell: choose 1+
+mode: none "• Target opponent exiles two cards from their hand."
+mode: todo "• Remove all counters from target creature."
+
+[ecl] Personify
+hash: c97db842
+spell: blink @creature.you ; token 1 1/1 colorless Shapeshifter ; todo "The token has changeling."
+
+[ecl] Pestered Wellguard
+hash: a1a15b1d
+static: todo "Whenever this creature becomes tapped, create a 1/1 blue and black Faerie creature token with flying."
+
+[ecl] Pitiless Fists
+hash: 4f6acfac
+kw: enchant(creature)
+etb: fight @attached @creature.opp#upto1
+static: pt +2/+2 @attached
+
+[ecl] Prideful Feastling
+hash: acd65f3e
+static: todo "Changeling"
+kw: lifelink
+
+[ecl] Prismabasher
+hash: e61b8e2a
+kw: trample
+etb: todo "Vivid — When this creature enters, up to X target creatures you control get +X/+X until end of turn, where X is the number of colors among permanents you control."
+
+[ecl] Prismatic Undercurrents
+hash: 1d17ac18
+etb: none "Vivid — When this enchantment enters, search your library for up to X basic land cards, where X is the number of colors among permanents you control. Reveal those cards, put them into your hand, then shuffle."
+static: none "You may play an additional land on each of your turns."
+
+[ecl] Protective Response
+hash: d3219245
+kw: convoke
+spell: todo "Destroy target attacking or blocking creature."
+
+[ecl] Puca's Eye
+hash: d34ffa06
+etb: draw 1 @you ; none "Choose a color. This artifact becomes the chosen color."
+act(mana,tap): none "{3}, {T}: Draw a card. Activate only if there are five colors among permanents you control."
+
+[ecl] Pummeler for Hire
+hash: 814ec197
+kw: reach, vigilance, ward(mana)
+etb: todo "When this creature enters, you gain X life, where X is the greatest power among Giants you control."
+
+[ecl] Pyrrhic Strike
+hash: 8ffa1c17
+spell: choose 1
+mode: destroy @artifact+enchantment
+mode: destroy @creature.mv>=3
+spell: todo "As an additional cost to cast this spell, you may blight 2. If it was paid, choose both instead."
+
+[ecl] Raiding Schemes
+hash: 7eee7bef
+static: todo "Each noncreature spell you cast has conspire. (As you cast a noncreature spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose new targets for the copy. A copy of a permanent spell becomes a token.)"
+
+[ecl] Reaping Willow
+hash: fa4c6f2a
+kw: lifelink
+etb: put -1/-1 2 @self
+act(mana,remove(-1/-1,2)) sorcery: raise @card.creature.you.gy.mv<=3
+
+[ecl] Reckless Ransacking
+hash: 8a23cb7b
+spell: pt +3/+2 @creature eot ; token 1 Treasure
+
+[ecl] Reluctant Dounguard
+hash: 9698d359
+etb: put -1/-1 2 @self
+on enters @creature.you.other: remove -1/-1 1 @self
+
+[ecl] Requiting Hex
+hash: 64fceb6e
+spell: destroy @creature.mv<=2 ; todo "If this spell's additional cost (blight 1) was paid, you gain 2 life."
+
+[ecl] Retched Wretch
+hash: a1db5344
+dies: todo "When this creature dies, if it had a -1/-1 counter on it, return it to the battlefield under its owner's control and it loses all abilities."
+
+[ecl] Rhys, the Evermore
+hash: 3d88f8ef
+kw: flash
+etb: none "When Rhys enters, another target creature you control gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+act(mana,tap) sorcery: todo "{W}, {T}: Remove any number of counters from target creature you control. Activate only as a sorcery."
+
+[ecl] Rime Chill
+hash: 24982289
+static: cheaper @self
+spell: tap @creature#upto2 ; put stun 1 @it ; draw 1 @you
+
+[ecl] Rimefire Torque
+hash: 69080419
+static: todo "As this artifact enters, choose a creature type."
+static: todo "Whenever a permanent you control of the chosen type enters, put a charge counter on this artifact."
+act(tap): todo "{T}, Remove three charge counters from this artifact: When you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy."
+
+[ecl] Rimekin Recluse
+hash: 0e24a4f6
+etb: bounce @creature.other#upto1
+
+[ecl] Riverguard's Reflexes
+hash: 46017230
+spell: pt +2/+2 @creature eot ; grant first-strike @it eot ; untap @it
+
+[ecl] Rooftop Percher
+hash: 11c80609
+static: todo "Changeling"
+kw: flying
+etb: gain 3 @you ; none "Exile up to two target cards from graveyards."
+
+[ecl] Safewright Cavalry
+hash: 51a0f466
+static: todo "This creature can't be blocked by more than one creature."
+act(mana): pt +2/+2 @creature.you.type=Elf eot
+
+[ecl] Sanar, Innovative First-Year
+hash: 9ccb1c69
+upkeep: none "Vivid — At the beginning of your first main phase, reveal cards from the top of your library until you reveal X nonland cards, where X is the number of colors among permanents you control. For each of those colors, you may exile a card of that color from among the revealed cards. Then shuffle. You may cast the exiled cards this turn."
+
+[ecl] Sapling Nursery
+hash: 3e73660c
+kw: affinity(Forest)
+on enters @land.you: token 1 3/4 G Treefolk with=reach
+act(mana,exile(@self)): grant indestructible @creature.you.type=Treefolk#all eot
+
+[ecl] Scarblade Scout
+hash: 24d4dd1a
+kw: lifelink
+etb: mill 2 @you
+
+[ecl] Scarblade's Malice
+hash: 933e3d06
+spell: grant deathtouch,lifelink @creature.you eot ; todo "When that creature dies this turn, create a 2/2 black and green Elf creature token."
+
+[ecl] Scuzzback Scrounger
+hash: fe95382e
+static: none "At the beginning of your first main phase, you may blight 1. If you do, create a Treasure token. (To blight 1, put a -1/-1 counter on a creature you control. A Treasure token is an artifact with '{T}, Sacrifice this token: Add one mana of any color.')"
+
+[ecl] Sear
+hash: 0e6e6c6f
+spell: damage 4 @creature+planeswalker
+
+[ecl] Selfless Safewright
+hash: 28b33f22
+kw: flash, convoke
+etb: todo "When this creature enters, choose a creature type. Other permanents you control of that type gain hexproof and indestructible until end of turn."
+
+[ecl] Shadow Urchin
+hash: a1a5af85
+attacks: put -1/-1 1 @creature.you
+static: todo "Whenever a creature you control with one or more counters on it dies, exile that many cards from the top of your library. Until your next end step, you may play those cards."
+
+[ecl] Shimmercreep
+hash: cb51c2fe
+kw: menace
+etb: todo "Vivid — When this creature enters, each opponent loses X life and you gain X life, where X is the number of colors among permanents you control."
+
+[ecl] Shimmerwilds Growth
+hash: 68934a18
+kw: enchant(land)
+static: none "As this Aura enters, choose a color."
+static: none "Enchanted land is the chosen color."
+static: none "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of the chosen color."
+
+[ecl] Shinestriker
+hash: 90012822
+kw: flying
+etb: none "Vivid — When this creature enters, draw cards equal to the number of colors among permanents you control."
+
+[ecl] Shore Lurker
+hash: 8a20992b
+kw: flying
+etb: surveil 1
+
+[ecl] Silvergill Mentor
+hash: 62de7f88
+cost: mana
+etb: token 1 1/1 WU Merfolk
+
+[ecl] Silvergill Peddler
+hash: da7d4817
+static: none "Whenever this creature becomes tapped, draw a card, then discard a card."
+
+[ecl] Sizzling Changeling
+hash: f1f26cc9
+static: todo "Changeling"
+dies: none "When this creature dies, exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[ecl] Slumbering Walker
+hash: b404cc5c
+etb: put -1/-1 2 @self
+endstep: may remove -1/-1 1 @self ; raise @card.creature.you.gy.power<=2
+
+[ecl] Soul Immolation
+hash: 5eb81495
+spell: todo "As an additional cost to cast this spell, blight X. X can't be greater than the greatest toughness among creatures you control. Soul Immolation deals X damage to each opponent and each creature they control."
+
+[ecl] Soulbright Seeker
+hash: ef1ccac4
+cost: mana
+act(mana): grant trample @creature.you eot ; none "If this is the third time this ability has resolved this turn, add four red mana."
+
+[ecl] Sourbread Auntie
+hash: a4ec3550
+etb: may put -1/-1 2 @creature.you > token 2 1/1 BR Goblin
+
+[ecl] Spinerock Tyrant
+hash: 03c95d19
+kw: flying
+static: todo "Wither"
+static: todo "Whenever you cast an instant or sorcery spell with a single target, you may copy it. If you do, those spells gain wither. You may choose new targets for the copy."
+
+[ecl] Spiral into Solitude
+hash: 93656705
+kw: enchant(creature)
+static: forbid attack @attached
+static: forbid block @attached
+act(mana): todo "{1}{W}, Blight 1, Sacrifice this Aura: Exile enchanted creature. (To blight 1, put a -1/-1 counter on a creature you control.)"
+
+[ecl] Springleaf Drum
+hash: aaf14073
+act(tap,tap(@creature.you)): mana any
+
+[ecl] Spry and Mighty
+hash: 46413b0c
+spell: todo "Choose exactly two creatures you control. You draw X cards and the chosen creatures get +X/+X and gain trample until end of turn, where X is the difference between the chosen creatures' powers."
+
+[ecl] Squawkroaster
+hash: 9a169ddc
+kw: double-strike
+static: todo "Vivid — Squawkroaster's power is equal to the number of colors among permanents you control."
+
+[ecl] Stalactite Dagger
+hash: e057ad6f
+etb: token 1 1/1 colorless Shapeshifter ; todo "The token has changeling."
+static: pt +1/+1 @attached
+static: todo "Equipped creature is all creature types."
+kw: equip(mana)
+
+[ecl] Sting-Slinger
+hash: 8d39de5e
+act(mana,tap): todo "{1}{R}, {T}, Blight 1: This creature deals 2 damage to each opponent. (To blight 1, put a -1/-1 counter on a creature you control.)"
+
+[ecl] Stoic Grove-Guide
+hash: cbf7deb0
+act(mana): none "{1}{B/G}, Exile this card from your graveyard: Create a 2/2 black and green Elf creature token. Activate only as a sorcery."
+
+[ecl] Stratosoarer
+hash: a9460db8
+kw: flying
+etb: grant flying @creature eot
+kw: typecycling(basic-land,mana)
+
+[ecl] Summit Sentinel
+hash: 42d719ee
+dies: draw 1 @you
+
+[ecl] Sun-Dappled Celebrant
+hash: 8da84381
+kw: convoke, vigilance
+
+[ecl] Sunderflock
+hash: 0a19df6a
+static: cheaper @self
+kw: flying
+etb: if(was-cast) bounce @creature.!type=Elemental#all
+
+[ecl] Surly Farrier
+hash: 05cc2716
+act(tap) sorcery: pt +1/+1 @creature.you eot ; grant vigilance @it eot
+
+[ecl] Swat Away
+hash: f8d72fb4
+static: cheaper @self
+spell: tuck @creature
+
+[ecl] Sygg's Command
+hash: d420674e
+spell: choose 2
+mode: copy @creature.you.type=Merfolk
+mode: grant lifelink @creature.you#all eot
+mode: draw 1 @player
+mode: tap @creature ; put stun 1 @it
+
+[ecl] Sygg, Wanderwine Wisdom // Sygg, Wanderbrine Shield
+hash: f7c2074a
+static: forbid be-blocked @self
+static: todo "Whenever this creature enters or transforms into Sygg, Wanderwine Wisdom, target creature gains 'Whenever this creature deals combat damage to a player or planeswalker, draw a card' until end of turn."
+static: todo "At the beginning of your first main phase, you may pay {W}. If you do, transform Sygg."
+//
+static: forbid be-blocked @self
+static: todo "Whenever this creature transforms into Sygg, Wanderbrine Shield, target creature you control gains protection from each color until your next turn."
+static: todo "At the beginning of your first main phase, you may pay {U}. If you do, transform Sygg."
+
+[ecl] Tam, Mindful First-Year
+hash: 8c62c5d2
+static: todo "Each other creature you control has hexproof from each of its colors."
+act(tap): none "{T}: Target creature you control becomes all colors until end of turn."
+
+[ecl] Tanufel Rimespeaker
+hash: e07da820
+on cast @spell.you.mv>=4: draw 1 @you
+
+[ecl] Taster of Wares
+hash: 0724a283
+etb: none "When this creature enters, target opponent reveals X cards from their hand, where X is the number of Goblins you control. You choose one of those cards. That player exiles it. If an instant or sorcery card is exiled this way, you may cast it for as long as you control this creature, and mana of any type can be spent to cast that spell."
+
+[ecl] Temporal Cleansing
+hash: 09fbcc27
+kw: convoke
+spell: tuck @permanent.!land
+
+[ecl] Tend the Sprigs
+hash: 2d2140c2
+spell: todo "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control seven or more lands and/or Treefolk, create a 3/4 green Treefolk creature token with reach. (It can block creatures with flying.)"
+
+[ecl] Thirst for Identity
+hash: ddcc739f
+spell: draw 3 @you ; discard 2 @you
+
+[ecl] Thoughtweft Charge
+hash: 144a5dbf
+spell: pt +3/+3 @creature eot ; none "If a creature entered the battlefield under your control this turn, draw a card."
+
+[ecl] Thoughtweft Imbuer
+hash: 5b47758d
+static: todo "Whenever a creature you control attacks alone, it gets +X/+X until end of turn, where X is the number of Kithkin you control."
+
+[ecl] Thoughtweft Lieutenant
+hash: de4e6790
+on enters @creature.you.type=Kithkin: pt +1/+1 @creature.you eot ; grant trample @it eot
+
+[ecl] Timid Shieldbearer
+hash: 97820832
+act(mana): pt +1/+1 @creature.you#all eot
+
+[ecl] Tributary Vaulter
+hash: b0f99c16
+kw: flying
+static: todo "Whenever this creature becomes tapped, another target Merfolk you control gets +2/+0 until end of turn."
+
+[ecl] Trystan's Command
+hash: 24bdf636
+spell: choose 2
+mode: copy @creature.you.type=Elf
+mode: regrow @card.you.gy#1-2
+mode: destroy @creature+enchantment
+mode: pt +3/+3 @creature.you#all eot ; untap @creature.you#all
+
+[ecl] Trystan, Callous Cultivator // Trystan, Penitent Culler
+hash: 74c9fcaa
+kw: deathtouch
+etb: mill 3 @you ; if(count(@card.type=Elf.you.gy)>=1) gain 2 @you
+static: todo "At the beginning of your first main phase, you may pay {B}. If you do, transform Trystan."
+//
+kw: deathtouch
+static: todo "Whenever this creature transforms into Trystan, Penitent Culler, mill three cards, then you may exile an Elf card from your graveyard. If you do, each opponent loses 2 life."
+static: todo "At the beginning of your first main phase, you may pay {G}. If you do, transform Trystan."
+
+[ecl] Tweeze
+hash: 9aa421db
+spell: damage 3 @any ; none "You may discard a card. If you do, draw a card."
+
+[ecl] Twilight Diviner
+hash: 6cd58dc4
+etb: surveil 2
+static: todo "Whenever one or more other creatures you control enter, if they entered or were cast from a graveyard, create a token that's a copy of one of them. This ability triggers only once each turn."
+
+[ecl] Twinflame Travelers
+hash: 5298ad1c
+kw: flying
+static: todo "If a triggered ability of another Elemental you control triggers, it triggers an additional time."
+
+[ecl] Unbury
+hash: aa3b6241
+spell: choose 1
+mode: regrow @card.creature.you.gy
+mode: regrow @card.creature.you.gy#2
+
+[ecl] Unexpected Assistance
+hash: 32861f58
+kw: convoke
+spell: draw 3 @you ; discard 1 @you
+
+[ecl] Unforgiving Aim
+hash: 7a0b6967
+spell: choose 1
+mode: destroy @creature.has=flying
+mode: destroy @enchantment
+mode: token 1 2/2 BG Elf
+
+[ecl] Unwelcome Sprite
+hash: 9fb75619
+kw: flying
+static: none "Whenever you cast a spell during an opponent's turn, surveil 2. (Look at the top two cards of your library. You may put any number of them into your graveyard and the rest on top of your library in any order.)"
+
+[ecl] Vibrance
+hash: 9f714826
+etb: todo "When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target."
+etb: todo "When this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life."
+static: none "Evoke {R/G}{R/G}"
+
+[ecl] Vinebred Brawler
+hash: 6a7a6eca
+static: todo "This creature must be blocked if able."
+attacks: pt +2/+1 @creature.you.other.type=Elf eot
+
+[ecl] Virulent Emissary
+hash: faee64f2
+kw: deathtouch
+on enters @creature.you.other: gain 1 @you
+
+[ecl] Voracious Tome-Skimmer
+hash: c89e6694
+kw: flying
+static: none "Whenever you cast a spell during an opponent's turn, you may pay 1 life. If you do, draw a card."
+
+[ecl] Wanderbrine Preacher
+hash: 2e909274
+static: todo "Whenever this creature becomes tapped, you gain 2 life."
+
+[ecl] Wanderbrine Trapper
+hash: 7ea6ab25
+act(mana,tap,tap(@creature.you.other)): tap @creature.opp
+
+[ecl] Wanderwine Distracter
+hash: d26f0366
+static: todo "Whenever this creature becomes tapped, target creature an opponent controls gets -3/-0 until end of turn."
+
+[ecl] Wanderwine Farewell
+hash: b1f407f4
+kw: convoke
+spell: bounce @permanent.!land#1-2 ; todo "If you control a Merfolk, create a 1/1 white and blue Merfolk creature token for each permanent returned to its owner's hand this way."
+
+[ecl] Warren Torchmaster
+hash: deb6b7aa
+combat: none "At the beginning of combat on your turn, you may blight 1. When you do, target creature gains haste until end of turn. (To blight 1, put a -1/-1 counter on a creature you control.)"
+
+[ecl] Wary Farmer
+hash: 821a16ec
+endstep: none "At the beginning of your end step, if another creature entered the battlefield under your control this turn, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+
+[ecl] Wild Unraveling
+hash: 98cbc0d7
+cost: mana
+spell: none "Counter target spell."
+
+[ecl] Wildvine Pummeler
+hash: 505e158b
+static: cheaper @self
+kw: reach, trample
+
+[ecl] Winnowing
+hash: dc6481bc
+kw: convoke
+spell: todo "For each player, you choose a creature that player controls. Then each player sacrifices all other creatures they control that don't share a creature type with the chosen creature they control."
+
+[ecl] Wistfulness
+hash: 3138a0ad
+etb: todo "When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls."
+etb: none "When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card."
+static: none "Evoke {G/U}{G/U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)"

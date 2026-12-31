@@ -1,0 +1,1463 @@
+[tla] Aang's Iceberg
+hash: 77ffb28b
+kw: flash
+etb: exile @permanent.!land.other#upto1 while-source
+act(mana): sacrifice @self > scry 2
+
+[tla] Aang's Journey
+hash: 127b67d3
+kw: kicker(mana)
+spell: search "a basic land card, and if kicked a Shrine card, into your hand" ; gain 2 @you
+
+[tla] Aang, Swift Savior // Aang and La, Ocean's Fury
+hash: 788d82f4
+kw: flash, flying
+etb: todo "When Aang enters, airbend up to one other target creature or spell."
+act(mana): transform @self
+//
+kw: reach, trample
+attacks: put +1/+1 1 @creature.you.tapped#all
+
+[tla] Aang, at the Crossroads // Aang, Destined Savior
+hash: d92f7e67
+kw: flying
+etb: todo "When Aang enters, look at the top five cards of your library. You may put a creature card with mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+on leaves @creature.you.other: todo "When another creature you control leaves the battlefield, transform Aang at the beginning of the next upkeep."
+//
+kw: flying
+static: grant vigilance @land.creature.you#all
+combat: todo "Earthbend 2."
+
+[tla] Aang, the Last Airbender
+hash: a315690f
+kw: flying
+etb: todo "When Aang enters, airbend up to one other target nonland permanent."
+on cast @spell.you.type=Lesson: grant lifelink @self eot
+
+[tla] Abandon Attachments
+hash: f9de7834
+spell: may discard 1 @you > draw 2 @you
+
+[tla] Abandoned Air Temple
+hash: b3f53d31
+static: if(count(@land.you.type=Basic)=0) enters-tapped
+act(tap): mana W
+act(mana,tap): put +1/+1 1 @creature.you#all
+
+[tla] Accumulate Wisdom
+hash: 2594fc76
+spell: none "Look at the top three cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order. Put each of those cards into your hand instead if there are three or more Lesson cards in your graveyard."
+
+[tla] Agna Qel'a
+hash: 72da86c3
+static: if(count(@land.you.type=Basic)=0) enters-tapped
+act(tap): mana U
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[tla] Air Nomad Legacy
+hash: 8a56af80
+etb: none "Create a Clue token."
+static: pt +1/+1 @creature.you.has=flying#all
+
+[tla] Airbender Ascension
+hash: e0599b87
+etb: todo "When this enchantment enters, airbend up to one target creature."
+on enters @creature.you: todo "Whenever a creature you control enters, put a quest counter on this enchantment."
+endstep: todo "At the beginning of your end step, if this enchantment has four or more quest counters on it, exile up to one target creature you control, then return it to the battlefield under its owner's control."
+
+[tla] Airbender's Reversal
+hash: 7af79d9f
+spell: choose 1
+mode: destroy @creature.attacking
+mode: todo "Airbend target creature you control."
+
+[tla] Airbending Lesson
+hash: bd013d6c
+spell: todo "Airbend target nonland permanent." ; draw 1 @you
+
+[tla] Airship Engine Room
+hash: c472f9ed
+static: enters-tapped
+act(tap): mana U|R
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Allies at Last
+hash: d354282d
+kw: affinity(Ally)
+spell: todo "Up to two target creatures you control each deal damage equal to their power to target creature an opponent controls."
+
+[tla] Appa, Loyal Sky Bison
+hash: 16fa0163
+kw: flying
+etb: choose 1
+mode: grant flying @creature.you eot
+mode: todo "Airbend another target nonland permanent you control."
+attacks: choose 1
+mode: grant flying @creature.you eot
+mode: todo "Airbend another target nonland permanent you control."
+
+[tla] Appa, Steadfast Guardian
+hash: 4a542b68
+kw: flash, flying
+etb: todo "When Appa enters, airbend any number of other target nonland permanents you control."
+static: todo "Whenever you cast a spell from exile, create a 1/1 white Ally creature token."
+
+[tla] Avatar Aang // Aang, Master of Elements
+hash: c1298bfc
+kw: flying
+attacks: mana RR
+static: todo "Whenever you waterbend, earthbend, firebend, or airbend, draw a card. Then if you've done all four this turn, transform Avatar Aang."
+//
+kw: flying
+static: cheaper @spell.you
+upkeep each: todo "At the beginning of each upkeep, you may transform Aang, Master of Elements. If you do, you gain 4 life, draw four cards, put four +1/+1 counters on him, and he deals 4 damage to each opponent."
+
+[tla] Avatar Destiny
+hash: 94a6a62a
+kw: enchant(creature)
+static: pt +1/+1 @attached each(@card.creature.you.gy)
+static: add-type Avatar @attached
+on dies @attached: todo "When enchanted creature dies, mill cards equal to its power. Return this card to its owner's hand and up to one creature card milled this way to the battlefield under your control."
+
+[tla] Avatar Enthusiasts
+hash: e9def0ea
+on enters @creature.you.other.type=Ally: put +1/+1 1 @self
+
+[tla] Avatar's Wrath
+hash: 522070d1
+spell: todo "Choose up to one target creature, then airbend all other creatures." ; none "Until your next turn, your opponents can't cast spells from anywhere other than their hands." ; none "Exile Avatar's Wrath."
+
+[tla] Azula Always Lies
+hash: cec0a7cd
+spell: choose 1+
+mode: pt -1/-1 @creature eot
+mode: put +1/+1 1 @creature
+
+[tla] Azula, Cunning Usurper
+hash: 2d7f8a67
+attacks: mana RR
+etb: todo "When Azula enters, target opponent exiles a nontoken creature they control, then they exile a nonland card from their graveyard."
+static: none "During your turn, you may cast cards exiled with Azula and you may cast them as though they had flash. Mana of any type can be spent to cast those spells."
+
+[tla] Azula, On the Hunt
+hash: 50de1bb3
+attacks: mana RR
+attacks: lose 1 @you ; none "Create a Clue token."
+
+[tla] Ba Sing Se
+hash: 5dfd5080
+static: if(count(@land.you.type=Basic)=0) enters-tapped
+act(tap): mana G
+act(mana,tap) sorcery: todo "Earthbend 2."
+
+[tla] Badgermole
+hash: 062791f2
+etb: todo "Earthbend 2."
+static: todo "Creatures you control with +1/+1 counters on them have trample."
+
+[tla] Badgermole Cub
+hash: 3a2a4fc3
+etb: todo "Earthbend 1."
+static: none "Whenever you tap a creature for mana, add an additional {G}."
+
+[tla] Barrels of Blasting Jelly
+hash: 77091e61
+act(mana) once: mana any
+act(mana,tap,sac(@self)): damage 5 @creature
+
+[tla] Beetle-Headed Merchants
+hash: 80cb7e25
+attacks: may sacrifice @creature+artifact.you.other > draw 1 @you ; put +1/+1 1 @self
+
+[tla] Beifong's Bounty Hunters
+hash: 1be11a95
+on dies @creature.!land.you: todo "Whenever a nonland creature you control dies, earthbend X, where X is that creature's power."
+
+[tla] Bender's Waterskin
+hash: 37f918ca
+static: none "Untap this artifact during each other player's untap step."
+act(tap): mana any
+
+[tla] Benevolent River Spirit
+hash: 5a605fdf
+cost: mana
+kw: flying, ward(mana)
+etb: scry 2
+
+[tla] Bitter Work
+hash: b072c953
+static: none "Whenever you attack a player with one or more creatures with power 4 or greater, draw a card."
+kw: exhaust
+act(mana): todo "Earthbend 4. Activate only during your turn."
+
+[tla] Boar-q-pine
+hash: 54c48d4b
+on cast @spell.you.!creature: put +1/+1 1 @self
+
+[tla] Boiling Rock Prison
+hash: 97c7c946
+static: enters-tapped
+act(tap): mana B|R
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Boiling Rock Rioter
+hash: ef372bd2
+attacks: mana R
+act(tap(@creature.you.type=Ally)): none "Exile target card from a graveyard."
+attacks: none "Whenever this creature attacks, you may cast an Ally spell from among cards you own exiled with this creature."
+
+[tla] Boomerang Basics
+hash: ad3754b5
+spell: bounce @permanent.!land ; none "If you controlled that permanent, draw a card."
+
+[tla] Bumi Bash
+hash: c58ab952
+spell: choose 1
+mode: damage count(@land.you) @creature
+mode: destroy @land.creature
+
+[tla] Bumi, King of Three Trials
+hash: 1fb13181
+etb: todo "When Bumi enters, choose up to X, where X is the number of Lesson cards in your graveyard: put three +1/+1 counters on Bumi; target player scries 3; earthbend 3."
+
+[tla] Bumi, Unleashed
+hash: 744369f8
+kw: trample
+etb: todo "Earthbend 4."
+hits: todo "Whenever Bumi deals combat damage to a player, untap all lands you control. After this phase, there is an additional combat phase. Only land creatures can attack during that combat phase."
+
+[tla] Buzzard-Wasp Colony
+hash: 8dcdab11
+kw: flying
+etb: may sacrifice @artifact+creature.you > draw 1 @you
+on dies @creature.you.other: todo "Whenever another creature you control dies, if it had counters on it, put its counters on this creature."
+
+[tla] Callous Inspector
+hash: dd4c9aed
+kw: menace
+dies: damage 1 @you ; none "Create a Clue token."
+
+[tla] Canyon Crawler
+hash: 5085b994
+kw: deathtouch, typecycling(Swamp,mana)
+etb: token 1 Food
+
+[tla] Cat-Gator
+hash: 69a921cf
+kw: lifelink
+etb: damage count(@land.you.type=Swamp) @any
+
+[tla] Cat-Owl
+hash: 84a8ce33
+kw: flying
+attacks: untap @artifact+creature
+
+[tla] Combustion Man
+hash: 2e5ad04f
+attacks: todo "Whenever Combustion Man attacks, destroy target permanent unless its controller has Combustion Man deal damage to them equal to his power."
+
+[tla] Combustion Technique
+hash: 0a962d30
+spell: damage 2 @creature ; damage count(@card.type=Lesson.you.gy) @it ; todo "If that creature would die this turn, exile it instead."
+
+[tla] Compassionate Healer
+hash: 7cf7fb39
+static: todo "Whenever this creature becomes tapped, you gain 1 life and scry 1."
+
+[tla] Corrupt Court Official
+hash: 3c27fbdd
+etb: discard 1 @opp
+
+[tla] Crashing Wave
+hash: 26c35da4
+spell: todo "As an additional cost, waterbend X. Tap up to X target creatures, then distribute three stun counters among any number of tapped creatures your opponents control."
+
+[tla] Crescent Island Temple
+hash: a672a141
+etb: token count(@permanent.you.type=Shrine) 1/1 R Monk with=prowess
+on enters @permanent.you.other.type=Shrine: token 1 1/1 R Monk with=prowess
+
+[tla] Cruel Administrator
+hash: a4bf733e
+static: todo "Raid — This creature enters with a +1/+1 counter on it if you attacked this turn."
+attacks: token 1 2/2 R Soldier {attacks: mana R}
+
+[tla] Cunning Maneuver
+hash: 78fd4fef
+spell: pt +3/+1 @creature eot ; none "Create a Clue token."
+
+[tla] Curious Farm Animals
+hash: e1004c43
+dies: gain 3 @you
+act(mana,sac(@self)): destroy @artifact+enchantment#upto1
+
+[tla] Cycle of Renewal
+hash: dd639823
+spell: sacrifice @land.you ; search "up to two basic land cards, put them onto the battlefield tapped, then shuffle"
+
+[tla] Dai Li Agents
+hash: b5dced13
+etb: todo "When this creature enters, earthbend 1, then earthbend 1."
+attacks: todo "Whenever this creature attacks, each opponent loses X life and you gain X life, where X is the number of creatures you control with +1/+1 counters on them."
+
+[tla] Dai Li Indoctrination
+hash: 5f24a940
+spell: choose 1
+mode: none "Target opponent reveals their hand. You choose a nonland permanent card from it. That player discards that card."
+mode: todo "Earthbend 2."
+
+[tla] Day of Black Sun
+hash: c7e3f704
+spell: todo "Each creature with mana value X or less loses all abilities until end of turn. Destroy those creatures."
+
+[tla] Deadly Precision
+hash: 944930cf
+cost: mana|sac(@artifact+creature.you)
+spell: destroy @creature
+
+[tla] Deserter's Disciple
+hash: 740f44de
+act(tap): forbid be-blocked @creature.you.other.power<=2 eot
+
+[tla] Destined Confrontation
+hash: 69f9acf4
+spell: todo "Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control."
+
+[tla] Diligent Zookeeper
+hash: bbb33df1
+static: todo "Each non-Human creature you control gets +1/+1 for each of its creature types, to a maximum of 10."
+
+[tla] Dragonfly Swarm
+hash: 20011ff7
+kw: flying, ward(mana)
+static: pt +1/+0 @self each(@card.!creature.!land.you.gy)
+dies: if(count(@card.type=Lesson.you.gy)>=1) draw 1 @you
+
+[tla] Earth King's Lieutenant
+hash: 7cf0b6e9
+kw: trample
+etb: put +1/+1 1 @creature.you.other.type=Ally#all
+on enters @creature.you.other.type=Ally: put +1/+1 1 @self
+
+[tla] Earth Kingdom General
+hash: b8d2a4e8
+etb: todo "Earthbend 2."
+static: todo "Whenever you put one or more +1/+1 counters on a creature, you may gain that much life. Do this only once each turn."
+
+[tla] Earth Kingdom Jailer
+hash: 008471fc
+etb: exile @artifact+creature+enchantment.opp.mv>=3#upto1 while-source
+
+[tla] Earth Kingdom Protectors
+hash: 7cb896dd
+kw: vigilance
+act(sac(@self)): grant indestructible @creature.you.other.type=Ally eot
+
+[tla] Earth Kingdom Soldier
+hash: 1c465022
+kw: vigilance
+etb: put +1/+1 1 @creature.you#upto2
+
+[tla] Earth Rumble
+hash: 6a383206
+spell: todo "Earthbend 2. When you do, up to one target creature you control fights target creature an opponent controls."
+
+[tla] Earth Rumble Wrestlers
+hash: 85d3c0af
+kw: reach
+static: todo "This creature gets +1/+0 and has trample as long as you control a land creature or a land entered the battlefield under your control this turn."
+
+[tla] Earth Village Ruffians
+hash: 14619cbe
+dies: todo "Earthbend 2."
+
+[tla] Earthbender Ascension
+hash: a674f284
+etb: todo "Earthbend 2." ; search "a basic land card, put it onto the battlefield tapped, then shuffle"
+on enters @land.you: todo "Landfall — Whenever a land you control enters, put a quest counter on this enchantment. When you do, if it has four or more quest counters on it, put a +1/+1 counter on target creature you control. It gains trample until end of turn."
+
+[tla] Earthbending Lesson
+hash: dfa44e0c
+spell: todo "Earthbend 4."
+
+[tla] Earthen Ally
+hash: f2b13e53
+static: todo "This creature gets +1/+0 for each color among Allies you control."
+act(mana): todo "Earthbend 5."
+
+[tla] Elemental Teachings
+hash: 5412445e
+spell: search "up to four land cards with different names; an opponent puts two into your graveyard, the rest enter tapped"
+
+[tla] Ember Island Production
+hash: f2d974da
+spell: choose 1
+mode: todo "Create a token that's a copy of target creature you control, except it's not legendary and it's a 4/4 Hero in addition to its other types."
+mode: todo "Create a token that's a copy of target creature an opponent controls, except it's not legendary and it's a 2/2 Coward in addition to its other types."
+
+[tla] Energybending
+hash: 2f67c539
+spell: none "Lands you control gain all basic land types until end of turn." ; draw 1 @you
+
+[tla] Enter the Avatar State
+hash: b8761afa
+spell: add-type Avatar @creature.you eot ; grant flying,first-strike,lifelink,hexproof @it eot
+
+[tla] Epic Downfall
+hash: caf9893e
+spell: exile @creature.mv>=3
+
+[tla] Fancy Footwork
+hash: 4630b776
+spell: untap @creature#1-2 ; pt +2/+2 @it eot
+
+[tla] Fatal Fissure
+hash: 42579c56
+spell: todo "Choose target creature. When that creature dies this turn, you earthbend 4."
+
+[tla] Fated Firepower
+hash: 14adb7f3
+kw: flash
+static: todo "This enchantment enters with X fire counters on it."
+static: todo "If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus an amount of damage equal to the number of fire counters on this enchantment instead."
+
+[tla] Fire Lord Azula
+hash: 13138455
+attacks: mana RR
+static: todo "Whenever you cast a spell while Fire Lord Azula is attacking, copy that spell. You may choose new targets for the copy."
+
+[tla] Fire Lord Zuko
+hash: 43977a70
+static: none "Firebending X, where X is Fire Lord Zuko's power."
+static: todo "Whenever you cast a spell from exile and whenever a permanent you control enters from exile, put a +1/+1 counter on each creature you control."
+
+[tla] Fire Nation Attacks
+hash: 46061cf4
+spell: token 2 2/2 R Soldier {attacks: mana R}
+kw: flashback(mana)
+
+[tla] Fire Nation Cadets
+hash: 70b4c0fe
+attacks: if(count(@card.type=Lesson.you.gy)>=1) mana RR
+act(mana): pt +1/+0 @self eot
+
+[tla] Fire Nation Engineer
+hash: 70b51857
+endstep: todo "Raid — At the beginning of your end step, if you attacked this turn, put a +1/+1 counter on another target creature or Vehicle you control."
+
+[tla] Fire Nation Palace
+hash: 93eed3ad
+static: if(count(@land.you.type=Basic)=0) enters-tapped
+act(tap): mana R
+act(mana,tap): none "Target creature you control gains firebending 4 until end of turn."
+
+[tla] Fire Nation Raider
+hash: 22e9c7ec
+etb: none "Raid: if you attacked this turn, create a Clue token."
+
+[tla] Fire Nation Warship
+hash: dc8e9c65
+kw: reach, crew(2)
+dies: none "Create a Clue token."
+
+[tla] Fire Navy Trebuchet
+hash: 92f5dc08
+kw: defender, reach
+static: todo "Whenever you attack, create a 2/1 colorless Construct artifact creature token with flying named Ballistic Boulder that's tapped and attacking. Sacrifice that token at the beginning of the next end step."
+
+[tla] Fire Sages
+hash: 2d2e7c2d
+attacks: mana R
+act(mana): put +1/+1 1 @self
+
+[tla] Firebender Ascension
+hash: 98448d26
+etb: token 1 2/2 R Soldier {attacks: mana R}
+static: todo "Whenever a creature you control attacking causes a triggered ability of that creature to trigger, put a quest counter on this enchantment. Then if it has four or more quest counters on it, you may copy that ability. You may choose new targets for the copy."
+
+[tla] Firebending Lesson
+hash: 0920146b
+kw: kicker(mana)
+spell: damage 2 @creature ; if(kicked) instead damage 5 @creature
+
+[tla] Firebending Student
+hash: 9228ef6c
+kw: prowess
+static: none "Firebending X, where X is this creature's power."
+
+[tla] First-Time Flyer
+hash: 089b1db1
+kw: flying
+static: if(count(@card.type=Lesson.you.gy)>=1) pt +1/+1 @self
+
+[tla] Flexible Waterbender
+hash: 6097b494
+kw: vigilance
+act(mana): base 5/2 @self eot
+
+[tla] Flopsie, Bumi's Buddy
+hash: 998ed742
+etb: put +1/+1 1 @creature.you#all
+static: todo "Each creature you control with power 4 or greater can't be blocked by more than one creature."
+
+[tla] Foggy Bottom Swamp
+hash: eca8beed
+static: enters-tapped
+act(tap): mana B|G
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Foggy Swamp Hunters
+hash: e563a685
+static: none "As long as you've drawn two or more cards this turn, this creature has lifelink and menace."
+
+[tla] Foggy Swamp Spirit Keeper
+hash: 7bd4c2a9
+kw: lifelink
+static: none "Whenever you draw your second card each turn, create a 1/1 colorless Spirit creature token with 'This token can't block or be blocked by non-Spirit creatures.'"
+
+[tla] Foggy Swamp Vinebender
+hash: ca500477
+static: forbid blocked-by-weak @self
+act(mana): if(your-turn) put +1/+1 1 @self
+
+[tla] Foggy Swamp Visions
+hash: a0302ada
+spell: todo "As an additional cost, waterbend X. Exile X target creature cards from graveyards. For each, create a token that's a copy of it. At the beginning of your next end step, sacrifice those tokens."
+
+[tla] Forecasting Fortune Teller
+hash: 01bda708
+etb: none "Create a Clue token."
+
+[tla] Gather the White Lotus
+hash: cd467dbf
+spell: token count(@land.you.type=Plains) 1/1 W Ally ; scry 2
+
+[tla] Geyser Leaper
+hash: 6841ee48
+kw: flying
+act(mana): draw 1 @you ; discard 1 @you
+
+[tla] Giant Koi
+hash: 07a2234b
+act(mana): forbid be-blocked @self eot
+kw: typecycling(Island,mana)
+
+[tla] Glider Kids
+hash: dfe1dc09
+kw: flying
+etb: scry 1
+
+[tla] Glider Staff
+hash: 46c9651b
+etb: todo "Airbend up to one target creature."
+static: pt +1/+1 @attached
+static: grant flying @attached
+kw: equip(mana)
+
+[tla] Gran-Gran
+hash: c0fd0981
+static: none "Whenever Gran-Gran becomes tapped, draw a card, then discard a card."
+static: cheaper @spell.you.!creature
+
+[tla] Great Divide Guide
+hash: 974a6a7c
+static: none "Each land and Ally you control has '{T}: Add one mana of any color.'"
+
+[tla] Guru Pathik
+hash: ecfeb366
+etb: search "look at the top five cards, a Lesson, Saga or Shrine card into your hand, the rest on the bottom"
+on cast @spell.you.type=Lesson: put +1/+1 1 @creature.you.other
+on cast @spell.you.type=Saga: put +1/+1 1 @creature.you.other
+on cast @spell.you.type=Shrine: put +1/+1 1 @creature.you.other
+
+[tla] Hakoda, Selfless Commander
+hash: cbd268f7
+kw: vigilance
+static: none "You may look at the top card of your library any time."
+static: none "You may cast Ally spells from the top of your library."
+act(sac(@self)): pt +0/+5 @creature.you#all eot ; grant indestructible @creature.you#all eot
+
+[tla] Hama, the Bloodbender
+hash: bd7f442f
+etb: mill 3 @opp ; none "Exile up to one noncreature, nonland card from that graveyard. You may cast it during your turn by waterbending X."
+
+[tla] Haru, Hidden Talent
+hash: 72c56141
+on enters @creature.you.other.type=Ally: todo "Earthbend 1."
+
+[tla] Hei Bai, Spirit of Balance
+hash: 30b9a441
+etb: may sacrifice @creature+artifact.you.other > put +1/+1 2 @self
+attacks: may sacrifice @creature+artifact.you.other > put +1/+1 2 @self
+on leaves @self: todo "When Hei Bai leaves the battlefield, put its counters on target creature you control."
+
+[tla] Hermitic Herbalist
+hash: a43d0a3a
+act(tap): mana any
+act(tap): mana any
+
+[tla] Hog-Monkey
+hash: 58465820
+combat: todo "At the beginning of combat on your turn, target creature you control with a +1/+1 counter on it gains menace until end of turn."
+kw: exhaust
+act(mana): put +1/+1 2 @self
+
+[tla] Honest Work
+hash: 87d86db4
+kw: enchant(creature)
+etb: tap @attached ; todo "Remove all counters from enchanted creature."
+static: lose-abilities @attached
+static: base 1/1 @attached
+static: none "Enchanted creature is a Citizen named Humble Merchant with '{T}: Add {C}'."
+
+[tla] How to Start a Riot
+hash: 17b628d9
+spell: grant menace @creature eot ; pt +2/+0 @creature#all eot
+
+[tla] Iguana Parrot
+hash: da0c5829
+kw: flying, vigilance, prowess
+
+[tla] Invasion Reinforcements
+hash: b7ac21f6
+kw: flash
+etb: token 1 1/1 W Ally
+
+[tla] Invasion Submersible
+hash: f57daf2a
+etb: bounce @permanent.!land.other#upto1
+kw: exhaust
+act(mana): todo "This Vehicle becomes an artifact creature. Put three +1/+1 counters on it."
+
+[tla] Invasion Tactics
+hash: fafadbaa
+etb: pt +2/+2 @creature.you#all eot
+static: none "Whenever one or more Allies you control deal combat damage to a player, draw a card."
+
+[tla] Iroh's Demonstration
+hash: 95d0b599
+spell: choose 1
+mode: damage 1 @creature.opp#all
+mode: damage 4 @creature
+
+[tla] Iroh, Grand Lotus
+hash: 6f37fcbc
+attacks: mana RR
+static: none "During your turn, each non-Lesson instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost."
+static: none "During your turn, each Lesson card in your graveyard has flashback {1}."
+
+[tla] Iroh, Tea Master
+hash: 9f0d855a
+etb: token 1 Food
+combat: todo "At the beginning of combat on your turn, you may have target opponent gain control of target permanent you control. When you do, create a 1/1 white Ally creature token. Put a +1/+1 counter on that token for each permanent you own that your opponents control."
+
+[tla] It'll Quench Ya!
+hash: c7b30ead
+spell: cancel @spell unless(mana)
+
+[tla] Jasmine Dragon Tea Shop
+hash: 451ec8f9
+act(tap): mana C
+act(tap): mana any
+act(mana,tap): token 1 1/1 W Ally
+
+[tla] Jeong Jeong's Deserters
+hash: 0ebc62c9
+etb: put +1/+1 1 @creature
+
+[tla] Jeong Jeong, the Deserter
+hash: def5ef8e
+attacks: mana R
+kw: exhaust
+act(mana): put +1/+1 1 @self ; todo "When you next cast a Lesson spell this turn, copy it and you may choose new targets for the copy."
+
+[tla] Jet's Brainwashing
+hash: 37fbd2ef
+kw: kicker(mana)
+spell: forbid block @creature eot ; if(kicked) control @it eot ; if(kicked) untap @it ; if(kicked) grant haste @it eot ; none "Create a Clue token."
+
+[tla] Jet, Freedom Fighter
+hash: a09da248
+etb: damage count(@creature.you) @creature.opp
+dies: put +1/+1 1 @creature#upto2
+
+[tla] Joo Dee, One of Many
+hash: 5483b4d3
+act(mana,tap) sorcery: surveil 1 ; copy @self ; sacrifice @artifact+creature.you
+
+[tla] June, Bounty Hunter
+hash: e2ec3cf1
+static: none "June can't be blocked as long as you've drawn two or more cards this turn."
+act(mana,sac(@creature.you.other)): none "Create a Clue token. Activate only during your turn."
+
+[tla] Katara, Bending Prodigy
+hash: 73740d13
+endstep: if(count(@self.tapped)>=1) put +1/+1 1 @self
+act(mana): draw 1 @you
+
+[tla] Katara, Water Tribe's Hope
+hash: f8629aff
+kw: vigilance
+etb: token 1 1/1 W Ally
+act(mana): todo "Creatures you control have base power and toughness X/X until end of turn. X can't be 0. Activate only during your turn."
+
+[tla] Katara, the Fearless
+hash: b9519600
+static: todo "If a triggered ability of an Ally you control triggers, that ability triggers an additional time."
+
+[tla] Knowledge Seeker
+hash: 5685d951
+kw: vigilance
+static: none "Whenever you draw your second card each turn, put a +1/+1 counter on this creature."
+dies: none "Create a Clue token."
+
+[tla] Koh, the Face Stealer
+hash: 754b4c83
+etb: exile @creature.other#upto1
+on dies @creature.other.!token: none "You may exile it."
+static: todo "Pay 1 life: Choose a creature card exiled with Koh. Koh has all activated and triggered abilities of the last chosen card."
+
+[tla] Kyoshi Battle Fan
+hash: c7cf6d3d
+etb: token 1 1/1 W Ally ; attach @self @it
+static: pt +1/+0 @attached
+kw: equip(mana)
+
+[tla] Kyoshi Island Plaza
+hash: 336fecaa
+etb: search "up to X basic land cards, where X is the number of Shrines you control, put them onto the battlefield tapped"
+on enters @permanent.you.other.type=Shrine: search "a basic land card, put it onto the battlefield tapped"
+
+[tla] Kyoshi Village
+hash: 6e3b2de8
+static: enters-tapped
+act(tap): mana G|W
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Kyoshi Warriors
+hash: 2e54e8ba
+etb: token 1 1/1 W Ally
+
+[tla] Leaves from the Vine
+hash: 1559f6de
+kw: saga(3)
+chapter 1: mill 3 @you ; token 1 Food
+chapter 2: put +1/+1 1 @creature.you#upto2
+chapter 3: none "Draw a card if there's a creature or Lesson card in your graveyard."
+
+[tla] Lo and Li, Twin Tutors
+hash: baabbc83
+etb: search "a Lesson or Noble card, into your hand, then shuffle"
+static: grant lifelink @creature.you.type=Noble#all
+static: todo "Lesson spells you control have lifelink."
+
+[tla] Long Feng, Grand Secretariat
+hash: ae098f3a
+on dies @creature+land.you.other: put +1/+1 1 @creature.you
+
+[tla] Lost Days
+hash: 945bc4ba
+spell: tuck @creature+enchantment ; none "You create a Clue token."
+
+[tla] Mai, Jaded Edge
+hash: 268f3b1a
+kw: prowess
+kw: exhaust
+act(mana): grant double-strike @self
+
+[tla] Mai, Scornful Striker
+hash: d503985d
+kw: first-strike
+on cast @spell.!creature: lose 2 @controller
+
+[tla] Master Pakku
+hash: 4a33b178
+kw: prowess
+static: none "Whenever Master Pakku becomes tapped, target player mills X cards, where X is the number of Lesson cards in your graveyard."
+
+[tla] Master Piandao
+hash: 9a3dd945
+kw: first-strike
+attacks: search "look at the top four cards, an Ally, Equipment or Lesson card into your hand, the rest on the bottom"
+
+[tla] Meditation Pools
+hash: 45ae0f26
+static: enters-tapped
+act(tap): mana G|U
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Merchant of Many Hats
+hash: c2e892d0
+act(mana): regrow @self
+
+[tla] Messenger Hawk
+hash: f4e034bf
+kw: flying
+etb: none "Create a Clue token."
+static: none "This creature gets +2/+0 as long as you've drawn two or more cards this turn."
+
+[tla] Meteor Sword
+hash: 2b0dc988
+etb: destroy @permanent
+static: pt +3/+3 @attached
+kw: equip(mana)
+
+[tla] Misty Palms Oasis
+hash: 3845b7e7
+static: enters-tapped
+act(tap): mana W|B
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Momo, Friendly Flier
+hash: a0123b51
+kw: flying
+static: cheaper @spell.you.creature.has=flying
+on enters @creature.you.other.has=flying: pt +1/+1 @self eot
+
+[tla] Momo, Playful Pet
+hash: 8b71dc5f
+kw: flying, vigilance
+on leaves @self: choose 1
+mode: token 1 Food
+mode: put +1/+1 1 @creature.you
+mode: scry 2
+
+[tla] Mongoose Lizard
+hash: 6f44a45e
+kw: menace, typecycling(Mountain,mana)
+etb: damage 1 @any
+
+[tla] North Pole Gates
+hash: dfc5ef36
+static: enters-tapped
+act(tap): mana W|U
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] North Pole Patrol
+hash: 12be6780
+act(tap): untap @permanent.you.other
+act(mana,tap): tap @creature.opp
+
+[tla] Northern Air Temple
+hash: 3652f16a
+etb: lose count(@permanent.you.type=Shrine) @opp ; gain count(@permanent.you.type=Shrine) @you
+on enters @permanent.you.other.type=Shrine: lose 1 @opp ; gain 1 @you
+
+[tla] Obsessive Pursuit
+hash: 5839b0a3
+etb: lose 1 @you ; none "Create a Clue token."
+upkeep: lose 1 @you ; none "Create a Clue token."
+static: todo "Whenever you attack, put X +1/+1 counters on target attacking creature, where X is the number of permanents you've sacrificed this turn. If X is three or more, that creature gains lifelink until end of turn."
+
+[tla] Octopus Form
+hash: 78f3bef0
+spell: pt +1/+1 @creature.you eot ; grant hexproof @it eot ; untap @it
+
+[tla] Omashu City
+hash: 1e5fd81d
+static: enters-tapped
+act(tap): mana R|G
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Origin of Metalbending
+hash: 1fe0326a
+spell: choose 1
+mode: destroy @artifact+enchantment
+mode: put +1/+1 1 @creature.you ; grant indestructible @it eot
+
+[tla] Ostrich-Horse
+hash: 0ecfed66
+etb: mill 3 @you ; todo "You may put a land card from among them into your hand. If you don't, put a +1/+1 counter on this creature."
+
+[tla] Otter-Penguin
+hash: 6309f6ae
+static: none "Whenever you draw your second card each turn, this creature gets +1/+2 until end of turn and can't be blocked this turn."
+
+[tla] Ozai's Cruelty
+hash: 12b474a5
+spell: damage 2 @player ; discard 2 @it
+
+[tla] Ozai, the Phoenix King
+hash: f44c74f2
+kw: trample, haste
+attacks: mana RRRR
+static: none "If you would lose unspent mana, that mana becomes red instead."
+static: none "Ozai has flying and indestructible as long as you have six or more unspent mana."
+
+[tla] Path to Redemption
+hash: 2784b0b9
+kw: enchant(creature)
+static: forbid attack @attached
+static: forbid block @attached
+act(mana,sac(@self)): if(your-turn) exile @attached ; if(your-turn) token 1 1/1 W Ally
+
+[tla] Phoenix Fleet Airship
+hash: 40bd300b
+kw: flying, crew(1)
+endstep: todo "At the beginning of your end step, if you sacrificed a permanent this turn, create a token that's a copy of this Vehicle."
+static: todo "As long as you control eight or more permanents named Phoenix Fleet Airship, this Vehicle is an artifact creature."
+
+[tla] Pillar Launch
+hash: e2509535
+spell: pt +2/+2 @creature eot ; grant reach @it eot ; untap @it
+
+[tla] Pirate Peddlers
+hash: 53b2b766
+kw: deathtouch
+static: todo "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature."
+
+[tla] Planetarium of Wan Shi Tong
+hash: fef999dc
+act(mana,tap): scry 2
+static: none "Whenever you scry or surveil, look at the top card of your library. You may cast that card without paying its mana cost. Do this only once each turn."
+
+[tla] Platypus-Bear
+hash: 0556d2d5
+kw: defender
+etb: mill 2 @you
+static: todo "As long as there is a Lesson card in your graveyard, this creature can attack as though it didn't have defender."
+
+[tla] Pretending Poxbearers
+hash: dbc3ecd2
+dies: token 1 1/1 W Ally
+
+[tla] Price of Freedom
+hash: 1a510687
+spell: destroy @artifact+land.opp ; search "its controller may put a basic land card onto the battlefield tapped" ; draw 1 @you
+
+[tla] Professor Zei, Anthropologist
+hash: aca2a253
+act(tap,discard(1)): draw 1 @you
+act(mana,tap,sac(@self)): if(your-turn) regrow @card.instant-or-sorcery.you.gy
+
+[tla] Rabaroo Troop
+hash: 0efc1429
+on enters @land.you: grant flying @self eot ; gain 1 @you
+kw: typecycling(Plains,mana)
+
+[tla] Ran and Shaw
+hash: 11d5ec70
+kw: flying
+attacks: mana RR
+etb: todo "When Ran and Shaw enter, if you cast them and there are three or more Dragon and/or Lesson cards in your graveyard, create a token that's a copy of Ran and Shaw, except it's not legendary."
+act(mana): pt +2/+0 @creature.you.type=Dragon#all eot
+
+[tla] Raucous Audience
+hash: c7349cdd
+act(tap): mana G
+
+[tla] Raven Eagle
+hash: 8fbebb39
+kw: flying
+etb: none "Exile up to one target card from a graveyard. If a creature card is exiled this way, create a Clue token."
+attacks: none "Exile up to one target card from a graveyard. If a creature card is exiled this way, create a Clue token."
+static: none "Whenever you draw your second card each turn, each opponent loses 1 life and you gain 1 life."
+
+[tla] Razor Rings
+hash: 9e241556
+spell: damage 4 @creature.attacking ; todo "You gain life equal to the excess damage dealt this way."
+
+[tla] Realm of Koh
+hash: 4ad8b31f
+static: if(count(@land.you.type=Basic)=0) enters-tapped
+act(tap): mana B
+act(mana,tap): todo "Create a 1/1 colorless Spirit creature token with 'This token can't block or be blocked by non-Spirit creatures.'"
+
+[tla] Rebellious Captives
+hash: cf57baa3
+kw: exhaust
+act(mana): put +1/+1 2 @self ; todo "Earthbend 2."
+
+[tla] Redirect Lightning
+hash: cf4a6a5f
+cost: life(5)|mana
+spell: todo "Change the target of target spell or ability with a single target."
+
+[tla] Rockalanche
+hash: be5449b5
+spell: todo "Earthbend X, where X is the number of Forests you control."
+kw: flashback(mana)
+
+[tla] Rocky Rebuke
+hash: 2eafc43c
+spell: damage power(@creature.you) @creature.opp
+
+[tla] Rough Rhino Cavalry
+hash: 072484e8
+attacks: mana RR
+kw: exhaust
+act(mana): put +1/+1 2 @self ; grant trample @self eot
+
+[tla] Rowdy Snowballers
+hash: 9d3ed2a1
+etb: tap @creature.opp ; put stun 1 @it
+
+[tla] Ruinous Waterbending
+hash: 9511ca53
+kw: kicker(mana)
+spell: pt -2/-2 @creature#all eot ; todo "If this spell's additional cost was paid, whenever a creature dies this turn, you gain 1 life."
+
+[tla] Rumble Arena
+hash: a583f4db
+kw: vigilance
+etb: scry 1
+act(tap): mana C
+act(mana,tap): mana any
+
+[tla] Saber-Tooth Moose-Lion
+hash: b4f2170e
+kw: reach, typecycling(Forest,mana)
+
+[tla] Sandbender Scavengers
+hash: 9b872469
+static: todo "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature."
+dies: todo "When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield."
+
+[tla] Sandbenders' Storm
+hash: 723c6382
+spell: choose 1
+mode: destroy @creature.power>=4
+mode: todo "Earthbend 3."
+
+[tla] Secret Tunnel
+hash: 0045f70a
+static: forbid be-blocked @self
+act(tap): mana C
+act(mana,tap): todo "{4}, {T}: Two target creatures you control that share a creature type can't be blocked this turn."
+
+[tla] Secret of Bloodbending
+hash: a768ad43
+spell: todo "As an additional cost, you may waterbend 10. You control target opponent during their next combat phase, or their next turn if paid. Exile Secret of Bloodbending."
+
+[tla] Seismic Sense
+hash: c3e8f04c
+spell: search "look at the top X cards, a creature or land card into your hand, the rest on the bottom"
+
+[tla] Serpent of the Pass
+hash: 2c93b7d9
+static: none "If there are three or more Lesson cards in your graveyard, you may cast this spell as though it had flash."
+static: cheaper @self
+
+[tla] Serpent's Pass
+hash: 281c113d
+static: enters-tapped
+act(tap): mana U|B
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Shared Roots
+hash: 70128e29
+spell: search "a basic land card, put it onto the battlefield tapped, then shuffle"
+
+[tla] Sokka's Haiku
+hash: 6cf17f59
+spell: cancel @spell ; draw 1 @you ; mill 3 @you ; untap @land
+
+[tla] Sokka, Bold Boomeranger
+hash: a87a6bd5
+etb: discard 2 @you ; draw 2 @you
+on cast @spell.you.artifact: put +1/+1 1 @self
+on cast @spell.you.type=Lesson: put +1/+1 1 @self
+
+[tla] Sokka, Lateral Strategist
+hash: 2d89a69b
+kw: vigilance
+static: none "Whenever Sokka and at least one other creature attack, draw a card."
+
+[tla] Sokka, Tenacious Tactician
+hash: a2143744
+kw: menace, prowess
+static: grant menace,prowess @creature.you.other.type=Ally#all
+on cast @spell.you.!creature: token 1 1/1 W Ally
+
+[tla] Sold Out
+hash: 1a227b64
+spell: exile @creature ; none "If it was dealt damage this turn, create a Clue token."
+
+[tla] Solstice Revelations
+hash: 15183eec
+spell: none "Exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if the spell's mana value is less than the number of Mountains you control. If you don't cast that card this way, put it into your hand."
+kw: flashback(mana)
+
+[tla] South Pole Voyager
+hash: 15c7181d
+etb: gain 1 @you
+on enters @creature.you.other.type=Ally: gain 1 @you
+static: none "If this is the second time this ability has resolved this turn, draw a card."
+
+[tla] Southern Air Temple
+hash: 221715f0
+etb: put +1/+1 count(@permanent.you.type=Shrine) @creature.you#all
+on enters @permanent.you.other.type=Shrine: put +1/+1 1 @creature.you#all
+
+[tla] Sozin's Comet
+hash: 2604e8dc
+spell: none "Each creature you control gains firebending 5 until end of turn."
+static: none "Foretell {2}{R}"
+
+[tla] Sparring Dummy
+hash: 2f8697a9
+kw: defender
+act(tap): mill 1 @you ; none "You may put a land card milled this way into your hand. You gain 2 life if a Lesson card is milled this way."
+
+[tla] Spirit Water Revival
+hash: 6ffd36be
+spell: draw 2 @you ; none "If waterbend 6 was paid, instead shuffle your graveyard into your library, draw seven cards, and you have no maximum hand size." ; none "Exile Spirit Water Revival."
+
+[tla] Suki, Courageous Rescuer
+hash: b4161c5b
+static: pt +1/+0 @creature.you.other#all
+on leaves @permanent.you.other once: if(your-turn) token 1 1/1 W Ally
+
+[tla] Suki, Kyoshi Warrior
+hash: e7ab0d78
+static: pt +1/+0 @self each(@creature.you)
+attacks: todo "Whenever Suki attacks, create a 1/1 white Ally creature token that's tapped and attacking."
+
+[tla] Sun Warriors
+hash: 26c9cb1c
+static: none "Firebending X, where X is the number of creatures you control."
+act(mana): token 1 1/1 W Ally
+
+[tla] Sun-Blessed Peak
+hash: b6840b4d
+static: enters-tapped
+act(tap): mana R|W
+act(mana,tap,sac(@self)): draw 1 @you
+
+[tla] Swampsnare Trap
+hash: 51492385
+static: cheaper @self
+kw: enchant(creature)
+static: pt -5/-3 @attached
+
+[tla] Team Avatar
+hash: b921d810
+static: todo "Whenever a creature you control attacks alone, it gets +X/+X until end of turn, where X is the number of creatures you control."
+act(mana,discard(1)): damage count(@creature.you) @creature
+
+[tla] Teo, Spirited Glider
+hash: 0af60abf
+kw: flying
+static: todo "Whenever one or more creatures you control with flying attack, draw a card, then discard a card. When you discard a nonland card this way, put a +1/+1 counter on target creature you control."
+
+[tla] The Boulder, Ready to Rumble
+hash: 4463d059
+attacks: todo "Earthbend X, where X is the number of creatures you control with power 4 or greater."
+
+[tla] The Cave of Two Lovers
+hash: ecf29de5
+kw: saga(3)
+chapter 1: token 2 1/1 W Ally
+chapter 2: search "a Mountain or Cave card, into your hand, then shuffle"
+chapter 3: todo "Earthbend 3."
+
+[tla] The Earth King
+hash: 0e6d15a6
+etb: token 1 4/4 G Bear
+static: none "Whenever one or more creatures you control with power 4 or greater attack, search your library for up to that many basic land cards, put them onto the battlefield tapped, then shuffle."
+
+[tla] The Fire Nation Drill
+hash: e515f99d
+kw: trample
+etb: may tap @self > destroy @creature.power<=4
+act(mana): todo "Permanents your opponents control lose hexproof and indestructible until end of turn."
+kw: crew(2)
+
+[tla] The Last Agni Kai
+hash: a70d1ba2
+spell: fight @creature.you @creature.opp ; none "If the creature the opponent controls is dealt excess damage this way, add that much {R}." ; none "Until end of turn, you don't lose unspent red mana as steps and phases end."
+
+[tla] The Legend of Kuruk // Avatar Kuruk
+hash: c57c7ce4
+kw: saga(3)
+chapter 1,2: scry 2 ; draw 1 @you
+chapter 3: transform @self
+//
+on cast @spell.you: todo "Whenever you cast a spell, create a 1/1 colorless Spirit creature token with 'This token can't block or be blocked by non-Spirit creatures.'"
+kw: exhaust
+act(mana): todo "Take an extra turn after this one."
+
+[tla] The Legend of Kyoshi // Avatar Kyoshi
+hash: 5ea7c957
+kw: saga(3)
+chapter 1: none "I — Draw cards equal to the greatest power among creatures you control."
+chapter 2: todo "II — Earthbend X, where X is the number of cards in your hand. That land becomes an Island in addition to its other types."
+chapter 3: transform @self
+//
+static: grant trample,hexproof @land.you#all
+act(tap): mana any
+
+[tla] The Legend of Roku // Avatar Roku
+hash: e9874fcc
+kw: saga(3)
+chapter 1: search "exile the top three cards, you may play them until the end of your next turn"
+chapter 2: mana any
+chapter 3: transform @self
+//
+attacks: mana RRRR
+act(mana): token 1 4/4 R Dragon with=flying {attacks: mana RRRR}
+
+[tla] The Legend of Yangchen // Avatar Yangchen
+hash: 4fac3cd3
+kw: saga(3)
+chapter 1: todo "I — Starting with you, each player chooses up to one permanent with mana value 3 or greater from among permanents your opponents control. Exile those permanents."
+chapter 2: none "You may have target opponent draw three cards. If you do, draw three cards."
+chapter 3: transform @self
+//
+kw: flying
+static: todo "Whenever you cast your second spell each turn, airbend up to one other target nonland permanent."
+
+[tla] The Lion-Turtle
+hash: fe9470db
+kw: reach, vigilance
+etb: gain 3 @you
+static: if(count(@card.type=Lesson.you.gy)<=2) forbid attack @self
+static: if(count(@card.type=Lesson.you.gy)<=2) forbid block @self
+act(tap): mana any
+
+[tla] The Mechanist, Aerial Artisan
+hash: 4e62d4db
+on cast @spell.you.!creature: none "Create a Clue token."
+act(tap): todo "{T}: Until end of turn, target artifact token you control becomes a 3/1 Construct artifact creature with flying."
+
+[tla] The Rise of Sozin // Fire Lord Sozin
+hash: d9f13ab2
+kw: saga(3)
+chapter 1: destroy @creature#all
+chapter 2: none "Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them."
+chapter 3: transform @self
+//
+kw: menace
+attacks: mana RRR
+hits: none "You may pay X. When you do, put any number of creature cards with total mana value X or less from that player's graveyard onto the battlefield under your control."
+
+[tla] The Spirit Oasis
+hash: 7cfbf425
+etb: draw count(@permanent.you.type=Shrine) @you
+on enters @permanent.you.other.type=Shrine: draw 1 @you
+
+[tla] The Unagi of Kyoshi Island
+hash: 533f5bc2
+kw: flash, ward(mana)
+static: none "Whenever an opponent draws their second card each turn, you draw two cards."
+
+[tla] The Walls of Ba Sing Se
+hash: 028a4df2
+kw: defender
+static: grant indestructible @permanent.you.other#all
+
+[tla] Tiger-Dillo
+hash: 6242db13
+static: if(count(@creature.you.other.power>=4)=0) forbid attack @self
+static: if(count(@creature.you.other.power>=4)=0) forbid block @self
+
+[tla] Tiger-Seal
+hash: 73536463
+kw: vigilance
+upkeep: tap @self
+static: none "Whenever you draw your second card each turn, untap this creature."
+
+[tla] Tolls of War
+hash: 35e64721
+etb: none "Create a Clue token."
+static: todo "Whenever you sacrifice a permanent during your turn, create a 1/1 white Ally creature token. This ability triggers only once each turn."
+
+[tla] Toph, Hardheaded Teacher
+hash: 50702a01
+etb: may discard 1 @you > regrow @card.instant-or-sorcery.you.gy
+on cast @spell.you: todo "Earthbend 1. If that spell is a Lesson, put an additional +1/+1 counter on that land."
+
+[tla] Toph, the Blind Bandit
+hash: ac232f13
+etb: todo "Earthbend 2."
+static: todo "Toph's power is equal to the number of +1/+1 counters on lands you control."
+
+[tla] Toph, the First Metalbender
+hash: 354e30b6
+static: add-type Land @artifact.you.!token#all
+endstep: todo "Earthbend 2."
+
+[tla] Treetop Freedom Fighters
+hash: 1ce521fd
+kw: haste
+etb: token 1 1/1 W Ally
+
+[tla] True Ancestry
+hash: d702284e
+spell: regrow @permanent.you.gy#upto1 ; none "Create a Clue token."
+
+[tla] Trusty Boomerang
+hash: 412817e4
+static: todo "Equipped creature has '{1}, {T}: Tap target creature. Return Trusty Boomerang to its owner's hand.'"
+kw: equip(mana)
+
+[tla] Tundra Tank
+hash: 597ec0fd
+attacks: mana R
+etb: grant indestructible @creature.you eot
+kw: crew(1)
+
+[tla] Turtle-Duck
+hash: c7de64a6
+act(mana): base 4/4 @self eot ; grant trample @self eot
+
+[tla] Twin Blades
+hash: 82116466
+kw: flash
+etb: attach @self @creature.you ; grant double-strike @it eot
+static: pt +1/+1 @attached
+kw: equip(mana)
+
+[tla] Ty Lee, Artful Acrobat
+hash: 95703438
+kw: prowess
+attacks: forbid block @creature eot
+
+[tla] Ty Lee, Chi Blocker
+hash: dc96fed7
+kw: flash, prowess
+etb: tap @creature#upto1 ; forbid untap @it while-source
+
+[tla] Uncle Iroh
+hash: b0775923
+attacks: mana R
+static: cheaper @spell.you.type=Lesson
+
+[tla] United Front
+hash: 976b1d43
+spell: token X 1/1 W Ally ; put +1/+1 1 @creature.you#all
+
+[tla] Unlucky Cabbage Merchant
+hash: 1eca8832
+etb: token 1 Food
+static: none "Whenever you sacrifice a Food, you may search your library for a basic land card and put it onto the battlefield tapped. If you search your library this way, put this creature on the bottom of its owner's library, then shuffle."
+
+[tla] Vengeful Villagers
+hash: 94bb4551
+attacks: tap @creature.opp ; todo "You may sacrifice an artifact or creature. If you do, put a stun counter on the chosen creature."
+
+[tla] Vindictive Warden
+hash: 6b786f98
+kw: menace
+attacks: mana R
+act(mana): damage 1 @opp
+
+[tla] Walltop Sentries
+hash: 39bc4e9a
+kw: reach, deathtouch
+dies: if(count(@card.type=Lesson.you.gy)>=1) gain 2 @you
+
+[tla] Wan Shi Tong, Librarian
+hash: 72a3f9c4
+kw: flash, flying, vigilance
+etb: put +1/+1 X @self ; none "Then draw half X cards, rounded down."
+static: todo "Whenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card."
+
+[tla] Wandering Musicians
+hash: 20dba442
+attacks: pt +1/+0 @creature.you#all eot
+
+[tla] War Balloon
+hash: 371d0e31
+kw: flying
+act(mana): todo "Put a fire counter on this Vehicle."
+static: todo "As long as this Vehicle has three or more fire counters on it, it's an artifact creature."
+kw: crew(3)
+
+[tla] Wartime Protestors
+hash: e0a3c932
+kw: haste
+on enters @creature.you.other.type=Ally: put +1/+1 1 @it ; grant haste @it eot
+
+[tla] Water Tribe Captain
+hash: 9853b9ec
+act(mana): pt +1/+1 @creature.you#all eot
+
+[tla] Water Tribe Rallier
+hash: 798bc192
+act(mana): search "look at the top four cards, a creature card with power 3 or less into your hand, the rest on the bottom"
+
+[tla] Waterbender Ascension
+hash: d2b2df51
+static: none "Whenever a creature you control deals combat damage to a player, put a quest counter on this enchantment. Then if it has four or more quest counters on it, draw a card."
+act(mana): forbid be-blocked @creature eot
+
+[tla] Waterbending Lesson
+hash: 075ea428
+spell: draw 3 @you ; discard 1 @you
+
+[tla] Waterbending Scroll
+hash: 5c38736d
+act(mana,tap): draw 1 @you
+static: cheaper @self
+
+[tla] Watery Grasp
+hash: 5cf90e6d
+kw: enchant(creature)
+static: forbid untap @attached
+act(mana): tuck @attached
+
+[tla] White Lotus Hideout
+hash: 8fc0def2
+act(tap): mana C
+act(tap): mana any
+act(mana,tap): mana any
+
+[tla] White Lotus Reinforcements
+hash: 6c814c6a
+kw: vigilance
+static: pt +1/+1 @creature.you.other.type=Ally#all
+
+[tla] White Lotus Tile
+hash: f018f0d4
+static: enters-tapped
+act(tap): mana any
+
+[tla] Wolfbat
+hash: 4ea15678
+kw: flying
+static: none "Whenever you draw your second card each turn, you may pay {B}. If you do, return this card from your graveyard to the battlefield with a finality counter on it."
+
+[tla] Yip Yip!
+hash: 8787d028
+spell: pt +2/+2 @creature.you eot ; if(count(@it.type=Ally)>=1) grant flying @it eot
+
+[tla] Yue, the Moon Spirit
+hash: 8ca0a1ac
+kw: flying, vigilance
+act(mana,tap): none "You may cast a noncreature spell from your hand without paying its mana cost."
+
+[tla] Yuyan Archers
+hash: a5e0160d
+kw: reach
+etb: may discard 1 @you > draw 1 @you
+
+[tla] Zhao, Ruthless Admiral
+hash: 3302ccc2
+attacks: mana RR
+static: todo "Whenever you sacrifice another permanent, creatures you control get +1/+0 until end of turn."
+
+[tla] Zhao, the Moon Slayer
+hash: cda13ae4
+kw: menace
+static: none "Nonbasic lands enter tapped."
+act(mana): none "Put a conqueror counter on Zhao."
+static: none "As long as Zhao has a conqueror counter on him, nonbasic lands are Mountains."
+
+[tla] Zuko's Conviction
+hash: 55731440
+kw: kicker(mana)
+spell: regrow @card.creature.you.gy ; if(kicked) instead raise @card.creature.you.gy tapped
+
+[tla] Zuko's Exile
+hash: 61100ec2
+spell: exile @artifact+creature+enchantment ; none "Its controller creates a Clue token."
+
+[tla] Zuko, Conflicted
+hash: 1dc0d87d
+static: todo "At the beginning of your first main phase, choose one that hasn't been chosen and you lose 2 life: draw a card; put a +1/+1 counter on Zuko; add {R}; exile Zuko, then return him under an opponent's control."
+
+[tla] Zuko, Exiled Prince
+hash: c22e78ee
+attacks: mana RRR
+act(mana): search "exile the top card of your library, you may play it this turn"
