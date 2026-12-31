@@ -25,6 +25,15 @@ namespace MtgPaiGow.Core.Scryfall
         public ScryfallImageUris image_uris;
     }
 
+    // A card that belongs to another one, e.g. a token it creates.
+    [Serializable]
+    public class ScryfallPartDto
+    {
+        public string id;
+        public string component; // "token", "meld_part", ...
+        public string name;
+    }
+
     [Serializable]
     public class ScryfallCardDto
     {
@@ -43,6 +52,7 @@ namespace MtgPaiGow.Core.Scryfall
         public string[] keywords;
         public ScryfallImageUris image_uris;
         public ScryfallFace[] card_faces;
+        public ScryfallPartDto[] all_parts;
     }
 
     // One entry of /sets.

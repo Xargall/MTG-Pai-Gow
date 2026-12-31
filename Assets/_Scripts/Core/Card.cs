@@ -24,6 +24,9 @@ namespace MtgPaiGow.Core
         public string OracleText { get; }
         public int ManaValue { get; }
 
+        /// <summary>Scryfall's ids of the tokens this card creates, comma separated; "" = none.</summary>
+        public string TokenIds { get; }
+
         /// <summary>Promos and the like: part of the set's data, but never in a booster pack.</summary>
         public bool OutsideBoosters { get; }
 
@@ -35,7 +38,7 @@ namespace MtgPaiGow.Core
         public Card(string id, string name, string setCode, string setName, Rarity rarity,
                     string typeLine, string imageUrl, int? power = null, int? toughness = null,
                     string colors = "", string keywords = "", string oracleText = null, int manaValue = 0,
-                    bool outsideBoosters = false)
+                    bool outsideBoosters = false, string tokenIds = "")
         {
             Id = id;
             Name = name;
@@ -51,6 +54,7 @@ namespace MtgPaiGow.Core
             OracleText = oracleText;
             ManaValue = manaValue;
             OutsideBoosters = outsideBoosters;
+            TokenIds = tokenIds ?? "";
         }
     }
 }

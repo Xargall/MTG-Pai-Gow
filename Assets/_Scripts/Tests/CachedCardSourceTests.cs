@@ -36,7 +36,7 @@ namespace MtgPaiGow.Core.Tests
                 if (Offline) return Task.FromException<IReadOnlyList<Card>>(new Exception("offline"));
                 IReadOnlyList<Card> cards = new List<Card>
                 {
-                    new Card("1", "Campus Crier", "fra", "Reality Fracture", Rarity.Rare, "Creature — Human", "http://x/1.jpg", 3, 1, "W", "", "When this enters, gain 1 life.", 2),
+                    new Card("1", "Campus Crier", "fra", "Reality Fracture", Rarity.Rare, "Creature — Human", "http://x/1.jpg", 3, 1, "W", "", "When this enters, gain 1 life.", 2, tokenIds: "t1,t2"),
                     new Card("2", "Forest", "fra", "Reality Fracture", Rarity.Common, "Basic Land — Forest", "http://x/2.jpg")
                 };
                 return Task.FromResult(cards);
@@ -65,6 +65,7 @@ namespace MtgPaiGow.Core.Tests
             Assert.AreEqual("http://x/1.jpg", second[0].ImageUrl);
             Assert.AreEqual("When this enters, gain 1 life.", second[0].OracleText);
             Assert.AreEqual(2, second[0].ManaValue);
+            Assert.AreEqual("t1,t2", second[0].TokenIds);
         }
 
         [Test]

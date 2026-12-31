@@ -35,7 +35,10 @@ namespace MtgPaiGow.Core.Scryfall
                 string.Join(",", dto.keywords ?? new string[0]),
                 front != null ? string.Join("\n//\n", dto.card_faces.Select(f => f.oracle_text ?? "")) : dto.oracle_text ?? "",
                 (int)dto.cmc,
-                special || !dto.booster);
+                special || !dto.booster,
+                // a "Copy" token stands for the copied card and is not collected (design/tokens.md)
+                string.Join(",", (dto.all_parts ?? new ScryfallPartDto[0])
+                    .Where(p => p.component == "token" && p.name != "Copy").Select(p => p.id)));
             return true;
         }
 

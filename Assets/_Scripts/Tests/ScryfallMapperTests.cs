@@ -108,6 +108,17 @@ namespace MtgPaiGow.Core.Tests
         }
 
         [Test]
+        public void TryToCard_KeepsTheTokensACardCreates_ButNoCopyAndNoOtherParts()
+        {
+            var dto = Parse("{'rarity':'common','all_parts':[{'id':'a','component':'token','name':'Soldier'}," +
+                            "{'id':'b','component':'token','name':'Copy'},{'id':'c','component':'combo_piece','name':'x'}," +
+                            "{'id':'d','component':'token','name':'Food'}]}");
+
+            Assert.IsTrue(ScryfallMapper.TryToCard(dto, out var card));
+            Assert.AreEqual("a,d", card.TokenIds);
+        }
+
+        [Test]
         public void TryToCard_JoinsColoursAndKeywords()
         {
             var dto = new ScryfallCardDto { rarity = "common", colors = new[] { "W", "U" }, keywords = new[] { "Flying", "First strike" } };
