@@ -1,0 +1,1351 @@
+[mkm] A Killer Among Us
+hash: f12b6918
+etb: token 1 1/1 W Human ; token 1 1/1 U Merfolk ; token 1 1/1 R Goblin ; none "Then secretly choose Human, Merfolk, or Goblin."
+static: todo "Sacrifice this enchantment, Reveal the creature type you chose: If target attacking creature token is the chosen type, put three +1/+1 counters on it and it gains deathtouch until end of turn."
+
+[mkm] Absolving Lammasu
+hash: b4a59ca7
+kw: flying
+etb: todo "When this creature enters, all suspected creatures are no longer suspected."
+dies: gain 3 @you ; grant menace @creature.opp#upto1 ; forbid block @it
+
+[mkm] Aftermath Analyst
+hash: 37773f47
+etb: mill 3 @you
+act(mana,sac(@self)): raise @card.land.you.gy#all tapped
+
+[mkm] Agency Coroner
+hash: acf29703
+act(mana,sac(@creature.you.other)): draw 1 @you ; none "If the sacrificed creature was suspected, draw two cards instead."
+
+[mkm] Agency Outfitter
+hash: b24978f5
+kw: flying
+etb: none "When this creature enters, you may search your graveyard, hand and/or library for a card named Magnifying Glass and/or a card named Thinking Cap and put them onto the battlefield. If you search your library this way, shuffle."
+
+[mkm] Agrus Kos, Spirit of Justice
+hash: 5221475e
+kw: double-strike, vigilance
+etb: todo "Whenever Agrus Kos enters or attacks, choose up to one target creature. If it's suspected, exile it. Otherwise, suspect it."
+
+[mkm] Airtight Alibi
+hash: f491756e
+kw: flash, enchant(creature)
+etb: untap @attached ; grant hexproof @attached eot ; todo "If it's suspected, it's no longer suspected."
+static: pt +2/+2 @attached
+static: todo "Enchanted creature can't become suspected."
+
+[mkm] Alley Assailant
+hash: 0ed67ecc
+static: enters-tapped
+static: none "When this creature is turned face up, target opponent loses 3 life and you gain 3 life."
+static: none "Disguise {4}{B}{B}"
+
+[mkm] Alquist Proft, Master Sleuth
+hash: 81fd1eb0
+kw: vigilance
+etb: none "Investigate."
+act(mana,tap,sac(@artifact.you.type=Clue)): draw X @you ; gain X @you
+
+[mkm] Analyze the Pollen
+hash: 6c45153f
+static: none "As an additional cost to cast this spell, you may collect evidence 8."
+spell: none "Search your library for a basic land card. If evidence was collected, instead search your library for a creature or land card. Reveal that card, put it into your hand, then shuffle."
+
+[mkm] Anzrag's Rampage
+hash: b43b2e22
+spell: destroy @artifact.opp#all ; todo "Then exile the top X cards of your library, where X is the number of artifacts that were put into graveyards from the battlefield this turn. You may put a creature card exiled this way onto the battlefield. It gains haste. Return it to your hand at the beginning of the next end step."
+
+[mkm] Anzrag, the Quake-Mole
+hash: 16c70883
+static: todo "Whenever Anzrag becomes blocked, untap each creature you control. After this phase, there is an additional combat phase."
+act(mana): todo "{3}{R}{R}{G}{G}: Anzrag must be blocked each combat this turn if able."
+
+[mkm] Archdruid's Charm
+hash: 760109a5
+spell: choose 1
+mode: none "• Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle."
+mode: put +1/+1 1 @creature.you ; damage power(@it) @creature.opp
+mode: exile @artifact+enchantment
+
+[mkm] Assemble the Players
+hash: 5d78624d
+static: none "You may look at the top card of your library any time. Once each turn, you may cast a creature spell with power 2 or less from the top of your library."
+
+[mkm] Audience with Trostani
+hash: 69ab45ba
+spell: token 1 0/1 G Plant ; none "Draw cards equal to the number of differently named creature tokens you control."
+
+[mkm] Aurelia's Vindicator
+hash: 4c8946e7
+kw: flying, lifelink, ward(mana)
+static: none "When this creature is turned face up, exile up to X other target creatures from the battlefield and/or creature cards from graveyards. When this creature leaves the battlefield, return the exiled cards to their owners' hands."
+static: none "Disguise {X}{3}{W}"
+
+[mkm] Aurelia, the Law Above
+hash: 645779f9
+kw: flying, vigilance, haste
+static: none "Whenever a player attacks with three or more creatures, you draw a card."
+static: todo "Whenever a player attacks with five or more creatures, Aurelia deals 3 damage to each of your opponents and you gain 3 life."
+
+[mkm] Auspicious Arrival
+hash: f17f932e
+spell: pt +2/+2 @creature eot ; none "Investigate."
+
+[mkm] Axebane Ferox
+hash: 31964a83
+kw: deathtouch, haste, ward(mana)
+
+[mkm] Barbed Servitor
+hash: 21dde874
+kw: indestructible
+etb: grant menace @self ; forbid block @self
+hits: draw 1 @you ; lose 1 @you
+on damaged @self: lose damage-dealt @opp
+
+[mkm] Basilica Stalker
+hash: e11d37c4
+kw: flying
+hits: gain 1 @you ; surveil 1
+static: none "Disguise {4}{B}"
+
+[mkm] Behind the Mask
+hash: ec59b3aa
+static: none "As an additional cost to cast this spell, you may collect evidence 6."
+spell: todo "Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness 4/3. If evidence was collected, it has base power and toughness 1/1 until end of turn instead."
+
+[mkm] Benthic Criminologists
+hash: 276faf93
+etb: may sacrifice @artifact.you > draw 1 @you
+attacks: may sacrifice @artifact.you > draw 1 @you
+
+[mkm] Bite Down on Crime
+hash: a70346f7
+static: none "As an additional cost to cast this spell, you may collect evidence 6. This spell costs {2} less to cast if evidence was collected."
+spell: pt +2/+0 @creature.you eot ; damage power(@it) @creature.opp
+
+[mkm] Blood Spatter Analysis
+hash: f834ae8d
+etb: damage 3 @creature.opp
+static: none "Whenever one or more creatures die, mill a card and put a bloodstain counter on this enchantment. Then sacrifice it if it has five or more bloodstain counters on it. When you do, return target creature card from your graveyard to your hand."
+
+[mkm] Bolrac-Clan Basher
+hash: b4d5f22d
+kw: double-strike, trample
+static: none "Disguise {3}{R}{R}"
+
+[mkm] Branch of Vitu-Ghazi
+hash: ca006abf
+act(tap): mana C
+static: none "When this land is turned face up, add two mana of any one color. Until end of turn, you don't lose this mana as steps and phases end."
+static: none "Disguise {3}"
+
+[mkm] Break Out
+hash: 2b9a2272
+spell: none "Look at the top six cards of your library. You may reveal a creature card from among them. If that card has mana value 2 or less, you may put it onto the battlefield and it gains haste until end of turn. If you didn't put the revealed card onto the battlefield this way, put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[mkm] Bubble Smuggler
+hash: cae35624
+static: none "As this creature is turned face up, put four +1/+1 counters on it."
+static: none "Disguise {5}{U}"
+
+[mkm] Burden of Proof
+hash: 4d73659d
+kw: flash, enchant(creature)
+static: todo "Enchanted creature gets +2/+2 as long as it's a Detective you control. Otherwise, it has base power and toughness 1/1 and can't block Detectives."
+
+[mkm] Buried in the Garden
+hash: 6e48d319
+kw: enchant(land)
+etb: exile @permanent.!land.opp while-source
+static: none "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color."
+
+[mkm] Call a Surprise Witness
+hash: bffe7111
+spell: raise @card.creature.you.gy.mv<=3 ; none "Put a flying counter on it. It's a Spirit in addition to its other types."
+
+[mkm] Case File Auditor
+hash: 527c3ec0
+etb: none "When this creature enters and whenever you solve a Case, look at the top six cards of your library. You may reveal an enchantment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+static: none "You may spend mana as though it were mana of any color to cast Case spells."
+
+[mkm] Case of the Burning Masks
+hash: 842eb468
+etb: damage 3 @creature.opp
+static: none "To solve — Three or more sources you controlled dealt damage this turn. Solved — Sacrifice this Case: Exile the top three cards of your library. Choose one of them. You may play that card this turn."
+
+[mkm] Case of the Crimson Pulse
+hash: dd1d4c13
+etb: discard 1 @you ; draw 2 @you
+static: none "To solve — You have no cards in hand. Solved — At the beginning of your upkeep, discard your hand, then draw two cards."
+
+[mkm] Case of the Filched Falcon
+hash: 9b2759c9
+etb: none "Investigate."
+static: todo "To solve — You control three or more artifacts. Solved — {2}{U}, Sacrifice this Case: Put four +1/+1 counters on target noncreature artifact. It becomes a 0/0 Bird creature with flying in addition to its other types."
+
+[mkm] Case of the Gateway Express
+hash: 7cca4851
+etb: damage count(@creature.you) @creature.opp
+static: todo "To solve — Three or more creatures attacked this turn. Solved — Creatures you control get +1/+0."
+
+[mkm] Case of the Gorgon's Kiss
+hash: 1358566a
+etb: destroy @creature.damaged#upto1
+static: todo "To solve — Three or more creature cards were put into graveyards from anywhere this turn. Solved — This Case is a 4/4 Gorgon creature with deathtouch and lifelink in addition to its other types."
+
+[mkm] Case of the Locked Hothouse
+hash: a2132fab
+static: none "You may play an additional land on each of your turns. To solve — You control seven or more lands. Solved — You may look at the top card of your library any time, and you may play lands and cast creature and enchantment spells from the top of your library."
+
+[mkm] Case of the Pilfered Proof
+hash: 40576275
+on enters @creature.you.type=Detective: put +1/+1 1 @it
+static: none "To solve — You control three or more Detectives. Solved — If one or more tokens would be created under your control, those tokens plus a Clue token are created instead."
+
+[mkm] Case of the Ransacked Lab
+hash: b24e7bb0
+static: cheaper @spell.you.instant-or-sorcery
+static: none "To solve — You've cast four or more instant and sorcery spells this turn. Solved — Whenever you cast an instant or sorcery spell, draw a card."
+
+[mkm] Case of the Shattered Pact
+hash: 4c71623d
+etb: none "When this Case enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+static: todo "To solve — There are five colors among permanents you control. Solved — At the beginning of combat on your turn, target creature you control gains flying, double strike, and vigilance until end of turn."
+
+[mkm] Case of the Stashed Skeleton
+hash: 3e656eca
+etb: token 1 2/1 B Skeleton ; grant menace @it ; forbid block @it
+static: none "To solve — You control no suspected Skeletons. Solved — {1}{B}, Sacrifice this Case: Search your library for a card, put it into your hand, then shuffle. Activate only as a sorcery."
+
+[mkm] Case of the Trampled Garden
+hash: 0af05363
+etb: choose 1
+mode: put +1/+1 2 @creature.you
+mode: put +1/+1 1 @creature.you#2
+static: todo "To solve — Creatures you control have total power 8 or greater. Solved — Whenever you attack, put a +1/+1 counter on target attacking creature. It gains trample until end of turn."
+
+[mkm] Case of the Uneaten Feast
+hash: 9ab098f3
+on enters @creature.you: gain 1 @you
+static: none "To solve — You've gained 5 or more life this turn. Solved — Sacrifice this Case: Creature cards in your graveyard gain 'You may cast this card from your graveyard' until end of turn."
+
+[mkm] Caught Red-Handed
+hash: 6e230c67
+static: none "This spell can't be countered."
+spell: control @creature eot ; untap @it ; grant haste @it eot ; grant menace @it ; forbid block @it
+
+[mkm] Cease // Desist
+hash: 3488a634
+spell: none "Exile up to two target cards from a single graveyard." ; gain 2 @player ; draw 1 @it
+//
+spell: destroy @artifact+enchantment#all
+
+[mkm] Cerebral Confiscation
+hash: 1d05d3ff
+spell: choose 1
+mode: discard 2 @opp
+mode: discard 1 @opp
+
+[mkm] Chalk Outline
+hash: f12735cc
+static: none "Whenever one or more creature cards leave your graveyard, create a 2/2 white and blue Detective creature token, then investigate."
+
+[mkm] Clandestine Meddler
+hash: a83e405e
+etb: grant menace @creature.you.other#upto1 ; forbid block @it
+static: none "Whenever one or more suspected creatures you control attack, surveil 1."
+
+[mkm] Coerced to Kill
+hash: 040a635c
+kw: enchant(creature)
+static: control @attached
+static: base 1/1 @attached
+static: grant deathtouch @attached
+static: add-type Assassin @attached
+
+[mkm] Cold Case Cracker
+hash: 80d1be8c
+kw: flying
+dies: none "Investigate."
+
+[mkm] Commercial District
+hash: cc701fc0
+act(tap): mana R|G
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Concealed Weapon
+hash: b49bf301
+static: pt +3/+0 @attached
+static: none "When this Equipment is turned face up, attach it to target creature you control."
+kw: equip(mana)
+static: none "Disguise {2}{R}"
+
+[mkm] Connecting the Dots
+hash: 96ea96c0
+static: none "Whenever a creature you control attacks, exile the top card of your library face down. {1}{R}, Discard your hand, Sacrifice this enchantment: Put all cards exiled with this enchantment into their owners' hands."
+
+[mkm] Conspiracy Unraveler
+hash: 5919a720
+kw: flying
+static: none "You may collect evidence 10 rather than pay the mana cost for spells you cast."
+
+[mkm] Convenient Target
+hash: e6ee5f93
+kw: enchant(creature)
+etb: grant menace @attached ; forbid block @attached
+static: pt +1/+1 @attached
+act(mana): regrow @self
+
+[mkm] Cornered Crook
+hash: 578de095
+etb: may sacrifice @artifact.you > damage 3 @any
+
+[mkm] Coveted Falcon
+hash: e3730561
+kw: flying
+attacks: todo "Whenever this creature attacks, gain control of target permanent you own but don't control."
+static: none "When this creature is turned face up, target opponent gains control of any number of target permanents you control. Draw a card for each one they gained control of this way."
+static: none "Disguise {1}{U}"
+
+[mkm] Crime Novelist
+hash: 0e4d8d4f
+static: todo "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature and add {R}."
+
+[mkm] Crimestopper Sprite
+hash: c907c487
+static: none "As an additional cost to cast this spell, you may collect evidence 6."
+kw: flying
+etb: tap @creature ; none "If evidence was collected, put a stun counter on it."
+
+[mkm] Crowd-Control Warden
+hash: 9815a9e3
+etb: put +1/+1 count(@creature.you.other) @self
+static: none "Disguise {3}{G/W}{G/W}"
+
+[mkm] Cryptex
+hash: 5934b7cb
+static: none "{T}, Collect evidence 3: Add one mana of any color. Put an unlock counter on this artifact."
+static: none "Sacrifice this artifact: Surveil 3, then draw three cards. Activate only if this artifact has five or more unlock counters on it."
+
+[mkm] Cryptic Coat
+hash: cea90b68
+etb: todo "When this Equipment enters, cloak the top card of your library, then attach this Equipment to it."
+static: todo "Equipped creature gets +1/+0 and can't be blocked."
+act(mana): bounce @self
+
+[mkm] Culvert Ambusher
+hash: 21ddc856
+etb: todo "When this creature enters or is turned face up, target creature blocks this turn if able."
+static: none "Disguise {4}{G}"
+
+[mkm] Curious Cadaver
+hash: 2bed56d5
+kw: flying
+static: none "When you sacrifice a Clue, return this card from your graveyard to your hand."
+
+[mkm] Curious Inquiry
+hash: 646360b9
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: none "Enchanted creature has 'Whenever this creature deals combat damage to a player, investigate.'"
+
+[mkm] Deadly Complication
+hash: 91e05eaa
+spell: choose 1+
+mode: destroy @creature
+mode: todo "• Put a +1/+1 counter on target suspected creature you control. You may have it become no longer suspected."
+
+[mkm] Deadly Cover-Up
+hash: 8799acd7
+static: none "As an additional cost to cast this spell, you may collect evidence 6."
+spell: destroy @creature#all ; none "If evidence was collected, exile a card from an opponent's graveyard. Then search its owner's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way."
+
+[mkm] Deduce
+hash: 1a421a54
+spell: draw 1 @you ; none "Investigate."
+
+[mkm] Defenestrated Phantom
+hash: b08ca210
+kw: flying
+static: none "Disguise {4}{W}"
+
+[mkm] Delney, Streetwise Lookout
+hash: 26d242c7
+static: todo "Creatures you control with power 2 or less can't be blocked by creatures with power 3 or greater."
+static: todo "If a triggered ability of a creature you control with power 2 or less triggers, that ability triggers an additional time."
+
+[mkm] Demand Answers
+hash: 0fedcd83
+cost: sac(@artifact.you)|discard(1)
+spell: draw 2 @you
+
+[mkm] Detective's Satchel
+hash: 0f340d21
+etb: none "Investigate twice."
+act(tap): todo "{T}: Create a 1/1 colorless Thopter artifact creature token with flying. Activate only if you've sacrificed an artifact this turn."
+
+[mkm] Dog Walker
+hash: ac0c63b0
+kw: vigilance
+static: none "When this creature is turned face up, create two tapped 1/1 white Dog creature tokens."
+static: none "Disguise {R/W}{R/W}"
+
+[mkm] Doorkeeper Thrull
+hash: 49aa3eac
+kw: flash, flying
+static: todo "Artifacts and creatures entering don't cause abilities to trigger."
+
+[mkm] Doppelgang
+hash: ba7f9afe
+spell: todo "For each of X target permanents, create X tokens that are copies of that permanent."
+
+[mkm] Drag the Canal
+hash: eb866821
+spell: token 1 2/2 WU Detective ; if(died) gain 2 @you ; if(died) surveil 2 ; if(died) none "Investigate."
+
+[mkm] Dramatic Accusation
+hash: 5f9c8b0f
+kw: enchant(creature)
+etb: tap @attached
+static: forbid untap @attached
+act(mana): tuck @attached
+
+[mkm] Due Diligence
+hash: 10704159
+kw: enchant(creature)
+etb: todo "When this Aura enters, target creature you control other than enchanted creature gets +2/+2 and gains vigilance until end of turn."
+static: pt +2/+2 @attached
+static: grant vigilance @attached
+
+[mkm] Elegant Parlor
+hash: 56b23230
+act(tap): mana R|W
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Eliminate the Impossible
+hash: 6ef9eb8f
+spell: todo "Investigate. Creatures your opponents control get -2/-0 until end of turn. If any of them are suspected, they're no longer suspected."
+
+[mkm] Essence of Antiquity
+hash: daffb9d9
+static: none "When this creature is turned face up, creatures you control gain hexproof until end of turn. Untap them."
+static: none "Disguise {2}{W}"
+
+[mkm] Etrata, Deadly Fugitive
+hash: 94abc215
+kw: deathtouch
+static: none "Face-down creatures you control have '{2}{U}{B}: Turn this creature face up. If you can't, exile it, then you may cast the exiled card without paying its mana cost.'"
+static: todo "Whenever an Assassin you control deals combat damage to an opponent, cloak the top card of that player's library."
+
+[mkm] Evidence Examiner
+hash: ea98ed05
+combat: none "At the beginning of combat on your turn, you may collect evidence 4."
+static: none "Whenever you collect evidence, investigate."
+
+[mkm] Exit Specialist
+hash: 91607896
+static: todo "This creature can't be blocked by creatures with power 3 or greater."
+static: none "When this creature is turned face up, return another target creature to its owner's hand."
+static: none "Disguise {1}{U}"
+
+[mkm] Expedited Inheritance
+hash: 2d2d1d2f
+static: none "Whenever a creature is dealt damage, its controller may exile that many cards from the top of their library. They may play those cards until the end of their next turn."
+
+[mkm] Expose the Culprit
+hash: 48ad88b1
+spell: none "Choose one or both — • Turn target face-down creature face up. • Exile any number of face-up creatures you control with disguise in a face-down pile, shuffle that pile, then cloak them."
+
+[mkm] Extract a Confession
+hash: b764a833
+static: none "As an additional cost to cast this spell, you may collect evidence 6."
+spell: sacrifice @creature.opp ; none "If evidence was collected, instead each opponent sacrifices a creature with the greatest power among creatures they control."
+
+[mkm] Ezrim, Agency Chief
+hash: cb4d1374
+kw: flying
+etb: none "Investigate twice."
+act(mana,sac(@artifact.you)): choose 1
+mode: grant vigilance @self eot
+mode: grant lifelink @self eot
+mode: grant hexproof @self eot
+
+[mkm] Fae Flight
+hash: 72434878
+kw: flash, enchant(creature)
+etb: grant hexproof @attached eot
+static: pt +1/+0 @attached
+static: grant flying @attached
+
+[mkm] Faerie Snoop
+hash: 5ed33f74
+kw: flying
+static: none "When this creature is turned face up, look at the top two cards of your library. Put one into your hand and the other into your graveyard."
+static: none "Disguise {1}{U/B}{U/B}"
+
+[mkm] Fanatical Strength
+hash: a5f1e2ce
+spell: pt +3/+3 @creature eot ; grant trample @it eot
+
+[mkm] Felonious Rage
+hash: 31434e47
+spell: pt +2/+0 @creature.you eot ; grant haste @it eot ; todo "When that creature dies this turn, create a 2/2 white and blue Detective creature token."
+
+[mkm] Festerleech
+hash: ad466032
+hits: mill 2 @you
+act(mana) once: pt +2/+2 @self eot
+
+[mkm] Flotsam // Jetsam
+hash: 2ea6fdd1
+spell: mill 3 @you ; none "Investigate."
+//
+spell: mill 3 @opp ; none "Then you may cast a spell from each opponent's graveyard without paying its mana cost. If a spell cast this way would be put into a graveyard, exile it instead."
+
+[mkm] Flourishing Bloom-Kin
+hash: f6223be8
+static: pt +1/+1 @self each(@land.you.type=Forest)
+static: none "When this creature is turned face up, search your library for up to two Forest cards and reveal them. Put one of them onto the battlefield tapped and the other into your hand, then shuffle."
+static: none "Disguise {4}{G}"
+
+[mkm] Forensic Gadgeteer
+hash: bd72ae87
+static: none "Whenever you cast an artifact spell, investigate."
+static: none "Activated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana."
+
+[mkm] Forensic Researcher
+hash: 8b410f9e
+act(tap): untap @permanent.you.other
+act(tap): todo "{T}, Collect evidence 3: Tap target creature you don't control."
+
+[mkm] Forum Familiar
+hash: 1cc71740
+static: none "When this creature is turned face up, return another target permanent you control to its owner's hand and put a +1/+1 counter on this creature."
+static: none "Disguise {1}{W}"
+
+[mkm] Frantic Scapegoat
+hash: e8688585
+kw: haste
+etb: grant menace @self ; forbid block @self
+static: todo "Whenever one or more other creatures you control enter, if this creature is suspected, you may suspect one of the other creatures. If you do, this creature is no longer suspected."
+
+[mkm] Fugitive Codebreaker
+hash: 889e5e35
+kw: prowess, haste
+static: none "When this creature is turned face up, discard your hand, then draw three cards."
+static: none "Disguise {5}{R}. This cost is reduced by {1} for each instant and sorcery card in your graveyard."
+
+[mkm] Furtive Courier
+hash: 55161261
+static: todo "This creature can't be blocked as long as you've sacrificed an artifact this turn."
+attacks: draw 1 @you ; discard 1 @you
+
+[mkm] Fuss // Bother
+hash: 7ff6b574
+spell: put +1/+1 1 @creature.you.attacking#all
+//
+spell: token 3 1/1 colorless Thopter with=flying ; surveil 2
+
+[mkm] Gadget Technician
+hash: e35053d8
+etb: token 1 1/1 colorless Thopter with=flying
+static: none "Disguise {U/R}{U/R}"
+
+[mkm] Galvanize
+hash: 7ea192e1
+spell: damage 3 @creature ; none "If you've drawn two or more cards this turn, Galvanize deals 5 damage to that creature instead."
+
+[mkm] Gearbane Orangutan
+hash: c7d81e9e
+kw: reach
+etb: choose 1
+mode: destroy @artifact#upto1
+mode: sacrifice @artifact.you > put +1/+1 2 @self
+
+[mkm] Get a Leg Up
+hash: b03bee31
+spell: pt +1/+1 @creature eot each(@creature.you) ; grant reach @it eot
+
+[mkm] Gleaming Geardrake
+hash: 3da45c24
+kw: flying
+etb: none "Investigate."
+static: todo "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature."
+
+[mkm] Glint Weaver
+hash: dc57c331
+kw: reach
+etb: choose 1
+mode: put +1/+1 3 @creature.you
+mode: put +1/+1 1 @creature.you#3
+etb: todo "Then you gain life equal to the greatest toughness among creatures you control."
+
+[mkm] Goblin Maskmaker
+hash: bd0c2f12
+static: none "Whenever this creature attacks, face-down spells you cast this turn cost {1} less to cast."
+
+[mkm] Granite Witness
+hash: bcd65b64
+kw: flying, vigilance
+static: none "When this creature is turned face up, you may tap or untap target creature."
+static: none "Disguise {W/U}{W/U}"
+
+[mkm] Gravestone Strider
+hash: 47d99f4d
+act(mana) once: mana any
+static: none "{2}, Exile this card from your graveyard: Exile target card from a graveyard."
+
+[mkm] Greenbelt Radical
+hash: a3c6f02b
+static: none "When this creature is turned face up, put a +1/+1 counter on each creature you control. Creatures you control gain trample until end of turn."
+static: none "Disguise {5}{G}{G}"
+
+[mkm] Griffnaut Tracker
+hash: 765e531f
+kw: flying
+etb: exile @card.gy#upto2
+
+[mkm] Haazda Vigilante
+hash: d48fd318
+etb: put +1/+1 1 @creature.you.power<=2
+attacks: put +1/+1 1 @creature.you.power<=2
+
+[mkm] Hard-Hitting Question
+hash: 57c8d5a4
+spell: damage power(@creature.you) @creature+planeswalker.opp
+
+[mkm] Harried Dronesmith
+hash: 2fdb5ec9
+combat: todo "At the beginning of combat on your turn, create a 1/1 colorless Thopter artifact creature token with flying. It gains haste until end of turn. Sacrifice it at the beginning of your next end step."
+
+[mkm] Hedge Maze
+hash: d263a853
+act(tap): mana G|U
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Hedge Whisperer
+hash: 31b06c77
+static: none "You may choose not to untap this creature during your untap step."
+act(mana,tap) sorcery: todo "{3}{G}, {T}, Collect evidence 4: Target land you control becomes a 5/5 green Plant Boar creature with haste for as long as this creature remains tapped. It's still a land. Activate only as a sorcery."
+
+[mkm] Hide in Plain Sight
+hash: 55d50160
+spell: todo "Look at the top five cards of your library, cloak two of them, and put the rest on the bottom of your library in a random order."
+
+[mkm] Homicide Investigator
+hash: 95f97ad3
+static: none "Whenever one or more nontoken creatures you control die, investigate. This ability triggers only once each turn."
+
+[mkm] Hotshot Investigators
+hash: 88d9d4c7
+etb: bounce @creature.other#upto1 ; none "If you controlled it, investigate."
+
+[mkm] Hunted Bonebrute
+hash: e29cd0f7
+kw: menace
+etb: todo "When this creature enters, target opponent creates two 1/1 white Dog creature tokens."
+dies: lose 3 @opp
+static: none "Disguise {1}{B}"
+static: none "Disguise {1}{B}"
+
+[mkm] Hustle // Bustle
+hash: fbcfe2a7
+spell: todo "Target creature attacks or blocks this turn if able."
+//
+spell: pt +2/+2 @creature.you#all eot ; grant trample @it eot ; none "You may turn a creature you control face up."
+
+[mkm] Ill-Timed Explosion
+hash: c0b0afef
+spell: draw 2 @you ; todo "Then you may discard two cards. When you do, Ill-Timed Explosion deals X damage to each creature, where X is the greatest mana value among cards discarded this way."
+
+[mkm] Illicit Masquerade
+hash: 049c25be
+kw: flash
+static: none "When this enchantment enters, put an impostor counter on each creature you control. Whenever a creature you control with an impostor counter on it dies, exile it. Return up to one other target creature card from your graveyard to the battlefield."
+
+[mkm] Incinerator of the Guilty
+hash: cbb41694
+kw: flying, trample
+hits: todo "Whenever this creature deals combat damage to a player, you may collect evidence X. When you do, this creature deals X damage to each creature and planeswalker that player controls."
+
+[mkm] Innocent Bystander
+hash: 6519cbea
+static: none "Whenever this creature is dealt 3 or more damage, investigate."
+
+[mkm] Inside Source
+hash: 5f8fedda
+etb: token 1 2/2 WU Detective
+act(mana,tap) sorcery: pt +2/+0 @creature.you.type=Detective eot ; grant vigilance @it eot
+
+[mkm] Insidious Roots
+hash: 78d70f37
+static: none "Creature tokens you control have '{T}: Add one mana of any color.'"
+static: none "Whenever one or more creature cards leave your graveyard, create a 0/1 green Plant creature token, then put a +1/+1 counter on each Plant you control."
+
+[mkm] Intrude on the Mind
+hash: d3376117
+spell: todo "Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. Create a 0/0 colorless Thopter artifact creature token with flying, then put a +1/+1 counter on it for each card put into your graveyard this way."
+
+[mkm] It Doesn't Add Up
+hash: 30e4dd37
+spell: raise @card.creature.you.gy ; grant menace @it ; forbid block @it
+
+[mkm] Izoni, Center of the Web
+hash: c4b5cfb3
+kw: menace
+etb: todo "Whenever Izoni enters or attacks, you may collect evidence 4. If you do, create two 2/1 black and green Spider creature tokens with reach and menace."
+act(sac(@permanent.you.token#4)): surveil 2 ; draw 2 @you ; gain 2 @you
+
+[mkm] Jaded Analyst
+hash: 778ac310
+kw: defender
+static: none "Whenever you draw your second card each turn, this creature loses defender and gains vigilance until end of turn."
+
+[mkm] Judith, Carnage Connoisseur
+hash: fabb4f96
+on cast @spell.you.instant-or-sorcery: choose 1
+mode: todo "• That spell gains deathtouch and lifelink."
+mode: token 1 2/2 R Imp {dies: damage 2 @opp}
+
+[mkm] Karlov Watchdog
+hash: 5f9f7be0
+kw: vigilance
+static: none "Permanents your opponents control can't be turned face up during your turn."
+static: todo "Whenever you attack with three or more creatures, creatures you control get +1/+1 until end of turn."
+
+[mkm] Kaya, Spirits' Justice
+hash: 7798c720
+static: none "Whenever one or more creatures you control and/or creature cards in your graveyard are put into exile, you may choose a creature card from among them. Until end of turn, target token you control becomes a copy of it, except it has flying."
+loyalty +2: surveil 2 ; exile @card.gy
+loyalty +1: token 1 1/1 WB Spirit with=flying
+loyalty -2: exile @creature.you ; exile @creature.opp#upto1
+
+[mkm] Kellan, Inquisitive Prodigy // Tail the Suspect
+hash: 83f630b5
+kw: flying, vigilance
+attacks: destroy @artifact#upto1 ; none "If you controlled that permanent, draw a card."
+//
+spell: none "Investigate. You may play an additional land this turn."
+
+[mkm] Kraul Whipcracker
+hash: 73288c10
+kw: reach
+etb: destroy @permanent.token.opp
+
+[mkm] Krenko's Buzzcrusher
+hash: 6b8ed505
+kw: flying, trample
+etb: todo "When this creature enters, for each player, destroy up to one nonbasic land that player controls. For each land destroyed this way, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle."
+
+[mkm] Krenko, Baron of Tin Street
+hash: d21b4c27
+kw: haste
+act(tap,sac(@artifact.you)): put +1/+1 1 @creature.you.type=Goblin#all
+static: todo "Whenever an artifact is put into a graveyard from the battlefield, you may pay {R}. If you do, create a 1/1 red Goblin creature token. It gains haste until end of turn."
+
+[mkm] Krovod Haunch
+hash: 96dcf8df
+static: pt +2/+0 @attached
+act(mana,tap,sac(@self)): gain 3 @you
+static: todo "When this Equipment is put into a graveyard from the battlefield, you may pay {1}{W}. If you do, create two 1/1 white Dog creature tokens."
+kw: equip(mana)
+
+[mkm] Kylox's Voltstrider
+hash: e29ce4f8
+static: todo "Collect evidence 6: This Vehicle becomes an artifact creature until end of turn."
+attacks: todo "Whenever this Vehicle attacks, you may cast an instant or sorcery spell from among cards exiled with it. If that spell would be put into a graveyard, put it on the bottom of its owner's library instead."
+kw: crew(2)
+
+[mkm] Kylox, Visionary Inventor
+hash: 80c5ffa7
+kw: menace, ward(mana), haste
+attacks: todo "Whenever Kylox attacks, sacrifice any number of other creatures, then exile the top X cards of your library, where X is their total power. You may cast any number of instant and/or sorcery spells from among the exiled cards without paying their mana costs."
+
+[mkm] Lamplight Phoenix
+hash: e525e299
+kw: flying
+dies: todo "When this creature dies, you may exile it and collect evidence 4. If you do, return this card to the battlefield tapped."
+
+[mkm] Lazav, Wearer of Faces
+hash: 5da2faae
+attacks: exile @card.gy ; none "Investigate."
+static: none "Whenever you sacrifice a Clue, you may have Lazav become a copy of a creature card exiled with it until end of turn."
+
+[mkm] Leering Onlooker
+hash: e7245994
+kw: flying
+static: none "{2}{B}{B}, Exile this card from your graveyard: Create two tapped 1/1 black Bat creature tokens with flying."
+
+[mkm] Leyline of the Guildpact
+hash: b8f4a337
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: todo "Each nonland permanent you control is all colors."
+static: none "Lands you control are every basic land type in addition to their other types."
+
+[mkm] Lightning Helix
+hash: f252e08c
+spell: damage 3 @any ; gain 3 @you
+
+[mkm] Living Conundrum
+hash: 3b9637a6
+kw: hexproof
+static: none "If you would draw a card while your library has no cards in it, skip that draw instead. As long as there are no cards in your library, this creature has base power and toughness 10/10 and has flying and vigilance."
+
+[mkm] Long Goodbye
+hash: 46c347a7
+static: none "This spell can't be countered."
+spell: destroy @creature+planeswalker.mv<=3
+
+[mkm] Lost in the Maze
+hash: df54a79e
+kw: flash
+etb: todo "When this enchantment enters, tap X target creatures. Put a stun counter on each of those creatures you don't control."
+static: grant hexproof @creature.you.tapped#all
+
+[mkm] Loxodon Eavesdropper
+hash: 6a0dc6dc
+etb: none "Investigate."
+static: none "Whenever you draw your second card each turn, this creature gets +1/+1 and gains vigilance until end of turn."
+
+[mkm] Lumbering Laundry
+hash: a6e2d813
+act(mana): none "{2}: Until end of turn, you may look at face-down creatures you don't control any time."
+static: none "Disguise {5}"
+
+[mkm] Lush Portico
+hash: 8cd6e045
+act(tap): mana G|W
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Macabre Reconstruction
+hash: faa9b2d9
+static: cheaper @self
+spell: regrow @card.creature.you.gy#upto2
+
+[mkm] Magnetic Snuffler
+hash: 52c8ae14
+etb: none "When this creature enters, return target Equipment card from your graveyard to the battlefield attached to this creature."
+static: todo "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature."
+
+[mkm] Magnifying Glass
+hash: c25304ff
+act(tap): mana C
+act(mana,tap): none "Investigate."
+
+[mkm] Makeshift Binding
+hash: c673d5ec
+etb: exile @creature.opp while-source ; gain 2 @you
+
+[mkm] Marketwatch Phantom
+hash: bea9379e
+on enters @creature.you.other.power<=2: grant flying @self eot
+
+[mkm] Massacre Girl, Known Killer
+hash: 7d16e83c
+kw: menace
+static: todo "Creatures you control have wither."
+static: none "Whenever a creature an opponent controls dies, if its toughness was less than 1, draw a card."
+
+[mkm] Meddling Youths
+hash: cd813953
+kw: haste
+static: none "Whenever you attack with three or more creatures, investigate."
+
+[mkm] Melek, Reforged Researcher
+hash: bdc8570b
+static: todo "Melek's power and toughness are each equal to twice the number of instant and sorcery cards in your graveyard."
+static: cheaper @spell.you.instant-or-sorcery
+
+[mkm] Meticulous Archive
+hash: f118d983
+act(tap): mana W|U
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Mistway Spy
+hash: 8dbbb76f
+kw: flying
+static: none "When this creature is turned face up, until end of turn, whenever a creature you control deals combat damage to a player, investigate."
+static: none "Disguise {1}{U}"
+
+[mkm] Museum Nightwatch
+hash: 1056d2cd
+dies: token 1 2/2 WU Detective
+static: none "Disguise {1}{W}"
+
+[mkm] Neighborhood Guardian
+hash: 55f98b0e
+on enters @creature.you.other.power<=2: pt +1/+1 @creature.you eot
+
+[mkm] Nervous Gardener
+hash: c19685cd
+static: none "When this creature is turned face up, search your library for a land card with a basic land type, reveal it, put it into your hand, then shuffle."
+static: none "Disguise {G}"
+
+[mkm] Nightdrinker Moroii
+hash: 8f620018
+kw: flying
+etb: lose 3 @you
+static: none "Disguise {B}{B}"
+
+[mkm] Niv-Mizzet, Guildpact
+hash: ba648bc5
+kw: flying
+static: todo "Hexproof from multicolored"
+hits: todo "Whenever Niv-Mizzet deals combat damage to a player, it deals X damage to any target, target player draws X cards, and you gain X life, where X is the number of different color pairs among permanents you control that are exactly two colors."
+
+[mkm] No More Lies
+hash: b2eabe55
+spell: cancel @spell unless(mana) > exile @it
+
+[mkm] No Witnesses
+hash: a005393e
+spell: none "Each player who controls the most creatures investigates." ; destroy @creature#all
+
+[mkm] Not on My Watch
+hash: b2bad708
+spell: exile @creature.attacking
+
+[mkm] Novice Inspector
+hash: 329fe6e1
+etb: none "Investigate."
+
+[mkm] Offender at Large
+hash: afc3ec16
+etb: pt +2/+0 @creature#upto1 eot
+static: none "Disguise {4}{R}"
+
+[mkm] Officious Interrogation
+hash: 907b2dbe
+spell: none "This spell costs {W}{U} more to cast for each target beyond the first. Choose any number of target players. Investigate X times, where X is the total number of creatures those players control."
+
+[mkm] On the Job
+hash: 66044a9e
+spell: pt +2/+1 @creature.you#all eot ; none "Investigate."
+
+[mkm] Out Cold
+hash: 6565ede5
+static: none "This spell can't be countered."
+spell: tap @creature#upto2 ; put stun 1 @it ; none "Investigate."
+
+[mkm] Outrageous Robbery
+hash: 43c180fa
+spell: none "Target opponent exiles the top X cards of their library face down. You may look at and play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any type to cast it."
+
+[mkm] Perimeter Enforcer
+hash: de294b5c
+kw: flying, lifelink
+on enters @creature.you.other.type=Detective: pt +1/+1 @self eot
+
+[mkm] Person of Interest
+hash: 8fa7634f
+etb: grant menace @self ; forbid block @self ; token 1 2/2 WU Detective
+
+[mkm] Persuasive Interrogators
+hash: 1d1c21c9
+etb: none "Investigate."
+static: none "Whenever you sacrifice a Clue, target opponent gets two poison counters."
+
+[mkm] Pick Your Poison
+hash: d46f6634
+spell: choose 1
+mode: sacrifice @artifact.opp
+mode: sacrifice @enchantment.opp
+mode: sacrifice @creature.opp.has=flying
+
+[mkm] Polygraph Orb
+hash: 95fc9f56
+etb: none "Look at the top four cards of your library. Put two of them into your hand and the rest into your graveyard." ; lose 2 @you
+act(mana,tap): todo "{2}, {T}, Collect evidence 3: Each opponent loses 3 life unless they discard a card or sacrifice a creature."
+
+[mkm] Pompous Gadabout
+hash: ef5ec62b
+static: if(your-turn) grant hexproof @self
+static: forbid blocked-by-tokens @self
+
+[mkm] Presumed Dead
+hash: 6428c988
+spell: pt +2/+0 @creature eot ; todo "Until end of turn, it gains 'When this creature dies, return it to the battlefield under its owner's control and suspect it.'"
+
+[mkm] Private Eye
+hash: 6e889a0f
+static: pt +1/+1 @creature.you.other.type=Detective#all
+static: none "Whenever you draw your second card each turn, target Detective can't be blocked this turn."
+
+[mkm] Proft's Eidetic Memory
+hash: e5a3c9d3
+etb: draw 1 @you
+static: none "You have no maximum hand size."
+static: none "At the beginning of combat on your turn, if you've drawn more than one card this turn, put X +1/+1 counters on target creature you control, where X is the number of cards you've drawn this turn minus one."
+
+[mkm] Projektor Inspector
+hash: 9644458e
+static: none "Whenever this creature or another Detective you control enters and whenever a Detective you control is turned face up, you may draw a card. If you do, discard a card."
+
+[mkm] Public Thoroughfare
+hash: 8e8214c1
+static: enters-tapped
+etb: todo "When this land enters, sacrifice it unless you tap an untapped artifact or land you control."
+act(tap): mana any
+
+[mkm] Push // Pull
+hash: 3ec9aa6b
+spell: destroy @creature.tapped
+//
+spell: none "Put up to two target creature cards from a single graveyard onto the battlefield under your control. They gain haste until end of turn. Sacrifice them at the beginning of the next end step."
+
+[mkm] Pyrotechnic Performer
+hash: caf05741
+static: none "Whenever this creature or another creature you control is turned face up, that creature deals damage equal to its power to each opponent."
+static: none "Disguise {R}"
+
+[mkm] Rakdos, Patron of Chaos
+hash: 55ab52c1
+kw: flying, trample
+endstep: todo "At the beginning of your end step, target opponent may sacrifice two nonland, nontoken permanents of their choice. If they don't, you draw two cards."
+
+[mkm] Rakish Scoundrel
+hash: 02f0c79a
+kw: deathtouch
+etb: grant indestructible @creature eot
+static: none "Disguise {4}{B/G}{B/G}"
+
+[mkm] Raucous Theater
+hash: 640b8c77
+act(tap): mana B|R
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Reasonable Doubt
+hash: 751ba4b3
+spell: cancel @spell unless(mana) ; grant menace @creature#upto1 ; forbid block @it
+
+[mkm] Reckless Detective
+hash: 58852d0c
+attacks: may sacrifice @artifact.you > draw 1 @you > pt +2/+0 @self eot
+
+[mkm] Red Herring
+hash: 491c13af
+kw: haste
+static: todo "This creature attacks each combat if able."
+act(mana,sac(@self)): draw 1 @you
+
+[mkm] Reenact the Crime
+hash: f71d822a
+spell: none "Exile target nonland card in a graveyard that was put there from anywhere this turn. Copy it. You may cast the copy without paying its mana cost."
+
+[mkm] Relive the Past
+hash: 8da6a023
+spell: none "Return up to one target artifact card, up to one target land card, and up to one target non-Aura enchantment card from your graveyard to the battlefield. They are 5/5 Elemental creatures in addition to their other types."
+
+[mkm] Repeat Offender
+hash: 5cc2fdb7
+act(mana): todo "{2}{B}: If this creature is suspected, put a +1/+1 counter on it. Otherwise, suspect it."
+
+[mkm] Repulsive Mutation
+hash: 5cfa62bf
+spell: put +1/+1 X @creature.you ; none "Then counter up to one target spell unless its controller pays mana equal to the greatest power among creatures you control."
+
+[mkm] Riftburst Hellion
+hash: 1c022c19
+kw: reach
+static: none "Disguise {4}{R/G}{R/G}"
+
+[mkm] Rot Farm Mortipede
+hash: fe31c7c8
+static: none "Whenever one or more creature cards leave your graveyard, this creature gets +1/+0 and gains menace and lifelink until end of turn."
+
+[mkm] Rubblebelt Braggart
+hash: e6f6666d
+attacks: may grant menace @self > forbid block @self
+
+[mkm] Rubblebelt Maverick
+hash: 6e47bde7
+etb: surveil 2
+static: none "{G}, Exile this card from your graveyard: Put a +1/+1 counter on target creature. Activate only as a sorcery."
+
+[mkm] Rune-Brand Juggler
+hash: fd9a1970
+etb: grant menace @creature.you#upto1 ; forbid block @it
+act(mana): todo "{3}{B}{R}, Sacrifice a suspected creature: Target creature gets -5/-5 until end of turn."
+
+[mkm] Sample Collector
+hash: 2b77c531
+attacks: todo "Whenever this creature attacks, you may collect evidence 3. When you do, put a +1/+1 counter on target creature you control."
+
+[mkm] Sanctuary Wall
+hash: 13eba043
+kw: defender
+act(mana,tap): tap @creature ; may put stun 1 @it > put stun 1 @self
+
+[mkm] Sanguine Savior
+hash: 7647b08c
+kw: flying, lifelink
+static: none "When this creature is turned face up, another target creature you control gains lifelink until end of turn."
+static: none "Disguise {W/B}{W/B}"
+
+[mkm] Sanitation Automaton
+hash: 3e87c824
+etb: surveil 1
+
+[mkm] Scene of the Crime
+hash: 85235812
+static: enters-tapped
+act(tap): mana C
+act(tap,tap(@creature.you)): mana any
+act(mana,sac(@self)): draw 1 @you
+
+[mkm] Seasoned Consultant
+hash: ba5eb7de
+static: todo "Whenever you attack with three or more creatures, this creature gets +2/+0 until end of turn."
+
+[mkm] Shadowy Backstreet
+hash: 24eca856
+act(tap): mana W|B
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Shady Informant
+hash: 2f5c4bff
+dies: damage 2 @any
+static: none "Disguise {2}{B/R}{B/R}"
+
+[mkm] Sharp-Eyed Rookie
+hash: ffa265b2
+kw: vigilance
+on enters @creature.you: todo "Whenever a creature you control enters, if its power is greater than this creature's power or its toughness is greater than this creature's toughness, put a +1/+1 counter on this creature and investigate."
+
+[mkm] Slice from the Shadows
+hash: c4eeb175
+static: none "This spell can't be countered."
+spell: pt -X/-X @creature eot
+
+[mkm] Slime Against Humanity
+hash: 492c8204
+spell: token 1 0/0 G Ooze with=trample ; put +1/+1 2 @it ; none "X also counts the cards you own in exile and in your graveyard that are Oozes or are named Slime Against Humanity."
+static: none "A deck can have any number of cards named Slime Against Humanity."
+
+[mkm] Slimy Dualleech
+hash: ca7edd11
+combat: pt +1/+0 @creature.you.power<=2 eot ; grant deathtouch @it eot
+
+[mkm] Snarling Gorehound
+hash: aba95129
+kw: menace
+on enters @creature.you.other.power<=2: surveil 1
+
+[mkm] Soul Enervation
+hash: be3f46d6
+kw: flash
+etb: pt -4/-4 @creature eot
+static: none "Whenever one or more creature cards leave your graveyard, each opponent loses 1 life and you gain 1 life."
+
+[mkm] Soul Search
+hash: 33a5d50e
+spell: todo "Target opponent reveals their hand. You choose a nonland card from it. Exile that card. If the card's mana value is 1 or less, create a 1/1 white and black Spirit creature token with flying."
+
+[mkm] Steamcore Scholar
+hash: 1141db16
+kw: flying, vigilance
+etb: draw 2 @you ; discard 2 @you
+
+[mkm] Sudden Setback
+hash: 493773a4
+spell: tuck @spell+permanent.!land
+
+[mkm] Sumala Sentry
+hash: f9f201d3
+kw: reach
+static: none "Whenever a face-down permanent you control is turned face up, put a +1/+1 counter on it and a +1/+1 counter on this creature."
+
+[mkm] Surveillance Monitor
+hash: 9d2a8ea5
+etb: none "When this creature enters, you may collect evidence 4."
+static: none "Whenever you collect evidence, create a 1/1 colorless Thopter artifact creature token with flying."
+
+[mkm] Suspicious Detonation
+hash: 423584e2
+static: cheaper @self
+static: none "This spell can't be countered."
+spell: damage 4 @creature
+
+[mkm] Tenth District Hero
+hash: c5fba3d1
+act(mana): todo "{1}{W}, Collect evidence 2: This creature becomes a Human Detective with base power and toughness 4/4 and gains vigilance."
+act(mana): todo "{2}{W}, Collect evidence 4: If this creature is a Detective, it becomes a legendary creature named Mileva, the Stalwart, it has base power and toughness 5/5, and it gains 'Other creatures you control have indestructible.'"
+
+[mkm] Teysa, Opulent Oligarch
+hash: aba02f58
+kw: deathtouch
+endstep: none "At the beginning of your end step, investigate for each opponent who lost life this turn."
+static: todo "Whenever a Clue you control is put into a graveyard from the battlefield, create a 1/1 white and black Spirit creature token with flying. This ability triggers only once each turn."
+
+[mkm] The Chase Is On
+hash: 7637362e
+spell: pt +3/+0 @creature eot ; grant first-strike @it eot ; none "Investigate."
+
+[mkm] The Pride of Hull Clade
+hash: 0c6d26e6
+static: cheaper @self
+kw: defender
+act(mana): todo "{2}{U}{U}: Until end of turn, target creature you control gets +1/+0, gains 'Whenever this creature deals combat damage to a player, draw cards equal to its toughness,' and can attack as though it didn't have defender."
+
+[mkm] They Went This Way
+hash: 725e37cd
+spell: none "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Investigate."
+
+[mkm] Thinking Cap
+hash: 5fb7b0f1
+static: pt +1/+2 @attached
+kw: equip(mana)
+
+[mkm] Thundering Falls
+hash: 9e545004
+act(tap): mana U|R
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Tin Street Gossip
+hash: 2f28f78a
+kw: vigilance
+act(tap): mana RG
+
+[mkm] Tolsimir, Midnight's Light
+hash: f0286e50
+kw: lifelink
+etb: token 1 5/5 GW Wolf "Voja Fenstalker" with=trample
+static: todo "Whenever a Wolf you control attacks, if Tolsimir attacked this combat, target creature an opponent controls blocks that Wolf this combat if able."
+
+[mkm] Tomik, Wielder of Law
+hash: d3103349
+kw: affinity(planeswalker), flying, vigilance
+static: todo "Whenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planeswalkers you control, that opponent loses 3 life and you draw a card."
+
+[mkm] Topiary Panther
+hash: 6f75ab7e
+kw: trample, typecycling(basic-land,mana)
+
+[mkm] Torch the Witness
+hash: 47c7315a
+spell: damage X @creature ; damage X @it ; none "If excess damage was dealt to that creature this way, investigate."
+
+[mkm] Toxin Analysis
+hash: 1b3a9210
+spell: grant deathtouch,lifelink @creature eot ; none "Investigate."
+
+[mkm] Treacherous Greed
+hash: 661428b6
+spell: todo "As an additional cost to cast this spell, sacrifice a creature that dealt damage this turn. Draw three cards. Each opponent loses 3 life and you gain 3 life."
+
+[mkm] Trostani, Three Whispers
+hash: 9b6de7ca
+act(mana): grant deathtouch @creature eot
+act(mana): grant vigilance @creature eot
+act(mana): grant double-strike @creature eot
+
+[mkm] Tunnel Tipster
+hash: 7483f152
+endstep: none "At the beginning of your end step, if a face-down creature entered the battlefield under your control this turn, put a +1/+1 counter on this creature."
+act(tap): mana G
+
+[mkm] Unauthorized Exit
+hash: b23ff06e
+spell: bounce @permanent.!land ; surveil 1
+
+[mkm] Undercity Eliminator
+hash: 1f8d8110
+etb: may sacrifice @artifact+creature.you > exile @creature.opp
+
+[mkm] Undercity Sewers
+hash: f5f22234
+act(tap): mana U|B
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Undercover Crocodelf
+hash: d8195e39
+hits: none "Investigate."
+static: none "Disguise {3}{G/U}{G/U}"
+
+[mkm] Underground Mortuary
+hash: 43833ab0
+act(tap): mana B|G
+static: enters-tapped
+etb: surveil 1
+
+[mkm] Undergrowth Recon
+hash: b1ee5618
+upkeep: raise @card.land.you.gy tapped
+
+[mkm] Unscrupulous Agent
+hash: da55e03d
+etb: none "When this creature enters, target opponent exiles a card from their hand."
+
+[mkm] Unyielding Gatekeeper
+hash: 24613edc
+static: none "When this creature is turned face up, exile another target nonland permanent. If you controlled it, return it to the battlefield tapped. Otherwise, its controller creates a 2/2 white and blue Detective creature token."
+static: none "Disguise {1}{W}"
+
+[mkm] Urgent Necropsy
+hash: 89a66aae
+spell: todo "As an additional cost to cast this spell, collect evidence X, where X is the total mana value of the permanents this spell targets. Destroy up to one target artifact, up to one target creature, up to one target enchantment, and up to one target planeswalker."
+
+[mkm] Vannifar, Evolved Enigma
+hash: 243ac1da
+combat: todo "At the beginning of combat on your turn, choose one — • Cloak a card from your hand. • Put a +1/+1 counter on each colorless creature you control."
+
+[mkm] Vein Ripper
+hash: 6ab4fc03
+kw: flying, ward(sac(@creature))
+on dies @creature: lose 2 @opp ; gain 2 @you
+
+[mkm] Vengeful Creeper
+hash: f089cabe
+static: none "When this creature is turned face up, destroy target artifact or enchantment an opponent controls."
+static: none "Disguise {5}{G}"
+
+[mkm] Vengeful Tracker
+hash: 2d0267f8
+static: todo "Whenever an opponent sacrifices an artifact, this creature deals 2 damage to them."
+
+[mkm] Vitu-Ghazi Inspector
+hash: 0a89bee9
+static: none "As an additional cost to cast this spell, you may collect evidence 6."
+kw: reach
+etb: none "When this creature enters, if evidence was collected, put a +1/+1 counter on target creature and you gain 2 life."
+
+[mkm] Voja, Jaws of the Conclave
+hash: 37d0b1d4
+kw: vigilance, trample, ward(mana)
+attacks: put +1/+1 count(@creature.you.type=Elf) @creature.you#all ; draw count(@creature.you.type=Wolf) @you
+
+[mkm] Warleader's Call
+hash: a5893ea8
+static: pt +1/+1 @creature.you#all
+on enters @creature.you: damage 1 @opp
+
+[mkm] Wispdrinker Vampire
+hash: 7b741b8a
+kw: flying
+on enters @creature.you.other.power<=2: lose 1 @opp ; gain 1 @you
+act(mana): grant deathtouch,lifelink @creature.you.power<=2#all eot
+
+[mkm] Wojek Investigator
+hash: 5b3d4ab1
+kw: flying, vigilance
+upkeep: none "At the beginning of your upkeep, investigate once for each opponent who has more cards in hand than you."
+
+[mkm] Worldsoul's Rage
+hash: b56d8faf
+spell: damage X @any ; none "Put up to X land cards from your hand and/or graveyard onto the battlefield tapped."
+
+[mkm] Yarus, Roar of the Old Gods
+hash: d99e82c2
+static: grant haste @creature.you.other#all
+static: none "Whenever one or more face-down creatures you control deal combat damage to a player, draw a card."
+static: none "Whenever a face-down creature you control dies, return it to the battlefield face down under its owner's control if it's a permanent card, then turn it face up."

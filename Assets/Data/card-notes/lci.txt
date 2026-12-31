@@ -1,0 +1,1480 @@
+[lci] Abuelo's Awakening
+hash: 664a62cf
+spell: todo "Return target artifact or non-Aura enchantment card from your graveyard to the battlefield with X additional +1/+1 counters on it. It's a 1/1 Spirit creature with flying in addition to its other types."
+
+[lci] Abuelo, Ancestral Echo
+hash: a773d302
+kw: flying, ward(mana)
+act(mana): todo "{1}{W}{U}: Exile another target creature or artifact you control. Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[lci] Abyssal Gorestalker
+hash: 18baa343
+etb: sacrifice @creature#2 ; sacrifice @creature.opp#2
+
+[lci] Aclazotz, Deepest Betrayal // Temple of the Dead
+hash: 28f4c7e9
+kw: flying, lifelink
+attacks: discard 1 @opp ; none "For each opponent who can't, you draw a card."
+on discard @card.opp.land: token 1 1/1 B Bat with=flying
+dies: raise @self tapped transformed
+//
+act(tap): mana B
+act(mana,tap) sorcery: todo "{2}{B}, {T}: Transform this land. Activate only if a player has one or fewer cards in hand and only as a sorcery."
+
+[lci] Acolyte of Aclazotz
+hash: b50bf6a0
+act(tap,sac(@creature+artifact.you.other)): lose 1 @opp ; gain 1 @you
+
+[lci] Acrobatic Leap
+hash: c6991515
+spell: pt +1/+3 @creature eot ; grant flying @it eot ; untap @it
+
+[lci] Adaptive Gemguard
+hash: 800f6005
+act(tap(@artifact+creature.you#2)) sorcery: put +1/+1 1 @self
+
+[lci] Akal Pakal, First Among Equals
+hash: def50977
+endstep each: none "At the beginning of each player's end step, if an artifact entered the battlefield under your control this turn, look at the top two cards of your library. Put one of them into your hand and the other into your graveyard."
+
+[lci] Akawalli, the Seething Tower
+hash: 299d8ecb
+static: if(count(@permanent.you.gy)>=4) pt +2/+2 @self ; if(count(@permanent.you.gy)>=4) grant trample @self
+static: if(count(@permanent.you.gy)>=8) pt +2/+2 @self
+static: todo "Descend 8: Akawalli can't be blocked by more than one creature."
+
+[lci] Amalia Benavides Aguirre
+hash: 31ac9b85
+kw: ward(life(3))
+on gain @you: todo "Whenever you gain life, Amalia Benavides Aguirre explores. Then destroy all other creatures if its power is exactly 20."
+
+[lci] Ancestors' Aid
+hash: b0c7cd8f
+spell: pt +2/+0 @creature eot ; grant first-strike @it eot
+spell: token 1 Treasure
+
+[lci] Ancestral Reminiscence
+hash: 987ae8a2
+spell: draw 3 @you ; discard 1 @you
+
+[lci] Anim Pakal, Thousandth Moon
+hash: 35c49de0
+static: todo "Whenever you attack with one or more non-Gnome creatures, put a +1/+1 counter on Anim Pakal, then create X 1/1 colorless Gnome artifact creature tokens that are tapped and attacking, where X is the number of +1/+1 counters on Anim Pakal."
+
+[lci] Another Chance
+hash: 63be7b00
+spell: may mill 2 @you ; regrow @card.creature.you.gy#upto2
+
+[lci] Attentive Sunscribe
+hash: a542d291
+static: none "Whenever this creature becomes tapped, scry 1."
+
+[lci] Bartolomé del Presidio
+hash: ff5dd2c1
+act(sac(@creature+artifact.you.other)): put +1/+1 1 @self
+
+[lci] Basking Capybara
+hash: ccf7630d
+static: if(count(@permanent.you.gy)>=4) pt +3/+0 @self
+
+[lci] Bat Colony
+hash: da3d3005
+etb: todo "When this enchantment enters, create a 1/1 black Bat creature token with flying for each mana from a Cave spent to cast it."
+on enters @land.you.type=Cave: put +1/+1 1 @creature.you
+
+[lci] Bedrock Tortoise
+hash: d79c04ab
+static: if(your-turn) grant hexproof @creature.you#all
+static: todo "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power."
+
+[lci] Belligerent Yearling
+hash: 51003d2e
+kw: trample
+static: todo "Whenever another Dinosaur you control enters, you may have this creature's base power become equal to that creature's power until end of turn."
+
+[lci] Bitter Triumph
+hash: dc4831b9
+cost: discard(1)|life(3)
+spell: destroy @creature+planeswalker
+
+[lci] Bloodletter of Aclazotz
+hash: 6a8d517f
+kw: flying
+static: todo "If an opponent would lose life during your turn, they lose twice that much life instead."
+
+[lci] Bloodthorn Flail
+hash: 2a9010e3
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[lci] Bonehoard Dracosaur
+hash: 57f6ef1b
+kw: flying, first-strike
+upkeep: todo "At the beginning of your upkeep, exile the top two cards of your library. You may play them this turn. If you exiled a land card this way, create a 3/1 red Dinosaur creature token. If you exiled a nonland card this way, create a Treasure token."
+
+[lci] Brackish Blunder
+hash: 517963cc
+spell: bounce @creature ; todo "If it was tapped, create a Map token."
+
+[lci] Braided Net // Braided Quipu
+hash: 87f66088
+static: todo "This artifact enters with three net counters on it."
+act(tap): todo "{T}, Remove a net counter from this artifact: Tap another target nonland permanent. Its activated abilities can't be activated for as long as it remains tapped."
+act(mana) sorcery: todo "Craft with artifact {1}{U}"
+//
+act(mana,tap): draw count(@artifact.you) @you ; tuck @self
+
+[lci] Brass's Tunnel-Grinder // Tecutlan, the Searing Rift
+hash: 0168b213
+etb: none "When Brass's Tunnel-Grinder enters, discard any number of cards, then draw that many cards plus one."
+endstep: todo "At the beginning of your end step, if you descended this turn, put a bore counter on Brass's Tunnel-Grinder. Then if there are three or more bore counters on it, remove those counters and transform it."
+//
+act(tap): mana R
+static: todo "Whenever you cast a permanent spell using mana produced by Tecutlan, discover X, where X is that spell's mana value."
+
+[lci] Brazen Blademaster
+hash: f6426e30
+attacks: if(count(@artifact.you)>=2) pt +2/+1 @self eot
+
+[lci] Breeches, Eager Pillager
+hash: 626a6d2c
+kw: first-strike
+static: todo "Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn — • Create a Treasure token. • Target creature can't block this turn. • Exile the top card of your library. You may play it this turn."
+
+[lci] Bringer of the Last Gift
+hash: 59d4ee4b
+kw: flying
+etb: todo "When this creature enters, if you cast it, each player sacrifices all other creatures they control. Then each player returns all creature cards from their graveyard that weren't put there this way to the battlefield."
+
+[lci] Broodrage Mycoid
+hash: 0b71068d
+endstep: todo "At the beginning of your end step, if you descended this turn, create a 1/1 black Fungus creature token with 'This token can't block.'"
+
+[lci] Buried Treasure
+hash: 654fadc4
+act(tap,sac(@self)): mana any
+static: none "{5}, Exile this card from your graveyard: Discover 5. Activate only as a sorcery."
+
+[lci] Burning Sun Cavalry
+hash: 06b337d5
+static: todo "Whenever this creature attacks or blocks while you control a Dinosaur, this creature gets +1/+1 until end of turn."
+
+[lci] Calamitous Cave-In
+hash: 3d29611e
+spell: todo "Calamitous Cave-In deals X damage to each creature and each planeswalker, where X is the number of Caves you control plus the number of Cave cards in your graveyard."
+
+[lci] Canonized in Blood
+hash: 16c01716
+endstep: todo "At the beginning of your end step, if you descended this turn, put a +1/+1 counter on target creature you control."
+act(mana,sac(@self)): token 1 4/3 WB Vampire,Demon with=flying
+
+[lci] Caparocti Sunborn
+hash: 02fa0e01
+attacks: todo "Whenever Caparocti Sunborn attacks, you may tap two untapped artifacts and/or creatures you control. If you do, discover 3."
+
+[lci] Captain Storm, Cosmium Raider
+hash: c985cebf
+on enters @artifact.you: put +1/+1 1 @creature.you.type=Pirate
+
+[lci] Captivating Cave
+hash: ff7cb4cb
+act(tap): mana C
+act(mana,tap): mana any
+act(mana,tap,sac(@self)) sorcery: put +1/+1 2 @creature
+
+[lci] Careening Mine Cart
+hash: 57e986b5
+attacks: token 1 Treasure
+kw: crew(1)
+
+[lci] Cartographer's Companion
+hash: 407696d2
+etb: todo "When this creature enters, create a Map token."
+
+[lci] Cavern Stomper
+hash: 10318edd
+etb: scry 2
+act(mana): forbid blocked-by-weak @self eot
+
+[lci] Cavern of Souls
+hash: ec35602e
+static: none "As this land enters, choose a creature type."
+act(tap): mana C
+act(tap): mana any ; none "Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered."
+
+[lci] Cavernous Maw
+hash: 8db7faff
+act(tap): mana C
+act(mana): todo "{2}: This land becomes a 3/3 Elemental creature until end of turn. It's still a Cave land. Activate only if the number of other Caves you control plus the number of Cave cards in your graveyard is three or greater."
+
+[lci] Cenote Scout
+hash: ed02503d
+etb: todo "When this creature enters, it explores."
+
+[lci] Child of the Volcano
+hash: c7bab8a7
+kw: trample
+endstep: todo "At the beginning of your end step, if you descended this turn, put a +1/+1 counter on this creature."
+
+[lci] Chimil, the Inner Sun
+hash: 88abd604
+static: forbid be-countered @spell.you#all
+endstep: todo "At the beginning of your end step, discover 5."
+
+[lci] Chupacabra Echo
+hash: c9e32100
+etb: todo "Fathomless descent — When this creature enters, target creature an opponent controls gets -X/-X until end of turn, where X is the number of permanent cards in your graveyard."
+
+[lci] Clay-Fired Bricks // Cosmium Kiln
+hash: 386eac5a
+etb: search "basic Plains card" ; gain 2 @you
+act(mana) sorcery: todo "Craft with artifact {5}{W}{W}"
+//
+etb: token 2 1/1 colorless Gnome,Artifact
+static: pt +1/+1 @creature.you#all
+
+[lci] Coati Scavenger
+hash: 60325722
+etb: if(count(@permanent.you.gy)>=4) regrow @permanent.you.gy
+
+[lci] Cogwork Wrestler
+hash: 47dd714a
+kw: flash
+etb: pt -2/-0 @creature.opp eot
+
+[lci] Colossadactyl
+hash: 2f781fcb
+kw: reach, trample
+
+[lci] Compass Gnome
+hash: c14e36d5
+etb: may search "basic land card or Cave card"
+
+[lci] Confounding Riddle
+hash: 121e875a
+spell: choose 1
+mode: search "top four cards, one to hand, rest to graveyard"
+mode: cancel @spell unless(mana)
+
+[lci] Contested Game Ball
+hash: b26ed07b
+static: todo "Whenever you're dealt combat damage, the attacking player gains control of this artifact and untaps it."
+act(mana,tap): todo "{2}, {T}: Draw a card and put a point counter on this artifact. Then if it has five or more point counters on it, sacrifice it and create a Treasure token."
+
+[lci] Corpses of the Lost
+hash: e003c1d2
+static: pt +1/+0 @creature.you.type=Skeleton#all ; grant haste @creature.you.type=Skeleton#all
+etb: token 1 2/2 B Skeleton,Pirate
+endstep: todo "At the beginning of your end step, if you descended this turn, you may pay 1 life. If you do, return this enchantment to its owner's hand."
+
+[lci] Cosmium Blast
+hash: 3df739ed
+spell: todo "Cosmium Blast deals 4 damage to target attacking or blocking creature."
+
+[lci] Cosmium Confluence
+hash: 30d6c5df
+spell: choose 3
+mode: search "Cave card onto the battlefield tapped"
+mode: todo "Put three +1/+1 counters on a Cave you control. It becomes a 0/0 Elemental creature with haste. It's still a land."
+mode: destroy @enchantment
+static: todo "You may choose the same mode more than once."
+
+[lci] Council of Echoes
+hash: 8d6d5d99
+kw: flying
+etb: if(count(@permanent.you.gy)>=4) bounce @permanent.!land.other#upto1
+
+[lci] Curator of Sun's Creation
+hash: de9a8601
+static: todo "Whenever you discover, discover again for the same value. This ability triggers only once each turn."
+
+[lci] Daring Discovery
+hash: dc2b84c4
+spell: forbid block @creature#upto3 eot
+spell: todo "Discover 4."
+
+[lci] Dauntless Dismantler
+hash: 76a31298
+static: todo "Artifacts your opponents control enter tapped."
+act(mana,sac(@self)): todo "{X}{X}{W}, Sacrifice this creature: Destroy each artifact with mana value X."
+
+[lci] Deathcap Marionette
+hash: bfb18e19
+kw: deathtouch
+etb: may mill 2 @you
+
+[lci] Deconstruction Hammer
+hash: 8a600b08
+static: pt +1/+1 @attached
+static: todo "Equipped creature gets +1/+1 and has '{3}, {T}, Sacrifice Deconstruction Hammer: Destroy target artifact or enchantment.'"
+kw: equip(mana)
+
+[lci] Deep Goblin Skulltaker
+hash: 7a13c77d
+kw: menace
+endstep: todo "At the beginning of your end step, if you descended this turn, put a +1/+1 counter on this creature."
+
+[lci] Deep-Cavern Bat
+hash: 7468f716
+kw: flying, lifelink
+etb: none "When this creature enters, look at target opponent's hand. You may exile a nonland card from it until this creature leaves the battlefield."
+
+[lci] Deepfathom Echo
+hash: ec63512c
+combat: todo "At the beginning of combat on your turn, this creature explores. Then you may have it become a copy of another creature you control until end of turn."
+
+[lci] Deeproot Pilgrimage
+hash: d0a5ab13
+static: todo "Whenever one or more nontoken Merfolk you control become tapped, create a 1/1 blue Merfolk creature token with hexproof."
+
+[lci] Defossilize
+hash: 5becee08
+spell: raise @card.creature.you.gy ; none "That creature explores, then it explores again."
+
+[lci] Diamond Pick-Axe
+hash: 55352748
+kw: indestructible
+static: pt +1/+1 @attached
+static: grant {attacks: token 1 Treasure} @attached
+kw: equip(mana)
+
+[lci] Didact Echo
+hash: 73cfcf0c
+etb: draw 1 @you
+static: if(count(@permanent.you.gy)>=4) grant flying @self
+
+[lci] Digsite Conservator
+hash: 8be75add
+act(sac(@self)) sorcery: exile @card.gy#upto4
+dies: todo "When this creature dies, you may pay {4}. If you do, discover 4."
+
+[lci] Dinotomaton
+hash: 6b3161c4
+kw: menace
+etb: grant menace @creature.you eot
+
+[lci] Dire Flail // Dire Blunderbuss
+hash: cb757eca
+static: pt +2/+0 @attached
+kw: equip(mana)
+act(mana) sorcery: todo "Craft with artifact {3}{R}{R}"
+//
+static: pt +3/+0 @attached
+static: todo "Equipped creature has 'Whenever this creature attacks, you may sacrifice an artifact other than Dire Blunderbuss. When you do, this creature deals damage equal to its power to target creature.'"
+kw: equip(mana)
+
+[lci] Disruptor Wanderglyph
+hash: 271ff11e
+attacks: exile @card.opp.gy
+
+[lci] Disturbed Slumber
+hash: 989bac6d
+spell: todo "Until end of turn, target land you control becomes a 4/4 Dinosaur creature with reach and haste. It's still a land. It must be blocked this turn if able."
+
+[lci] Dowsing Device // Geode Grotto
+hash: 155e4e00
+on enters @artifact.you: pt +1/+0 @creature.you#upto1 eot ; grant haste @it eot ; if(count(@artifact.you)>=4) transform @self
+//
+act(tap): mana R
+act(mana,tap) sorcery: todo "{2}{R}, {T}: Until end of turn, target creature gains haste and gets +X/+0, where X is the number of artifacts you control. Activate only as a sorcery."
+
+[lci] Dreadmaw's Ire
+hash: ccb61446
+spell: todo "Until end of turn, target attacking creature gets +2/+2 and gains trample and 'Whenever this creature deals combat damage to a player, destroy target artifact that player controls.'"
+
+[lci] Dusk Rose Reliquary
+hash: db0583c0
+cost: sac(@artifact+creature.you)
+kw: ward(mana)
+etb: exile @artifact+creature.opp while-source
+
+[lci] Earthshaker Dreadmaw
+hash: 5886c652
+kw: trample
+etb: draw count(@creature.you.other.type=Dinosaur) @you
+
+[lci] Echo of Dusk
+hash: eee00f6f
+static: if(count(@permanent.you.gy)>=4) pt +1/+1 @self ; if(count(@permanent.you.gy)>=4) grant lifelink @self
+
+[lci] Echoing Deeps
+hash: aca89eae
+static: none "You may have this land enter tapped as a copy of any land card in a graveyard, except it's a Cave in addition to its other types."
+act(tap): mana C
+
+[lci] Enterprising Scallywag
+hash: 5c9f89d8
+endstep: todo "At the beginning of your end step, if you descended this turn, create a Treasure token."
+
+[lci] Envoy of Okinec Ahau
+hash: a5c01bba
+act(mana): token 1 1/1 colorless Gnome,Artifact
+
+[lci] Etali's Favor
+hash: 3befa5ed
+kw: enchant(creature)
+etb: todo "When this Aura enters, discover 3."
+static: pt +1/+1 @attached ; grant trample @attached
+
+[lci] Explorer's Cache
+hash: 1ee3ea97
+etb: put +1/+1 2 @self
+on dies @creature.you: todo "Whenever a creature you control with a +1/+1 counter on it dies, put a +1/+1 counter on this artifact."
+act(tap) sorcery: todo "{T}: Move a +1/+1 counter from this artifact onto target creature. Activate only as a sorcery."
+
+[lci] Fabrication Foundry
+hash: ad4de148
+act(tap): mana W
+act(mana,tap) sorcery: todo "{2}{W}, {T}, Exile one or more other artifacts you control with total mana value X: Return target artifact card with mana value X or less from your graveyard to the battlefield. Activate only as a sorcery."
+
+[lci] Family Reunion
+hash: 69c0bdae
+spell: choose 1
+mode: pt +1/+1 @creature.you#all eot
+mode: grant hexproof @creature.you#all eot
+
+[lci] Fanatical Offering
+hash: 5476f421
+cost: sac(@artifact+creature.you)
+spell: draw 2 @you ; todo "Create a Map token."
+
+[lci] Forgotten Monument
+hash: 2de18458
+act(tap): mana C
+static: none "Other Caves you control have '{T}, Pay 1 life: Add one mana of any color.'"
+
+[lci] Frilled Cave-Wurm
+hash: 9a37a09e
+static: if(count(@permanent.you.gy)>=4) pt +2/+0 @self
+
+[lci] Fungal Fortitude
+hash: 10c27447
+kw: flash, enchant(creature)
+static: pt +2/+0 @attached
+on dies @attached: raise @it tapped
+
+[lci] Gargantuan Leech
+hash: fd74e346
+static: cheaper @self
+kw: lifelink
+
+[lci] Geological Appraiser
+hash: 4ad746a8
+etb: todo "When this creature enters, if you cast it, discover 3."
+
+[lci] Get Lost
+hash: bbb0be85
+spell: destroy @creature+enchantment+planeswalker ; todo "Its controller creates two Map tokens."
+
+[lci] Ghalta, Stampede Tyrant
+hash: 6b3cfc8c
+kw: trample
+etb: todo "When Ghalta enters, put any number of creature cards from your hand onto the battlefield."
+
+[lci] Gishath, Sun's Avatar
+hash: e592f085
+kw: vigilance, trample, haste
+hits: todo "Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any number of Dinosaur creature cards from among them onto the battlefield and the rest on the bottom of your library in a random order."
+
+[lci] Glimpse the Core
+hash: feeee446
+spell: choose 1
+mode: search "basic Forest card onto the battlefield tapped"
+mode: raise @card.you.gy.type=Cave tapped
+
+[lci] Glorifier of Suffering
+hash: 0c4d30ca
+etb: may sacrifice @creature+artifact.you.other > put +1/+1 1 @creature#upto2
+
+[lci] Glowcap Lantern
+hash: 1e2df03d
+static: todo "Equipped creature has 'You may look at the top card of your library any time' and 'Whenever this creature attacks, it explores.'"
+kw: equip(mana)
+
+[lci] Goblin Tomb Raider
+hash: 97c4973a
+static: if(count(@artifact.you)>=1) pt +1/+0 @self ; if(count(@artifact.you)>=1) grant haste @self
+
+[lci] Goldfury Strider
+hash: 780f39d8
+kw: trample
+act(tap(@artifact+creature.you#2)) sorcery: pt +2/+0 @creature eot
+
+[lci] Grasping Shadows // Shadows' Lair
+hash: e4dba20c
+static: todo "Whenever a creature you control attacks alone, it gains deathtouch and lifelink until end of turn. Put a dread counter on this enchantment. Then if there are three or more dread counters on it, transform it."
+//
+act(tap): mana B
+act(mana,tap): todo "{B}, {T}, Remove a dread counter from this land: You draw a card and you lose 1 life."
+
+[lci] Greedy Freebooter
+hash: ea927cef
+dies: scry 1 ; token 1 Treasure
+
+[lci] Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun
+hash: 2435c597
+etb: search "top four cards, a creature card to hand"
+endstep: if(count(@creature.you)>=4) transform @self
+//
+act(tap): mana G
+act(tap): mana G
+
+[lci] Guardian of the Great Door
+hash: a6eccc7f
+cost: tap(@artifact+creature+land.you#4)
+kw: flying
+
+[lci] Helping Hand
+hash: 7d652aea
+spell: raise @card.creature.you.gy.mv<=3 tapped
+
+[lci] Hermitic Nautilus
+hash: f040603f
+kw: vigilance
+act(mana): pt +3/-3 @self eot
+
+[lci] Hidden Cataract
+hash: 5aeace4c
+static: enters-tapped
+act(tap): mana U
+act(mana,tap,sac(@self)) sorcery: todo "Discover 4."
+
+[lci] Hidden Courtyard
+hash: 7088d224
+static: enters-tapped
+act(tap): mana W
+act(mana,tap,sac(@self)) sorcery: todo "Discover 4."
+
+[lci] Hidden Necropolis
+hash: a34c0674
+static: enters-tapped
+act(tap): mana B
+act(mana,tap,sac(@self)) sorcery: todo "Discover 4."
+
+[lci] Hidden Nursery
+hash: 31d80604
+static: enters-tapped
+act(tap): mana G
+act(mana,tap,sac(@self)) sorcery: todo "Discover 4."
+
+[lci] Hidden Volcano
+hash: 56bad574
+static: enters-tapped
+act(tap): mana R
+act(mana,tap,sac(@self)) sorcery: todo "Discover 4."
+
+[lci] Hit the Mother Lode
+hash: f382802b
+spell: todo "Discover 10. If the discovered card's mana value is less than 10, create a number of tapped Treasure tokens equal to the difference."
+
+[lci] Hotfoot Gnome
+hash: cfb7cbbd
+kw: haste
+act(tap): grant haste @creature.other eot
+
+[lci] Hoverstone Pilgrim
+hash: e2c7cd1f
+kw: flying, ward(mana)
+act(mana): tuck @card.gy
+
+[lci] Huatli's Final Strike
+hash: cf31d075
+spell: pt +1/+0 @creature.you eot ; damage power(@it) @creature.opp
+
+[lci] Huatli, Poet of Unity // Roar of the Fifth People
+hash: 260b249f
+etb: search "basic land card"
+act(mana) sorcery: todo "{3}{R/W}{R/W}: Exile Huatli, then return her to the battlefield transformed under her owner's control. Activate only as a sorcery."
+//
+kw: saga(4)
+chapter 1: token 2 3/3 G Dinosaur
+chapter 2: none "This Saga gains 'Creatures you control have {T}: Add {R}, {G}, or {W}.'"
+chapter 3: search "Dinosaur card"
+chapter 4: grant double-strike,trample @creature.you.type=Dinosaur#all eot
+
+[lci] Hulking Raptor
+hash: bc490a09
+kw: ward(mana)
+static: none "At the beginning of your first main phase, add {G}{G}."
+
+[lci] Hunter's Blowgun
+hash: 0a330f80
+static: pt +1/+1 @attached
+static: if(your-turn) grant deathtouch @attached ; if(!your-turn) grant reach @attached
+kw: equip(mana)
+
+[lci] Hurl into History
+hash: bb21c81e
+spell: cancel @spell ; todo "Discover X, where X is that spell's mana value."
+
+[lci] Idol of the Deep King // Sovereign's Macuahuitl
+hash: 6dc02131
+kw: flash
+etb: damage 2 @any
+act(mana) sorcery: todo "Craft with artifact {2}{R}"
+//
+etb: attach @self @creature.you
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[lci] In the Presence of Ages
+hash: 6a2e33e0
+spell: search "top four cards, a creature and a land card to hand, rest to graveyard"
+
+[lci] Inti, Seneschal of the Sun
+hash: 945e6450
+static: todo "Whenever you attack, you may discard a card. When you do, put a +1/+1 counter on target attacking creature. It gains trample until end of turn."
+static: none "Whenever you discard one or more cards, exile the top card of your library. You may play that card until your next end step."
+
+[lci] Intrepid Paleontologist
+hash: ee446794
+act(tap): mana any
+act(mana): exile @card.gy
+static: none "You may cast Dinosaur creature spells from among cards you own exiled with this creature. If you cast a spell this way, that creature enters with a finality counter on it."
+
+[lci] Inverted Iceberg // Iceberg Titan
+hash: e43a62b6
+etb: mill 1 @you ; draw 1 @you
+act(mana) sorcery: todo "Craft with artifact {4}{U}{U}"
+//
+attacks: todo "Whenever this creature attacks, you may tap or untap target artifact or creature."
+
+[lci] Ironpaw Aspirant
+hash: 0ebc62c9
+etb: put +1/+1 1 @creature
+
+[lci] Itzquinth, Firstborn of Gishath
+hash: 4c81d27b
+kw: haste
+etb: todo "When Itzquinth enters, you may pay {2}. When you do, target Dinosaur you control deals damage equal to its power to another target creature."
+
+[lci] Ixalli's Lorekeeper
+hash: a618da0d
+act(tap): mana any
+
+[lci] Jade Seedstones // Jadeheart Attendant
+hash: 1daccc61
+etb: todo "When this artifact enters, distribute three +1/+1 counters among one, two, or three target creatures you control."
+act(mana) sorcery: todo "Craft with creature {5}{G}{G}"
+//
+etb: todo "When this creature enters, you gain life equal to the mana value of the exiled card used to craft it."
+
+[lci] Jadelight Spelunker
+hash: 15830893
+etb: todo "When this creature enters, it explores X times."
+
+[lci] Join the Dead
+hash: 8d5d5a36
+spell: pt -5/-5 @creature eot ; if(count(@permanent.you.gy)>=4) instead pt -10/-10 @it eot
+
+[lci] Kaslem's Stonetree // Kaslem's Strider
+hash: 69b0c106
+etb: search "top six cards, a land card onto the battlefield tapped"
+act(mana) sorcery: todo "Craft with Cave {5}{G}"
+//
+
+[lci] Kellan, Daring Traveler // Journey On
+hash: 7625d8f9
+attacks: none "Whenever Kellan attacks, reveal the top card of your library. If it's a creature card with mana value 3 or less, put it into your hand. Otherwise, you may put it into your graveyard."
+//
+spell: todo "Create X Map tokens, where X is one plus the number of opponents who control an artifact."
+
+[lci] Kinjalli's Dawnrunner
+hash: fcc8a360
+kw: double-strike
+etb: todo "When this creature enters, it explores."
+
+[lci] Kitesail Larcenist
+hash: b85fe392
+kw: flying, ward(mana)
+etb: todo "When this creature enters, for each player, choose up to one other target artifact or creature that player controls. For as long as this creature remains on the battlefield, the chosen permanents become Treasure artifacts with '{T}, Sacrifice this artifact: Add one mana of any color' and lose all other abilities."
+
+[lci] Kutzil's Flanker
+hash: 9dd77038
+kw: flash
+etb: choose 1
+mode: todo "Put a +1/+1 counter on this creature for each creature that left the battlefield under your control this turn."
+mode: gain 2 @you ; scry 2
+mode: exile @card.gy#all
+
+[lci] Kutzil, Malamet Exemplar
+hash: 346470e7
+static: none "Your opponents can't cast spells during your turn."
+static: none "Whenever one or more creatures you control each with power greater than its base power deals combat damage to a player, draw a card."
+
+[lci] Lodestone Needle // Guidestone Compass
+hash: 7fe16b62
+kw: flash
+etb: tap @artifact+creature#upto1 ; put stun 2 @it
+act(mana) sorcery: todo "Craft with artifact {2}{U}"
+//
+act(mana,tap) sorcery: todo "{1}, {T}: Target creature you control explores. Activate only as a sorcery."
+
+[lci] Magmatic Galleon
+hash: 1911fa2a
+etb: damage 5 @creature.opp
+static: todo "Whenever one or more creatures your opponents control are dealt excess noncombat damage, create a Treasure token."
+kw: crew(2)
+
+[lci] Malamet Battle Glyph
+hash: 533b9df2
+spell: todo "Choose target creature you control and target creature you don't control. If the creature you control entered this turn, put a +1/+1 counter on it. Then those creatures fight each other."
+
+[lci] Malamet Brawler
+hash: f7c852ab
+attacks: grant trample @creature.attacking eot
+
+[lci] Malamet Scythe
+hash: bcc97dde
+kw: flash
+etb: attach @self @creature.you
+static: pt +2/+2 @attached
+kw: equip(mana)
+
+[lci] Malamet Veteran
+hash: efa25269
+kw: trample
+attacks: if(count(@permanent.you.gy)>=4) put +1/+1 1 @creature
+
+[lci] Malamet War Scribe
+hash: ad597a44
+etb: pt +2/+1 @creature.you#all eot
+
+[lci] Malcolm, Alluring Scoundrel
+hash: 133d9a84
+kw: flash, flying
+hits: todo "Whenever Malcolm deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. If there are four or more chorus counters on Malcolm, you may cast the discarded card without paying its mana cost."
+
+[lci] Malicious Eclipse
+hash: 4bef94a5
+spell: pt -2/-2 @creature#all eot ; todo "If a creature an opponent controls would die this turn, exile it instead."
+
+[lci] Marauding Brinefang
+hash: cbdeb2c0
+kw: ward(mana), typecycling(Island,mana)
+
+[lci] Market Gnome
+hash: 055de277
+dies: gain 1 @you ; draw 1 @you
+static: none "When this creature is exiled from the battlefield while you're activating a craft ability, you gain 1 life and draw a card."
+
+[lci] Master's Guide-Mural // Master's Manufactory
+hash: 473af04c
+etb: token 1 4/4 WU Golem,Artifact
+act(mana) sorcery: todo "Craft with artifact {4}{W}{W}{U}"
+//
+act(tap): todo "{T}: Create a 4/4 white and blue Golem artifact creature token. Activate only if this artifact or another artifact entered the battlefield under your control this turn."
+
+[lci] Matzalantli, the Great Door // The Core
+hash: db2b5a84
+act(tap): draw 1 @you ; discard 1 @you
+act(mana,tap): todo "{4}, {T}: Transform Matzalantli. Activate only if there are four or more permanent types among cards in your graveyard."
+//
+act(tap): mana any
+
+[lci] Mephitic Draught
+hash: 4f2e9913
+etb: draw 1 @you ; lose 1 @you
+on dies @self: draw 1 @you ; lose 1 @you
+
+[lci] Merfolk Cave-Diver
+hash: 5b58a572
+static: todo "Whenever a creature you control explores, this creature gets +1/+0 until end of turn and can't be blocked this turn."
+
+[lci] Might of the Ancestors
+hash: 90cd4c04
+combat: pt +2/+0 @creature.you eot ; grant vigilance @it eot
+
+[lci] Miner's Guidewing
+hash: da130624
+kw: flying, vigilance
+dies: todo "When this creature dies, target creature you control explores."
+
+[lci] Mineshaft Spider
+hash: 70f67cd1
+kw: reach
+etb: may mill 2 @you
+
+[lci] Molten Collapse
+hash: a7a18b0a
+spell: choose 1
+mode: destroy @creature+planeswalker
+mode: destroy @permanent.!creature.!land.mv<=1
+static: todo "If you descended this turn, you may choose both instead."
+
+[lci] Nicanzil, Current Conductor
+hash: e7de0a34
+static: todo "Whenever a creature you control explores a land card, you may put a land card from your hand onto the battlefield tapped."
+static: todo "Whenever a creature you control explores a nonland card, put a +1/+1 counter on Nicanzil."
+
+[lci] Nurturing Bristleback
+hash: 2ab4ea45
+etb: token 1 3/3 G Dinosaur
+kw: typecycling(Forest,mana)
+
+[lci] Oaken Siren
+hash: 7a39e31a
+kw: flying, vigilance
+act(tap): mana U
+
+[lci] Ojer Axonil, Deepest Might // Temple of Power
+hash: e28531a0
+kw: trample
+static: todo "If a red source you control would deal an amount of noncombat damage less than Ojer Axonil's power to an opponent, that source deals damage equal to Ojer Axonil's power instead."
+dies: raise @self tapped transformed
+//
+act(tap): mana R
+act(mana,tap): todo "{2}{R}, {T}: Transform this land. Activate only if red sources you controlled dealt 4 or more noncombat damage this turn and only as a sorcery."
+
+[lci] Ojer Kaslem, Deepest Growth // Temple of Cultivation
+hash: 33b47b16
+kw: trample
+hits: todo "Whenever Ojer Kaslem deals combat damage to a player, reveal that many cards from the top of your library. You may put a creature card and/or a land card from among them onto the battlefield. Put the rest on the bottom in a random order."
+dies: raise @self tapped transformed
+//
+act(tap): mana G
+act(mana,tap) sorcery: todo "{2}{G}, {T}: Transform this land. Activate only if you control ten or more permanents and only as a sorcery."
+
+[lci] Ojer Pakpatiq, Deepest Epoch // Temple of Cyclical Time
+hash: 4550039d
+kw: flying
+static: none "Whenever you cast an instant spell from your hand, it gains rebound."
+dies: raise @self tapped transformed
+//
+act(tap): mana U
+act(mana,tap) sorcery: todo "{2}{U}, {T}: Transform this land. Activate only if it has no time counters on it and only as a sorcery."
+
+[lci] Ojer Taq, Deepest Foundation // Temple of Civilization
+hash: e0f7f914
+kw: vigilance
+static: todo "If one or more creature tokens would be created under your control, three times that many of those tokens are created instead."
+dies: raise @self tapped transformed
+//
+act(tap): mana W
+act(mana,tap) sorcery: todo "{2}{W}, {T}: Transform this land. Activate only if you attacked with three or more creatures this turn and only as a sorcery."
+
+[lci] Oltec Archaeologists
+hash: b5609925
+etb: choose 1
+mode: regrow @card.artifact.you.gy
+mode: scry 3
+
+[lci] Oltec Cloud Guard
+hash: e8c6344a
+kw: flying
+etb: token 1 1/1 colorless Gnome,Artifact
+
+[lci] Orazca Puzzle-Door
+hash: 36614d89
+act(mana,tap,sac(@self)): search "top two cards, one to hand, one to graveyard"
+
+[lci] Oteclan Landmark // Oteclan Levitator
+hash: dc9bc5fa
+etb: scry 2
+act(mana) sorcery: todo "Craft with artifact {2}{W}"
+//
+kw: flying
+attacks: todo "Whenever this creature attacks, target attacking creature without flying gains flying until end of turn."
+
+[lci] Out of Air
+hash: 454ab4fd
+static: cheaper @self
+spell: cancel @spell
+
+[lci] Over the Edge
+hash: 7366d2a0
+spell: choose 1
+mode: destroy @artifact+enchantment
+mode: todo "Target creature you control explores, then it explores again."
+
+[lci] Palani's Hatcher
+hash: a39784aa
+static: grant haste @creature.you.other.type=Dinosaur#all
+etb: token 2 0/1 G Dinosaur,Egg
+combat: todo "At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token."
+
+[lci] Panicked Altisaur
+hash: 2c2b5d38
+kw: reach
+act(tap): damage 2 @opp
+
+[lci] Pathfinding Axejaw
+hash: ed02503d
+etb: todo "When this creature enters, it explores."
+
+[lci] Petrify
+hash: 0f51fa4e
+kw: enchant(artifact+creature)
+static: forbid attack @attached ; forbid block @attached ; forbid activate @attached
+
+[lci] Pirate Hat
+hash: f156d7ce
+static: pt +1/+1 @attached
+static: grant {attacks: draw 1 @you ; discard 1 @you} @attached
+static: none "Equip Pirate {1}"
+kw: equip(mana)
+
+[lci] Pit of Offerings
+hash: 7bdce7da
+static: enters-tapped
+etb: exile @card.gy#upto3
+act(tap): mana C
+act(tap): mana any
+
+[lci] Plundering Pirate
+hash: 467161a7
+etb: token 1 Treasure
+
+[lci] Poetic Ingenuity
+hash: 6a725985
+static: todo "Whenever one or more Dinosaurs you control attack, create that many Treasure tokens."
+on cast @spell.you.artifact once: token 1 3/1 R Dinosaur
+
+[lci] Poison Dart Frog
+hash: 0b29e929
+kw: reach
+act(tap): mana any
+act(mana): grant deathtouch @self eot
+
+[lci] Preacher of the Schism
+hash: 08df1ba7
+kw: deathtouch
+attacks: todo "Whenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink."
+attacks: todo "Whenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life."
+
+[lci] Primordial Gnawer
+hash: 2018099c
+dies: todo "When this creature dies, discover 3."
+
+[lci] Promising Vein
+hash: af8e51e2
+act(tap): mana C
+act(mana,tap,sac(@self)): search "basic land card onto the battlefield tapped"
+
+[lci] Pugnacious Hammerskull
+hash: 65e704ee
+attacks: if(count(@creature.you.other.type=Dinosaur)=0) put stun 1 @self
+
+[lci] Queen's Bay Paladin
+hash: a968528e
+etb: todo "Whenever this creature enters or attacks, return up to one target Vampire card from your graveyard to the battlefield with a finality counter on it. You lose life equal to its mana value."
+attacks: todo "Whenever this creature enters or attacks, return up to one target Vampire card from your graveyard to the battlefield with a finality counter on it. You lose life equal to its mana value."
+
+[lci] Quicksand Whirlpool
+hash: 1df8c602
+static: cheaper @self
+spell: exile @creature
+
+[lci] Quintorius Kand
+hash: eec2964c
+static: todo "Whenever you cast a spell from exile, Quintorius Kand deals 2 damage to each opponent and you gain 2 life."
+loyalty +1: token 1 3/2 RW Spirit
+loyalty -3: todo "Discover 4."
+loyalty -6: none "−6: Exile any number of target cards from your graveyard. Add {R} for each card exiled this way. You may play those cards this turn."
+
+[lci] Rampaging Ceratops
+hash: 24cf8580
+static: todo "This creature can't be blocked except by three or more creatures."
+
+[lci] Rampaging Spiketail
+hash: 89987da2
+etb: pt +2/+0 @creature.you eot ; grant indestructible @it eot
+kw: typecycling(Swamp,mana)
+
+[lci] Ray of Ruin
+hash: 4c922b8c
+spell: todo "Exile target creature, Vehicle, or nonbasic land. Scry 1."
+
+[lci] Relic's Roar
+hash: 78c1dfa0
+spell: todo "Until end of turn, target artifact or creature becomes a Dinosaur artifact creature with base power and toughness 4/3 in addition to its other types."
+
+[lci] Resplendent Angel
+hash: db3a96f1
+kw: flying
+endstep each: todo "At the beginning of each end step, if you gained 5 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance."
+act(mana): pt +2/+2 @self eot ; grant lifelink @self eot
+
+[lci] Restless Anchorage
+hash: 404f014b
+static: enters-tapped
+act(tap): mana W|U
+act(mana): todo "{1}{W}{U}: Until end of turn, this land becomes a 2/3 white and blue Bird creature with flying. It's still a land."
+attacks: todo "Create a Map token."
+
+[lci] Restless Prairie
+hash: f9c4efad
+static: enters-tapped
+act(tap): mana G|W
+act(mana): todo "{2}{G}{W}: This land becomes a 3/3 green and white Llama creature until end of turn. It's still a land."
+attacks: pt +1/+1 @creature.you.other#all eot
+
+[lci] Restless Reef
+hash: c2aebda9
+static: enters-tapped
+act(tap): mana U|B
+act(mana): todo "{2}{U}{B}: Until end of turn, this land becomes a 4/4 blue and black Shark creature with deathtouch. It's still a land."
+attacks: mill 4 @player
+
+[lci] Restless Ridgeline
+hash: 256a511a
+static: enters-tapped
+act(tap): mana R|G
+act(mana): todo "{2}{R}{G}: This land becomes a 3/4 red and green Dinosaur creature until end of turn. It's still a land."
+attacks: pt +2/+0 @creature.other.attacking eot ; untap @it
+
+[lci] Restless Vents
+hash: c51a73c8
+static: enters-tapped
+act(tap): mana B|R
+act(mana): todo "{1}{B}{R}: Until end of turn, this land becomes a 2/3 black and red Insect creature with menace. It's still a land."
+attacks: may discard 1 @you > draw 1 @you
+
+[lci] River Herald Guide
+hash: 10df324b
+kw: vigilance
+etb: todo "When this creature enters, it explores."
+
+[lci] River Herald Scout
+hash: ed02503d
+etb: todo "When this creature enters, it explores."
+
+[lci] Roaming Throne
+hash: fcfe3e31
+kw: ward(mana)
+static: todo "As this creature enters, choose a creature type. This creature is the chosen type in addition to its other types. If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time."
+
+[lci] Ruin-Lurker Bat
+hash: e044d4f6
+kw: flying, lifelink
+endstep: none "At the beginning of your end step, if you descended this turn, scry 1."
+
+[lci] Rumbling Rockslide
+hash: 2fe9bcac
+spell: damage count(@land.you) @creature
+
+[lci] Runaway Boulder
+hash: b41b8f75
+kw: flash
+etb: damage 6 @creature.opp
+kw: cycling(mana)
+
+[lci] Sage of Days
+hash: 3bf8b783
+etb: search "top three cards, one back on top, rest to graveyard"
+
+[lci] Saheeli's Lattice // Mastercraft Raptor
+hash: 4faca057
+etb: may discard 1 @you > draw 2 @you
+act(mana) sorcery: todo "Craft with one or more Dinosaurs {4}{R}"
+//
+static: todo "Mastercraft Raptor's power is equal to the total power of the exiled cards used to craft it."
+
+[lci] Saheeli, the Sun's Brilliance
+hash: 0419d227
+act(mana,tap): todo "{U}{R}, {T}: Create a token that's a copy of another target creature or artifact you control, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step."
+
+[lci] Sanguine Evangelist
+hash: df7f4ed5
+attacks: pt +1/+0 @creature.other.attacking#all eot
+etb+dies: token 1 1/1 B Bat with=flying
+
+[lci] Scampering Surveyor
+hash: 16be9727
+etb: search "basic land card or Cave card onto the battlefield tapped"
+
+[lci] Screaming Phantom
+hash: 36b4494a
+kw: flying
+attacks: mill 1 @you
+
+[lci] Scytheclaw Raptor
+hash: 8eaa0c90
+static: todo "Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them."
+
+[lci] Seeker of Sunlight
+hash: 820fcac1
+act(mana) sorcery: todo "This creature explores."
+
+[lci] Seismic Monstrosaur
+hash: fe81b9c8
+kw: trample
+act(mana,sac(@land.you)): draw 1 @you
+kw: typecycling(Mountain,mana)
+
+[lci] Sentinel of the Nameless City
+hash: bfee7ffa
+kw: vigilance
+etb: todo "Create a Map token."
+attacks: todo "Create a Map token."
+
+[lci] Shipwreck Sentry
+hash: 7b5ffc9e
+kw: defender
+static: todo "As long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have defender."
+
+[lci] Sinuous Benthisaur
+hash: 4046d6b2
+etb: search "top X cards, two to hand"
+
+[lci] Skullcap Snail
+hash: da55e03d
+etb: none "When this creature enters, target opponent exiles a card from their hand."
+
+[lci] Soaring Sandwing
+hash: 35519b93
+kw: flying
+etb: gain 3 @you
+kw: typecycling(Plains,mana)
+
+[lci] Song of Stupefaction
+hash: 109d3a77
+kw: enchant(creature+Vehicle)
+etb: may mill 2 @you
+static: todo "Fathomless descent — Enchanted permanent gets -X/-0, where X is the number of permanent cards in your graveyard."
+
+[lci] Soulcoil Viper
+hash: 98c6aad7
+act(mana,tap,sac(@self)) sorcery: none "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield with a finality counter on it. Activate only as a sorcery."
+
+[lci] Souls of the Lost
+hash: e750e780
+cost: discard(1)|sac(@permanent.you)
+static: todo "Fathomless descent — Souls of the Lost's power is equal to the number of permanent cards in your graveyard and its toughness is equal to that number plus 1."
+
+[lci] Sovereign Okinec Ahau
+hash: 4cc5c83f
+kw: ward(mana)
+attacks: todo "Whenever Sovereign Okinec Ahau attacks, for each creature you control with power greater than that creature's base power, put a number of +1/+1 counters on that creature equal to the difference."
+
+[lci] Spelunking
+hash: 19472ff9
+etb: todo "When this enchantment enters, draw a card, then you may put a land card from your hand onto the battlefield. If you put a Cave onto the battlefield this way, you gain 4 life."
+static: none "Lands you control enter untapped."
+
+[lci] Spring-Loaded Sawblades // Bladewheel Chariot
+hash: 2d1ad6db
+kw: flash
+etb: damage 5 @creature.opp.tapped
+act(mana) sorcery: todo "Craft with artifact {3}{W}"
+//
+act(tap(@artifact.you.other#2)): todo "Tap two other untapped artifacts you control: This Vehicle becomes an artifact creature until end of turn."
+kw: crew(1)
+
+[lci] Spyglass Siren
+hash: 2fbd8fcb
+kw: flying
+etb: todo "When this creature enters, create a Map token."
+
+[lci] Squirming Emergence
+hash: 6cfbd054
+spell: none "Fathomless descent — Return to the battlefield target nonland permanent card in your graveyard with mana value less than or equal to the number of permanent cards in your graveyard."
+
+[lci] Staggering Size
+hash: a5f1e2ce
+spell: pt +3/+3 @creature eot ; grant trample @it eot
+
+[lci] Stalactite Stalker
+hash: aa9a053f
+kw: menace
+endstep: todo "At the beginning of your end step, if you descended this turn, put a +1/+1 counter on this creature."
+act(mana,sac(@self)): todo "{2}{B}, Sacrifice this creature: Target creature gets -X/-X until end of turn, where X is this creature's power."
+
+[lci] Starving Revenant
+hash: 642ea186
+etb: todo "When this creature enters, surveil 2. Then for each card you put on top of your library, you draw a card and you lose 3 life."
+static: todo "Descend 8 — Whenever you draw a card, if there are eight or more permanent cards in your graveyard, target opponent loses 1 life and you gain 1 life."
+
+[lci] Staunch Crewmate
+hash: 2f911057
+etb: search "top four cards, an artifact or Pirate card to hand"
+
+[lci] Stinging Cave Crawler
+hash: db8040b9
+kw: deathtouch
+attacks: if(count(@permanent.you.gy)>=4) draw 1 @you ; if(count(@permanent.you.gy)>=4) lose 1 @you
+
+[lci] Subterranean Schooner
+hash: 1bd52d33
+attacks: todo "Whenever this Vehicle attacks, target creature that crewed it this turn explores."
+kw: crew(1)
+
+[lci] Sunbird Standard // Sunbird Effigy
+hash: 67d386ee
+act(tap): mana any
+act(mana) sorcery: todo "Craft with one or more {5}"
+//
+kw: flying, vigilance, haste
+static: todo "Sunbird Effigy's power and toughness are each equal to the number of colors among the exiled cards used to craft it."
+act(tap): none "{T}: For each color among the exiled cards used to craft this creature, add one mana of that color."
+
+[lci] Sunfire Torch
+hash: 78bf9eec
+static: pt +1/+0 @attached
+static: todo "Equipped creature has 'Whenever this creature attacks, you may sacrifice Sunfire Torch. When you do, this creature deals 2 damage to any target.'"
+kw: equip(mana)
+
+[lci] Sunken Citadel
+hash: 9b1b1d2f
+static: enters-tapped ; none "As it enters, choose a color."
+act(tap): mana any
+act(tap): mana any ; none "Add two mana of the chosen color. Spend this mana only to activate abilities of land sources."
+
+[lci] Sunshot Militia
+hash: b681d1df
+act(tap(@artifact+creature.you#2)) sorcery: damage 1 @opp
+
+[lci] Swashbuckler's Whip
+hash: 0b889b91
+static: grant reach @attached
+static: grant {act(mana,tap): tap @artifact+creature} @attached
+static: todo "Equipped creature has '{8}, {T}: Discover 10.'"
+kw: equip(mana)
+
+[lci] Synapse Necromage
+hash: 62b26ebf
+dies: todo "When this creature dies, create two 1/1 black Fungus creature tokens with 'This token can't block.'"
+
+[lci] Tarrian's Journal // The Tomb of Aclazotz
+hash: 8f3e49f3
+act(tap,sac(@artifact+creature.you.other)) sorcery: draw 1 @you
+act(mana,tap): todo "{2}, {T}, Discard your hand: Transform Tarrian's Journal."
+//
+act(tap): mana B
+act(tap): none "You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types."
+
+[lci] Tarrian's Soulcleaver
+hash: 4e570264
+static: grant vigilance @attached
+on dies @artifact+creature.other: put +1/+1 1 @attached
+kw: equip(mana)
+
+[lci] Tectonic Hazard
+hash: 78eeb678
+spell: damage 1 @opp ; damage 1 @creature.opp#all
+
+[lci] Tendril of the Mycotyrant
+hash: 7f199b97
+act(mana): todo "{5}{G}{G}: Put seven +1/+1 counters on target noncreature land you control. It becomes a 0/0 Fungus creature with haste. It's still a land."
+
+[lci] Terror Tide
+hash: 7b1b0f26
+spell: todo "Fathomless descent — All creatures get -X/-X until end of turn, where X is the number of permanent cards in your graveyard."
+
+[lci] The Ancient One
+hash: 7e006186
+static: if(!count(@permanent.you.gy)>=8) forbid attack @self ; if(!count(@permanent.you.gy)>=8) forbid block @self
+act(mana): draw 1 @you ; discard 1 @you ; none "When you discard a card this way, target player mills cards equal to its mana value."
+
+[lci] The Belligerent
+hash: 51c179d3
+attacks: token 1 Treasure ; none "Until end of turn, you may look at the top card of your library any time, and you may play lands and cast spells from the top of your library."
+kw: crew(3)
+
+[lci] The Enigma Jewel // Locus of Enlightenment
+hash: 9e401ec0
+static: enters-tapped
+act(tap): mana CC
+act(mana) sorcery: todo "Craft with four or more nonlands with activated abilities {8}{U}"
+//
+static: todo "Locus of Enlightenment has each activated ability of the exiled cards used to craft it. You may activate each of those abilities only once each turn."
+static: todo "Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy."
+
+[lci] The Everflowing Well // The Myriad Pools
+hash: 6c4c6864
+etb: mill 2 @you ; draw 2 @you
+upkeep: if(count(@permanent.you.gy)>=8) transform @self
+//
+act(tap): mana U
+static: todo "Whenever you cast a permanent spell using mana produced by The Myriad Pools, up to one other target permanent you control becomes a copy of that spell until end of turn."
+
+[lci] The Millennium Calendar
+hash: afb55417
+static: none "Whenever you untap one or more permanents during your untap step, put that many time counters on The Millennium Calendar."
+act(mana,tap): none "{2}, {T}: Double the number of time counters on The Millennium Calendar."
+static: none "When there are 1,000 or more time counters on The Millennium Calendar, sacrifice it and each opponent loses 1,000 life."
+
+[lci] The Mycotyrant
+hash: 2304c967
+kw: trample
+static: todo "The Mycotyrant's power and toughness are each equal to the number of creatures you control that are Fungi and/or Saprolings."
+endstep: todo "At the beginning of your end step, create X 1/1 black Fungus creature tokens with 'This token can't block,' where X is the number of times you descended this turn."
+
+[lci] The Skullspore Nexus
+hash: 4305e283
+static: cheaper @self
+static: todo "Whenever one or more nontoken creatures you control die, create a green Fungus Dinosaur creature token with base power and toughness each equal to the total power of those creatures."
+act(mana,tap): mult 2 power @creature eot
+
+[lci] Thousand Moons Crackshot
+hash: 2ab16465
+attacks: todo "Whenever this creature attacks, you may pay {2}{W}. When you do, tap target creature."
+
+[lci] Thousand Moons Infantry
+hash: a8d51e89
+static: todo "Untap this creature during each other player's untap step."
+
+[lci] Thousand Moons Smithy // Barracks of the Thousand
+hash: 64f753ec
+etb: todo "When Thousand Moons Smithy enters, create a white Gnome Soldier artifact creature token with 'This token's power and toughness are each equal to the number of artifacts and/or creatures you control.'"
+static: todo "At the beginning of your first main phase, you may tap five untapped artifacts and/or creatures you control. If you do, transform Thousand Moons Smithy."
+//
+act(tap): mana W
+static: todo "Whenever you cast an artifact or creature spell using mana produced by Barracks of the Thousand, create a white Gnome Soldier artifact creature token with 'This token's power and toughness are each equal to the number of artifacts and/or creatures you control.'"
+
+[lci] Threefold Thunderhulk
+hash: 4e8a01f5
+etb: put +1/+1 3 @self
+etb: token power(@self) 1/1 colorless Gnome,Artifact
+attacks: token power(@self) 1/1 colorless Gnome,Artifact
+act(mana,sac(@artifact.you.other)): put +1/+1 1 @self
+
+[lci] Throne of the Grim Captain // The Grim Captain
+hash: 07e6431e
+act(tap): mill 2 @you
+act(mana) sorcery: todo "Craft with a Dinosaur, a Merfolk, a Pirate, and a Vampire {4}"
+//
+kw: menace, trample, lifelink, hexproof
+attacks: todo "Whenever The Grim Captain attacks, each opponent sacrifices a nonland permanent of their choice. Then you may put an exiled creature card used to craft The Grim Captain onto the battlefield under your control tapped and attacking."
+
+[lci] Tinker's Tote
+hash: 16df0759
+etb: token 2 1/1 colorless Gnome,Artifact
+act(mana,sac(@self)): gain 3 @you
+
+[lci] Tishana's Tidebinder
+hash: bf387c0f
+kw: flash
+etb: todo "When this creature enters, counter up to one target activated or triggered ability. If an ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all abilities for as long as this creature remains on the battlefield."
+
+[lci] Tithing Blade // Consuming Sepulcher
+hash: 2a6e1e0c
+etb: sacrifice @creature.opp
+act(mana) sorcery: todo "Craft with creature {4}{B}"
+//
+upkeep: lose 1 @opp ; gain 1 @you
+
+[lci] Treasure Map // Treasure Cove
+hash: 88af394b
+act(mana,tap): todo "{1}, {T}: Scry 1. Put a landmark counter on this artifact. Then if there are three or more landmark counters on it, remove those counters, transform this artifact, and create three Treasure tokens."
+//
+act(tap): mana C
+act(tap,sac(@artifact.you.type=Treasure)): draw 1 @you
+
+[lci] Triumphant Chomp
+hash: 71711ced
+spell: todo "Triumphant Chomp deals damage to target creature equal to 2 or the greatest power among Dinosaurs you control, whichever is greater."
+
+[lci] Trumpeting Carnosaur
+hash: 17c12b19
+kw: trample
+etb: todo "Discover 5."
+static: todo "{2}{R}, Discard this card: It deals 3 damage to target creature or planeswalker."
+
+[lci] Twists and Turns // Mycoid Maze
+hash: f427a796
+static: todo "If a creature you control would explore, instead you scry 1, then that creature explores."
+etb: todo "When this enchantment enters, target creature you control explores."
+on enters @land.you: if(count(@land.you)>=7) transform @self
+//
+act(tap): mana G
+act(mana,tap): search "top four cards, a creature card to hand"
+
+[lci] Uchbenbak, the Great Mistake
+hash: fcb96774
+kw: vigilance, menace
+static: none "Descend 8 — {4}{U}{B}: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only if there are eight or more permanent cards in your graveyard and only as a sorcery."
+
+[lci] Unlucky Drop
+hash: 8c5e30b7
+spell: tuck @artifact+creature
+
+[lci] Unstable Glyphbridge // Sandswirl Wanderglyph
+hash: 2a110f29
+etb: todo "When this artifact enters, if you cast it, for each player, choose a creature with power 2 or less that player controls. Then destroy all creatures except creatures chosen this way."
+act(mana) sorcery: todo "Craft with artifact {3}{W}{W}"
+//
+kw: flying
+static: todo "Whenever an opponent casts a spell during their turn, they can't attack you or planeswalkers you control this turn."
+static: todo "Each opponent who attacked you or a planeswalker you control this turn can't cast spells."
+
+[lci] Vanguard of the Rose
+hash: d34369af
+act(mana,sac(@creature+artifact.you.other)): grant indestructible @self eot ; tap @self
+
+[lci] Visage of Dread // Dread Osseosaur
+hash: 9cdd6ece
+etb: none "When this artifact enters, target opponent reveals their hand. You choose an artifact or creature card from it. That player discards that card."
+act(mana) sorcery: todo "Craft with two creatures {5}{B}"
+//
+kw: menace
+etb: may mill 2 @you
+attacks: may mill 2 @you
+
+[lci] Vito's Inquisitor
+hash: 7695120d
+act(mana,sac(@creature+artifact.you.other)): put +1/+1 1 @self ; grant menace @self eot
+
+[lci] Vito, Fanatic of Aclazotz
+hash: e1877472
+kw: flying
+static: todo "Whenever you sacrifice another permanent, you gain 2 life if this is the first time this ability has resolved this turn. If it's the second time, each opponent loses 2 life. If it's the third time, create a 4/3 white and black Vampire Demon creature token with flying."
+
+[lci] Volatile Fault
+hash: 2d1ea17d
+act(tap): mana C
+act(mana,tap,sac(@self)): destroy @land.opp ; none "That player may search their library for a basic land card, put it onto the battlefield, then shuffle." ; token 1 Treasure
+
+[lci] Volatile Wanderglyph
+hash: 08ce01fb
+static: none "Whenever this creature becomes tapped, you may discard a card. If you do, draw a card."
+
+[lci] Wail of the Forgotten
+hash: 95743b77
+spell: choose 1
+mode: bounce @permanent.!land
+mode: discard 1 @opp
+mode: search "top three cards, one to hand, rest to graveyard"
+static: todo "Descend 8: If there are eight or more permanent cards in your graveyard as you cast this spell, choose one or more instead."
+
+[lci] Walk with the Ancestors
+hash: f7d4e2dc
+spell: regrow @permanent.you.gy#upto1 ; todo "Discover 4."
+
+[lci] Warden of the Inner Sky
+hash: e4d7cfb0
+static: todo "As long as this creature has three or more counters on it, it has flying and vigilance."
+act(tap(@artifact+creature.you#3)) sorcery: put +1/+1 1 @self ; scry 1
+
+[lci] Waterlogged Hulk // Watertight Gondola
+hash: 5babe991
+act(tap): mill 1 @you
+act(mana) sorcery: todo "Craft with Island {3}{U}"
+//
+kw: vigilance
+static: if(count(@permanent.you.gy)>=8) forbid be-blocked @self
+kw: crew(1)
+
+[lci] Waterwind Scout
+hash: 2fbd8fcb
+kw: flying
+etb: todo "When this creature enters, create a Map token."
+
+[lci] Waylaying Pirates
+hash: f023d67c
+etb: if(count(@artifact.you)>=1) tap @artifact+creature.opp ; if(count(@artifact.you)>=1) put stun 1 @it
+
+[lci] Zoetic Glyph
+hash: 8ca8d003
+kw: enchant(artifact)
+static: todo "Enchanted artifact is a Golem creature with base power and toughness 5/4 in addition to its other types."
+on dies @self: todo "Discover 3."
+
+[lci] Zoyowa Lava-Tongue
+hash: d04002da
+kw: deathtouch
+endstep: todo "At the beginning of your end step, if you descended this turn, each opponent may discard a card or sacrifice a permanent of their choice. Zoyowa deals 3 damage to each opponent who didn't."
+
+[lci] Zoyowa's Justice
+hash: b0633a9d
+spell: todo "The owner of target artifact or creature with mana value 1 or greater shuffles it into their library. Then that player discovers X, where X is its mana value."

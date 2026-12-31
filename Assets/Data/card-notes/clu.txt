@@ -1,0 +1,779 @@
+[clu] Aegis of the Legion
+hash: 90dfd9a8
+static: pt +1/+1 @attached
+static: todo "Equipped creature has mentor."
+static: todo "Whenever equipped creature mentors a creature, put a shield counter on that creature."
+kw: equip(mana)
+
+[clu] Afterlife Insurance
+hash: d88f1601
+spell: grant {dies: token 1 1/1 WB Spirit with=flying} @creature.you#all eot ; draw 1 @you
+
+[clu] Amzu, Swarm's Hunger
+hash: 3be267d2
+kw: flying, menace
+static: grant menace @creature.you.other.type=Insect#all
+static: todo "Whenever one or more cards leave your graveyard, you may create a 1/1 black and green Insect creature token, then put a number of +1/+1 counters on it equal to the greatest mana value among those cards. Do this only once each turn."
+
+[clu] Apothecary White
+hash: 3a0fcef2
+kw: vigilance
+on attacks @creature.you once: token 1 Food
+act(mana,tap): todo "Tap X untapped Foods you control: Create X 1/1 white Human creature tokens."
+
+[clu] Azorius Arrester
+hash: 299453fa
+etb: forbid attack @creature.opp next-turn ; forbid block @it next-turn
+
+[clu] Azorius Justiciar
+hash: 58de4e28
+etb: forbid attack @creature.opp#upto2 next-turn ; forbid block @it next-turn
+
+[clu] Ballroom
+hash: 71ad5a7a
+static: enters-tapped
+act(tap): mana W|B
+act(mana,tap): none "Investigate."
+
+[clu] Basilica Screecher
+hash: 0d184075
+kw: flying
+static: todo "Extort"
+
+[clu] Battlefront Krushok
+hash: 73a4b91c
+static: todo "This creature can't be blocked by more than one creature."
+static: todo "Each creature you control with a +1/+1 counter on it can't be blocked by more than one creature."
+
+[clu] Beast Whisperer
+hash: 205480d8
+on cast @spell.you.creature: draw 1 @you
+
+[clu] Billiard Room
+hash: c666f023
+static: enters-tapped
+act(tap): mana B|R
+act(mana,tap): none "Investigate."
+
+[clu] Blade Juggler
+hash: ba7e5f69
+static: none "Spectacle {2}{B}"
+etb: damage 1 @you ; draw 1 @you
+
+[clu] Boros Strike-Captain
+hash: 83293be6
+attacks: todo "Battalion - Whenever this creature and at least two other creatures attack, exile the top card of your library. During any turn you attacked with three or more creatures, you may play that card."
+
+[clu] Candlestick
+hash: e1eee5c5
+static: pt +1/+1 @attached
+static: grant {attacks: surveil 2} @attached
+act(mana,sac(@self)): draw 1 @you
+kw: equip(mana)
+
+[clu] Carnage Interpreter
+hash: b0d3842b
+etb: discard count(@card.you.hand) @you ; none "Investigate four times."
+static: todo "As long as you have one or fewer cards in hand, this creature gets +2/+2 and has menace."
+
+[clu] Chemister's Insight
+hash: ebd38b59
+spell: draw 2 @you
+static: none "Jump-start"
+
+[clu] Clan Defiance
+hash: 486e5ea8
+spell: choose 1+
+mode: damage X @creature.has=flying
+mode: damage X @creature.!has=flying
+mode: damage X @player+planeswalker
+
+[clu] Code of Constraint
+hash: 3705f46d
+spell: pt -4/-0 @creature eot ; draw 1 @you ; todo "Addendum - If you cast this spell during your main phase, tap that creature and it doesn't untap during its controller's next untap step."
+
+[clu] Colossal Majesty
+hash: 436aa74a
+upkeep: if(count(@creature.you.power>=4)>=1) draw 1 @you
+
+[clu] Commander Mustard
+hash: 5ddf5e47
+kw: vigilance
+static: grant vigilance,trample,haste @creature.you.other.type=Soldier#all
+act(mana): grant {attacks: damage 1 @opp} @creature.you.type=Soldier#all eot
+
+[clu] Conclave Evangelist
+hash: ca1a9a5e
+static: none "Myriad"
+hits: copy @self
+
+[clu] Conservatory
+hash: 38aebad5
+static: enters-tapped
+act(tap): mana G|W
+act(mana,tap): none "Investigate."
+
+[clu] Corporeal Projection
+hash: abb2e6b1
+spell: none "Target creature you control gains myriad until end of turn."
+static: none "Overload {3}{U}{U}{R}{R}"
+
+[clu] Cosmotronic Wave
+hash: 4a7e779b
+spell: damage 1 @creature.opp#all ; forbid block @creature.opp#all eot
+
+[clu] Council's Judgment
+hash: 83f2210f
+spell: todo "Will of the council - Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes."
+
+[clu] Covetous Elegy
+hash: f951720a
+spell: todo "Each player chooses up to two creatures they control, then sacrifices the rest. Then you create a tapped Treasure token for each creature your opponents control."
+
+[clu] Curse of Chains
+hash: 6feb2c98
+kw: enchant(creature)
+upkeep each: tap @attached
+
+[clu] Dagger Caster
+hash: 95a572a2
+etb: damage 1 @opp ; damage 1 @creature.opp#all
+
+[clu] Deadbridge Chant
+hash: 4a5b93ba
+etb: mill 10 @you
+upkeep: none "Choose a card at random in your graveyard. If it's a creature card, put it onto the battlefield. Otherwise, put it into your hand."
+
+[clu] Depose // Deploy
+hash: f12de71b
+spell: tap @creature ; draw 1 @you
+//
+spell: token 2 1/1 colorless Thopter with=flying ; gain count(@creature.you) @you
+
+[clu] Deputized Protester
+hash: 08c23d40
+kw: menace
+attacks: pt +1/+1 @self eot
+
+[clu] Dimir Strandcatcher
+hash: 7c51d1f0
+kw: flying
+on attacks @creature.you once: surveil 1
+endstep each: none "If three or more cards were put into your graveyard from anywhere other than the battlefield this turn, draw a card."
+
+[clu] Dining Room
+hash: 8c310b18
+static: enters-tapped
+act(tap): mana R|G
+act(mana,tap): none "Investigate."
+
+[clu] Direct Current
+hash: 999b4ce4
+spell: damage 2 @any
+static: none "Jump-start"
+
+[clu] Discovery // Dispersal
+hash: eb2d42d4
+spell: surveil 2 ; draw 1 @you
+//
+spell: todo "Each opponent returns a nonland permanent they control with the greatest mana value among permanents they control to its owner's hand, then discards a card."
+
+[clu] Duskmantle Seer
+hash: b9907d08
+kw: flying
+upkeep: todo "Each player reveals the top card of their library, loses life equal to that card's mana value, then puts it into their hand."
+
+[clu] Ecstatic Electromancer
+hash: f421eff1
+kw: prowess
+etb: may discard 1 @you > draw 1 @you
+attacks: may discard 1 @you > draw 1 @you
+
+[clu] Emissary Green
+hash: 15052662
+attacks: todo "Starting with you, each player votes for profit or security. You create a number of Treasure tokens equal to twice the number of profit votes. Put a number of +1/+1 counters on each creature you control equal to the number of security votes."
+
+[clu] Enraged Ceratok
+hash: dddbc306
+static: forbid blocked-by-weak @self
+
+[clu] Fire Urchin
+hash: e3c5fec9
+kw: trample
+on cast @spell.you.instant-or-sorcery: pt +1/+0 @self eot
+
+[clu] Firefist Striker
+hash: 06594cb2
+attacks: if(count(@creature.you.attacking.other)>=2) forbid block @creature eot
+
+[clu] Firemane Avenger
+hash: 1f9e503a
+kw: flying
+attacks: if(count(@creature.you.attacking.other)>=2) damage 3 @any ; if(count(@creature.you.attacking.other)>=2) gain 3 @you
+
+[clu] Firespout
+hash: e0725be9
+spell: todo "Firespout deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell."
+
+[clu] Footlight Fiend
+hash: 4b42307b
+dies: damage 1 @any
+
+[clu] Frenzied Gorespawn
+hash: 26d35746
+etb: todo "For each opponent, goad target creature that player controls."
+static: todo "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn."
+
+[clu] Fresh-Faced Recruit
+hash: c47d65b9
+static: if(your-turn) grant first-strike @self
+
+[clu] Frostburn Weird
+hash: f76741f5
+act(mana): pt +1/-1 @self eot
+
+[clu] Fungal Rebirth
+hash: a8bcb4c7
+spell: regrow @permanent.you.gy ; if(died) token 2 1/1 G Saproling
+
+[clu] Furious Spinesplitter
+hash: 2f5154e7
+kw: trample
+endstep: todo "Put a +1/+1 counter on this creature for each opponent who was dealt damage this turn."
+
+[clu] Giant Adephage
+hash: 474bb657
+kw: trample
+hits: copy @self
+
+[clu] Gift of Strength
+hash: ff702ace
+spell: pt +3/+3 @creature eot ; grant reach @it eot
+
+[clu] Glorifier of Dusk
+hash: 6775adf2
+act(life(2)): grant flying @self eot
+act(life(2)): grant vigilance @self eot
+
+[clu] Goblin Wizardry
+hash: 5699dc2d
+spell: token 2 1/1 R Goblin,Wizard with=prowess
+
+[clu] Gods Willing
+hash: f1fbda07
+spell: todo "Target creature you control gains protection from the color of your choice until end of turn." ; scry 1
+
+[clu] Golgari Guildmage
+hash: 1c70f3f6
+act(mana,sac(@creature.you)): regrow @card.creature.you.gy
+act(mana): put +1/+1 1 @creature
+
+[clu] Golgari Signet
+hash: ea4fe626
+act(mana,tap): mana BG
+
+[clu] Gravel-Hide Goblin
+hash: 3a0ed399
+act(mana): pt +2/+2 @self eot
+
+[clu] Gruul Signet
+hash: 2b1979f6
+act(mana,tap): mana RG
+
+[clu] Gurmag Swiftwing
+hash: a72a4091
+kw: flying, first-strike, haste
+
+[clu] Hall
+hash: 521cc908
+static: enters-tapped
+act(tap): mana R|W
+act(mana,tap): none "Investigate."
+
+[clu] Headliner Scarlett
+hash: be1bd3b3
+kw: haste
+etb: forbid block @creature.opp#all eot
+upkeep: none "Exile the top card of your library face down. You may look at and play that card this turn."
+
+[clu] Herald of Ilharg
+hash: c5ab4bd2
+kw: trample
+on cast @spell.you.creature: put +1/+1 2 @self ; todo "If that spell has mana value 5 or greater, this creature deals damage equal to the number of counters on it to each opponent."
+
+[clu] Hydroid Krasis
+hash: f6bee047
+static: todo "When you cast this spell, you gain half X life and draw half X cards. Round down each time."
+kw: flying, trample
+etb: put +1/+1 X @self
+
+[clu] Hypersonic Dragon
+hash: ff5c8402
+kw: flying, haste
+static: none "You may cast sorcery spells as though they had flash."
+
+[clu] Incriminating Impetus
+hash: 134bd477
+kw: enchant(creature)
+etb: grant menace @attached ; forbid block @attached
+static: todo "Enchanted creature gets +2/+2 and is goaded."
+
+[clu] Incubation // Incongruity
+hash: 3693cb83
+spell: none "Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+//
+spell: todo "Exile target creature. That creature's controller creates a 3/3 green Frog Lizard creature token."
+
+[clu] Infest
+hash: 45dfffa6
+spell: pt -2/-2 @creature#all eot
+
+[clu] Integrity // Intervention
+hash: 54a5fdb4
+spell: pt +2/+2 @creature eot
+//
+spell: damage 3 @any ; gain 3 @you
+
+[clu] Jeering Homunculus
+hash: d6996128
+etb: todo "You may goad target creature."
+
+[clu] Kitchen
+hash: b1bfe303
+static: enters-tapped
+act(tap): mana G|U
+act(mana,tap): none "Investigate."
+
+[clu] Knife
+hash: 017a5284
+static: if(your-turn) pt +1/+0 @attached
+static: if(your-turn) grant first-strike @attached
+act(mana,sac(@self)): draw 1 @you
+kw: equip(mana)
+
+[clu] Kraul Harpooner
+hash: adad0cd8
+kw: reach
+etb: todo "Choose up to one target creature you don't control with flying. This creature gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard, then you may have this creature fight that creature."
+
+[clu] Lavinia of the Tenth
+hash: f9f772e2
+static: todo "Protection from red"
+etb: forbid attack @permanent.opp.!land.mv<=4#all next-turn ; forbid block @permanent.opp.!land.mv<=4#all next-turn
+
+[clu] Lavinia, Foil to Conspiracy
+hash: 883ea5f4
+kw: vigilance
+on cast @spell.you.second: none "Investigate."
+act(tap): mana CC ; none "Activate only during an opponent's turn."
+
+[clu] Lead Pipe
+hash: 5b4c09a7
+static: pt +2/+0 @attached
+on dies @attached: lose 1 @opp
+act(mana,sac(@self)): draw 1 @you
+kw: equip(mana)
+
+[clu] Leapfrog
+hash: 0fdc5fa8
+static: todo "This creature has flying as long as you've cast an instant or sorcery spell this turn."
+
+[clu] Library
+hash: 49416728
+static: enters-tapped
+act(tap): mana U|R
+act(mana,tap): none "Investigate."
+
+[clu] Lonis, Genetics Expert
+hash: 20f379b3
+static: todo "Evolve"
+static: none "Whenever one or more +1/+1 counters are put on Lonis, investigate that many times."
+static: none "Whenever you sacrifice a Clue, put a +1/+1 counter on another target creature you control."
+
+[clu] Lounge
+hash: 38463428
+static: enters-tapped
+act(tap): mana B|G
+act(mana,tap): none "Investigate."
+
+[clu] Master Biomancer
+hash: 35d6a561
+static: todo "Each other creature you control enters with a number of additional +1/+1 counters on it equal to this creature's power and as a Mutant in addition to its other types."
+
+[clu] Mastermind Plum
+hash: 1f93a570
+attacks: none "Exile up to one target card from a graveyard. If an artifact card was exiled this way, create a Treasure token."
+on cast @spell.you: none "If mana from a Treasure was spent to cast it, you draw a card and you lose 1 life."
+
+[clu] Mausoleum Turnkey
+hash: 6cb4bce2
+etb: none "Return target creature card of an opponent's choice from your graveyard to your hand."
+
+[clu] Memory Vampire
+hash: 7a1a6ff2
+kw: flying
+hits: none "Any number of target players each mill that many cards. Then you may collect evidence 9. When you do, you may cast target nonland card from defending player's graveyard without paying its mana cost."
+
+[clu] Ordruun Mentor
+hash: d86ad523
+static: todo "Mentor"
+on attacks @creature.you once: grant first-strike @creature.attacking.you eot
+
+[clu] Ornery Goblin
+hash: 1a253947
+static: todo "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature."
+
+[clu] Orzhov Guildmage
+hash: ec3499d4
+act(mana): gain 1 @player
+act(mana): lose 1 @player#all
+
+[clu] Orzhov Racketeers
+hash: b53bade7
+hits: discard 1 @opp
+dies: token 2 1/1 WB Spirit with=flying
+
+[clu] Oust
+hash: 9f342403
+spell: tuck @creature ; gain 3 @controller
+
+[clu] Passwall Adept
+hash: 8ef34637
+act(mana): forbid be-blocked @creature eot
+
+[clu] Pit Fight
+hash: ad3624c5
+spell: fight @creature.you @creature
+
+[clu] Pitiless Gorgon
+hash: f4d41ef0
+kw: deathtouch
+
+[clu] Portal Manipulator
+hash: ef1aa33c
+kw: flash
+etb: none "When this creature enters during the declare attackers step, choose target player and any number of target attacking creatures their opponents control. Those creatures are now attacking that player."
+
+[clu] Pyrewild Shaman
+hash: 2ea26eb4
+static: none "Bloodrush - {1}{R}, Discard this card: Target attacking creature gets +3/+1 until end of turn."
+static: none "Whenever one or more creatures you control deal combat damage to a player, if this card is in your graveyard, you may pay {3}. If you do, return this card to your hand."
+
+[clu] Rakdos Shred-Freak
+hash: dd2f6010
+kw: haste
+
+[clu] Rakdos Signet
+hash: 01eb1d39
+act(mana,tap): mana BR
+
+[clu] Rakdos Trumpeter
+hash: 88cd7153
+kw: menace
+act(mana): pt +2/+0 @self eot
+
+[clu] Rakdos, the Showstopper
+hash: b41f14c9
+kw: flying, trample
+etb: todo "Flip a coin for each creature that isn't a Demon, Devil, or Imp. Destroy each creature whose coin comes up tails."
+
+[clu] Rally to Battle
+hash: 23200951
+spell: pt +1/+3 @creature.you#all eot ; untap @creature.you#all
+
+[clu] Rapid Hybridization
+hash: bec05510
+spell: todo "Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token."
+
+[clu] Reduce to Ashes
+hash: c7f9c079
+spell: damage 5 @creature ; todo "If that creature would die this turn, exile it instead."
+
+[clu] Resonance Technician
+hash: 1e3432ff
+kw: flying
+etb: may discard 1 @you > none "Investigate twice."
+act(tap): todo "Tap X untapped artifacts you control: Copy target instant or sorcery spell you control with mana value X. You may choose new targets for the copy."
+
+[clu] Ribbons of Night
+hash: 8cb272bf
+spell: damage 4 @creature ; gain 4 @you ; none "If {U} was spent to cast this spell, draw a card."
+
+[clu] Roaming Ghostlight
+hash: 32b9f1a8
+kw: flying
+etb: bounce @creature.!type=Spirit#upto1
+
+[clu] Roc Charger
+hash: 9292d915
+kw: flying
+attacks: grant flying @creature.attacking.!has=flying eot
+
+[clu] Roofstalker Wight
+hash: 2fb145e2
+act(mana): grant flying @self eot
+
+[clu] Rootborn Defenses
+hash: a6d897d3
+spell: copy @creature.you.token ; grant indestructible @creature.you#all eot
+
+[clu] Rope
+hash: 25cfd2b5
+static: pt +1/+2 @attached
+static: grant reach @attached
+static: todo "Equipped creature can't be blocked by more than one creature."
+act(mana,sac(@self)): draw 1 @you
+kw: equip(mana)
+
+[clu] Sage's Row Savant
+hash: 1afbe654
+etb: scry 2
+
+[clu] Sauroform Hybrid
+hash: f650eee4
+act(mana): if(counters(+1/+1,@self)=0) put +1/+1 4 @self
+
+[clu] Scuttlegator
+hash: 758342bd
+kw: defender
+act(mana): if(counters(+1/+1,@self)=0) put +1/+1 3 @self
+static: todo "As long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender."
+
+[clu] Scuttling Sentinel
+hash: 3e671326
+kw: flash, vigilance
+etb: put +1/+1 1 @creature.you.other ; grant hexproof @it eot ; none "Until end of turn, that creature becomes a blue Crab in addition to its other types."
+
+[clu] Secret Passage
+hash: 34019a38
+static: enters-tapped
+act(tap): mana U|B
+act(mana,tap): none "Investigate."
+
+[clu] Selesnya Signet
+hash: d0a4a62b
+act(mana,tap): mana GW
+
+[clu] Seller of Songbirds
+hash: c2b671fe
+etb: token 1 1/1 W Bird with=flying
+
+[clu] Senator Peacock
+hash: 5a66aa1f
+static: none "Artifacts you control are Clues in addition to their other types and have '{2}, Sacrifice this artifact: Draw a card.'"
+static: todo "Whenever you sacrifice a Clue, target creature can't be blocked this turn."
+
+[clu] Seraph of the Scales
+hash: 90da3908
+kw: flying
+act(mana): grant vigilance @self eot
+act(mana): grant deathtouch @self eot
+dies: token 2 1/1 WB Spirit with=flying
+
+[clu] Skitter Eel
+hash: 67da44ab
+act(mana): if(counters(+1/+1,@self)=0) put +1/+1 2 @self
+
+[clu] Slip Out the Back
+hash: 10e45891
+spell: todo "Put a +1/+1 counter on target creature. It phases out."
+
+[clu] Sludge Titan
+hash: b0165525
+kw: trample
+etb: mill 5 @you ; none "You may put a creature card and/or a land card from among them into your hand."
+attacks: mill 5 @you ; none "You may put a creature card and/or a land card from among them into your hand."
+
+[clu] Snakeform
+hash: e08c519b
+spell: lose-abilities @creature eot ; base 1/1 @it eot ; add-type Snake @it eot ; draw 1 @you
+
+[clu] Snow Day
+hash: ee083d05
+spell: tap @creature#upto2 ; forbid untap @it next-turn ; draw 2 @you ; discard 1 @you
+
+[clu] Spawn of Mayhem
+hash: fb2bafc4
+static: none "Spectacle {1}{B}{B}"
+kw: flying, trample
+upkeep: damage 1 @player#all ; if(life(@you)<=10) put +1/+1 1 @self
+
+[clu] Stampede Surfer
+hash: 715e6a59
+kw: haste
+attacks: todo "For each opponent, you create a 2/2 green Boar creature token that's tapped and attacking that opponent."
+
+[clu] Status // Statue
+hash: b3afab9a
+spell: pt +1/+1 @creature eot ; grant deathtouch @it eot
+//
+spell: destroy @artifact+creature+enchantment
+
+[clu] Steeple Creeper
+hash: e416e3c4
+act(mana): grant flying @self eot
+
+[clu] Street Spasm
+hash: c1936b54
+spell: damage X @creature.opp.!has=flying
+static: todo "Overload {X}{X}{R}{R}"
+
+[clu] Study
+hash: 80dcba53
+static: enters-tapped
+act(tap): mana W|U
+act(mana,tap): none "Investigate."
+
+[clu] Stunt Double
+hash: fc44d0d0
+kw: flash
+static: todo "You may have this creature enter as a copy of any creature on the battlefield."
+
+[clu] Sumala Rumblers
+hash: 17a46e6b
+static: pt +1/+0 @self each(@creature.you)
+static: none "Myriad"
+
+[clu] Suppressor Skyguard
+hash: 8fbcaa37
+kw: flying
+static: none "Whenever a player attacks you, if that player has another opponent who isn't being attacked, prevent all combat damage that would be dealt to you this combat."
+
+[clu] Supreme Verdict
+hash: c60bbe9d
+static: none "This spell can't be countered."
+spell: destroy @creature#all
+
+[clu] Syndic of Tithes
+hash: a2e9480e
+static: todo "Extort"
+
+[clu] Syndicate Enforcer
+hash: a2e9480e
+static: todo "Extort"
+
+[clu] Syndicate Heavy
+hash: e3a6fc23
+static: todo "Extort"
+endstep each: none "If you gained 4 or more life this turn, investigate."
+
+[clu] Syndicate Messenger
+hash: 573a6cbf
+kw: flying
+dies: token 1 1/1 WB Spirit with=flying
+
+[clu] Territorial Boar
+hash: 0e7f3dd7
+on enters @creature.you.power>=4: pt +1/+1 @self eot ; grant vigilance @self eot
+
+[clu] Thief of Sanity
+hash: db85991b
+kw: flying
+hits: none "Look at the top three cards of that player's library, exile one of them face down, then put the rest into their graveyard. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell."
+
+[clu] Thrashing Mossdog
+hash: db8d93cb
+kw: reach
+static: none "Scavenge {4}{G}{G}"
+
+[clu] Towering Thunderfist
+hash: 283f8ab2
+act(mana): grant vigilance @self eot
+
+[clu] Transluminant
+hash: 85d7897c
+act(mana,sac(@self)): todo "Create a 1/1 white Spirit creature token with flying at the beginning of the next end step."
+
+[clu] Tribune of Rot
+hash: bb0e4fa5
+attacks: todo "Mill two cards. For each creature card milled this way, create a 1/1 green Saproling creature token."
+
+[clu] Trostani Discordant
+hash: 8c82b66f
+static: pt +1/+1 @creature.you.other#all
+etb: token 2 1/1 W Soldier with=lifelink
+endstep: todo "Each player gains control of all creatures they own."
+
+[clu] Turn to Frog
+hash: a1d114e3
+spell: lose-abilities @creature eot ; base 1/1 @it eot ; add-type Frog @it eot
+
+[clu] Turn to Mist
+hash: 105d9bc4
+spell: todo "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[clu] Twilight Panther
+hash: 6955106c
+act(mana): grant deathtouch @self eot
+
+[clu] Undercover Butler
+hash: 465b2bac
+attacks: todo "Whenever this creature attacks the player with the most life or tied for most life, it can't be blocked this turn."
+
+[clu] Underrealm Lich
+hash: 7ce46252
+static: none "If you would draw a card, instead look at the top three cards of your library, then put one into your hand and the rest into your graveyard."
+act(life(4)): grant indestructible @self eot ; tap @self
+
+[clu] Unruly Krasis
+hash: 0dacb31f
+kw: trample
+attacks: todo "You may have the base power and toughness of another target creature you control become X/X until end of turn, where X is this creature's power."
+act(mana): if(counters(+1/+1,@self)=0) put +1/+1 3 @self
+
+[clu] Urbis Protector
+hash: 2277d20c
+etb: token 1 4/4 W Angel with=flying
+
+[clu] Utvara Scalper
+hash: 14b87790
+kw: flying
+static: todo "This creature attacks each combat if able."
+
+[clu] Vernadi Shieldmate
+hash: c372b473
+kw: vigilance
+
+[clu] Vernal Sovereign
+hash: ef754c40
+etb: token 1 0/0 GW Elemental {static: pt +1/+1 @self each(@creature.you)}
+attacks: token 1 0/0 GW Elemental {static: pt +1/+1 @self each(@creature.you)}
+
+[clu] Vindictive Vampire
+hash: 9cf9c0c5
+on dies @creature.you.other: damage 1 @opp ; gain 1 @you
+
+[clu] Vizkopa Vampire
+hash: 8f3f9b53
+kw: lifelink
+
+[clu] Watcher in the Mist
+hash: 5d388f23
+kw: flying
+etb: surveil 2
+
+[clu] Whisper Agent
+hash: 93a920e8
+kw: flash
+etb: surveil 1
+
+[clu] Wildwood Patrol
+hash: 14ed1b14
+kw: trample
+
+[clu] Wojek Bodyguard
+hash: 3c9e9dad
+static: todo "Mentor"
+static: todo "This creature can't attack or block alone."
+
+[clu] Wrench
+hash: cea09225
+static: pt +1/+1 @attached
+static: grant vigilance @attached
+static: grant {act(mana,tap): tap @creature} @attached
+act(mana,sac(@self)): draw 1 @you
+kw: equip(mana)
+
+[clu] Yeva's Forcemage
+hash: 95a7d684
+etb: pt +2/+2 @creature eot
