@@ -1,0 +1,1585 @@
+[trk] 70,000 Light-Years from Home
+hash: 65260b4d
+spell: exile @creature ; none "Or a Spacecraft. Its controller may search their library for a basic land card, reveal it, put it into their hand, then shuffle."
+
+[trk] A Good Day to Die
+hash: eb09b74a
+spell: pt +2/+0 @creature eot ; none "When that creature dies this turn, you draw a card."
+
+[trk] Academy Instructor
+hash: be36b208
+static: pt +1/+0 @self each(@creature.you.token.type=Officer)
+on cast @spell.you.!creature: token 1 1/1 R Officer
+
+[trk] Adversary by Algorithm
+hash: d2c87cfb
+spell: token 1 3/3 colorless Illusion,Artifact
+static: todo "Beam me up {3}{G}"
+
+[trk] All Good Things...
+hash: 292488cd
+kw: saga(4)
+chapter 1,2,3: draw 2 @you ; none "Then exile a card from your hand."
+chapter 4: todo "If all cards exiled with this Saga share a card type, you gain 10 life."
+
+[trk] Amok Time
+hash: f892d194
+kw: saga(3)
+chapter 1: fight @creature.you @creature.opp#upto1
+chapter 2: gain 3 @you
+chapter 3: regrow @card.creature.you.gy
+
+[trk] Andoria
+hash: a06a3361
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana U|R
+
+[trk] Andromedan Automatons
+hash: 393d972e
+etb: none "You may search your library for any number of cards named Andromedan Automatons, reveal them, put them into your hand, then shuffle."
+
+[trk] Antagonist Incorporator
+hash: 7af7a9a1
+static: todo "Artifact creatures you control have 'Whenever this creature deals combat damage to a player, you may pay {1}. If you do, create a 1/1 colorless Borg artifact creature token.'"
+
+[trk] Anthropological Mission
+hash: 2341a4eb
+static: none "Whenever you cast a noncreature spell, put a quest counter on this enchantment. Draw a card. Then discard a card unless this enchantment has three or more quest counters on it."
+
+[trk] Armus, Skin of Evil
+hash: cb44eeed
+kw: menace
+endstep: discard 2 @opp
+static: none "{2}{B}, Discard this card: Target creature gets -4/-4 until end of turn."
+
+[trk] Artificial Anomaly
+hash: cb67580f
+act(tap): mana C
+act(mana,tap,sac(@self)): lose 2 @opp ; gain 2 @you ; none "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] Assault Drone
+hash: 4f9e8c3d
+static: pt +1/+0 @creature.you.artifact#all
+
+[trk] Assembly Specialist
+hash: 378d59b1
+etb: token 1 1/1 colorless Borg,Artifact
+
+[trk] Astute Terraformer
+hash: df10680c
+act(mana) once: pt +2/+2 @self eot
+static: cheaper @self
+
+[trk] Automated Warfare System
+hash: ddc8eaaa
+kw: flying
+attacks: may sacrifice @creature+artifact.you.other > draw 1 @you
+
+[trk] Bajor
+hash: 235cac8d
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana R|W
+
+[trk] Bat'leth
+hash: 79d064e4
+etb: pt -2/-2 @creature.opp eot
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[trk] Battle-Scarred Survivalist
+hash: cdf9037e
+kw: menace
+on dies @creature.other once: put +1/+1 1 @self
+
+[trk] Beckett Mariner, Impetuous Ensign
+hash: 8273bf78
+kw: first-strike
+static: todo "Whenever Beckett Mariner becomes tapped, put a promotion counter on her. Then if there are three or more promotion counters on her, remove those counters and she deals 2 damage to each opponent."
+
+[trk] Blastoneuron
+hash: 883a9e94
+kw: flying
+etb: todo "Exile target creature card with mana value 3 or less from your graveyard. Create a token that's a copy of it. That token gains haste. Sacrifice it at the beginning of the next end step."
+static: todo "Whenever one or more cards leave your graveyard, each opponent loses 1 life and you gain 1 life."
+
+[trk] Blood Crypt
+hash: df3a8dba
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+
+[trk] Boarding Action
+hash: 612f27c5
+spell: token 1 2/1 R Klingon,Warrior with=haste
+static: todo "Beam me up {2}{R}"
+
+[trk] Borg Cube
+hash: 08a0f0cf
+static: none "Affinity for artifact creatures"
+static: todo "Whenever this Spacecraft enters or attacks, assimilate a creature card exiled with it. If you can't, exile up to one target creature."
+static: todo "Station"
+static: todo "12+ | Artifact creatures you control have flying."
+
+[trk] Brad Boimler, Eager Ensign
+hash: 22730ff2
+kw: lifelink
+static: todo "Whenever Brad Boimler becomes tapped, until end of turn, if one or more counters would be put on a permanent you control, that many plus one of each of those kinds of counters are put on that permanent instead."
+
+[trk] Branching Timeline
+hash: ffc29c20
+spell: todo "Reveal the top X cards of your library, where X is the number of differently named lands you control. Put all permanent cards revealed this way onto the battlefield tapped and the rest on the bottom of your library in a random order."
+
+[trk] Brazen Bluff
+hash: 8e254323
+spell: todo "Choose target noncreature spell an opponent controls. That player may exile it. If they don't, you may cast a noncreature spell from your hand without paying its mana cost."
+
+[trk] Breeding Pool
+hash: 39396016
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+
+[trk] Cantankerous Captain
+hash: e866801c
+combat: pt +1/+0 @creature.you eot ; todo "Then that creature gains menace until end of turn if creatures you control have total power 8 or greater."
+
+[trk] Captain Benjamin Sisko
+hash: 1f8737d9
+endstep: todo "Create a 1/1 red Officer creature token for each dilemma you've faced this turn."
+act(mana,tap): todo "Exile the top five cards of your library. You may cast any number of spells with mana value less than or equal to the number of Officers you control from among those cards without paying their mana costs."
+
+[trk] Captain James T. Kirk
+hash: d6bcd3ae
+etb: choose 1
+mode: discard 1 @you ; draw 1 @you
+mode: token 1 1/1 R Officer
+mode: pt +1/+0 @creature.you#all eot
+attacks: choose 1
+mode: discard 1 @you ; draw 1 @you
+mode: token 1 1/1 R Officer
+mode: pt +1/+0 @creature.you#all eot
+static: todo "If you have no cards in hand, choose one or more instead."
+
+[trk] Captain Jean-Luc Picard
+hash: 12ba05a9
+static: pt +1/+1 @creature.you.other#all
+static: todo "Whenever you cast a creature or Spacecraft spell, create a 1/1 red Officer creature token."
+static: todo "Tap seven untapped Officers you control: Search your library for a Spacecraft card, put it onto the battlefield with seven charge counters on it, then shuffle."
+
+[trk] Captain Jonathan Archer
+hash: 0b43a9a6
+etb: token 1 1/1 G Dog "Porthos"
+act(mana,tap) sorcery: todo "Target creature you control gets +X/+X until end of turn, where X is the number of creature types among non-Borg creatures you control."
+
+[trk] Captain Kathryn Janeway
+hash: 3ab1092b
+static: none "You may play an additional land on each of your turns."
+static: todo "Whenever Captain Janeway or another creature you control enters, that creature explores."
+
+[trk] Captain Michael Burnham
+hash: 5f7d9a55
+kw: trample
+on enters @land.you: damage 1 @opp ; todo "If this is the second time this ability has resolved this turn, put a +1/+1 counter on Captain Burnham."
+
+[trk] Captain Pike, Fullness of Time
+hash: 99cdc44a
+static: todo "Captain Pike's power and toughness are each equal to the number of differently named lands you control."
+static: none "You may look at the top card of your library any time."
+static: none "You may play lands from the top of your library."
+
+[trk] Captain's Tutelage
+hash: 50fc11dc
+kw: flash, enchant(creature)
+etb: grant first-strike @attached eot
+static: pt +2/+0 @attached
+
+[trk] Cardassia Prime
+hash: ec9ece0b
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana W|B
+
+[trk] Cetacean Ops
+hash: 6e4af7a8
+kw: ward(mana)
+on cast @spell.you.!creature: put +1/+1 1 @self
+
+[trk] Cha'DIch Investigator
+hash: b38108c2
+etb: token 1 2/1 R Klingon,Warrior with=haste
+
+[trk] Class-F Shuttlecraft
+hash: 9decf55f
+act(tap): mana any
+static: todo "Station"
+static: todo "6+ | Flying, vigilance"
+
+[trk] Cleveland Booker, Empath
+hash: 0ced52a3
+on enters @land.you: token 1 2/2 RG Worm {static: forbid block @self}
+act(mana): pt +2/+0 @creature.you#all eot
+
+[trk] Cloak and Phaser
+hash: 7a084bbc
+static: cheaper @self
+spell: token 2 2/2 B Romulan ; draw 2 @you ; discard 1 @you
+
+[trk] Cloistered Telepath
+hash: cb89838e
+kw: flash
+etb: draw 1 @you ; discard 1 @you
+
+[trk] Cold-Blooded Crew
+hash: b8308b92
+etb: put +1/+1 2 @creature
+static: forbid blocked-by-weak @self
+kw: typecycling(basic-land,mana)
+
+[trk] Collation Trimatrix
+hash: 4c49464e
+act(tap(@creature.you.artifact#3)): draw 1 @you ; lose 1 @you
+
+[trk] Collective Drone
+hash: 6e8beb90
+static: pt +1/+0 @self each(@creature.you.artifact)
+
+[trk] Combadge
+hash: 439b8908
+static: todo "When you cast this spell, copy it."
+static: todo "Equipped creature has 'Whenever this creature attacks while you control another creature with a Communicator attached to it, this creature can't be blocked this turn.'"
+kw: equip(mana)
+
+[trk] Command Decision
+hash: 5517cff9
+spell: choose 1
+mode: destroy @creature.power>=4
+mode: draw 1 @you
+
+[trk] Command Subadjunct
+hash: 574871cb
+static: grant vigilance @creature.you.artifact#all
+
+[trk] Commander Raffi Musiker
+hash: e9d465f1
+etb: choose 1
+mode: exile @card.gy#upto1 ; gain 2 @you
+mode: none "Investigate." ; lose 2 @you
+
+[trk] Common Goal
+hash: 0f4cbf04
+spell: todo "One or two target creatures you control each deal damage equal to their power to target creature an opponent controls."
+
+[trk] Conquest Mission
+hash: bb151494
+on enters @artifact.you.!token: put charge 1 @self ; token 1 1/1 colorless Borg,Artifact ; if(counters(charge,@self)>=6) instead token 2 1/1 colorless Borg,Artifact
+
+[trk] Consider the Prime Directive
+hash: e7bd3528
+spell: choose 1
+mode: cancel @spell unless(mana)
+mode: tap @creature#upto1 ; put stun 1 @it ; draw 1 @you
+
+[trk] Constable Odo
+hash: 69a7e6f1
+etb: choose 1
+mode: tap @creature.opp ; put stun 2 @it
+mode: none "Investigate twice."
+
+[trk] Crystalline Entity
+hash: ca7cf43c
+kw: flying
+etb: if(was-cast) destroy @creature.!artifact#all
+
+[trk] Culber and Stamets, Star-Crossed
+hash: b6ece177
+etb: choose 1
+mode: put +1/+1 1 @creature
+mode: none "Add two mana of any one color."
+
+[trk] Cybernetic Specialist
+hash: bc34fec9
+etb: surveil 1
+act(mana,tap): tuck @card.you.gy
+
+[trk] D'Ghor Bloodletter
+hash: 09bb0723
+etb: choose 1
+mode: pt -1/-1 @creature.other#all eot
+mode: sacrifice @creature.you ; sacrifice @creature.opp
+
+[trk] D'Vana Tendi, Optimistic Ensign
+hash: acc82f6f
+act(tap): untap @permanent.other
+act(mana): surveil 1
+
+[trk] D-7 Battle Cruiser
+hash: 6464b522
+static: todo "Station"
+static: todo "3+ | At the beginning of combat on your turn, create a 2/1 red Klingon Warrior creature token with haste. Sacrifice it at the beginning of the next end step."
+static: todo "8+ | Flying"
+
+[trk] DOT-7 Repair Squad
+hash: fa7e8591
+kw: flying
+act(mana) once sorcery: untap @creature
+
+[trk] Dahar Master
+hash: 434008aa
+etb: may sacrifice @permanent.you.other.!land > damage 2 @any
+
+[trk] Dal R'El, Augment Orphan
+hash: e2f1bd76
+on enters @land.you: none "Add {R} or {G}."
+act(mana,sac(@land.you)): draw 1 @you
+
+[trk] Daniels, Temporal Agent
+hash: 70ff225c
+etb: regrow @card.creature.you.gy
+static: none "{2}, Put this card from your graveyard on the bottom of your library: You gain 2 life."
+
+[trk] Data, New Life
+hash: 3b2a5919
+static: todo "Whenever you draw a card, put a +1/+1 counter on Data."
+
+[trk] Dathon and Picard at El-Adrel
+hash: 42c70920
+spell: choose 1
+mode: pt +3/+3 @creature eot ; grant trample @it eot
+mode: sacrifice @artifact+enchantment.opp.!token
+
+[trk] Dathon, His Heart Open
+hash: 8f0ac8a2
+static: todo "Whenever you cast an enchantment spell, draw a card. If it's a Saga spell, Dathon deals 2 damage to each opponent."
+act(mana) sorcery: todo "Choose a counter on target enchantment you control. Put another counter of that kind on it."
+
+[trk] David and Carol Marcus, Creators
+hash: 3a2a69ce
+etb: none "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] De-evolve
+hash: 953c4b0b
+kw: enchant(creature)
+static: pt -4/-0 @attached
+static: forbid block @attached
+static: add-type Salamander @attached
+upkeep each: if(count(@card.you.gy)>=7) exile @attached
+
+[trk] Deanna Troi, Psychic Counsel
+hash: d3129659
+static: todo "Other creatures you control enter with an additional +1/+1 counter on them."
+
+[trk] Death Is Irrelevant
+hash: 3bbb72d1
+static: grant indestructible @creature.you.artifact#all
+endstep: todo "Assimilate target creature card from a graveyard."
+
+[trk] Deep Space 9
+hash: 8b6d0558
+static: todo "When Deep Space 9 enters and at the beginning of your upkeep, exile the top four cards of your library. Put all permanent cards exiled this way onto the battlefield."
+static: todo "Station"
+static: todo "9+ | Creatures you control get +3/+3."
+
+[trk] Deep Space Scan
+hash: 0e93c2c9
+spell: todo "Draw X cards, where X is the number of differently named lands you control." ; none "You have no maximum hand size until your next turn."
+
+[trk] Dominion Assault Force
+hash: b1e18073
+kw: vigilance
+etb: choose 1
+mode: exile @card.gy
+mode: surveil 1
+
+[trk] Dominion Infiltration
+hash: 55e150df
+spell: todo "Choose X target creatures your opponents control. For each of them, create a token that's a copy of that creature, except it has changeling. Those tokens gain haste. Exile those tokens at the beginning of the next end step."
+
+[trk] Dominion Saboteur
+hash: e845e0a4
+static: todo "You may have this creature enter as a copy of any artifact or creature on the battlefield, except it isn't legendary. If you do, it enters with additional counters on it equal to the same number and kinds of counters the copied permanent has on it."
+
+[trk] Dominion Supervisor
+hash: ede3a5b2
+etb: put +1/+1 1 @creature
+static: todo "Creatures you control with counters on them have trample."
+
+[trk] Dr. Beverly Crusher
+hash: 3d921942
+static: todo "If you gaining life causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+on gain @you: put +1/+1 1 @self
+
+[trk] Dr. Joseph M'Benga
+hash: 757701f5
+static: todo "Other creatures you control with counters on them have hexproof."
+static: todo "If you would put one or more counters on a creature you control, put twice that many of each of those kinds of counters on that creature instead."
+
+[trk] Dr. Leonard "Bones" McCoy
+hash: c8f294cf
+kw: flash
+etb: choose 1
+mode: none "Return target non-Doctor permanent card from your graveyard to your hand."
+mode: todo "Choose up to one other target creature. When it dies this turn, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step."
+
+[trk] Dr. McCoy, Surly Surgeon
+hash: bdb5e6e0
+etb: put +1/+1 1 @creature.you.other
+static: todo "If another creature you control with a +1/+1 counter on it would be destroyed, instead remove all +1/+1 counters from it and all damage already dealt to it is healed."
+
+[trk] Earth, Sector 001
+hash: 00b8a692
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana G|U
+
+[trk] Eject the Warp Core
+hash: 8ae75f40
+kw: kicker(sac(@artifact+creature.you))
+spell: pt -2/-2 @creature eot ; if(kicked) instead pt -6/-6 @it eot
+
+[trk] Elim Garak, Simple Tailor
+hash: 5b9dc677
+kw: menace
+static: todo "Whenever you face a dilemma, each opponent loses 2 life and you gain 2 life."
+
+[trk] Emergency Holographic Crew
+hash: ff8886e5
+etb: choose 1
+mode: regrow @card.you.gy.type=Spacecraft
+mode: surveil 2
+
+[trk] Emergency Medical Hologram
+hash: e67f57c2
+etb: put +1/+1 1 @creature ; gain 1 @you
+
+[trk] Encounter the Unknown
+hash: e88334fe
+spell: choose 1
+mode: none "Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+mode: damage 2 @creature#all ; damage 2 @player#all
+
+[trk] Energize
+hash: 6a9088f1
+spell: bounce @creature.opp
+static: todo "Beam me up {3}{U}"
+
+[trk] Engineered Explosives
+hash: e084aefe
+static: todo "Sunburst"
+act(mana,sac(@self)): todo "Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact."
+
+[trk] Ensign Pavel Chekov
+hash: f654d0e6
+etb: none "Each opponent exiles the top X cards of their library, where X is the number of differently named lands you control. For each opponent, choose a land card that player owns exiled this way. You may play the chosen cards for as long as they remain exiled."
+
+[trk] Enterprise NX-01
+hash: 39227def
+etb: tap @creature.opp ; put stun 1 @it
+static: todo "Station"
+static: todo "6+ | Flying, vigilance"
+
+[trk] Erica Ortegas, Plucky Pilot
+hash: d1057d84
+kw: haste
+static: none "Whenever Erica Ortegas becomes tapped, you may put a land card from your hand onto the battlefield. If you do, return a land you control to its owner's hand at the beginning of the next end step."
+
+[trk] Excalbian Gamemaster
+hash: 404eccd3
+etb: todo "Create X 1/1 red Officer creature tokens, where X is the number of differently named lands you control."
+on dies @creature.you: put +1/+1 1 @creature.you
+
+[trk] Exploratory Mission
+hash: b46262b9
+static: none "Whenever a land you control enters, put a quest counter on this enchantment. Then exile cards from the top of your library until you exile a nonland card. You may play that card this turn. If this enchantment has five or more quest counters on it, add {R}{R}."
+
+[trk] Federation Field Medic
+hash: 79e0ae32
+kw: vigilance
+etb: choose 1
+mode: put +1/+1 1 @creature ; grant vigilance @it eot
+mode: none "Draw a card if you control a permanent with a counter on it."
+
+[trk] Federation Outpost
+hash: 27155dfe
+static: if(count(@land.you.other)<=1) enters-tapped
+etb: todo "When this land enters untapped, choose one: You gain 2 life; or surveil 1."
+act(tap): mana W
+
+[trk] Federation Probe
+hash: f3847883
+kw: flying
+etb: choose 1
+mode: pt +1/+1 @creature eot
+mode: surveil 1
+
+[trk] Federation Resupply
+hash: 700b7060
+spell: search "Aura, Equipment, or Spacecraft card"
+static: todo "Beam me up {3}{W}"
+
+[trk] Ferenginar
+hash: 3e689c6d
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana B|G
+
+[trk] Final Frontier
+hash: 7fc4feb3
+spell: search "basic land card or Planet card"
+static: todo "Beam me up {1}{G}"
+
+[trk] First Contact
+hash: 0927edd4
+spell: mill 4 @you ; none "You may put a permanent card from among them into your hand." ; todo "If this spell is the first spell you've cast this game, you gain 2 life."
+
+[trk] Free Borg Revolutionaries
+hash: cbe2947d
+etb: pt +1/+1 @creature.you#all eot
+kw: typecycling(basic-land,mana)
+
+[trk] Fugitive Listener
+hash: 1c98e471
+etb: discard 1 @opp
+
+[trk] Gabriel Lorca, Mirror Menace
+hash: 607d8d72
+kw: menace
+static: none "Whenever you face a dilemma, you may pay {B}. If you do, return this card from your graveyard to your hand."
+
+[trk] Gaseous Anomaly
+hash: 2e0089dc
+act(tap): mana C
+act(mana,tap,sac(@self)): draw 2 @you ; none "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] General Chang, Cold Warrior
+hash: bd6b4ea2
+act(mana,sac(@creature.you)): put +1/+1 1 @creature.you.type=Klingon#all
+
+[trk] Genesis Device
+hash: ca82cb37
+etb: search "basic land card or Planet card"
+act(mana,tap,sac(@self)) sorcery: none "Sacrifice any number of lands you control, then search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle."
+
+[trk] Genesis Effect
+hash: 7eb7b325
+spell: damage 6 @creature ; destroy @land.you ; none "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] Georgiou, Terran Emperor
+hash: cb13cc3e
+static: todo "You don't lose the game for having 0 or less life."
+endstep: lose 3 @you ; draw 1 @you ; if(life(@you)<=0) token 10 1/1 R Officer
+
+[trk] Ghost of Illyria
+hash: de9d0f90
+kw: flying
+etb: todo "Exile up to one other target nonland permanent you control. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[trk] Godless Shrine
+hash: 3fe62537
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+
+[trk] Gowron, Eager for Battle
+hash: 7946086f
+on dies @creature.other: put +1/+1 1 @self
+act(sac(@creature.you.other)): todo "Gowron gains trample until end of turn. If you sacrificed a Klingon this way, you draw a card and lose 1 life."
+
+[trk] Grand Nagus Zek
+hash: a7fbe471
+static: pt +1/+1 @self each(@artifact.you.type=Treasure)
+on dies @creature.other once: token 1 Treasure
+
+[trk] Gray and Adira, Forever Joined
+hash: a19329c9
+combat: todo "If you've cast a noncreature spell this turn, create a token that's a copy of target creature you control, except it isn't legendary. It gains haste until end of turn. Sacrifice it at the beginning of the next end step."
+
+[trk] Guidance Failure
+hash: 26de4af9
+static: cheaper @self
+spell: tuck @creature ; none "Or a Spacecraft."
+
+[trk] Gul Dukat, Colonial Prefect
+hash: 4852ade8
+kw: menace
+endstep each: todo "Each opponent loses life equal to the life that player lost this turn. You gain life equal to the life lost this way."
+
+[trk] Gwyndala, the Progeny
+hash: b7ba9a59
+etb: todo "Create a colorless Equipment artifact token named Neuroflux Heirloom with 'Equipped creature gets +1/+1' and equip {2}. Attach it to Gwyndala."
+act(mana): todo "Each Equipment token you control becomes a copy of target Equipment you control until end of turn."
+
+[trk] H.M.S. Bounty, Unlikely Timeship
+hash: aba7f8a6
+etb: may search "Whale card"
+static: todo "Station"
+static: todo "8+ | Flying"
+hits: draw 1 @you ; todo "If you control a Whale and haven't begun an extra turn this game, take an extra turn after this one."
+
+[trk] Hallowed Fountain
+hash: 5b5ae5e6
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+
+[trk] He's Dead, Jim
+hash: 22bde6ee
+spell: destroy @creature ; surveil 1
+
+[trk] Hemmer, Fixing What Is Broken
+hash: e1c2e58f
+static: if(your-turn) grant hexproof @artifact.you.type=Spacecraft#all
+static: todo "Whenever Hemmer becomes tapped, draw a card, then discard a card."
+
+[trk] Highly Illogical
+hash: acfe666c
+kw: kicker(mana)
+spell: cancel @spell.mv<=2 ; if(kicked) instead cancel @spell
+
+[trk] Hit It!
+hash: d5771d15
+static: grant haste @creature.you#all
+etb: none "Reveal the top five cards of your library. Put a land card from among them onto the battlefield tapped and the rest into your graveyard."
+
+[trk] Hive Mind Coprocessor
+hash: 60443f5e
+static: none "Artifact creatures you control have 'Whenever this creature deals combat damage to a player, you may pay 1 life. If you do, draw a card.'"
+
+[trk] Holo-Engineer
+hash: ee198172
+etb: token 1 3/3 colorless Illusion,Artifact
+static: todo "If one or more tokens would be created under your control, that many 3/3 colorless Illusion artifact creature tokens are created instead."
+
+[trk] Hologram Janeway
+hash: 86daef3d
+static: todo "Whenever you attack while creatures you control have total power 8 or greater, put a +1/+1 counter on target creature."
+
+[trk] Hologram Stalker
+hash: 33570ad5
+etb: regrow @card.you.gy
+static: todo "Whenever a card leaves your graveyard, create a 3/3 colorless Illusion artifact creature token. This ability triggers only once each turn."
+
+[trk] Horta
+hash: 61b192ae
+kw: trample, typecycling(basic-land,mana)
+
+[trk] Hoshi Sato, Exolinguist
+hash: 86429ade
+etb: none "Look at the top X cards of your library, where X is the number of creature types among non-Borg creatures you control. Put one of them into your hand and the rest on the bottom of your library in a random order."
+
+[trk] Humpback Whales
+hash: a06525b8
+kw: vigilance, ward(mana), typecycling(basic-land,mana)
+
+[trk] I'm a Doctor, Not a . . .
+hash: be1fedf6
+spell: put +1/+1 1 @creature.you ; untap @it ; pt +1/+1 @it eot ; add-type Doctor @it eot
+
+[trk] Impossible Choice
+hash: 09377a2e
+spell: choose 1
+mode: todo "Destroy target creature. Its controller creates two 1/1 red Officer creature tokens."
+mode: draw 2 @you ; lose 2 @player#all
+
+[trk] In the Pale Moonlight
+hash: 190de9b1
+kw: saga(3)
+chapter 1: sacrifice @creature.opp.!token
+chapter 2: none "Investigate."
+chapter 3: may sacrifice @artifact+creature.you > token 2 2/2 B Romulan
+
+[trk] Infinite Diversity
+hash: 9e901c6d
+spell: todo "Exile target instant or sorcery card from your graveyard. Copy that card X times, where X is the number of creature types among non-Borg creatures you control. You may cast the copies without paying their mana costs. Exile Infinite Diversity."
+
+[trk] Interstellar Effigy
+hash: 230d6982
+etb: bounce @creature.opp
+
+[trk] Isolinear Processor
+hash: 3dac8c1c
+act(tap): mana C ; none "Spend this mana only to cast an artifact spell or activate an ability of an artifact source."
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[trk] Jadzia Dax, Living Legacy
+hash: eb18aa73
+static: todo "At the beginning of your first main phase, put a +1/+1 counter on Jadzia Dax, then add an amount of {G} equal to the number of counters on her."
+static: none "{2}{G}, Discard this card: Put two +1/+1 counters on target creature."
+
+[trk] Jake Sisko, War Correspondent
+hash: 609535ed
+on enters @land.you: gain 1 @you ; none "If this is the second time this ability has resolved this turn, investigate."
+
+[trk] Jett Reno, Problem Solver
+hash: e6d39ac9
+static: todo "Whenever Jett Reno becomes tapped, surveil 1. If her power is 4 or greater, instead draw a card."
+static: todo "Whenever you face a dilemma, put a +1/+1 counter on Jett Reno."
+
+[trk] Kai Winn, Faithless Leader
+hash: da765e69
+static: todo "As Kai Winn enters, choose a nonland card name."
+static: todo "Whenever an opponent casts a spell with the chosen name or activates an ability of a source with the chosen name, that player loses 3 life."
+
+[trk] Khaaaaaaaaaaaannn!
+hash: 228f9f1d
+spell: todo "Khaaaaaaaaaaaannn! deals twice X damage to target creature. If that creature would die this turn, exile it instead."
+
+[trk] Khan, Despot by Design
+hash: 686fa007
+kw: trample
+etb: damage 1 @opp ; damage 1 @creature.opp#all
+
+[trk] Khan, Vengeful Heart
+hash: 5a5c8d9a
+etb: may sacrifice @creature+artifact.you.other > draw 2 @you
+static: none "You may cast this card from exile."
+
+[trk] Kira Nerys, Firebrand
+hash: cdc3f095
+kw: trample
+static: todo "If a creature you control would enter while you control an attacking creature, instead it enters tapped and attacking."
+on enters @creature.you.other: pt +1/+1 @it eot
+
+[trk] Kirk, Commanding Officer
+hash: 58b40d8c
+static: todo "Whenever you attack while creatures you control have total power 8 or greater, exile the top card of your library. You may play that card this turn."
+act(mana,sac(@self)): destroy @artifact+enchantment
+
+[trk] Kobayashi Maru Scenario
+hash: 59d02d83
+upkeep: todo "Choose one that hasn't been chosen: Return up to one target creature an opponent controls with mana value 3 or less to its owner's hand; or draw two cards; or create two 1/1 red Officer creature tokens; or you lose the game."
+
+[trk] L'Rell, Fierce Visionary
+hash: d54e610d
+combat: todo "Create a 2/1 red Klingon Warrior creature token with haste. Sacrifice it at the beginning of the next end step."
+act(mana,sac(@creature+artifact.you.other)): surveil 1
+
+[trk] La'An Noonien-Singh, Security
+hash: 6aa54b76
+static: todo "Whenever you attack while creatures you control have total power 8 or greater, target creature can't block this turn."
+
+[trk] Lieutenant Commander Data
+hash: 2895b754
+on cast @spell.!creature: put +1/+1 1 @self
+static: none "{1}, Remove three counters from among creatures you control: Draw a card."
+
+[trk] Live Long and Prosper
+hash: 087791a6
+static: forbid be-countered @self
+spell: gain life(@you) @you ; none "Draw cards equal to the number of cards in your hand. You have no maximum hand size until your next turn."
+
+[trk] Locutus, the One Who Speaks
+hash: dbfc298f
+static: pt +1/+1 @creature.you.artifact#all
+static: none "{W}{B}, Discard this card: It deals 2 damage to target creature. You gain 2 life."
+
+[trk] Lore, Positronic Provocateur
+hash: 82dd7c84
+etb: choose 1
+mode: pt +1/+0 @creature eot ; forbid be-blocked @it eot
+mode: surveil 2
+
+[trk] Lt. Cmdr. Geordi La Forge
+hash: d53ecdfe
+static: todo "If you would put one or more charge counters on an artifact you control, put twice that many charge counters on that artifact instead."
+
+[trk] Lwaxana Troi, Charming Guest
+hash: 157acda8
+static: todo "You may choose not to untap Lwaxana Troi during your untap step."
+act(mana,tap): todo "Choose another target creature you control. For as long as Lwaxana Troi remains tapped, if a triggered ability of that creature triggers, that ability triggers an additional time."
+
+[trk] MACO Strike Team
+hash: 9744a967
+static: todo "Whenever a creature you control becomes the target of a spell or ability an opponent controls, create a tapped 1/1 red Officer creature token."
+
+[trk] Make It So
+hash: 3298bbee
+spell: choose 1
+mode: untap @permanent.you ; draw 2 @player
+mode: token 1 1/1 R Officer ; draw 2 @you
+
+[trk] Malfunctioning Holodeck
+hash: cbaefca1
+kw: ward(mana)
+etb: exile @permanent.opp.!land while-source
+
+[trk] Marooned
+hash: 9e2130b6
+kw: enchant(artifact+creature)
+etb: todo "When this Aura enters, you may pay {3}. If you do, tap enchanted permanent."
+static: forbid untap @attached
+static: none "Enchanted permanent can't be beamed up."
+
+[trk] Melkotian Adjudicator
+hash: f1fd95d5
+kw: flying, vigilance
+static: todo "Whenever you face a dilemma, put a +1/+1 counter on this creature."
+
+[trk] Miles O'Brien, Transporter Ops
+hash: 1a64daca
+etb: bounce @creature+artifact.other#upto1
+endstep each: none "At the beginning of each end step, if a permanent was returned to your hand from the battlefield this turn, draw a card."
+
+[trk] Mirror Universe Intrusion
+hash: 650a4cfb
+kw: kicker(mana)
+spell: todo "Create a token that's a copy of target creature an opponent controls, except it has menace. If this spell was kicked, instead for each creature target opponent controls, create a token that's a copy of that creature, except it has menace."
+
+[trk] Moopsy
+hash: 3be6c2a3
+kw: deathtouch
+act(mana): grant reach @self eot
+
+[trk] Mr. Spock, Science Officer
+hash: 4919c60a
+static: none "If you would draw a card, draw two cards instead."
+
+[trk] Mugato
+hash: 783d698d
+kw: reach, vigilance, deathtouch
+
+[trk] Munitions Enthusiast
+hash: 54f05686
+kw: trample
+dies: damage 1 @any
+
+[trk] Neelix, Moral Support
+hash: 48a268d6
+etb: token 1 Food
+on gain @you: put +1/+1 1 @self
+
+[trk] Ni'Var Science Academy
+hash: 7b403c04
+static: if(count(@land.you.other)<=1) enters-tapped
+etb: if(count(@land.you.other)>=2) choose 1
+mode: grant flying @creature eot
+mode: surveil 1
+act(tap): mana U
+
+[trk] Nog, Ambitious Cadet
+hash: 2649a90d
+kw: menace
+act(mana): todo "If Nog is a Rogue, he becomes a Ferengi Scout with base power and toughness 3/4 and gains 'Whenever Nog becomes tapped, surveil 2.'"
+act(mana): todo "If Nog is a Scout, he becomes a Ferengi Officer and gains 'You may play lands from your graveyard' and 'You may play an additional land on each of your turns.'"
+
+[trk] Nyota Uhura, Communications
+hash: 0abc52fb
+static: none "As Nyota Uhura enters, choose a number between 0 and 10."
+static: none "Whenever an opponent casts a spell with mana value equal to the chosen number, you draw a card."
+
+[trk] Oberth-Class Starship
+hash: e056f895
+etb: search "a basic Plains card"
+static: todo "Station"
+static: todo "6+ | Flying"
+
+[trk] Obsidian Order Operative
+hash: 9e14f66c
+static: todo "Whenever you face a dilemma, each opponent loses 1 life and you gain 1 life."
+
+[trk] Open Communications
+hash: 3c85093f
+spell: draw 1 @you
+static: none "Beam me up {2}{U}"
+
+[trk] Organic Avulsion Unit
+hash: 6eaf8a9c
+act(mana): grant menace @creature.you.artifact#all eot
+
+[trk] Orion
+hash: b3655afd
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana R|G
+
+[trk] Overflow Submatrix
+hash: 443a0894
+static: todo "Once during each of your turns, you may cast an artifact creature spell from your graveyard. If you cast a spell this way, that artifact creature enters with a finality counter on it."
+
+[trk] Overgrown Tomb
+hash: e7c36645
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+act(tap): mana B|G
+
+[trk] Pah-Wraith
+hash: ed3d1ae4
+kw: first-strike, haste
+attacks: todo "Whenever this creature attacks, creatures you control get +X/+0 until end of turn, where X is the number of differently named lands you control."
+
+[trk] Pattern Buffer Preservation
+hash: 7cf2329a
+spell: search "top two cards, one to hand, the other to graveyard"
+static: none "Beam me up {1}{B}"
+
+[trk] Peace in Our Time
+hash: b492379e
+combat each: todo "At the beginning of combat on each player's turn, that player may draw a card. If they do, they can't attack this turn and you put a peace counter on this enchantment."
+upkeep: todo "If this enchantment has twelve or more peace counters on it, you win the game."
+
+[trk] Perils of the Past
+hash: c1b76568
+spell: choose 1
+mode: pt +3/+2 @creature eot
+mode: destroy @artifact
+
+[trk] Pet Sehlat
+hash: e7100b5c
+static: todo "This creature can't attack alone."
+
+[trk] Phlox, Unorthodox Doctor
+hash: d2f4740d
+kw: trample
+static: none "Whenever a creature you control with a counter on it deals combat damage to a player, draw a card."
+
+[trk] Photosynthetic Physician
+hash: cf22a242
+kw: reach
+static: todo "{G}, Exile this card from your graveyard: Create a 1/1 red Officer creature token. Activate only as a sorcery."
+
+[trk] Picard, Leading by Example
+hash: 59b861fc
+act(mana,tap) sorcery: todo "Another target creature gets +X/+X until end of turn, where X is Picard's power."
+
+[trk] Planetary Bombardment
+hash: 56554da3
+spell: damage 2 @creature ; if(died) instead damage 4 @creature
+
+[trk] Planetary Patrol
+hash: 4ea2c904
+on enters @land.you: pt +1/+1 @self eot
+
+[trk] Plasma Cascade
+hash: 971c04c5
+spell: damage 3 @any ; may discard 1 @you > draw 1 @you
+
+[trk] Primary Unimatrix Adjunct
+hash: 0f8e9838
+static: grant double-strike @creature.you.artifact#all
+
+[trk] Pure Energy
+hash: 687e63ed
+spell: choose 1
+mode: put +1/+1 2 @creature
+mode: put +1/+1 1 @creature#2
+static: todo "Beam me up {2}{W}"
+
+[trk] Q Continuum
+hash: 8d1802b4
+static: if(count(@land.you.other)<=1) enters-tapped
+etb: if(count(@land.you.other)>=2) choose 1
+mode: pt +1/+1 @creature eot ; grant vigilance @it eot
+mode: surveil 1
+act(tap): mana G
+
+[trk] Q, Stacking the Deck
+hash: 45168e69
+etb: none "Shuffle your library, then exile cards from the top of your library until you exile a nonland card. That nonland card gains 'Exile a card from your hand: Create a copy of this card. You may cast the copy. Activate only during your turn and only if this card is exiled.'"
+
+[trk] Qo'noS
+hash: f0065bd2
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana B|R
+
+[trk] Quark's Bar
+hash: ae0aaf12
+static: if(count(@land.you.other)<=1) enters-tapped
+etb: if(count(@land.you.other)>=2) choose 1
+mode: damage 1 @opp
+mode: surveil 1
+act(tap): mana R
+
+[trk] Quark, Humble Proprietor
+hash: 367c5616
+static: none "You can't sacrifice Treasure tokens."
+upkeep each: token 1 Treasure
+
+[trk] Ravenous Cosmozoan
+hash: 4c515cce
+static: cheaper @self
+kw: flying, haste
+
+[trk] Reckless Impulse
+hash: 78f3dd82
+spell: none "Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+
+[trk] Red Alert!
+hash: eee2f388
+static: cheaper @self
+spell: pt +2/+0 @creature.you#all eot
+
+[trk] Relentless Drednok
+hash: 85ab0f3b
+kw: lifelink
+static: none "{2}{B}, Exile this card from your graveyard: You draw a card and lose 1 life."
+
+[trk] Replicator
+hash: ee695070
+etb: token 1 Food
+act(mana,tap): copy @permanent.you.token
+
+[trk] Resistance Is Futile
+hash: 991efdd8
+spell: choose 1
+mode: destroy @creature.!artifact
+mode: raise @card.creature.artifact.you.gy.mv<=3
+
+[trk] Risa
+hash: 27b12258
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana G|W
+
+[trk] Rogue Artificial Intelligence
+hash: e38c15f2
+etb: choose 1
+mode: gain 3 @you
+mode: surveil 2
+kw: typecycling(basic-land,mana)
+
+[trk] Rok-Tahk, Budding Scientist
+hash: d146f35a
+static: grant {act(tap): mana GG} @creature.you#all
+etb: token 1 0/1 G Ooze,Slug "Murf" with=indestructible
+
+[trk] Romulan Bird-of-Prey
+hash: 8442f89b
+static: todo "As long as this Spacecraft isn't a creature, it has hexproof."
+static: todo "Whenever you cast a noncreature spell, if this Spacecraft isn't a creature, put two charge counters on it."
+static: todo "Station"
+static: todo "8+ | Flying"
+
+[trk] Romulus
+hash: 4de780b1
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana U|B
+
+[trk] Rules of Acquisition
+hash: 0b45b4db
+spell: choose 1
+mode: control @permanent.opp.!land ; draw 3 @opp
+mode: todo "Target opponent gains control of target nonland permanent you control. If they do, you draw three cards."
+
+[trk] Rutherford, Upgraded Ensign
+hash: fb1beb92
+etb: search "top six cards for an artifact card"
+static: todo "Whenever you cast a Spacecraft spell, put a +1/+1 counter on target creature."
+
+[trk] Saavik, Stoic Student
+hash: c38c95d7
+kw: flash
+etb: todo "When Saavik enters, she deals X damage to target attacking or blocking creature an opponent controls, where X is the number of creature types among non-Borg creatures you control."
+
+[trk] Sacred Foundry
+hash: 548a69c5
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+act(tap): mana R|W
+
+[trk] Salt Vampire
+hash: 0f6abece
+kw: lifelink
+etb: none "Look at target opponent's hand. You may choose a nonland card from it. If you do, that player exiles that card, then draws a card."
+
+[trk] Sarcophagus, Ship of the Dead
+hash: b2811074
+static: pt +1/+0 @creature.you.other#all
+static: todo "Whenever a creature dies, if Sarcophagus isn't a creature, put a charge counter on it."
+static: todo "Station"
+static: todo "10+ | Flying"
+
+[trk] Sarek, Federation Ambassador
+hash: 113087f8
+combat: todo "Draw a card for every five creature types among non-Borg creatures you control. If you draw three or more cards this way, put two +1/+1 counters on each creature you control."
+
+[trk] Saru, Unthreatened
+hash: 443a093d
+kw: flash
+etb: grant hexproof @creature.you.other eot
+
+[trk] Saurian Explorer
+hash: bca666fb
+on enters @land.you: pt +2/+2 @self eot
+act(mana) sorcery: todo "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] Savvy Profiteer
+hash: 6d13af2d
+act(tap): mana R
+act(mana,tap): token 1 Treasure
+
+[trk] Scotty, Miracle Worker
+hash: 2e7feba5
+static: todo "During your main phase, each card in your graveyard has beam me up. The beam me up cost is equal to that spell's mana cost. Scotty can't be beamed up to cast a spell this way."
+
+[trk] Sela, Tal Shiar Paradox
+hash: c2b5f346
+attacks: exile @card.gy#upto1
+static: todo "Whenever one or more cards leave your graveyard, create a tapped 2/2 black Romulan creature token."
+
+[trk] Set Phasers to . . .
+hash: 5c608eb2
+spell: choose 1
+mode: tap @creature ; put stun 1 @it
+mode: damage 3 @creature.attacking
+
+[trk] Seven of Nine
+hash: 35079d2c
+static: none "Whenever you face a dilemma, draw a card."
+
+[trk] Seven of Nine, Unassimilated
+hash: d252daba
+static: none "At the beginning of your first main phase, draw a card. Then discard a card unless you control five or more differently named lands."
+act(mana): todo "Seven of Nine's base power and toughness become 7/9. Activate only if you control seven or more differently named lands."
+
+[trk] Shields Up!
+hash: 67e23301
+spell: choose 1
+mode: grant hexproof,indestructible @creature.you eot ; put +1/+1 1 @it
+mode: grant hexproof,indestructible @artifact.you.!creature eot
+
+[trk] Shuttle Ace
+hash: 9f6eb649
+static: if(your-turn) grant flying @self
+static: todo "Whenever this creature becomes tapped, you gain 2 life."
+
+[trk] Sickbay
+hash: e523d0eb
+on enters @creature.you: gain 1 @you
+combat: todo "Put X +1/+1 counters on target creature you control, where X is one plus the amount of life you gained this turn."
+
+[trk] Silicate Surveyor
+hash: b3e4a28f
+kw: reach
+etb: none "Exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[trk] Spatial Anomaly
+hash: 5d50afb1
+act(tap): mana C
+act(mana,tap,sac(@self)): damage 2 @creature ; todo "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] Species 8472
+hash: b1c43da1
+etb: todo "When this creature enters, you gain life equal to the number of differently named lands you control."
+static: todo "This creature can't be blocked by artifact creatures."
+static: todo "This creature can't be the target of abilities from artifact sources your opponents control."
+
+[trk] Spock, Always Your Friend
+hash: 08a0cb00
+etb: search "top four cards for a noncreature, nonland card"
+
+[trk] Stable Wormhole
+hash: 8a949a5a
+static: todo "Whenever you attack, create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] Starfleet Academy
+hash: 68fd67bd
+act(tap): mana C
+act(mana,tap): none "Choose a color. Add an amount of mana of that color equal to the number of creature types among non-Borg creatures you control."
+
+[trk] Starfleet Security
+hash: 432fd373
+kw: haste
+dies: none "When this creature dies during your turn, investigate."
+
+[trk] Starfleet Spanner Jockey
+hash: c8e8528e
+kw: defender
+static: todo "As long as you've cast a noncreature spell this turn, this creature can attack as though it didn't have defender."
+
+[trk] Steam Vents
+hash: 8adafaf9
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+act(tap): mana U|R
+
+[trk] Stomping Ground
+hash: 28b0d735
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+act(tap): mana R|G
+
+[trk] Storied Veteran
+hash: d936bb59
+static: forbid block @self
+static: none "You may cast this card from your graveyard. If you do, it enters with a finality counter on it."
+
+[trk] Stray from History
+hash: be0e999b
+spell: choose 1
+mode: none "Return one or two target creature and/or Spacecraft cards from your graveyard to your hand."
+mode: none "Target opponent reveals their hand. You choose a nonland card from it. Exile that card."
+
+[trk] Subcommander T'Pol
+hash: d3f5f6b1
+kw: flash
+etb: choose 1
+mode: cancel @ability
+mode: tap @artifact+creature#upto1 ; put stun 1 @it
+
+[trk] Subspace Anomaly
+hash: ef1f4ebd
+act(tap): mana C
+act(mana,tap,sac(@self)): token 2 1/1 R Officer ; todo "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] Sulu, Space Swashbuckler
+hash: 7a64ce5b
+kw: first-strike
+static: none "Whenever Sulu becomes tapped, if an Equipment or Spacecraft entered the battlefield under your control this turn, draw a card."
+
+[trk] Support Mission
+hash: 28b3d381
+on enters @creature.you: put +1/+1 1 @it ; todo "Put a quest counter on this enchantment. If this enchantment has five or more quest counters on it, instead put two +1/+1 counters on that creature."
+
+[trk] Suurok-Class Science Vessel
+hash: fcd42d69
+etb: draw 1 @you
+static: todo "Station"
+static: todo "5+ | Flying"
+
+[trk] Suus Mahna Practitioner
+hash: b7c96bac
+act(mana,tap): tap @creature
+static: cheaper @self
+
+[trk] Sylvia Tilly, Joy of Discovery
+hash: 79d8408c
+etb: surveil 2
+combat: may exile @card.you.gy > put +1/+1 1 @creature
+
+[trk] Syndicate Liquidators
+hash: 694f28d7
+kw: trample
+on enters @land.you: put +1/+1 2 @creature.you
+
+[trk] Tactical Officer
+hash: df7ba7ad
+static: todo "Whenever you attack while creatures you control have total power 8 or greater, put a +1/+1 counter on this creature. Untap it."
+
+[trk] Tal Shiar Analyst
+hash: a71e9578
+act(tap): damage 1 @opp
+on cast @spell.you.!creature: untap @self
+
+[trk] Tal Shiar Operative
+hash: d6502547
+attacks: choose 1
+mode: grant deathtouch @creature.you eot
+mode: surveil 1
+
+[trk] Targ Wrangler
+hash: ba8a22f2
+kw: menace
+endstep: todo "If this creature attacked this turn, sacrifice a nonland permanent."
+
+[trk] Tasha Yar, Out of Time
+hash: 1375dc7a
+kw: haste
+dies: none "Exile the top card of your library. Until the end of your next turn, you may play that card."
+static: todo "{2}{R}, Exile this card from your graveyard: Create a token that's a copy of this card. Sacrifice it at the beginning of the next end step. Activate only as a sorcery."
+
+[trk] Tea, Earl Grey, Hot
+hash: b63dfdf7
+etb: draw 1 @you
+act(mana,tap,sac(@self)): choose 1
+mode: damage 2 @opp
+mode: gain 3 @you
+
+[trk] Tell Me What You See
+hash: ec97dc2d
+etb: none "Target opponent may have you draw a card. If they don't, they lose 4 life and you surveil 1."
+static: todo "Whenever you face a dilemma, you may return this enchantment to its owner's hand."
+
+[trk] Temple Garden
+hash: 6a8b1484
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+act(tap): mana G|W
+
+[trk] Temporal Anomaly
+hash: 60aa4226
+act(tap): mana C
+act(mana,tap,sac(@self)): mill 4 @you ; search "a permanent card among the milled cards" ; todo "Create a tapped Planet land token named New Planet with '{T}: Add one mana of any color.'"
+
+[trk] Temporal Conqueror
+hash: 3ad8c6a8
+etb: none "Mill three cards. Then return a land card from your graveyard to your hand. If you can't, create a Treasure token."
+
+[trk] Tenacious Drone
+hash: 48bf1589
+dies: token 1 1/1 colorless Borg,Artifact
+
+[trk] Test of Conviction
+hash: a1778dd6
+spell: choose 1
+mode: put +1/+1 1 @creature.you#all
+mode: draw 1 @opp ; draw 2 @you
+
+[trk] Test of Courage
+hash: a62abedd
+spell: choose 1
+mode: exile @card.gy ; gain 2 @you
+mode: destroy @artifact+enchantment.mv<=3
+
+[trk] Test of Identity
+hash: 503578a1
+spell: choose 1
+mode: pt +1/+1 @creature.type=Klingon eot ; grant double-strike @it eot
+mode: discard 1 @you > draw 2 @you
+
+[trk] Test of Loyalty
+hash: 08ba37cf
+spell: choose 1
+mode: exile @card.gy ; draw 1 @you
+mode: regrow @card.creature.you.gy
+
+[trk] Test of Priorities
+hash: c7f430df
+spell: choose 1
+mode: surveil 2 ; draw 1 @you
+mode: todo "Exile target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+
+[trk] The Caretaker
+hash: a1f0ccf4
+kw: vigilance, ward(mana)
+endstep each: none "If you faced a dilemma this turn, target opponent exiles cards from the top of their library until they exile a nonland card. You may cast that card without paying its mana cost."
+
+[trk] The City on the Edge of Forever
+hash: 9565c2e1
+kw: saga(3)
+chapter 1: todo "All artifacts and creatures phase out. Create a 0/1 white Human creature token with 'Permanents can't phase in.'"
+chapter 2: draw 2 @you ; lose 2 @player#all
+chapter 3: sacrifice @creature.you.token > gain 5 @you
+
+[trk] The Destruction of Praxis
+hash: 21659814
+spell: todo "All creatures get -X/-X until end of turn, where X is the number of differently named lands you control. If X is 6 or more, create two 2/1 red Klingon Warrior creature tokens with haste."
+
+[trk] The Doctor, EMH
+hash: 9dd8176c
+etb: put +1/+1 1 @creature ; todo "Then put a +1/+1 counter on each creature you control with a counter on it."
+
+[trk] The Duras Sisters
+hash: 64927311
+dies: token 1 2/1 R Klingon,Warrior with=haste
+
+[trk] The Holodeck
+hash: a961ca61
+static: todo "Once during each of your turns, you may play a permanent card you own from outside the game or from your graveyard."
+
+[trk] The Inner Light
+hash: 165fd2a5
+kw: saga(3)
+chapter 1: raise @card.creature.color=G|W.you.gy
+chapter 2: todo "Choose target creature. Whenever it deals combat damage to a player this turn, you draw that many cards."
+chapter 3: todo "You gain life equal to the greatest power among creatures you control." ; token 1 Treasure
+
+[trk] The Measure of a Man
+hash: 872e02af
+kw: saga(3)
+chapter 1: todo "Exile up to one target nontoken artifact or creature."
+chapter 2: none "Investigate."
+chapter 3: todo "Return the exiled card to the battlefield under its owner's control." ; gain 2 @you
+
+[trk] The Naked Time
+hash: 2da7a6b9
+kw: saga(3)
+chapter 1: search "a basic Mountain card onto the battlefield tapped"
+chapter 2: todo "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn."
+chapter 3: sacrifice @land.you
+
+[trk] The Needs of the Many
+hash: 43fd0eb0
+cost: sac(@creature.you)
+spell: grant hexproof,indestructible @creature.you#all eot ; todo "You gain hexproof until end of turn." ; prevent damage @you eot ; exile @self
+
+[trk] The Traveler
+hash: 5e4e0027
+kw: reach, vigilance
+static: todo "The Traveler's power is equal to the number of differently named lands you control."
+
+[trk] The Unicomplex
+hash: 098f893d
+static: if(count(@land.you.other)<=1) enters-tapped
+etb: if(count(@land.you.other)>=2) choose 1
+mode: none "Put target creature card from your graveyard on top of your library."
+mode: surveil 1
+act(tap): mana B
+
+[trk] The Wrath of Khan
+hash: a60813b8
+kw: saga(3)
+chapter 1: damage 4 @creature.opp ; todo "At the beginning of the next combat this turn, gain control of that creature until end of turn. Untap it. It gains haste until end of turn."
+chapter 2: none "You may exile a card from your hand. If you do, draw a card."
+chapter 3: sacrifice @permanent.opp.!token
+
+[trk] There's Coffee in that Nebula
+hash: d2bd511a
+spell: search "top five cards for a Plains or nonland permanent card"
+static: none "Beam me up {2}{W}"
+
+[trk] Those Old Scientists
+hash: 3ef66aa7
+kw: saga(3)
+chapter 1: draw 2 @you ; discard 2 @you
+chapter 2: none "Return up to one target artifact, instant, or sorcery card from your graveyard to your hand."
+chapter 3: none "Choose up to two target cards in graveyards. The owners of those cards shuffle them into their libraries."
+
+[trk] Transporter Malfunction
+hash: bacfd06f
+spell: damage 3 @any
+static: todo "Beam me up {3}{R}{R}{R}"
+
+[trk] Tricorder
+hash: 7e232752
+static: pt +1/+1 @attached
+on attacks @attached: surveil 1
+kw: equip(mana)
+
+[trk] Troubling Tribbles
+hash: 8c332990
+static: forbid block @self
+upkeep: copy @self
+
+[trk] Type-2 Phaser
+hash: eed84900
+etb: tap @creature.opp ; put stun 1 @it
+static: pt +3/+0 @attached
+kw: equip(mana)
+
+[trk] U.S.S. Cerritos, Following Up
+hash: d4c7792d
+etb: token 2 1/1 R Officer
+static: todo "Station"
+static: todo "6+ | Flying"
+
+[trk] U.S.S. Discovery, at Black Alert
+hash: 85278e52
+static: todo "Whenever U.S.S. Discovery enters or attacks, discover 5."
+static: todo "Station"
+static: todo "6+ | Flying"
+
+[trk] U.S.S. Enterprise-A, Free Spirit
+hash: 2078800d
+kw: ward(mana)
+etb: token 3 1/1 R Officer
+static: todo "Station"
+static: todo "6+ | Flying, lifelink"
+
+[trk] U.S.S. Enterprise-D, Galaxy-Class
+hash: 9b1c0460
+static: none "Whenever one or more charge counters are put on U.S.S. Enterprise-D for the first time each turn, exile the top card of your library. You may play that card this turn."
+static: todo "Station"
+static: todo "7+ | Flying, vigilance"
+
+[trk] U.S.S. Excelsior, Cutting Edge
+hash: 580155a7
+etb: destroy @creature.opp.tapped
+static: todo "Station"
+static: todo "8+ | Flying"
+
+[trk] U.S.S. Reliant, From Hell's Heart
+hash: a4f23e47
+static: none "Whenever U.S.S. Reliant enters or deals combat damage to a player, return target creature card with mana value 4 or less from your graveyard to the battlefield with a finality counter on it."
+static: todo "Station"
+static: todo "10+ | Flying"
+
+[trk] U.S.S. Voyager, Lone Wanderer
+hash: ff83a2a5
+etb: search "two land cards onto the battlefield tapped"
+static: todo "Station"
+static: todo "8+ | Flying, vigilance"
+
+[trk] Una Chin-Riley, Number One
+hash: bec99089
+static: todo "Whenever you attack while creatures you control have total power 8 or greater, target attacking creature gets +2/+0 and gains first strike until end of turn."
+
+[trk] Unexplored Territory
+hash: af8e51e2
+act(tap): mana C
+act(mana,tap,sac(@self)): search "a basic land card onto the battlefield tapped"
+
+[trk] V'Ger, the Intruder
+hash: a19084b9
+kw: flying
+etb: choose 1
+mode: none "Look at target opponent's hand." ; draw 1 @you
+mode: pt -1/-0 @creature.opp#all next-turn
+attacks: choose 1
+mode: none "Look at target opponent's hand." ; draw 1 @you
+mode: pt -1/-0 @creature.opp#all next-turn
+
+[trk] Vash, Freelance Archaeologist
+hash: eea16979
+upkeep: surveil 1
+static: none "Whenever a card leaves your graveyard, draw a card. This ability triggers only once each turn."
+
+[trk] Vengeance Mission
+hash: 25c25672
+on dies @creature: lose 1 @opp ; todo "Put a quest counter on this enchantment. That player loses 2 life instead if there are seven or more quest counters on this enchantment."
+
+[trk] Vexing Drone
+hash: 56604b02
+etb: tap @creature.opp
+
+[trk] Vulcan
+hash: d2523402
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana W|U
+
+[trk] Vulcan Mind-Meld
+hash: 4d2a013e
+spell: none "Target opponent looks at the top card of your library, then exiles it face down. You look at the top two cards of their library, then exile them face down. For each card exiled this way, the player who exiled it may play it for as long as it remains exiled. Mana of any type can be spent to cast spells this way."
+
+[trk] Warp Core
+hash: 7121c9f5
+etb: may search "a basic land card"
+act(mana,tap) sorcery: put charge 2 @artifact.type=Spacecraft
+
+[trk] Warp Speed
+hash: 687f5175
+static: none "Lands you control enter untapped."
+etb: search "a basic land card or Planet card"
+act(mana,sac(@self)): draw 2 @you
+static: cheaper @self
+
+[trk] Watery Grave
+hash: 8d7baa09
+static: none "As this land enters, you may pay 2 life. If you don't, it enters tapped."
+act(tap): mana U|B
+
+[trk] Wesley Crusher, Starfleet Cadet
+hash: 5624882f
+kw: flash
+etb: choose 2
+mode: cancel @spell.!creature unless(mana)
+mode: bounce @creature.mv<=2
+mode: forbid be-blocked @creature eot
+mode: draw 2 @player ; discard 2 @it
+
+[trk] Will Riker, First in the Field
+hash: c03c624c
+combat: todo "Reveal cards from the top of your library until you reveal two land cards. Put those land cards onto the battlefield and the rest on the bottom of your library in a random order. Sacrifice those lands at the beginning of your next end step."
+
+[trk] Worf, Honor-Bound Warrior
+hash: bbfeb767
+static: todo "Whenever you attack while creatures you control have total power 8 or greater, double Worf's power until end of turn."
+act(tap(@artifact+creature.you#2)) sorcery: put +1/+1 1 @self
+
+[trk] Worf, Intelligence Contractor
+hash: 6fd81390
+etb: control @creature.opp.mv<=3#upto1 eot ; untap @it ; add-type Warrior @it eot ; grant haste @it eot
+
+[trk] Xenobotanist
+hash: 29d1b013
+act(tap): mana any
+
+[trk] Xindi Surveyors
+hash: c5a0792d
+on enters @land.you: put +1/+1 1 @self
+
+[trk] Year of Hell
+hash: c1c82cac
+kw: saga(3)
+chapter 1,2,3: draw 1 @player#all ; damage 2 @player#all
+
+[trk] Zefram Cochrane, Warp Pioneer
+hash: 20419010
+static: none "You may look at the top card of your library any time."
+static: none "Once during each of your turns, you may cast an artifact spell from the top of your library."
+static: todo "Spacecraft you control enter with two additional charge counters on them."
+
+[trk] Zero, Incorporeal Sensate
+hash: 424fd3cf
+kw: lifelink
+etb: none "Look at target opponent's hand. You may exile a nonland card from it. For as long as that card remains exiled, its owner may play it. A spell cast this way costs {2} more to cast."

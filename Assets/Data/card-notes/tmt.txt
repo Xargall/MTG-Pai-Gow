@@ -1,0 +1,970 @@
+[tmt] Action News Crew
+hash: e2142c4d
+kw: vigilance
+static: none "Channel - {6}, Discard this card: Put a +1/+1 counter on each creature you control. Draw a card."
+
+[tmt] Agent Bishop, Man in Black
+hash: 2e5e6583
+combat: put +1/+1 1 @creature#upto2
+
+[tmt] Anchovy & Banana Pizza
+hash: 6364415e
+etb: destroy @creature
+act(mana,tap,sac(@self)): gain 3 @you
+
+[tmt] April O'Neil, Hacktivist
+hash: 8a9698fe
+endstep: none "Draw a card for each card type among spells you've cast this turn."
+
+[tmt] April O'Neil, Kunoichi Trainee
+hash: 75a9c328
+etb: scry 2
+static: forbid blocked-by-strong @self
+
+[tmt] April, Reporter of the Weird
+hash: c646f543
+hits: draw damage-dealt @you ; discard 1 @you
+
+[tmt] Armaggon, Future Shark
+hash: 6c1d3bc7
+kw: flash
+etb: destroy @creature#upto3
+
+[tmt] Baxter Stockman
+hash: 23304499
+etb: token 1 1/1 colorless Robot,Artifact
+combat: pt +3/+0 @creature.artifact.you eot ; grant first-strike,vigilance @it eot
+
+[tmt] Bebop & Rocksteady
+hash: c45abcd4
+static: todo "Whenever Bebop & Rocksteady attack or block, sacrifice a permanent unless you discard a card."
+
+[tmt] Bebop, Warthog Warrior
+hash: 40c0fc78
+kw: menace, typecycling(Swamp,mana)
+static: grant menace @creature.you.type=Rhino#all
+
+[tmt] Bespoke Bō
+hash: 341cf303
+etb: bounce @permanent.!land.other#upto1
+static: pt +2/+1 @attached
+static: grant vigilance @attached
+kw: equip(mana)
+
+[tmt] Bot Bashing Time
+hash: e81c9301
+spell: damage 6 @creature ; todo "If that creature would die this turn, exile it instead."
+
+[tmt] Brilliance Unleashed
+hash: 352519b5
+spell: choose 1+
+mode: damage 5 @creature
+mode: todo "Choose target artifact card in your graveyard. Return it to the battlefield if it's an artifact creature card. Otherwise, return it to the battlefield and it's a 3/3 Robot artifact creature with flying."
+
+[tmt] Broadcast Takeover
+hash: 89f733bc
+spell: todo "Gain control of all artifacts your opponents control until end of turn. Untap them. They gain haste until end of turn."
+
+[tmt] Buzz Bots
+hash: 0e03ea1d
+kw: flying, vigilance
+dies: draw 1 @you
+
+[tmt] Casey Jones, Jury-Rig Justiciar
+hash: 583e7e3f
+kw: haste
+etb: search "look at the top four cards of your library; you may reveal an artifact card from among them and put it into your hand; put the rest on the bottom in a random order"
+
+[tmt] Casey Jones, Vigilante
+hash: 66f98fc8
+etb: draw 3 @you ; none "At the beginning of your next upkeep, discard three cards at random."
+
+[tmt] Chrome Dome
+hash: 18475884
+static: pt +1/+0 @creature.artifact.you.other#all
+act(mana): todo "Create a token that's a copy of another target artifact you control. That token gains haste. Sacrifice it at the beginning of the next end step."
+
+[tmt] Cool but Rude
+hash: 57951aa1
+static: none "Whenever you attack, you may discard a card. If you do, draw a card."
+static: todo "{1}{R}: Level 2. Whenever you discard a card, this Class deals 2 damage to each opponent."
+static: none "{1}{R}: Level 3. When this Class becomes level 3, search your library for a card, put it into your hand, shuffle, then discard a card at random."
+
+[tmt] Courier of Comestibles
+hash: bd34aeaa
+etb: todo "You may search your library for a Food card, reveal it, put it into your hand, then shuffle. If you don't put a card into your hand this way, create a Food token."
+
+[tmt] Cowabunga!
+hash: df54196e
+spell: search "look at the top four cards of your library; you may reveal a Mutant, Ninja, Turtle, or land card from among them and put it into your hand; put the rest on the bottom in a random order"
+
+[tmt] Crustacean Commando
+hash: be870c25
+etb: todo "Create a Mutagen token."
+
+[tmt] Dark Leo & Shredder
+hash: 5aa8ae98
+static: none "Sneak {W}{B}"
+static: grant deathtouch @creature.you.attacking.type=Ninja#all
+hits: token 1 1/1 B Ninja ; todo "Then if you control five or more Ninjas, that player loses half their life, rounded up."
+
+[tmt] Death in the Family
+hash: 0680273b
+spell: exile @creature.mv<=3
+
+[tmt] Dimension X
+hash: 235cac8d
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana R|W
+
+[tmt] Dimensional Exile
+hash: 49c71794
+kw: enchant(basic-land)
+etb: exile @creature.opp while-source
+
+[tmt] Does Machines
+hash: 54bfddcf
+etb: mill 2 @you ; draw 2 @you ; discard 2 @you
+static: none "{1}{U}: Level 2. When this Class becomes level 2, return up to two target artifact cards from your graveyard to your hand."
+static: todo "{4}{U}: Level 3. At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it isn't a creature, it becomes a 0/0 Robot creature in addition to its other types."
+
+[tmt] Don & Leo, Problem Solvers
+hash: 664a6be9
+kw: vigilance
+endstep: blink @artifact.you#upto1 ; blink @creature.you#upto1
+
+[tmt] Don & Raph, Hard Science
+hash: afcae059
+kw: menace
+attacks: todo "The next noncreature spell you cast this turn has affinity for artifacts."
+
+[tmt] Donatello's Technique
+hash: 71a33fac
+static: none "Sneak {U}"
+spell: draw 2 @you
+
+[tmt] Donatello, Gadget Master
+hash: be952a58
+static: none "Sneak {1}{U}"
+hits: copy @artifact.you
+
+[tmt] Donatello, Mutant Mechanic
+hash: 6d9cc121
+act(tap) sorcery: put +1/+1 3 @artifact.you ; todo "If it isn't a creature, it becomes a 0/0 Robot creature in addition to its other types."
+static: todo "Whenever an artifact you control is put into a graveyard from the battlefield, if it had counters on it, put those counters on up to one target artifact or creature you control."
+
+[tmt] Donatello, Turtle Techie
+hash: 1b2e6cfb
+etb: if(count(@artifact.you)>=1) draw 1 @you
+
+[tmt] Donatello, Way with Machines
+hash: d57d781a
+kw: flying
+on enters @artifact.you: put +1/+1 1 @self
+
+[tmt] Dream Beavers
+hash: f8d03958
+kw: flying
+etb: lose 1 @opp ; gain 1 @you ; scry 1
+
+[tmt] EPF Point Squad
+hash: 6fc31b88
+on enters @creature.you.other: put +1/+1 1 @self
+
+[tmt] East Wind Avatar
+hash: 182b6a59
+kw: flying, vigilance
+on enters @creature.you.other: pt +1/+0 @self eot
+
+[tmt] Escape Tunnel
+hash: 260ec59b
+act(tap,sac(@self)): search "a basic land card onto the battlefield tapped"
+act(tap,sac(@self)): forbid be-blocked @creature.power<=2 eot
+
+[tmt] Everything Pizza
+hash: d6417bff
+etb: search "a basic land card, reveal it, put it into your hand, then shuffle"
+act(mana,tap,sac(@self)): gain 3 @player ; draw 1 @it ; discard 1 @opp ; damage 3 @any ; put +1/+1 3 @creature#upto1
+
+[tmt] Featherbrained Filcher
+hash: 60fc2b46
+kw: flying
+on leaves @self: token 1 Food
+
+[tmt] Foot Elite
+hash: e1c55962
+attacks: pt +1/+0 @creature.you.other eot ; grant indestructible @it eot
+
+[tmt] Foot Headquarters
+hash: ec9ece0b
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana W|B
+
+[tmt] Foot Mystic
+hash: a166eb9a
+kw: lifelink
+etb: todo "Disappear - if a permanent left the battlefield under your control this turn, create a 1/1 black Ninja creature token."
+
+[tmt] Foot Ninjas
+hash: 413f30c7
+static: none "Sneak {3}{W/B}"
+etb: gain 3 @you
+
+[tmt] Frog Butler
+hash: a2f2c489
+kw: deathtouch
+act(tap): mana any
+act(mana): grant reach @self eot
+
+[tmt] Fugitive Droid
+hash: be168c6f
+static: todo "This creature can't be blocked if an artifact entered the battlefield under your control this turn."
+act(mana,sac(@self)): cancel @spell
+
+[tmt] General Traag, Heart of Stone
+hash: 37d46dee
+kw: trample
+etb: may sacrifice @artifact.you.other > damage 4 @creature
+
+[tmt] Genghis Frog
+hash: 9ead3bd9
+kw: trample
+static: todo "Whenever Genghis Frog or another Mutant you control enters, create a Mutagen token."
+
+[tmt] Go Ninja Go
+hash: b1d88024
+spell: choose 1+
+mode: blink @creature.you
+mode: damage power(@creature.you) @creature.opp
+
+[tmt] Groundchuck & Dirtbag
+hash: 08adf0de
+kw: trample
+static: none "Whenever you tap a land for mana, add {G}."
+
+[tmt] Grounded for Life
+hash: 22cb8245
+static: cheaper @self
+spell: destroy @creature
+
+[tmt] Guac & Marshmallow Pizza
+hash: 95650ca0
+kw: flash
+etb: pt +2/+2 @creature eot ; untap @it
+act(mana,tap,sac(@self)): gain 3 @you
+
+[tmt] Hamato Guardian Stance
+hash: b47fbeed
+spell: pt +1/+3 @creature eot ; grant flying @it eot ; scry 1
+
+[tmt] Hard-Won Jitte
+hash: b09801e7
+static: grant double-strike @attached
+kw: equip(mana)
+
+[tmt] Henchbots
+hash: 59d1255e
+etb: exile @creature.opp.tapped while-source
+
+[tmt] High-Flying Ace
+hash: 6d394f34
+kw: flying
+act(mana) sorcery: grant flying @creature.!has=flying eot
+
+[tmt] Ice Cream Kitty
+hash: 411f70bf
+act(mana) sorcery: none "{2}, Sacrifice another creature or token: Draw a card."
+act(mana,tap,sac(@self)): gain 3 @you
+
+[tmt] Illegitimate Business
+hash: 3e689c6d
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana B|G
+
+[tmt] Improvised Arsenal
+hash: 98b09554
+static: pt +1/+0 @attached each(@artifact.you)
+act(mana): copy @self
+kw: equip(mana)
+
+[tmt] Insectoid Exterminator
+hash: f06c6a65
+kw: flying
+endstep: todo "Disappear - if a permanent left the battlefield under your control this turn, scry 1."
+
+[tmt] Jennika's Technique
+hash: 4254e576
+static: none "Sneak {R}"
+spell: damage 2 @creature#all
+
+[tmt] Jennika, Bad Apple Big Sister
+hash: 63a24f8e
+etb: token 1 2/2 R Mutant
+kw: typecycling(Plains,mana)
+
+[tmt] Karai's Technique
+hash: f0aa3764
+static: none "Sneak {W}{B}"
+spell: choose 1+
+mode: pt +3/+3 @creature eot
+mode: pt -3/-3 @creature eot
+
+[tmt] Karai, Future of the Foot
+hash: 666d2b3b
+static: none "Sneak {2}{W}{B}"
+hits: regrow @card.creature.gy.you ; todo "If her sneak cost was paid this turn, instead return that card to the battlefield."
+
+[tmt] Kitsune's Technique
+hash: 55048fae
+static: none "Sneak {1}{U}"
+spell: none "Target opponent mills half their library, rounded up."
+
+[tmt] Kitsune, Dragon's Daughter
+hash: 95301555
+kw: vigilance
+etb: todo "You may exchange control of two other target creatures controlled by different players."
+hits: todo "You may exchange control of two other target creatures controlled by different players."
+
+[tmt] Koya, Death from Above
+hash: dc826d1b
+kw: flying
+etb: todo "Exile up to one other target creature. At the beginning of the next end step, you may pay {3}{B}. If you don't, return that card to the battlefield under its owner's control."
+
+[tmt] Krang & Shredder
+hash: d46713da
+etb: none "Each opponent exiles cards from the top of their library until they exile a nonland card."
+attacks: none "Each opponent exiles cards from the top of their library until they exile a nonland card."
+endstep: todo "Disappear - if a permanent left the battlefield under your control this turn, you may cast a card exiled with Krang & Shredder without paying its mana cost."
+
+[tmt] Krang, Master Mind
+hash: bdb2fd83
+kw: affinity(artifact)
+etb: none "If you have fewer than four cards in hand, draw cards equal to the difference."
+static: pt +1/+0 @self each(@artifact.you.other)
+
+[tmt] Krang, Utrom Warlord
+hash: 5b896ebc
+kw: flying, trample, indestructible, haste
+static: grant flying,trample,indestructible,haste @creature.artifact.you.other#all
+
+[tmt] Leader's Talent
+hash: 4980c596
+on attacks @creature.you once: put +1/+1 1 @it
+static: todo "{2}{W}: Level 2. Whenever a creature you control leaves the battlefield, if it had a counter on it, you gain 2 life."
+static: todo "{3}{W}: Level 3. Whenever you cast a spell, put a +1/+1 counter on each creature you control."
+
+[tmt] Leatherhead, Swamp Stalker
+hash: bd14dab5
+kw: trample
+static: todo "Leatherhead enters with a hexproof counter on her."
+hits: todo "You may remove a counter from her. When you do, destroy target artifact or enchantment that player controls."
+
+[tmt] Leonardo's Technique
+hash: 4fa95d53
+static: none "Sneak {1}{W}"
+spell: raise @card.creature.mv<=3.gy.you#1-2
+
+[tmt] Leonardo, Big Brother
+hash: ef373818
+static: none "Sneak {W}"
+static: pt +1/+0 @self each(@creature.you.other)
+
+[tmt] Leonardo, Cutting Edge
+hash: 7731b5ba
+static: none "Sneak {W}"
+kw: lifelink
+on gain @you: put +1/+1 1 @self
+
+[tmt] Leonardo, Leader in Blue
+hash: 27671e1d
+static: none "Sneak {3}{W}{W}"
+etb: todo "If his sneak cost was paid, creatures you control get +2/+0 until end of turn."
+act(mana): grant first-strike @self eot
+
+[tmt] Leonardo, Sewer Samurai
+hash: 60463b46
+static: none "Sneak {2}{W}{W}"
+kw: double-strike
+static: none "During your turn, you may cast creature spells with power or toughness 1 or less from your graveyard. If you cast a spell this way, that creature enters with a finality counter on it."
+
+[tmt] Lessons from Life
+hash: 609d953e
+spell: draw 3 @you ; none "You may put a land card from your hand onto the battlefield tapped."
+
+[tmt] Lita, Little Orphan Amphibian
+hash: a770129b
+on enters @creature.you.other: todo "Choose one that hasn't been chosen this turn: put a +1/+1 counter on Lita; or create a Food token; or scry 1."
+
+[tmt] Lord Dregg, Insect Invader
+hash: 17f037e0
+kw: flying
+endstep: todo "Disappear - if a permanent left the battlefield under your control this turn, create a 1/1 black Insect Warrior creature token with flying."
+act(mana,sac(@permanent.you.token)): draw 1 @you
+
+[tmt] Madame Null, Power Broker
+hash: 73b239db
+kw: deathtouch
+on enters @creature.you.other: todo "You may pay life equal to its power. If you do, put that many +1/+1 counters on it."
+
+[tmt] Manhole Missile
+hash: fde785c3
+spell: damage 3 @creature ; none "You may put a card from your hand on the bottom of your library. If you do, draw a card."
+
+[tmt] Mechanized Ninja Cavalry
+hash: 5eda5cbf
+etb: token 1 1/1 colorless Robot,Artifact
+
+[tmt] Metalhead
+hash: e7cdbc8b
+etb: bounce @artifact+creature.other#upto1
+act(mana,sac(@artifact.you.other)): put +1/+1 1 @self ; grant menace,haste @self eot
+
+[tmt] Michelangelo's Technique
+hash: 36421a2d
+static: none "Sneak {3}{G}"
+spell: search "look at the top eight cards of your library; put up to two creature cards with total mana value 6 or less from among them onto the battlefield and the rest on the bottom in a random order"
+
+[tmt] Michelangelo, Game Master
+hash: 703e5217
+endstep: todo "Disappear - if a permanent left the battlefield under your control this turn, put a +1/+1 counter on Michelangelo."
+
+[tmt] Michelangelo, Improviser
+hash: c9842f20
+static: none "Sneak {2}{G}{G}"
+hits: none "You may put a creature card and/or a land card from your hand onto the battlefield."
+
+[tmt] Michelangelo, Mutant BFF
+hash: f2489e69
+static: todo "Each creature you control with a counter on it can't be blocked by more than one creature."
+etb: todo "Create a Mutagen token."
+attacks: todo "Create a Mutagen token."
+
+[tmt] Michelangelo, Weirdness to 11
+hash: 31332bd6
+etb: todo "Create a Mutagen token."
+static: todo "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."
+
+[tmt] Mighty Mutanimals
+hash: 5828385f
+etb: token 1 2/2 R Mutant
+on enters @creature.you.other: put +1/+1 1 @creature.you
+
+[tmt] Mikey & Don, Party Planners
+hash: ee7e7df5
+kw: ward(mana)
+static: none "You may look at the top card of your library any time."
+static: todo "You may play lands and cast Mutant, Ninja, or Turtle spells from the top of your library. If you cast a creature spell this way, that creature enters with an additional +1/+1 counter on it."
+
+[tmt] Mikey & Leo, Chaos & Order
+hash: 0a5ca99e
+static: none "Whenever you put a counter on a creature you control, draw a card. This ability triggers only once each turn."
+
+[tmt] Mind Transfer Protocol
+hash: 2bedd7f9
+spell: todo "Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness 4/5." ; draw 1 @you
+
+[tmt] Mona Lisa, Science Geek
+hash: 0422f688
+kw: reach
+act(tap): none "Add X mana of any one color, where X is Mona Lisa's power."
+
+[tmt] Mondo Gecko
+hash: eadbda87
+act(mana,discard(1)): none "Until end of turn, Mondo Gecko becomes the color of your choice and gains hexproof from that color."
+hits: none "Draw a card for each color among permanents you control."
+
+[tmt] Mouser Attack!
+hash: 5447683f
+spell: choose 1
+mode: token 1 1/1 colorless Robot,Artifact
+mode: pt +3/+0 @creature eot ; grant first-strike @it eot
+
+[tmt] Mouser Foundry
+hash: 2d39039a
+etb: token 1 1/1 colorless Robot,Artifact
+on leaves @self: token 1 1/1 colorless Robot,Artifact
+act(mana,sac(@self)): damage 3 @creature
+
+[tmt] Mouser Mark III
+hash: 25f08d44
+static: if(count(@artifact.you.other)=0) forbid attack @self
+
+[tmt] Mutagen Man, Living Ooze
+hash: e8c80c2a
+kw: trample
+static: cheaper @ability.you
+etb: todo "Create X Mutagen tokens."
+
+[tmt] Mutant Chain Reaction
+hash: 5181163a
+spell: todo "Destroy up to one target artifact, enchantment, or creature with flying. Create a Mutagen token."
+
+[tmt] Mutant Town
+hash: 00b8a692
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana G|U
+
+[tmt] Mutant Town Musicians
+hash: 178fb36b
+kw: trample
+on enters @creature.you.other: pt +1/+0 @self eot
+
+[tmt] New Generation's Technique
+hash: 17853f8a
+static: none "Sneak {2}{G}"
+spell: search "up to two basic land cards onto the battlefield tapped"
+
+[tmt] Ninja Teen
+hash: f4417c32
+on leaves @creature.you: lose 1 @opp
+static: todo "{1}{B}: Level 2. Creatures you control get +1/+0 and have menace."
+static: none "{B}: Level 3. Creature cards in your graveyard have sneak {3}{B}. You may cast creature spells from your graveyard using their sneak abilities."
+
+[tmt] Nobody
+hash: f0cb3676
+etb: bounce @artifact.you.other#upto1 ; scry 1
+
+[tmt] North Wind Avatar
+hash: 49c68e47
+kw: flying
+etb: none "If you cast it, you may put a card you own from outside the game into your hand."
+
+[tmt] Northampton Farm
+hash: 827371e6
+act(tap): mana C
+act(mana,tap): todo "Exile target creature you own."
+act(mana,tap,sac(@self)): todo "Return a creature card exiled with this land to the battlefield under your control. Return each other card exiled with this land to its owner's hand."
+
+[tmt] Novel Nunchaku
+hash: be4bc5eb
+etb: attach @self @creature.you > fight @attached @creature.opp#upto1
+static: pt +1/+1 @attached
+static: grant trample @attached
+kw: equip(mana)
+
+[tmt] Null Group Biological Assets
+hash: 31a55dd8
+static: if(your-turn) grant first-strike @self
+attacks: none "You may discard a card. If you do, draw a card."
+
+[tmt] Old Hob, Alleycat Blues
+hash: bc36c3a6
+combat: todo "Create a 2/2 red Mutant creature token. It gains haste until end of turn. Destroy it at the beginning of the next end step."
+act(mana): grant indestructible @creature.token.attacking eot
+
+[tmt] Omni-Cheese Pizza
+hash: c2e81743
+etb: draw 1 @you
+act(mana,tap,sac(@self)): mana any
+act(mana,tap,sac(@self)): gain 3 @you
+
+[tmt] Ooze Spill
+hash: c1c8ec44
+spell: cancel @spell ; todo "Create a Mutagen token."
+
+[tmt] Oroku Saki, Shredder Rising
+hash: db7aacf6
+static: none "Sneak {1}{B}"
+hits: draw 1 @you ; lose 1 @you
+
+[tmt] Pain 101
+hash: 0c428f43
+spell: grant deathtouch @creature eot ; grant {dies: raise @self tapped} @it eot
+
+[tmt] Paramecia Coloniex
+hash: 479db536
+etb: mill 3 @you
+dies: none "You may exile it. When you do, put target creature card from your graveyard on top of your library."
+
+[tmt] Party Dude
+hash: 2a2d9429
+etb: todo "Each player creates a Food token."
+static: none "{1}{G}: Level 2. Whenever an artifact an opponent controls is put into a graveyard from the battlefield, draw a card."
+static: todo "{4}{G}: Level 3. Whenever one or more of your opponents are attacked, up to one target attacking creature gets +X/+X until end of turn, where X is the number of cards in your hand."
+
+[tmt] Pizza Face, Gastromancer
+hash: 590d6da2
+etb: token 1 Food
+endstep: todo "Disappear - if a permanent left the battlefield under your control this turn, put three +1/+1 counters on up to one other target artifact or creature. If it isn't a creature, it becomes a 0/0 Mutant creature in addition to its other types."
+act(mana,tap,sac(@self)): gain 15 @you
+
+[tmt] Prehistoric Pet
+hash: afa0e280
+static: todo "This creature can't be blocked by creatures with greater power."
+act(mana,tap) sorcery: bounce @creature.you.other
+
+[tmt] Primordial Pachyderm
+hash: 40b71741
+kw: reach, trample
+etb: gain 2 @you
+
+[tmt] Punk Frogs
+hash: 09a8e390
+kw: ward(mana)
+
+[tmt] Purple Dragon Punks
+hash: 4ff1f9e8
+act(tap): mana R ; none "Spend this mana only to cast an artifact spell or to activate an ability."
+
+[tmt] Putrid Pals
+hash: 04b662f8
+kw: deathtouch
+static: todo "Disappear - if a permanent left the battlefield under your control this turn, this creature enters with two +1/+1 counters on it."
+
+[tmt] Quintessential Katana
+hash: 6d440c71
+static: pt +1/+1 @attached
+static: todo "Equipped creature has: Whenever this creature deals combat damage, untap it and you gain 2 life."
+on enters @creature.you.type=Ninja: may attach @self @it
+kw: equip(mana)
+
+[tmt] Ragamuffin Raptor
+hash: 8f87ea63
+etb: none "Return up to one target creature or Food card from your graveyard to your hand."
+
+[tmt] Raph & Leo, Sibling Rivals
+hash: 26e5c07d
+attacks: todo "If it's the first combat phase of the turn, untap one or two target attacking creatures. After this phase, there is an additional combat phase."
+
+[tmt] Raph & Mikey, Troublemakers
+hash: 987890db
+kw: trample, haste
+attacks: todo "Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield tapped and attacking and the rest on the bottom of your library in a random order."
+
+[tmt] Raphael's Technique
+hash: 50cdbdf6
+static: none "Sneak {2}{R}"
+spell: none "Each player may discard their hand and draw seven cards."
+
+[tmt] Raphael, Most Attitude
+hash: 84224876
+kw: menace
+on enters @creature.you.other: none "You may exile the top card of your library."
+attacks: none "Until end of turn, you may play a card exiled with Raphael."
+
+[tmt] Raphael, Ninja Destroyer
+hash: 1c4a8d5b
+static: todo "Raphael must be blocked if able."
+on damaged @self: none "Add that much {R}. Until end of turn, you don't lose this mana as steps and phases end."
+
+[tmt] Raphael, Tough Turtle
+hash: 8b069822
+on enters @creature.you.other: damage 1 @opp
+
+[tmt] Raphael, the Nightwatcher
+hash: 9a646ce7
+static: none "Sneak {1}{R}{R}"
+static: grant double-strike @creature.you.attacking#all
+
+[tmt] Rat King, Verminister
+hash: caee1451
+endstep: todo "Disappear - if a permanent left the battlefield under your control this turn, create a 1/1 black Rat creature token and put a +1/+1 counter on Rat King."
+act(tap,sac(@creature.you.type=Rat#3)): none "Return target creature card and all other cards with the same name as that card from your graveyard to the battlefield tapped."
+
+[tmt] Ravenous Robots
+hash: d3ca01e6
+on cast @spell.artifact.you: token 1 1/1 colorless Robot,Artifact
+act(mana,tap): grant haste @creature.token.you#all eot
+
+[tmt] Ray Fillet, Man Ray
+hash: 19ed7330
+kw: flying
+etb: todo "Create a Mutagen token."
+act(mana): none "{2}, Remove a +1/+1 counter from a creature you control: Draw a card."
+
+[tmt] Renet, Temporal Apprentice
+hash: 95bad2f1
+kw: flash
+etb: todo "Return each other nonland permanent that entered this turn to its owner's hand."
+
+[tmt] Retro-Mutation
+hash: 452ba832
+kw: flash, enchant(creature)
+static: base 0/1 @attached
+static: add-type Turtle @attached
+static: forbid attack @attached
+static: lose-abilities @attached
+static: todo "It loses all other creature types."
+
+[tmt] Return to the Sewers
+hash: b900eac7
+spell: tuck @creature ; todo "You create a Mutagen token."
+
+[tmt] Rock Soldiers
+hash: 4a270a6c
+etb: destroy @artifact.!creature#upto1
+
+[tmt] Rocksteady, Crash Courser
+hash: a08dee17
+static: todo "Rocksteady can't be blocked by more than one creature."
+static: todo "Boars you control can't be blocked by more than one creature."
+kw: typecycling(Forest,mana)
+
+[tmt] Sally Pride, Lioness Leader
+hash: 61cf2d1d
+etb: token count(@creature.you.!token) 2/2 R Mutant
+attacks: put +1/+1 1 @creature.you#all
+
+[tmt] Savanti Romero, Time's Exile
+hash: c81a318c
+kw: trample
+combat: put +1/+1 1 @self ; draw counters(+1/+1,@self) @you ; lose counters(+1/+1,@self) @you
+
+[tmt] Saved by the Shell
+hash: 6a8fab45
+static: cheaper @self
+spell: put +1/+1 1 @creature.you ; grant trample,hexproof,indestructible @it eot
+
+[tmt] Sewer-veillance Cam
+hash: ea858a5e
+kw: flash
+etb: may tap @creature
+on leaves @self: may tap @creature
+act(mana,sac(@self)): draw 2 @you
+
+[tmt] Shark Shredder, Killer Clone
+hash: a1d6ef7d
+static: none "Sneak {3}{B}{B}"
+kw: first-strike
+hits: none "Put up to one target creature card from that player's graveyard onto the battlefield under your control. It enters tapped and attacking that player."
+
+[tmt] Shredder's Armor
+hash: 68470fca
+static: pt +2/+1 @attached
+etb: attach @self @creature.you
+static: todo "Equip - Sacrifice another nonland permanent. Activate only once each turn."
+
+[tmt] Shredder's Revenge
+hash: c677d51d
+spell: choose 1
+mode: discard 2 @player
+mode: draw 2 @player ; lose 2 @it
+
+[tmt] Shredder's Technique
+hash: 8a63e2bb
+static: none "Sneak {B}"
+spell: todo "Destroy target creature or enchantment. If an enchantment was destroyed this way, you lose 2 life."
+
+[tmt] Shredder, Unrelenting
+hash: d3d302c2
+static: none "Sneak {3}{B}"
+kw: deathtouch
+etb: grant deathtouch @creature.you.other eot
+attacks: grant deathtouch @creature.you.other eot
+
+[tmt] Skateboard
+hash: 69e8d798
+etb: tap @permanent
+static: pt +1/+0 @attached
+static: grant haste @attached
+kw: equip(mana)
+
+[tmt] Slash, Reptile Rampager
+hash: dc9b63a7
+on enters @creature.you.other: damage 2 @opp
+attacks: token 1 2/2 R Mutant
+
+[tmt] Slithering Cryptid
+hash: be870c25
+etb: todo "Create a Mutagen token."
+
+[tmt] South Wind Avatar
+hash: edb5ddcb
+kw: deathtouch
+on dies @creature.you.other: gain toughness(@it) @you
+on gain @you: lose 1 @opp
+
+[tmt] Spicy Oatmeal Pizza
+hash: adbf74e8
+etb: damage 4 @any ; damage 3 @you
+act(mana,tap,sac(@self)): gain 3 @you
+
+[tmt] Splinter's Technique
+hash: 1cf9df51
+static: none "Sneak {1}{B}"
+spell: search "a card, put that card into your hand, then shuffle"
+
+[tmt] Splinter, Hamato Yoshi
+hash: 3de75535
+static: none "Sneak {B}"
+kw: menace
+static: pt +1/+1 @creature.you.other.type=Ninja#all
+
+[tmt] Splinter, Radical Rat
+hash: 6cd5a4e1
+static: todo "If a triggered ability of a Ninja creature you control triggers, that ability triggers an additional time."
+act(mana): forbid be-blocked @creature.type=Ninja eot
+
+[tmt] Squirrelanoids
+hash: f4d41ef0
+kw: deathtouch
+
+[tmt] Stockman, Mad Fly-entist
+hash: e4cbf89c
+kw: flying, typecycling(Island,mana)
+etb: draw 1 @you ; discard 1 @you
+
+[tmt] Stomped by the Foot
+hash: d7348a7e
+spell: pt -2/-2 @creature eot ; todo "Kicker - Sacrifice an artifact or creature. If this spell was kicked, that creature gets -5/-5 until end of turn instead."
+
+[tmt] Super Shredder
+hash: 2fd2114c
+kw: menace
+on leaves @permanent.other: put +1/+1 1 @self
+
+[tmt] TCRI Building
+hash: a06a3361
+static: enters-tapped
+etb: gain 1 @you
+act(tap): mana U|R
+
+[tmt] Tainted Treats
+hash: e9a74662
+spell: destroy @artifact+creature ; if(mv(@it)<=4) token 1 Food
+
+[tmt] Technodrome
+hash: 7065a91d
+kw: reach, trample
+static: if(power(@self)<=5) forbid attack @self
+static: if(power(@self)<=5) forbid block @self
+act(tap,sac(@artifact.you.other)): draw 1 @you ; put +1/+1 1 @self
+
+[tmt] Tenderize
+hash: 2eafc43c
+spell: damage power(@creature.you) @creature.opp
+
+[tmt] The Cloning of Shredder
+hash: c5b90365
+kw: saga(3)
+chapter 1: todo "Exile target creature card from your graveyard. Create a token that's a copy of it, except it isn't legendary and is a Mutant in addition to its other types."
+chapter 2,3: todo "Create a token that's a copy of a card exiled with this Saga, except it isn't legendary and is a Mutant in addition to its other types."
+
+[tmt] The Last Ronin
+hash: 7e6a4f6f
+kw: saga(3)
+chapter 1: destroy @creature#all
+chapter 2: mill 4 @you ; regrow @card.creature.gy.you
+chapter 3: todo "Whenever a creature you control attacks alone this turn, put three +1/+1 counters on it. It gains trample, lifelink, and indestructible until end of turn."
+
+[tmt] The Last Ronin's Technique
+hash: 90e3af07
+static: none "Sneak {1}{W}"
+spell: token 3 1/1 W Ninja,Turtle,Spirit ; none "If this spell's sneak cost was paid, they enter tapped and attacking."
+
+[tmt] The Neutrinos
+hash: 0843e570
+kw: flying
+on enters @creature.you.other: pt +1/+0 @self eot
+attacks: blink @creature.you#upto1
+
+[tmt] The Ooze
+hash: a58de93c
+static: todo "Whenever a creature you control with a +1/+1 counter on it leaves the battlefield, create a Mutagen token for each +1/+1 counter on it."
+act(tap): exile @card.gy ; todo "Create a Mutagen token."
+
+[tmt] Tokka & Rahzar, Terrible Twos
+hash: 09421d29
+static: forbid be-countered @self
+kw: menace
+static: todo "Whenever a player casts a spell, if the amount of mana spent to cast it was less than its mana value, Tokka & Rahzar deal 3 damage to that player."
+
+[tmt] Transdimensional Bovine
+hash: 521f8ede
+kw: flying
+act(tap): none "Add two mana of any one color."
+
+[tmt] Triceraton Commander
+hash: 6a0f8dbb
+kw: flying
+etb: token X 2/2 W Dinosaur,Soldier
+attacks: pt +1/+1 @creature.you.other.type=Dinosaur#all eot ; grant flying @it eot
+
+[tmt] Tunnel Rats
+hash: e41493c5
+act(mana): raise @self tapped
+
+[tmt] Turncoat Kunoichi
+hash: 3cd364db
+static: none "Sneak {2}{W}{B}"
+etb: exile @creature.opp while-source ; todo "If this creature's sneak cost was paid, instead exile the chosen creature."
+
+[tmt] Turtle Blimp
+hash: 6835b2c6
+kw: flying, crew(2)
+etb: token 1 2/2 R Mutant
+
+[tmt] Turtle Lair
+hash: 9f99bb76
+act(tap): mana C
+act(tap): mana any ; none "Spend this mana only to cast a Ninja or Turtle spell."
+act(mana,tap): todo "Target Ninja or Turtle can't be blocked this turn."
+
+[tmt] Turtle Power!
+hash: 3eb36cb5
+kw: flash
+static: pt +2/+2 @creature.you.type=Turtle#all
+
+[tmt] Turtle Van
+hash: 7a2442cd
+attacks: todo "Put a +1/+1 counter on target creature that crewed it this turn. Then if that creature is a Mutant, Ninja, or Turtle, double the number of +1/+1 counters on it."
+kw: crew(1)
+
+[tmt] Turtles Forever
+hash: 40729d0d
+spell: search "library and/or outside the game for exactly four legendary creature cards you own with different names; an opponent chooses two of them; put those into your hand and shuffle the rest into your library"
+
+[tmt] Turtles in Time
+hash: 103e198f
+spell: bounce @creature#all ; none "Each player may shuffle their hand and graveyard into their library, then each player who does draws seven cards. Exile Turtles in Time."
+
+[tmt] Uneasy Alliance
+hash: 2b08f479
+kw: enchant(creature)
+static: forbid attack @attached
+static: forbid block @attached
+act(mana,sac(@self)) sorcery: exile @attached ; token 1 1/1 B Ninja
+
+[tmt] Utrom Scientists
+hash: 46b2e1cd
+etb: tap @creature#upto1 ; put stun 1 @it
+
+[tmt] Venus, Torn Between Worlds
+hash: 8d6464a6
+on damaged @self: put +1/+1 damage-dealt @self
+static: none "Whenever a creature you control with a counter on it deals combat damage to a player, you may pay {U}. If you do, draw a card."
+
+[tmt] Weather Maker
+hash: c5445614
+on enters @land.you: put charge 1 @self
+act(tap): mana any
+act(tap,remove(charge,2)): mana CC
+act(tap,remove(charge,3)): damage 3 @any
+
+[tmt] West Wind Avatar
+hash: 73eee37f
+kw: trample
+etb: todo "You may sacrifice a token or a land. If you do, you gain 3 life."
+attacks: todo "You may sacrifice a token or a land. If you do, you gain 3 life."
+endstep: todo "Disappear - if a permanent left the battlefield under your control this turn, draw a card."
+
+[tmt] Wingnut, Bat on the Belfry
+hash: b208b12a
+on enters @creature.you.other: choose 1
+mode: grant flying @self eot
+mode: grant menace @self eot
+mode: grant haste @self eot
+attacks: pt +1/+0 @creature.attacking.other#all eot
+
+[tmt] Zog, Triceraton Castaway
+hash: 4d343213
+kw: reach, trample, typecycling(Mountain,mana)
+etb: forbid block @creature eot
+
+[tmt] Zoo Escapees
+hash: 60331f37
+on leaves @self: todo "Create a Mutagen token."
