@@ -188,3 +188,5 @@ battle.lock.both = Locked
 battle.lock.noAttack = Cannot attack
 battle.lock.noBlock = Cannot block
 category.Tokens = Tokens
+token.use = Use in battle
+token.used = In use

@@ -690,6 +690,15 @@ namespace MtgPaiGow.Core.Tests
             Assert.IsNull(Battle.PictureFor(Creature(1, 1, "Hero"), pictures));
         }
 
+        [Test]
+        public void ChoosePicture_ReplacesTheChoiceForThatTokenOnly()
+        {
+            Card Picture(string id, string name) => new Card(id, name, "tfra", "Tokens", Rarity.Common, "Token Creature", "", 1, 1);
+            var pictures = new[] { Picture("a", "Soldier"), Picture("b", "Soldier"), Picture("c", "Beast") };
+
+            CollectionAssert.AreEqual(new[] { "c", "b" }, Battle.ChoosePicture(new[] { "a", "c" }, pictures[1], pictures));
+        }
+
         // every translated entry in one fight must neither throw nor loop
         [Test]
         public void Fight_EveryTranslatedCard_PlaysThrough()

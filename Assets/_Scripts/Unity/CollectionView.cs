@@ -43,7 +43,9 @@ namespace MtgPaiGow.Client
         private GameObject _detail;
         private Func<Rarity, Material> _foilFor;
         private RawImage _detailImage;
-        private TMP_Text _detailLabel, _detailInfo;
+        private TMP_Text _detailLabel, _detailInfo, _useLabel;
+        private Button _use;            // "use in battle", only for a token with more than one owned picture
+        private Card _shownCard;
 
         public void Show(Func<List<(string key, string name, bool special, List<Card> cards)>> sections, Collection collection, UiTheme theme, Func<Rarity, Material> foilFor, ICollection<string> newIds, Func<string, Task<bool>> load)
         {
@@ -255,6 +257,8 @@ namespace MtgPaiGow.Client
         private void ShowDetail(Card card, int count, Texture texture)
         {
             _detailImage.texture = texture;
+            _shownCard = card;
+            RefreshUse();
             _detailImage.material = _foilFor(card.Rarity); // holographic for rare and mythic, rounded plain otherwise
             _detailLabel.text = card.Name;
             var rarity = Loc.RarityName(card.Rarity);
@@ -262,6 +266,31 @@ namespace MtgPaiGow.Client
             _detail.transform.SetAsLastSibling(); // on top of the bars, whatever was added to the canvas since
             _detail.SetActive(true);
             StartCoroutine(PopIn(_detailImage.rectTransform));
+        }
+
+        // The owned pictures of the shown token; empty for everything that cannot lie on the battle table.
+        private List<Card> Pictures()
+        {
+            if (!_shownCard.TypeLine.StartsWith("Token") || !Battle.Fights(_shownCard)) return new List<Card>();
+            return _sections.Where(s => s.key == TokensKey).SelectMany(s => s.cards)
+                .Where(c => _collection.CountOf(c.Id) > 0 && PackGenerator.SameToken(c) == PackGenerator.SameToken(_shownCard)).ToList();
+        }
+
+        private void RefreshUse()
+        {
+            bool choice = Pictures().Count > 1;
+            _use.gameObject.SetActive(choice);
+            if (!choice) return;
+            bool used = GameSettings.TokenPictures.Contains(_shownCard.Id);
+            _use.interactable = !used;
+            _use.GetComponent<SmoothPanel>().color = used ? new Color(1f, 1f, 1f, 0.8f) : Color.white;
+            _useLabel.text = Loc.Get(used ? "token.used" : "token.use");
+        }
+
+        private void UseShown()
+        {
+            GameSettings.TokenPictures = Battle.ChoosePicture(GameSettings.TokenPictures, _shownCard, Pictures());
+            RefreshUse();
         }
 
         private static IEnumerator PopIn(RectTransform rect)
@@ -379,7 +408,12 @@ namespace MtgPaiGow.Client
             UiStyle.StyleText(_detailInfo, null, UiStyle.Caption, UiStyle.TextDim);
             var hint = Stretch("Hint", overlay, new Vector2(0f, 0f), new Vector2(1f, 0f), Vector2.zero, Vector2.zero);
             hint.sizeDelta = new Vector2(-80, 60);
-            hint.anchoredPosition = new Vector2(0, 200);
+            hint.anchoredPosition = new Vector2(0, 130);
+            _use = MainMenu.AddButton("Use", overlay, _theme, new Vector2(620, UiStyle.MinTouch), new Vector2(0.5f, 0f));
+            ((RectTransform)_use.transform).anchoredPosition = new Vector2(0, 240);
+            _useLabel = MainMenu.AddText("Label", (RectTransform)_use.transform, UiStyle.Body, UiStyle.AccentText, new Vector2(0.5f, 0.5f), new Vector2(580, 100), _theme.titleFont);
+            _useLabel.raycastTarget = false;
+            _use.onClick.AddListener(UseShown);
             var hintText = hint.gameObject.AddComponent<TextMeshProUGUI>();
             UiStyle.StyleText(hintText, null, UiStyle.Caption, UiStyle.TextDim);
             LocalizedText.Bind(hintText, () => Loc.Get("collection.closeHint"));

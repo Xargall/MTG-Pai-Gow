@@ -80,12 +80,13 @@ namespace MtgPaiGow.Core
         {
             var found = cards.SelectMany(c => c.TokenIds.Split(','))
                 .Where(_tokens.ContainsKey).Select(id => _tokens[id])
-                .GroupBy(Same).Select(g => g.ElementAt(_random.Next(g.Count()))).ToList(); // two pictures: one token, either picture
+                .GroupBy(SameToken).Select(g => g.ElementAt(_random.Next(g.Count()))).ToList(); // two pictures: one token, either picture
             if (found.Count == 0 && _tokens.Count > 0) found.Add(_tokens.Values.ElementAt(_random.Next(_tokens.Count)));
             return found;
         }
 
-        private static string Same(Card t) => $"{t.Name}|{t.TypeLine}|{t.Power}|{t.Toughness}|{t.Colors}|{t.OracleText}";
+        /// <summary>Equal for two token cards that are one token with different pictures.</summary>
+        public static string SameToken(Card t) => $"{t.Name}|{t.TypeLine}|{t.Power}|{t.Toughness}|{t.Colors}|{t.OracleText}";
 
         // Wonder Pick: 5 distinct cards, drawn from a normal pack so the rarity odds stay the same.
         // shortcut: the rare slot of the pack is in the 5 only 5 times in 14; give picks a guaranteed highlight if they feel dull.

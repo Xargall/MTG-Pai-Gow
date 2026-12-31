@@ -184,7 +184,7 @@ namespace MtgPaiGow.Client
                     await EnsureLoaded(code);
                     return _sets.Find(s => s.code == code).Loaded;
                 };
-                _battle.TokenPictures = code => (IReadOnlyList<Card>)_sets.Find(s => s.code == code)?.tokens ?? new Card[0];
+                _battle.TokenPictures = TokenPictures;
                 _battle.SetSets(SetCovers());
                 _screens.Register(AppScreen.Battle, _battle.gameObject);
                 _menu.BattleSelected += ShowBattle;
@@ -314,6 +314,18 @@ namespace MtgPaiGow.Client
         private IEnumerable<(SetData set, Card card)> OwnedSpecials(SpecialKind kind) =>
             _sets.SelectMany(s => s.special.Where(c => _collection.CountOf(c.Id) > 0 && SpecialSets.Kind(s.code, c.SetCode) == kind)
                                            .Select(c => (s, c)));
+
+        // The set's tokens give the default picture. The player's chosen ones go first, also those of other sets:
+        // the battle takes the first that fits.
+        // shortcut: a choice from a set that is not loaded in this session is ignored.
+        private IReadOnlyList<Card> TokenPictures(string code, bool mine)
+        {
+            var own = (IEnumerable<Card>)_sets.Find(s => s.code == code)?.tokens ?? new Card[0];
+            if (!mine) return own.ToList();
+            var chosen = new HashSet<string>(GameSettings.TokenPictures);
+            var picked = _sets.SelectMany(s => s.tokens).Where(t => t.ImageUrl != "" && chosen.Contains(t.Id));
+            return picked.Concat(own).ToList();
+        }
 
         private IEnumerable<Card> OwnedTokens(SetData set) => set.tokens.Where(t => _collection.CountOf(t.Id) > 0);
 

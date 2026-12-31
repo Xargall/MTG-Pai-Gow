@@ -294,6 +294,14 @@ namespace MtgPaiGow.Core
                 .ThenByDescending(p => p.Colors.OrderBy(c => c).SequenceEqual(made.Colors.OrderBy(c => c)))
                 .FirstOrDefault();
 
+        /// <summary>The chosen token pictures (card ids) after the player picked one: it replaces the choice made
+        /// before among the other pictures of that token.</summary>
+        public static string[] ChoosePicture(IEnumerable<string> chosen, Card picked, IEnumerable<Card> pictures)
+        {
+            var others = pictures.Where(p => PackGenerator.SameToken(p) == PackGenerator.SameToken(picked)).Select(p => p.Id);
+            return chosen.Except(others).Append(picked.Id).ToArray();
+        }
+
         /// <summary>More round wins take the match, equal wins are a draw.</summary>
         public static Outcome Judge(IReadOnlyCollection<Round> rounds)
         {

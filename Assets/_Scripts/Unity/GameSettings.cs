@@ -36,6 +36,13 @@ namespace MtgPaiGow.Client
             set { PlayerPrefs.SetString("promoSets", string.Join(",", value)); PlayerPrefs.Save(); }
         }
 
+        /// <summary>Ids of the token pictures the player wants to see in battle (design/tokens.md).</summary>
+        public static string[] TokenPictures
+        {
+            get => PlayerPrefs.GetString("tokenPictures", "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries);
+            set { PlayerPrefs.SetString("tokenPictures", string.Join(",", value)); PlayerPrefs.Save(); }
+        }
+
         // Every sound that is not music.
         public static bool Sounds
         {
