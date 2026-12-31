@@ -126,6 +126,9 @@ namespace MtgPaiGow.Client
             grid.constraintCount = 2;
         }
 
+        /// <summary>The token cards of a set, shown when a fight makes a token.</summary>
+        public Func<string, IReadOnlyList<Card>> TokenPictures { set => _stage.TokenPictures = value; }
+
         /// <summary>Shows one booster per set to fight with; call it again when the player got a new set.</summary>
         public void SetSets(IReadOnlyList<(string code, string name, Card cover)> sets)
         {

@@ -62,6 +62,9 @@ namespace MtgPaiGow.Client
         /// <summary>The card texts, for the values on the tiles.</summary>
         public Func<Card, IReadOnlyList<Ability>> Notes;
 
+        /// <summary>The token cards of a set, for the pictures of tokens made in a fight.</summary>
+        public Func<string, IReadOnlyList<Card>> TokenPictures;
+
         /// <summary>The place for the deck panels, at the bottom; it slides away while a round is played.</summary>
         public RectTransform Tray { get; private set; }
 
@@ -424,10 +427,19 @@ namespace MtgPaiGow.Client
             if (side.Tiles[lane] != null) Destroy(side.Tiles[lane].gameObject);
             foreach (var buried in side.Grave.GetComponentsInChildren<BattleTile>())
                 if (buried.Card == card) { Destroy(buried.gameObject); break; } // raised: it leaves the graveyard
-            var tile = BattleTile.Create(side.Places[lane], card, new[] { card }, _theme, Notes);
+            var tile = BattleTile.Create(side.Places[lane], WithPicture(card), new[] { card }, _theme, Notes);
             tile.transform.SetSiblingIndex(1);
             tile.Tapped += ShowDetail;
             side.Tiles[lane] = tile;
+        }
+
+        // A token made in the fight has no picture of its own: it borrows the one of the token card of its set.
+        private Card WithPicture(Card card)
+        {
+            if (card.ImageUrl != "" || TokenPictures == null) return card;
+            var picture = Battle.PictureFor(card, TokenPictures(card.SetCode));
+            return picture == null ? card : new Card(card.Id, card.Name, card.SetCode, card.SetName, card.Rarity, card.TypeLine,
+                picture.ImageUrl, card.Power, card.Toughness, card.Colors, card.Keywords, card.OracleText, card.ManaValue);
         }
 
         private IEnumerator Run(Show show, Action done)

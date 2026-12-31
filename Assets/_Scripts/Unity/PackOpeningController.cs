@@ -184,6 +184,7 @@ namespace MtgPaiGow.Client
                     await EnsureLoaded(code);
                     return _sets.Find(s => s.code == code).Loaded;
                 };
+                _battle.TokenPictures = code => (IReadOnlyList<Card>)_sets.Find(s => s.code == code)?.tokens ?? new Card[0];
                 _battle.SetSets(SetCovers());
                 _screens.Register(AppScreen.Battle, _battle.gameObject);
                 _menu.BattleSelected += ShowBattle;

@@ -671,6 +671,25 @@ namespace MtgPaiGow.Core.Tests
             Assert.AreEqual(Lock.None, round.Steps[0].MineLocks[0]);
         }
 
+        [Test]
+        public void Fight_AFoodToken_IsEatenForThreeLife()
+        {
+            var notes = Notes(("Feast", "spell: token 2 Food"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1), Spell("Feast"), Land }, new[] { Creature(1, 5), Land, Land }, true, notes);
+
+            Assert.AreEqual(Battle.Life + 6, round.Steps[0].PlayerLife);
+        }
+
+        [Test]
+        public void PictureFor_TakesTheSameName_AndPrefersTheSameSize()
+        {
+            var pictures = new[] { Creature(1, 1, "Soldier"), Creature(2, 2, "Cadet"), Creature(3, 3, "soldier") };
+
+            Assert.AreSame(pictures[2], Battle.PictureFor(Creature(3, 3, "Soldier"), pictures));
+            Assert.IsNull(Battle.PictureFor(Creature(1, 1, "Hero"), pictures));
+        }
+
         // every translated entry in one fight must neither throw nor loop
         [Test]
         public void Fight_EveryTranslatedCard_PlaysThrough()

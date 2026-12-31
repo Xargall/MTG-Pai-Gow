@@ -286,6 +286,14 @@ namespace MtgPaiGow.Core
         private static Lock[] Locks(Creature[] side) => side.Select(c => c == null ? Lock.None
             : (c.Has(Tapped) ? Lock.Tapped : 0) | (c.Has(NoAttack) ? Lock.NoAttack : 0) | (c.Has(NoBlock) ? Lock.NoBlock : 0)).ToArray();
 
+        /// <summary>The token card that shows a token made in a fight: the same name, best with the same size and
+        /// colours. Null when there is none.</summary>
+        public static Card PictureFor(Card made, IEnumerable<Card> pictures) =>
+            pictures.Where(p => string.Equals(p.Name, made.Name, StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(p => p.Power == made.Power && p.Toughness == made.Toughness)
+                .ThenByDescending(p => p.Colors.OrderBy(c => c).SequenceEqual(made.Colors.OrderBy(c => c)))
+                .FirstOrDefault();
+
         /// <summary>More round wins take the match, equal wins are a draw.</summary>
         public static Outcome Judge(IReadOnlyCollection<Round> rounds)
         {

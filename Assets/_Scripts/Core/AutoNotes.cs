@@ -246,12 +246,13 @@ namespace MtgPaiGow.Core
 
         // sentences that change nothing in this battle: they must not take the rest of a paragraph with them
         private static readonly Regex Idle = new Regex(
-            @"^(add \{.*|you get (\{E\})+|investigate( twice)?|create (a|an|one|two) (tapped )?(Treasure|Food|Clue|Blood|Map) tokens?" +
+            @"^(add \{.*|you get (\{E\})+|investigate( twice)?|create (a|an|one|two) (tapped )?(Treasure|Clue|Blood|Map) tokens?" +
             @"|counter target .*spell|search your library for (a|up to two) basic land cards?.*|(then )?shuffle|reveal (it|that card)" +
             @"|put (it|that card|them) into your hand|return target .*card from your graveyard to your hand|you become the monarch|you take the initiative)$", RegexOptions.IgnoreCase);
 
         private static readonly (Regex pattern, Func<GroupCollection, string> step)[] Rules = new (string, Func<GroupCollection, string>)[]
         {
+            (@"^create " + N + @" (?:tapped )?Food tokens?$", g => $"token {Number(g[1].Value)} Food"),
             (@"^(destroy|exile) target creature with (flying|reach|trample)$", g => $"{g[1].Value.ToLowerInvariant()} @creature.has={g[2]}"),
             (@"^(destroy|exile) target creature with power (\d+) or (greater|less)$",
                 g => $"{g[1].Value.ToLowerInvariant()} @creature.power{(g[3].Value == "greater" ? ">=" : "<=")}{g[2]}"),

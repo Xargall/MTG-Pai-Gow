@@ -64,7 +64,8 @@ namespace MtgPaiGow.Core
             if (s.Verb == "proliferate") return true;
             if (s.Verb == "mobilize") return AmountSupported(s.Args[0]);
             // shortcut: "tapped" tokens come in untapped, build with tapping.
-            if (s.Verb == "token") // not Treasure, Food or Heartwood: "1 Treasure" has no power and toughness
+            if (IsFood(s)) return AmountSupported(s.Args[0]);
+            if (s.Verb == "token") // not Treasure or Heartwood: "1 Treasure" has no power and toughness
                 return s.Args.Length >= 4 && AmountSupported(s.Args[0])
                        && s.Args.Where(a => a.StartsWith("with=")).All(a => a.Substring(5).Split(',').All(k => CanGrant(k) || Idle(k)));
             // shortcut: "exile until this leaves" is for good, build when removal of the source matters.
@@ -86,6 +87,9 @@ namespace MtgPaiGow.Core
             if (amount != null && !AmountSupported(amount)) return false;
             return SelectorSupported(s.Args[s.Args.Length - 1]);
         }
+
+        private const int FoodLife = 3; // eaten as soon as it is made, there is no mana (design/tokens.md)
+        private static bool IsFood(NoteStep s) => s.Verb == "token" && s.Args.Length == 2 && s.Args[1] == "Food";
 
         private static string AmountOf(NoteStep s) =>
             s.Verb == "damage" || s.Verb == "gain" || s.Verb == "lose" ? s.Args[0] : s.Verb == "put" || s.Verb == "remove" ? s.Args[1] : null;
@@ -1089,6 +1093,21 @@ namespace MtgPaiGow.Core
                             Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Step = step, Amount = 1, Targets = chosen }
                         };
                         if (Settle(spread)) return;
+                        continue;
+                    }
+                    if (IsFood(step))
+                    {
+                        int life = FoodLife * Value(step.Args[0], cast, it);
+                        if (life <= 0) continue;
+                        if (first && paid > 0) { if (cast.Mine) Round.PlayerLife -= paid; else Round.AiLife -= paid; }
+                        first = false;
+                        happened = true;
+                        GainLife(cast.Mine, life);
+                        var eaten = new CombatStep { PlayerAttacks = cast.Mine };
+                        eaten.Effect = new Effect { Source = cast.Card, ByPlayer = cast.Mine, Lane = cast.Lane, Amount = life,
+                                                    Step = new NoteStep { Verb = "gain", Args = new[] { life.ToString(), "@you" } },
+                                                    Targets = new List<Target> { new Target(cast.Mine, -1) } };
+                        if (Settle(eaten)) return;
                         continue;
                     }
                     if (Makes(step))
