@@ -98,7 +98,8 @@ namespace MtgPaiGow.Client
             }
 
             _header.text = _filter == 0
-                ? Loc.Get("collection.header", owned, shown.Count, _collection.TotalCount)
+                ? Loc.Get("collection.header", owned, shown.Count,
+                    _sections.SelectMany(s => s.cards).Sum(c => _collection.CountOf(c.Id))) // not TotalCount: that has the tokens too
                 : Loc.Get("collection.headerFiltered", owned, shown.Count, FilterText(_filter));
             _progressFill.anchorMax = new Vector2(shown.Count == 0 ? 0f : (float)owned / shown.Count, 1f);
             _progressFillImage.color = _filter == 0 ? UiStyle.Accent : UiStyle.RarityColor((Rarity)(_filter - 1));

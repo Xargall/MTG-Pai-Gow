@@ -54,7 +54,7 @@ namespace MtgPaiGow.Client
 
         private readonly List<SetData> _sets = new List<SetData>();
         private IEnumerable<SetData> Chosen => _sets.Where(s => !s.promoOnly); // the sets whose boosters the player has
-        private CachedCardSource _source, _specialSource;
+        private CachedCardSource _source, _specialSource, _tokenSource;
         private readonly System.Random _random = new System.Random();
         private BattleView _battle;
         private bool _addingSet;
@@ -117,6 +117,8 @@ namespace MtgPaiGow.Client
                 _source = new CachedCardSource(new ScryfallCardSource(), Application.persistentDataPath, TimeSpan.FromDays(30));
                 _specialSource = new CachedCardSource(new ScryfallCardSource(special: true),
                     System.IO.Path.Combine(Application.persistentDataPath, "special"), TimeSpan.FromDays(30));
+                _tokenSource = new CachedCardSource(new ScryfallTokenSource(_source),
+                    System.IO.Path.Combine(Application.persistentDataPath, "tokens"), TimeSpan.FromDays(30));
                 ImageLoader.Trim(ImageLoader.MaxCacheBytes);
                 var codes = GameSettings.Sets;
                 // Home shows three boosters: fill up with these until the player has chosen that many
@@ -198,7 +200,7 @@ namespace MtgPaiGow.Client
         private async Task<SetData> LoadSet(string code)
         {
             var cards = await _source.GetSetCardsAsync(code);
-            var generator = new PackGenerator(code, cards, _random);
+            var generator = new PackGenerator(code, cards, _random, await LoadTokens(code));
             var specials = await LoadSpecials(code);
             var set = new SetData
             {
@@ -273,6 +275,17 @@ namespace MtgPaiGow.Client
             catch (Exception e)
             {
                 Debug.LogWarning($"No special cards for '{code}': {e.Message}");
+                return new Card[0];
+            }
+        }
+
+        // Like the specials: without them the set just has packs without tokens.
+        private async Task<IReadOnlyList<Card>> LoadTokens(string code)
+        {
+            try { return await _tokenSource.GetSetCardsAsync(code); }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"No tokens for '{code}': {e.Message}");
                 return new Card[0];
             }
         }
@@ -758,16 +771,20 @@ namespace MtgPaiGow.Client
             // The cards are yours from the moment the pack is open, even if the game is closed during the reveal.
             // Which cards of this pack you did not own before (a second copy inside the same pack is no longer new).
             _newIds.Clear();
-            _packIsNew = new bool[pack.Cards.Count];
-            for (int i = 0; i < pack.Cards.Count; i++)
-                _packIsNew[i] = _collection.CountOf(pack.Cards[i].Id) == 0 && _newIds.Add(pack.Cards[i].Id);
-            _collection.Add(pack.Cards);
+            var all = Everything(pack);
+            _packIsNew = new bool[all.Count];
+            for (int i = 0; i < all.Count; i++)
+                _packIsNew[i] = _collection.CountOf(all[i].Id) == 0 && _newIds.Add(all[i].Id);
+            _collection.Add(all);
             try { _store.Save(_collection); }
             catch (Exception e) { Debug.LogException(e); }
 
             _screens.Show(AppScreen.Reveal);
             StartCoroutine(RevealRoutine(views, fromFront));
         }
+
+        // What lies in an opened booster: the cards, then the tokens.
+        private static List<Card> Everything(Pack pack) => pack.Cards.Concat(pack.Tokens).ToList();
 
         // Builds the cards of one pack as a stack inside parent (positions are those of cardStack).
         // Opened from the front, every card of the pack lies face up; from the back they are all hidden until flipped.
@@ -776,14 +793,15 @@ namespace MtgPaiGow.Client
             // Created from the last card to the first: a later sibling is drawn on top,
             // so the first card of the pack ends up on top of the stack.
             var views = new List<CardView>();
-            for (int i = pack.Cards.Count - 1; i >= 0; i--)
+            var all = Everything(pack);
+            for (int i = all.Count - 1; i >= 0; i--)
             {
                 var view = Instantiate(cardPrefab, parent);
                 var rect = (RectTransform)view.transform;
                 rect.sizeDelta = StackCardSize;
                 int depth = Mathf.Min(i, 3); // the first cards peek out below the top one, so it looks like a stack
                 rect.anchoredPosition = new Vector2(depth * 6, -depth * 6);
-                view.Show(pack.Cards[i]);
+                view.Show(all[i]);
                 view.SetFoil(reveal.FoilFor(view.Card.Rarity)); // before showing the face, so it never shows square corners
                 if (fromFront) view.ShowFace();
                 views.Insert(0, view); // keep pack order: views[0] is the top card
@@ -845,10 +863,22 @@ namespace MtgPaiGow.Client
             }
             _screens.Show(AppScreen.Overview);
             int count = views.Count;
+            FitGrid(count);
             SetStatus(() => (Loc.Get("overview.title"), Loc.Get("overview.count", count)));
             SetButtonLabel("overview.newPack");
             _menu.SetBarVisible(true);
             openPackButton.interactable = true;
+        }
+
+        // The overview has room for 4 rows of 4; a booster with more tokens gets 5 columns and, past 20, smaller cards.
+        private void FitGrid(int count)
+        {
+            var grid = cardGrid.GetComponent<GridLayoutGroup>();
+            int columns = count > 16 ? 5 : 4, rows = (count + columns - 1) / columns;
+            float room = ((RectTransform)cardGrid).rect.height - (rows - 1) * grid.spacing.y;
+            float height = Mathf.Min(room / rows, columns == 4 ? 309f : 278f);
+            grid.constraintCount = columns;
+            grid.cellSize = new Vector2(height * 222f / 309f, height);
         }
 
         // The band shows the title of the screen; the small line under it says what to do.

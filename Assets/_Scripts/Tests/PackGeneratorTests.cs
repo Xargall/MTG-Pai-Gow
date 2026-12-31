@@ -38,6 +38,30 @@ namespace MtgPaiGow.Core.Tests
                 foreach (var card in generator.Open().Cards) Assert.IsFalse(card.OutsideBoosters);
         }
 
+        private static Card Token(string id, string name) =>
+            new Card(id, name, "tfra", "Tokens", Rarity.Common, "Token Creature", "", 1, 1);
+
+        [Test]
+        public void Open_AddsEveryTokenItsCardsCreateOnce_OnTopOfTheCards()
+        {
+            var set = FakeSet().Select(c => new Card(c.Id, c.Name, c.SetCode, c.SetName, c.Rarity, c.TypeLine, "", 2, 2, tokenIds: "s,s2")).ToList();
+            var tokens = new[] { Token("s", "Soldier"), Token("s2", "Soldier"), Token("x", "Beast") };
+
+            var pack = new PackGenerator("fra", set, new Random(1), tokens).Open();
+
+            Assert.AreEqual(14, pack.Cards.Count);
+            CollectionAssert.AreEqual(new[] { "s" }, pack.Tokens.Select(t => t.Id)); // two pictures, one token
+        }
+
+        [Test]
+        public void Open_WithoutATokenCreator_AddsOneRandomToken_AndNoneWhenTheSetHasNoTokens()
+        {
+            var tokens = new[] { Token("s", "Soldier"), Token("x", "Beast") };
+
+            Assert.AreEqual(1, new PackGenerator("fra", FakeSet(), new Random(1), tokens).Open().Tokens.Count);
+            Assert.AreEqual(0, new PackGenerator("fra", FakeSet(), new Random(1)).Open().Tokens.Count);
+        }
+
         [Test]
         public void Pack_HasFourteenDistinctCards_WithSlotMinimums()
         {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -48,9 +49,9 @@ namespace MtgPaiGow.Client
             return cards;
         }
 
-        private static async Task<string> GetAsync(string url)
+        internal static async Task<string> GetAsync(string url, string body = null)
         {
-            using var request = UnityWebRequest.Get(url);
+            using var request = body == null ? UnityWebRequest.Get(url) : UnityWebRequest.Post(url, body, "application/json");
             request.SetRequestHeader("User-Agent", UserAgent);
             request.SetRequestHeader("Accept", "application/json");
             request.timeout = 15; // seconds; without it a dead connection would hang the loading screen
@@ -62,6 +63,33 @@ namespace MtgPaiGow.Client
                 throw new Exception($"Scryfall request failed ({request.responseCode}): {request.error}");
 
             return request.downloadHandler.text;
+        }
+    }
+
+    // The token cards a set's cards create, asked for by the ids on those cards: a token can come from any token set.
+    public class ScryfallTokenSource : ICardSource
+    {
+        private const int PerRequest = 75; // Scryfall's limit for /cards/collection
+        private readonly ICardSource _cards;
+
+        public ScryfallTokenSource(ICardSource cards) => _cards = cards;
+
+        public async Task<IReadOnlyList<Card>> GetSetCardsAsync(string setCode)
+        {
+            var ids = (await _cards.GetSetCardsAsync(setCode))
+                .SelectMany(c => c.TokenIds.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)).Distinct().ToList();
+            var tokens = new List<Card>();
+            for (int at = 0; at < ids.Count; at += PerRequest)
+            {
+                if (at > 0) await Task.Delay(500); // Scryfall allows two of these per second
+                var body = "{\"identifiers\":[" + string.Join(",", ids.Skip(at).Take(PerRequest).Select(id => "{\"id\":\"" + id + "\"}")) + "]}";
+                var page = JsonUtility.FromJson<ScryfallPageDto>(await ScryfallCardSource.GetAsync("https://api.scryfall.com/cards/collection", body));
+                foreach (var dto in page.data)
+                    // emblems and helper cards hang on cards the same way, but are no tokens
+                    if (ScryfallMapper.TryToCard(dto, out var card) && !card.TypeLine.StartsWith("Emblem") && !card.TypeLine.StartsWith("Card"))
+                        tokens.Add(card);
+            }
+            return tokens;
         }
     }
 }

@@ -31,13 +31,15 @@ namespace MtgPaiGow.Core
         private readonly List<Card> _lands;
         private readonly List<Card> _all;
         private readonly Random _random;
+        private readonly Dictionary<string, Card> _tokens; // by id: every token the set's cards create
 
         /// <summary>False for sets from before 2008: rares take the place of the mythics.</summary>
         public bool HasMythics => _mythics.Count > 0;
 
         // The Random is passed in so tests can use a fixed seed and get the same pack every time.
-        public PackGenerator(string setCode, IEnumerable<Card> setCards, Random random)
+        public PackGenerator(string setCode, IEnumerable<Card> setCards, Random random, IEnumerable<Card> tokens = null)
         {
+            _tokens = (tokens ?? new Card[0]).GroupBy(t => t.Id).ToDictionary(g => g.Key, g => g.First());
             _setCode = setCode;
             var set = setCards.ToList();
             var inBoosters = set.Where(c => !c.OutsideBoosters).ToList();
@@ -70,8 +72,20 @@ namespace MtgPaiGow.Core
             Draw(_lands.Count > 0 ? _lands : _commons, cards, 1);
             for (int i = 0; i < WildcardSlots; i++) DrawWildcard(cards);
 
-            return new Pack(_setCode, cards);
+            return new Pack(_setCode, cards, tokens: TokensFor(cards));
         }
+
+        // Every token a card of the pack creates, once; without a creator one random token of the set.
+        private IReadOnlyList<Card> TokensFor(List<Card> cards)
+        {
+            var found = cards.SelectMany(c => c.TokenIds.Split(','))
+                .Where(_tokens.ContainsKey).Select(id => _tokens[id])
+                .GroupBy(Same).Select(g => g.First()).ToList(); // two pictures of one token are still one token
+            if (found.Count == 0 && _tokens.Count > 0) found.Add(_tokens.Values.ElementAt(_random.Next(_tokens.Count)));
+            return found;
+        }
+
+        private static string Same(Card t) => $"{t.Name}|{t.TypeLine}|{t.Power}|{t.Toughness}|{t.Colors}|{t.OracleText}";
 
         // Wonder Pick: 5 distinct cards, drawn from a normal pack so the rarity odds stay the same.
         // shortcut: the rare slot of the pack is in the 5 only 5 times in 14; give picks a guaranteed highlight if they feel dull.
