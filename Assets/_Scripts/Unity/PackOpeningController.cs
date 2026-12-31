@@ -45,6 +45,7 @@ namespace MtgPaiGow.Client
             public string code, name;
             public List<Card> keyArt;
             public List<Card> booster, special; // what the packs hold; promos and the like. Not loaded: id and rarity only
+            public List<Card> tokens;            // every token the set's cards create, likewise
             public IReadOnlyList<Card> cards;   // null until loaded, like the generator
             public PackGenerator generator;
             public Task loading;
@@ -200,16 +201,17 @@ namespace MtgPaiGow.Client
         private async Task<SetData> LoadSet(string code)
         {
             var cards = await _source.GetSetCardsAsync(code);
-            var generator = new PackGenerator(code, cards, _random, await LoadTokens(code));
+            var tokens = (await LoadTokens(code)).OrderBy(t => t.Name).ToList();
+            var generator = new PackGenerator(code, cards, _random, tokens);
             var specials = await LoadSpecials(code);
             var set = new SetData
             {
-                code = code, name = cards[0].SetName, cards = cards, generator = generator,
+                code = code, name = cards[0].SetName, cards = cards, generator = generator, tokens = tokens,
                 keyArt = PickKeyArt(cards, _random, PackChoices),
                 booster = cards.Where(generator.InPacks).ToList(),
                 special = cards.Where(c => !generator.InPacks(c)).Concat(specials).ToList()
             };
-            try { File.WriteAllText(IndexPath(code), new SetIndex(set.name, set.keyArt[0], set.booster, set.special).Write()); }
+            try { File.WriteAllText(IndexPath(code), new SetIndex(set.name, set.keyArt[0], set.booster, set.special, set.tokens).Write()); }
             catch (Exception e) { Debug.LogException(e); } // without it the set is just loaded in full next time
             return set;
         }
@@ -223,7 +225,7 @@ namespace MtgPaiGow.Client
             return index == null ? null : new SetData
             {
                 code = code, name = index.Name, keyArt = new List<Card> { index.Cover },
-                booster = index.Booster.ToList(), special = index.Special.ToList()
+                booster = index.Booster.ToList(), special = index.Special.ToList(), tokens = index.Tokens.ToList()
             };
         }
 
@@ -264,8 +266,8 @@ namespace MtgPaiGow.Client
         private async Task Fill(SetData set)
         {
             var full = await LoadSet(set.code);
-            (set.name, set.cards, set.generator, set.keyArt, set.booster, set.special) =
-                (full.name, full.cards, full.generator, full.keyArt, full.booster, full.special);
+            (set.name, set.cards, set.generator, set.keyArt, set.booster, set.special, set.tokens) =
+                (full.name, full.cards, full.generator, full.keyArt, full.booster, full.special, full.tokens);
         }
 
         // Never worth losing the set over: without them the collection just has no special section for it.
@@ -296,7 +298,12 @@ namespace MtgPaiGow.Client
         private List<(string key, string name, bool special, List<Card> cards)> CollectionSections()
         {
             var sections = new List<(string, string, bool, List<Card>)>();
-            foreach (var set in Chosen) sections.Add((set.code, set.name, false, set.booster));
+            foreach (var set in Chosen)
+            {
+                sections.Add((set.code, set.name, false, set.booster));
+                // "special": tokens do not count in the header either
+                if (set.tokens.Count > 0) sections.Add((CollectionView.TokensKey + set.code, Loc.Get("collection.tokens", set.name), true, set.tokens));
+            }
             foreach (SpecialKind kind in Enum.GetValues(typeof(SpecialKind)))
             {
                 var cards = OwnedSpecials(kind).Select(o => o.card).ToList();
@@ -315,7 +322,7 @@ namespace MtgPaiGow.Client
         {
             var codes = key.StartsWith("#")
                 ? OwnedSpecials((SpecialKind)Enum.Parse(typeof(SpecialKind), key.Substring(1))).Select(o => o.set.code).Distinct().ToList()
-                : new List<string> { key };
+                : new List<string> { key.StartsWith(CollectionView.TokensKey) ? key.Substring(CollectionView.TokensKey.Length) : key };
             bool loaded = false;
             foreach (var code in codes) loaded |= await EnsureLoaded(code);
             return loaded;

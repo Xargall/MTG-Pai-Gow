@@ -80,7 +80,7 @@ namespace MtgPaiGow.Core
         {
             var found = cards.SelectMany(c => c.TokenIds.Split(','))
                 .Where(_tokens.ContainsKey).Select(id => _tokens[id])
-                .GroupBy(Same).Select(g => g.First()).ToList(); // two pictures of one token are still one token
+                .GroupBy(Same).Select(g => g.ElementAt(_random.Next(g.Count()))).ToList(); // two pictures: one token, either picture
             if (found.Count == 0 && _tokens.Count > 0) found.Add(_tokens.Values.ElementAt(_random.Next(_tokens.Count)));
             return found;
         }

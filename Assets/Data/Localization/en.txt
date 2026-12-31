@@ -187,3 +187,4 @@ battle.lock.tapped = Tapped
 battle.lock.both = Locked
 battle.lock.noAttack = Cannot attack
 battle.lock.noBlock = Cannot block
+collection.tokens = Tokens: {0}

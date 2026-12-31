@@ -50,7 +50,7 @@ namespace MtgPaiGow.Core.Tests
             var pack = new PackGenerator("fra", set, new Random(1), tokens).Open();
 
             Assert.AreEqual(14, pack.Cards.Count);
-            CollectionAssert.AreEqual(new[] { "s" }, pack.Tokens.Select(t => t.Id)); // two pictures, one token
+            Assert.AreEqual("Soldier", pack.Tokens.Single().Name); // two pictures, one token
         }
 
         [Test]

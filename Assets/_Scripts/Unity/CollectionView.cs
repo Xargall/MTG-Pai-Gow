@@ -17,6 +17,9 @@ namespace MtgPaiGow.Client
         private static readonly string[] FilterNames = { "All", "Common", "Uncommon", "Rare", "Mythic" }; // object names; index 0 = all, else rarity + 1
         private static string FilterText(int filter) => filter == 0 ? Loc.Get("collection.all") : Loc.RarityName((Rarity)(filter - 1));
 
+        /// <summary>A section with this key prefix holds the tokens of a set: owned and missing ones, no rarities.</summary>
+        public const string TokensKey = "tokens:";
+
         private TMP_Text _header;
         private RectTransform _progressFill;
         private Image _progressFillImage;
@@ -85,6 +88,7 @@ namespace MtgPaiGow.Client
             int owned = 0;
             foreach (var section in _sections)
             {
+                if (_filter != 0 && section.key.StartsWith(TokensKey)) continue; // tokens have no rarity to filter by
                 var cards = section.cards.Where(c => _filter == 0 || (int)c.Rarity == _filter - 1).ToList();
                 int ownedHere = cards.Count(c => _collection.CountOf(c.Id) > 0);
                 if (!section.special)
@@ -99,7 +103,7 @@ namespace MtgPaiGow.Client
 
             _header.text = _filter == 0
                 ? Loc.Get("collection.header", owned, shown.Count,
-                    _sections.SelectMany(s => s.cards).Sum(c => _collection.CountOf(c.Id))) // not TotalCount: that has the tokens too
+                    _sections.Where(s => !s.key.StartsWith(TokensKey)).SelectMany(s => s.cards).Sum(c => _collection.CountOf(c.Id))) // not TotalCount: that has the tokens too
                 : Loc.Get("collection.headerFiltered", owned, shown.Count, FilterText(_filter));
             _progressFill.anchorMax = new Vector2(shown.Count == 0 ? 0f : (float)owned / shown.Count, 1f);
             _progressFillImage.color = _filter == 0 ? UiStyle.Accent : UiStyle.RarityColor((Rarity)(_filter - 1));
@@ -125,8 +129,11 @@ namespace MtgPaiGow.Client
 
         // The header of one set (name, rarity counts, "Complete!") and under it the grid of its cards. The cards of a closed set are not
         // even created, so a long collection stays cheap; opening the set builds them.
-        private void BuildSection(string code, string name, bool category, List<Card> cards, int owned, int[] ownedBy, int[] totalBy)
+        private void BuildSection(string code, string name, bool special, List<Card> cards, int owned, int[] ownedBy, int[] totalBy)
         {
+            bool tokens = code.StartsWith(TokensKey);
+            bool category = special && !tokens;
+            float line = tokens ? 0f : 0.52f; // without rarity pills the title takes the whole header
             var section = Stretch("Set " + code, _content, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var sectionLayout = section.gameObject.AddComponent<VerticalLayoutGroup>();
             sectionLayout.childControlWidth = sectionLayout.childControlHeight = true;
@@ -134,7 +141,7 @@ namespace MtgPaiGow.Client
             sectionLayout.childForceExpandHeight = false;
 
             var header = Stretch("Header", section, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            header.gameObject.AddComponent<LayoutElement>().preferredHeight = SectionHeaderHeight;
+            header.gameObject.AddComponent<LayoutElement>().preferredHeight = tokens ? UiStyle.MinTouch : SectionHeaderHeight;
             header.gameObject.AddComponent<Image>().color = Color.clear; // the whole band takes the tap
             var button = header.gameObject.AddComponent<Button>();
             button.transition = Selectable.Transition.None;
@@ -145,7 +152,7 @@ namespace MtgPaiGow.Client
             panel.StyleGlass();
             panel.raycastTarget = false;
 
-            var title = Stretch("Name", panelRect, new Vector2(0, 0.52f), new Vector2(1, 1), new Vector2(230, 0), new Vector2(-230, -10));
+            var title = Stretch("Name", panelRect, new Vector2(0, line), new Vector2(1, 1), new Vector2(230, 0), new Vector2(-230, -10));
             var titleText = title.gameObject.AddComponent<TextMeshProUGUI>();
             UiStyle.StyleText(titleText, _theme.titleFont, 40, UiStyle.Text, TextAlignmentOptions.Center, bold: true, minSize: 22); // long names shrink instead of running into the pills
             titleText.raycastTarget = false;
@@ -153,19 +160,19 @@ namespace MtgPaiGow.Client
 
             // a category only lists what is owned, so it has no total and is never complete
             bool complete = !category && cards.Count > 0 && owned == cards.Count;
-            var count = Stretch("Count", panelRect, new Vector2(0, 0.52f), new Vector2(1, 1), new Vector2(34, 0), new Vector2(-230, -10));
+            var count = Stretch("Count", panelRect, new Vector2(0, line), new Vector2(1, 1), new Vector2(34, 0), new Vector2(-230, -10));
             var countText = count.gameObject.AddComponent<TextMeshProUGUI>();
             UiStyle.StyleText(countText, null, 36, complete ? UiStyle.Accent : UiStyle.Text, TextAlignmentOptions.Left, bold: true);
             countText.raycastTarget = false;
             countText.text = complete ? Loc.Get("collection.complete") : category ? owned.ToString() : owned + "/" + cards.Count;
 
-            var fold = Stretch("Fold", panelRect, new Vector2(1, 0.52f), new Vector2(1, 1), new Vector2(-70, 0), new Vector2(-14, -10));
+            var fold = Stretch("Fold", panelRect, new Vector2(1, line), new Vector2(1, 1), new Vector2(-70, 0), new Vector2(-14, -10));
             var foldText = fold.gameObject.AddComponent<TextMeshProUGUI>();
             UiStyle.StyleText(foldText, null, 48, UiStyle.TextDim, TextAlignmentOptions.Center, bold: true);
             foldText.raycastTarget = false;
 
             // one pill per rarity: its shape (as on the filter chips) and how many different cards of it are owned; gold when complete
-            for (int i = 0; i < totalBy.Length; i++)
+            for (int i = 0; i < totalBy.Length && !tokens; i++)
             {
                 float left = i / (float)totalBy.Length, right = (i + 1) / (float)totalBy.Length;
                 var slot = Stretch("Rarity " + FilterNames[i + 1], panelRect, new Vector2(left, 0.09f), new Vector2(right, 0.52f),
