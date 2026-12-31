@@ -1,0 +1,1502 @@
+[mb2] A Girl and Her Dogs
+hash: e153409b
+etb: token 1 1/1 W Dog
+upkeep: token 1 1/1 W Dog
+attacks: pt +1/+1 @self eot each(@creature.you.legendary)
+
+[mb2] Abbot of the Sacred Meeple
+hash: 1d3713e3
+static: none "Sinecure"
+static: none "Once on each of your odd-numbered production phases, you may spend two additional sheep when constructing a building. If you do, you may activate the lesser production ability of any building of prestige 5 or lower you control. Exceptions: Apiary, Cobbler, Wainwright."
+
+[mb2] Abrupt Decay
+hash: cf06207e
+static: forbid be-countered @self
+spell: destroy @permanent.!land.mv<=3
+
+[mb2] Aether Vial
+hash: ba0a05e9
+upkeep: may put charge 1 @self
+act(tap): todo "{T}: You may put a creature card with mana value equal to the number of charge counters on this artifact from your hand onto the battlefield."
+
+[mb2] Alberix, the Trade Planet
+hash: 48d6d065
+etb: none "Planet"
+static: none "Trade Routes — At the beginning of your precombat main phase, choose one — • Discard a card. If you do, put two of Alberix's resources into its owner's hand. • Exile the top card of your library as a resource."
+
+[mb2] All-Star Kicker
+hash: 22038257
+kw: kicker(mana)
+etb: none "Your team may pass the ball." ; if(kicked) pt +1/+1 @creature.you#all eot ; if(kicked) grant haste @creature.you#all eot
+
+[mb2] Anax and Cymede & Kynaios and Tiro
+hash: b3ccba8e
+kw: first-strike, vigilance
+static: none "Heroic — Whenever you cast a spell that targets Anax and Cymede & Kynaios and Tiro, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+
+[mb2] Ancient Stirrings
+hash: 131d2722
+spell: search "Look at the top five cards of your library. You may reveal a colorless card from among them and put it into your hand. Then put the rest on the bottom of your library in any order."
+
+[mb2] Arcanum Things
+hash: 3f03d7cf
+static: grant flying @attached
+kw: equip(mana)
+static: none "Equipment swap {2}{W}"
+
+[mb2] Archon of Emeria
+hash: abdcac4d
+kw: flying
+static: none "Each player can't cast more than one spell each turn."
+static: none "Nonbasic lands your opponents control enter tapped."
+
+[mb2] Arena
+hash: a6b913cd
+act(mana,tap): todo "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other."
+
+[mb2] Avacyn's Collar, the Symbol of Her Church
+hash: 4b5a8c16
+static: todo "Equipped creature can't attack, block, or transform, and its activated abilities can't be activated."
+static: todo "Shackle {3}"
+
+[mb2] Back to Basics
+hash: b1c6b606
+static: none "Nonbasic lands don't untap during their controllers' untap steps."
+
+[mb2] Basalt Monolith
+hash: d2b9737a
+static: forbid untap @self
+act(tap): mana CCC
+act(mana): untap @self
+
+[mb2] Black Vise
+hash: 6ad78fbf
+etb: none "As this artifact enters, choose an opponent."
+upkeep: todo "At the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is the number of cards in their hand minus 4."
+
+[mb2] Blazing Rootwalla
+hash: 70d466b1
+act(mana) once: pt +2/+0 @self eot
+static: none "Madness {0}"
+
+[mb2] Blurry Visionary
+hash: 94b63ea6
+etb: none "When Blurry Visionary enters the battlefield, look at the top two cards of your library and put them back-to-back in the same sleeve with either card in front. They become a modal double-faced card for the rest of the game. Then put that card into your hand."
+
+[mb2] Bolshack Dragon
+hash: 69541424
+kw: double-strike
+attacks: todo "While attacking, this creature gets +10̶0̶0̶ power for each f̶i̶r̶e̶ red card in your graveyard."
+
+[mb2] Boltfire
+hash: cff54b5c
+spell: damage 2 @any
+static: none "Flashforward {4}{R}"
+
+[mb2] Boulder Jockey
+hash: 1ac0d9d7
+attacks: todo "Whenever Boulder Jockey attacks, you may pay {D}. If you do, create a 3/3 colorless Construct artifact creature token named Boulder that's tapped and attacking. Sacrifice that token at the beginning of the next end step."
+
+[mb2] Brain Freeze
+hash: 3f4ae601
+spell: mill 3 @player
+static: none "Storm"
+
+[mb2] Brigid, Who's Seen Some Stuff
+hash: 6b13ae95
+kw: vigilance
+static: todo "Nimble"
+static: todo "Kithkin you control have thoughtweft."
+
+[mb2] Built Bear
+hash: 66c04267
+static: todo "Legacy 1 point each → Flash; deathtouch; reach; vigilance; or ward {2} 2 points → {T}: Add one mana of any color. 3 points each → +1/+1; or +0/+2 4 points → When this creature enters the battlefield, draw a card."
+
+[mb2] Call from the Grave
+hash: 99f6e597
+spell: todo "Put a random creature from a random graveyard into play under your control. Call from the Grave deals to you an amount of damage equal to that creature's casting cost."
+
+[mb2] Can't Quite Recall
+hash: 333487f1
+static: none "Forbidden"
+spell: draw 3 @player
+
+[mb2] Captain Sisay
+hash: 7878f0c2
+act(tap): search "{T}: Search your library for a legendary card, reveal that card, put it into your hand, then shuffle."
+
+[mb2] Catch of the Day
+hash: 09866b4e
+etb: todo "As Catch of the Day enters the battlefield, choose one for each of the following. Keyword → Vigilance; ward {3}; or islandwalk. Whenever this creature attacks → Scry 2; goad target creature an opponent controls; or tap target creature an opponent controls. Size → 6/2; 4/4; or 2/6."
+
+[mb2] Chain of Vapor
+hash: 8a8acb7d
+spell: todo "Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land of their choice. If the player does, they may copy this spell and may choose a new target for that copy."
+
+[mb2] Champion of the Hareish
+hash: 9925f264
+etb: none "Buddy list"
+on enters @creature.you.other: todo "Whenever another creature enters the battlefield under your control, put a +1/+1 counter on Champion of the Hareish if one of that creature's creature types is on your buddy list. Otherwise, write one of its creature types on your buddy list."
+
+[mb2] Chatzuk, Mighty Guitarist
+hash: 33ce13cf
+static: todo "Banding"
+static: cheaper @spell.you.creature
+static: todo "Whenever two or more creatures you control attack in a band, each creature in that band gets +1/+1 until end of turn for each creature in that band."
+
+[mb2] Chea, Friend to Maybe Too Many
+hash: 214c53a6
+static: none "Familiar spells you cast have flash."
+act(tap): todo "{T}: Add X {G} and each opponent loses X life, where X is the number of familiars you control."
+
+[mb2] City of Brass
+hash: 63d54cc8
+static: none "Whenever this land becomes tapped, it deals 1 damage to you."
+act(tap): mana any
+
+[mb2] Cleaver Blow
+hash: 0429c244
+kw: kicker(mana)
+spell: destroy @creature.!color=B.mv<=3.opp ; draw 1 @you ; draw 1 @controller ; lose 2 @you ; lose 2 @controller ; token 1 1/1 W Spirit with=flying tapped
+static: none "Multicleave {1}"
+
+[mb2] Collected Company
+hash: 60145935
+spell: todo "Look at the top six cards of your library. Put up to two creature cards with mana value 3 or less from among them onto the battlefield. Put the rest on the bottom of your library in any order."
+
+[mb2] Collector Ouphe
+hash: 1f9b1d85
+static: forbid activate @artifact#all
+
+[mb2] Comet, Stellar Pup
+hash: e8b5d673
+loyalty +0: none "0: Roll a six-sided die. 1 or 2 — [+2], then create two 1/1 green Squirrel creature tokens. They gain haste until end of turn. 3 — [−1], then return a card with mana value 2 or less from your graveyard to your hand. 4 or 5 — Comet deals damage equal to the number of loyalty counters on him to a creature or player, then [−2]. 6 — [+1], and you may activate Comet's loyalty ability two more times this turn."
+
+[mb2] Common Black Removal
+hash: 34766e5a
+spell: destroy @creature ; choose 1
+mode: token 1 Food
+mode: token 1 Treasure
+mode: grant menace @creature.you
+mode: mill power(@it) @controller
+
+[mb2] Consider
+hash: 4aae5325
+spell: surveil 1
+spell: draw 1 @you
+
+[mb2] Contagion
+hash: 112d9877
+static: none "You may pay 1 life and exile a black card from your hand rather than pay this spell's mana cost."
+spell: todo "Distribute two -2/-1 counters among one or two target creatures."
+
+[mb2] Containment Priest
+hash: 4836ae62
+kw: flash
+static: todo "If a nontoken creature would enter and it wasn't cast, exile it instead."
+
+[mb2] Contamination
+hash: c842064b
+upkeep: todo "At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a creature."
+static: none "If a land is tapped for mana, it produces {B} instead of any other type and amount."
+
+[mb2] Control of the Court
+hash: d47e683a
+spell: draw 4 @you ; discard 3 @you
+
+[mb2] Counterbalance
+hash: e2e60ef6
+on cast @spell.opp: none "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card."
+
+[mb2] Crackdown
+hash: 80ab6ae6
+static: forbid untap @creature.!color=W.power>=3#all
+
+[mb2] Crashing Footfalls
+hash: 1e75cc9b
+static: none "Suspend 4—{G}"
+spell: token 2 4/4 G Rhino with=trample
+
+[mb2] Creepy Crawler
+hash: 8ed8f437
+kw: menace, reach
+hits: none "Whenever Creepy Crawler deals combat damage to a player who is afraid of you, that player discards a card and you draw a card."
+
+[mb2] Culling the Weak
+hash: ccea7cf0
+cost: sac(@creature.you)
+spell: mana BBBB
+
+[mb2] Cunning Wish
+hash: b867a768
+spell: none "You may reveal an instant card you own from outside the game and put it into your hand. Exile Cunning Wish."
+
+[mb2] Dairy Cow
+hash: 94157db2
+static: todo "Grazing type"
+
+[mb2] Dakmor Sorceress
+hash: 4ef4bd08
+static: todo "Dakmor Sorceress's power is equal to the number of Swamps you control."
+
+[mb2] Dark Ritual
+hash: 7f4f822a
+spell: mana BBB
+
+[mb2] Dead Ringers
+hash: 4a151d1f
+spell: todo "Destroy two target nonblack creatures unless either one is a color the other isn't. They can't be regenerated."
+
+[mb2] Deafening Silence
+hash: 3fd203bf
+static: none "Each player can't cast more than one noncreature spell each turn."
+
+[mb2] Death's Shadow
+hash: 99909c22
+static: todo "This creature gets -X/-X, where X is your life total."
+
+[mb2] Defender of the Queue
+hash: 72f85e85
+static: todo "Positioning"
+static: todo "Adjacent creatures to the left and right of Defender of the Queue get +1/+1 and have vigilance."
+
+[mb2] Demonic Consultation
+hash: ad4246d7
+spell: search "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way."
+
+[mb2] Don't Worry About It
+hash: ca2b7db4
+static: none "Enchant card in your hand"
+static: none "Enchanted card costs {1} less to cast."
+static: none "When you cast enchanted card, copy it."
+
+[mb2] Doomsday
+hash: 65b8ebcb
+spell: todo "Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up."
+
+[mb2] Dragon's Approach
+hash: 3aed29c4
+spell: damage 3 @opp ; todo "You may exile this spell and four cards named Dragon's Approach from your graveyard. If you do, search your library for a Dragon creature card, put it onto the battlefield, then shuffle."
+static: none "A deck can have any number of cards named Dragon's Approach."
+
+[mb2] Dragon's Rage Channeler
+hash: f6cc4a33
+on cast @spell.you.!creature: surveil 1
+static: todo "Delirium — As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able."
+
+[mb2] Dryad Arbor
+hash: 7b6b04e1
+vanilla
+
+[mb2] Duelists' Convocation International
+hash: 88d1c90e
+etb: none "When Duelists' Convocation International enters the battlefield, choose a 10-digit number at random and write it down."
+static: todo "Whenever you play a land or cast a spell, if it shares a mana value with one or more uncrossed digits in the chosen number, cross out one of those digits and draw a card. Then if all ten digits are crossed out, you win the game."
+
+[mb2] Dwarven Confluencer
+hash: bb1aa7c4
+act(tap): todo "{T}: Destroy target nontoken land. Its controller creates a Mana Confluence token."
+
+[mb2] Eater of the Dead
+hash: dfb5273e
+act(mana): todo "{0}: If this creature is tapped, exile target creature card from a graveyard and untap this creature."
+
+[mb2] Echo of Eons
+hash: 3d7bf6c1
+spell: none "Each player shuffles their hand and graveyard into their library, then draws seven cards."
+kw: flashback(mana)
+
+[mb2] Elvish Reclaimer
+hash: 23e8f824
+static: if(count(@card.land.you.gy)>=3) pt +2/+2 @self
+act(mana,tap,sac(@land.you)): search "Search your library for a land card, put it onto the battlefield tapped, then shuffle."
+
+[mb2] Elvish Spirit Guide
+hash: 23033e34
+static: none "Exile this card from your hand: Add {G}."
+
+[mb2] Energy Flux
+hash: 8f1c2eee
+static: todo "All artifacts have 'At the beginning of your upkeep, sacrifice this artifact unless you pay {2}.'"
+
+[mb2] Ensnaring Bridge
+hash: c40fd5c7
+static: todo "Creatures with power greater than the number of cards in your hand can't attack."
+
+[mb2] Environmental Sciences
+hash: f7608ba6
+spell: search "Search your library for a basic land card, reveal it, put it into your hand, then shuffle." ; gain 2 @you
+
+[mb2] Equilibrium
+hash: 741b7866
+on cast @spell.you.creature: todo "Whenever you cast a creature spell, you may pay {1}. If you do, return target creature to its owner's hand."
+
+[mb2] Erhnam Djinn
+hash: 253fadcf
+upkeep: todo "At the beginning of your upkeep, target non-Wall creature an opponent controls gains forestwalk until your next upkeep."
+
+[mb2] Erratic Portal
+hash: 82102841
+act(mana,tap): todo "{1}, {T}: Return target creature to its owner's hand unless its controller pays {1}."
+
+[mb2] Essence of Ajani
+hash: dab7aad9
+on cast @spell.you: gain 1 @you
+
+[mb2] Ethersworn Canonist
+hash: 532f86a4
+static: none "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells."
+
+[mb2] Expressive Iteration
+hash: 02a11c49
+spell: search "Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn."
+
+[mb2] Faerie Macabre
+hash: 75f114ab
+kw: flying
+static: none "Discard this card: Exile up to two target cards from graveyards."
+
+[mb2] Fetching Garden
+hash: 1750341d
+static: enters-tapped
+act(tap): mana G|W
+
+[mb2] Final Fortune
+hash: b79c1edc
+spell: todo "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game."
+
+[mb2] Flanking Licid
+hash: 9dc6da8f
+act(mana,tap): todo "{R}, {T}: Flanking Licid loses this ability and becomes a creature enchantment that reads 'Enchanted creature gains flanking' instead of a creature. Move Flanking Licid onto target creature. You may pay {R} to end this effect."
+
+[mb2] Flavor Disaster
+hash: 3bd91630
+kw: reach
+etb: todo "When Flavor Disaster enters the battlefield or when it's turned face up, target creature gets +X/+X until end of turn, where X is Flavor Disaster's power."
+static: none "Negamorph {1}{G}"
+
+[mb2] Flickering Ward
+hash: 109a0dd3
+kw: enchant(creature)
+etb: none "As this Aura enters, choose a color."
+static: todo "Enchanted creature has protection from the chosen color. This effect doesn't remove this Aura."
+act(mana): bounce @self
+
+[mb2] Fludge, Gunk Guardian
+hash: f3df9766
+on enters @creature.you: none "Whenever Fludge, Gunk Guardian or another Slug, Ooze, Fungus, or Mutant enters the battlefield under your control, each opponent shuffles three Gunk cards into their library."
+
+[mb2] Flusterstorm
+hash: aa3bd933
+spell: cancel @spell.instant-or-sorcery unless(mana)
+static: none "Storm"
+
+[mb2] Foil
+hash: 99fd7f09
+static: none "You may discard an Island card and another card rather than pay this spell's mana cost."
+spell: cancel @spell
+
+[mb2] Forest Bear
+hash: 811c9dc5
+vanilla
+
+[mb2] Forsaken Crossroads
+hash: 67f2c3cc
+static: enters-tapped
+etb: scry 1 ; none "If you weren't the starting player, you may untap this land instead."
+act(tap): mana any
+
+[mb2] Friarball
+hash: ee2505d0
+spell: token 1 2/2 W Monk ; todo "Coststorm"
+
+[mb2] Gerrard, Weatherlight Hero
+hash: 11704a8e
+kw: first-strike
+dies: todo "When Gerrard dies, exile it and return to the battlefield all artifact and creature cards in your graveyard that were put there from the battlefield this turn."
+
+[mb2] Gitaxian Probe
+hash: 179b802a
+spell: none "Look at target player's hand."
+spell: draw 1 @you
+
+[mb2] Giver of Runes
+hash: d443a34a
+act(tap): todo "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn."
+
+[mb2] Gix, Yawgmoth Praetor
+hash: b679f0a9
+on combat-damage @opp: none "Whenever a creature deals combat damage to one of your opponents, its controller may pay 1 life. If they do, they draw a card."
+act(mana,discard(1)): todo "{4}{B}{B}{B}, Discard X cards: Exile the top X cards of target opponent's library. You may play lands and cast spells from among cards exiled this way without paying their mana costs."
+
+[mb2] Glade of the Pump Spells
+hash: 301586d8
+etb: pt +2/+2 @creature#upto1 eot ; grant trample @it eot
+act(tap): mana GG
+
+[mb2] Glimpse, the Unthinkable
+hash: 7c959fc5
+static: todo "Shroud"
+static: none "Glimpse, the Unthinkable can't be chosen."
+static: none "The name Glimpse, the Unthinkable can't be chosen."
+
+[mb2] Gobland
+hash: 081f8e21
+static: forbid block @self
+
+[mb2] Goblin Gang Leader
+hash: d271e965
+etb: token 2 1/1 R Goblin
+
+[mb2] Goblin Guide
+hash: c18ca92d
+kw: haste
+attacks: none "Whenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand."
+
+[mb2] Goblin Lackey
+hash: 2b847605
+deals: todo "Whenever this creature deals damage to a player, you may put a Goblin permanent card from your hand onto the battlefield."
+
+[mb2] Goblin Recruiter
+hash: 1f35d036
+etb: search "When this creature enters, search your library for any number of Goblin cards, reveal them, then shuffle and put those cards on top in any order."
+
+[mb2] Goblin Settler
+hash: 916a2129
+etb: destroy @land
+
+[mb2] Grafdigger's Cage
+hash: efcb71bb
+static: none "Creature cards in graveyards and libraries can't enter the battlefield."
+static: none "Players can't cast spells from graveyards or libraries."
+
+[mb2] Grinding Station
+hash: 0e9695d1
+act(tap,sac(@artifact.you)): mill 3 @player
+on enters @artifact: may untap @self
+
+[mb2] Gush
+hash: 7abce32e
+static: none "You may return two Islands you control to their owner's hand rather than pay this spell's mana cost."
+spell: draw 2 @you
+
+[mb2] Halving Season
+hash: 4023f155
+static: todo "If an opponent would create one or more tokens, they create half that many of each of those kinds of tokens instead, rounded down."
+static: todo "If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down."
+
+[mb2] Heart of a Duelist
+hash: 5f131e92
+static: none "You may draw cards from anywhere in your library."
+etb: draw 1 @you
+
+[mb2] Hish of the Snake Cult
+hash: ab48d68f
+static: todo "Nagas and Serpents you control are Snakes."
+static: grant deathtouch @creature.you.type=Snake#all ; forbid blocked-by-weak @creature.you.type=Snake#all
+static: todo "Snakes you control have poisonous 2."
+
+[mb2] Hogaak, Arisen Necropolis
+hash: d031f749
+static: none "You can't spend mana to cast this spell."
+kw: convoke
+static: todo "You may cast this card from your graveyard."
+kw: trample
+
+[mb2] Hollow One
+hash: 67c07c67
+static: cheaper @self
+kw: cycling(mana)
+
+[mb2] Hoodwink
+hash: 4f2fb7e6
+spell: bounce @artifact+enchantment+land
+
+[mb2] Hostage Taker
+hash: 42d38157
+etb: exile @creature+artifact.other while-source ; none "You may cast that card for as long as it remains exiled."
+
+[mb2] Hunting Cheetah
+hash: 628c6ccc
+deals: may search "Search your library for a Forest card, reveal that card, put it into your hand, then shuffle."
+
+[mb2] Ice-Fang Coatl
+hash: 2c540ed7
+kw: flash, flying
+etb: draw 1 @you
+static: todo "This creature has deathtouch as long as you control at least three other snow permanents."
+
+[mb2] Immersturm Battlefield
+hash: b486a646
+static: todo "Hosted creatures get +2/+0 and have haste."
+static: todo "Host {1}{R}"
+
+[mb2] Indicate
+hash: 9524f718
+spell: none "Target permanent."
+
+[mb2] Intangible Vibes
+hash: ccdc984e
+static: todo "All creatures are tokens."
+
+[mb2] Jeskai Baller
+hash: e9276642
+etb: if(was-cast) token 1 1/1 W Athlete
+static: none "Rebound"
+
+[mb2] Jund 'Em Out
+hash: 2c62d177
+static: none "Retrace"
+spell: todo "Choose one at random. Create a copy of the chosen card. You may cast the copy without paying its mana cost. • Abrupt Decay • Blightning • Bloodbraid Elf • Lightning Bolt • Liliana of the Veil • Tarmogoyf"
+
+[mb2] Karn, Legacy Reforged
+hash: 370d6cc5
+static: todo "Karn's power and toughness are each equal to the greatest mana value among artifacts you control."
+upkeep: none "At the beginning of your upkeep, add {C} for each artifact you control. This mana can't be spent to cast nonartifact spells. Until end of turn, you don't lose this mana as steps and phases end."
+
+[mb2] Kataki, War's Wage
+hash: 00ec78b1
+static: todo "All artifacts have 'At the beginning of your upkeep, sacrifice this artifact unless you pay {1}.'"
+
+[mb2] Keeper of the Crown // Coronation of the Wilds
+hash: e3063176
+static: pt +1/+1 @creature.you.other.legendary#all
+static: grant indestructible @creature.you.other.legendary#all
+//
+spell: add-type Noble @creature.you ; todo "It becomes legendary and gains '{T}: Add one mana of any color.'" ; draw 1 @you
+
+[mb2] Kenrith, the Returned King
+hash: 5b7990fd
+act(mana): grant trample,haste @creature#all eot
+act(mana): put +1/+1 1 @creature
+act(mana): gain 5 @player
+act(mana): draw 1 @player
+act(mana): raise @card.creature.gy
+
+[mb2] Keruga, the Macrosage
+hash: f2cc96ce
+static: none "Companion — Your starting deck contains only cards with mana value 3 or greater and land cards."
+etb: draw count(@permanent.you.other.mv>=3) @you
+
+[mb2] King's Assassin
+hash: 22c7b168
+act(tap): todo "{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared."
+
+[mb2] Kitchen Finks
+hash: 52f840d9
+etb: gain 2 @you
+dies: todo "Persist"
+
+[mb2] Knight of Lost Causes
+hash: 055fb6af
+kw: vigilance
+static: todo "As long as you are way behind, Knight of Lost Causes gets +3/+3 and has indestructible."
+
+[mb2] Kobolds of Kher Keep
+hash: 811c9dc5
+vanilla
+
+[mb2] Kozilek, Compleated
+hash: 7c9ef6ed
+etb: if(was-cast) put poison 2 @opp ; if(was-cast) todo "Each opponent with more than two cards in hand discards cards equal to the difference."
+attacks: todo "Annihinfect"
+
+[mb2] Krark-Clan Ironworks
+hash: 5551e6da
+act(sac(@artifact.you)): mana CC
+
+[mb2] Lavinia, Azorius Renegade
+hash: 1d17e515
+static: none "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls."
+on cast @spell.opp: none "Whenever an opponent casts a spell, if no mana was spent to cast it, counter that spell."
+
+[mb2] Lazotep Archway
+hash: 21233911
+static: enters-tapped
+act(tap): mana W|B
+static: none "Eternalize {3}{W}{B}"
+
+[mb2] Lich's Duel Mastery
+hash: a196d7b6
+kw: hexproof
+etb: todo "When Lich's Duel Mastery enters the battlefield, exile the top five cards of your library face down as shields."
+static: todo "If you would lose life, instead put one of your shields into your hand. If you can't, sacrifice Lich's Duel Mastery."
+static: todo "When Lich's Duel Mastery leaves the battlefield, you lose the game."
+
+[mb2] Lifening Elemental
+hash: 5e1a6fda
+kw: lifelink
+static: none "Splice onto instant or sorcery {1}{B}"
+
+[mb2] Lifetap
+hash: d42fa588
+static: none "Whenever a Forest an opponent controls becomes tapped, you gain 1 life."
+
+[mb2] Liliana's Other Contract // Liliana's Undead Minion
+hash: 7ec94745
+etb: draw 3 @you ; lose 3 @you
+static: todo "If you would lose the game, instead exile Liliana's Other Contract, then return it to the battlefield transformed under your control."
+//
+static: todo "You can't lose the game."
+loyalty +1: lose 1 @opp
+loyalty -4: destroy @creature
+
+[mb2] Lim-Dûl's Vault
+hash: 98c7b6be
+spell: search "Look at the top five cards of your library. As many times as you choose, you may pay 1 life, put those cards on the bottom of your library in any order, then look at the top five cards of your library. Then shuffle and put the last cards you looked at this way on top in any order."
+
+[mb2] Lotus Petal
+hash: b550ecba
+act(tap,sac(@self)): mana any
+
+[mb2] Lutri, Pauper Otter
+hash: 411030a8
+static: none "Companion — Your starting deck contains no cards with a silver, gold, orange, or purple expansion symbol."
+etb: discard count(@card.you.hand) @you ; draw 3 @you
+
+[mb2] Luxior, Ignited
+hash: d415ae14
+static: none "Equipped creature gets +1/+1 for each counter on Luxior, Ignited."
+loyalty +1: attach @self @creature.you#upto1
+loyalty -2: pt +2/+2 @attached eot ; grant double-strike @attached eot
+
+[mb2] Maddening Hex
+hash: 80b265d7
+kw: enchant(player)
+on cast @spell.opp.!creature: todo "Whenever enchanted player casts a noncreature spell, roll a d6. This Aura deals damage to that player equal to the result. Then attach this Aura to another one of your opponents chosen at random."
+
+[mb2] Madlands
+hash: 18dcce2e
+static: enters-tapped
+act(tap): mana B|R
+static: none "Madness {0}"
+
+[mb2] Maestros' Totally Safe Hideout
+hash: d06123c6
+static: none "Land casualty 2"
+static: enters-tapped
+act(tap): mana U|B|R
+
+[mb2] Magus of the Chains
+hash: ce677e25
+static: none "If a player would draw a card except the first one they draw in each of their draw steps, that player discards a card instead. If the player discards a card this way, they draw a card. If the player doesn't discard a card this way, they mill a card."
+
+[mb2] Mana Flare
+hash: 5bf03a1b
+static: none "Whenever a player taps a land for mana, that player adds one mana of any type that land produced."
+
+[mb2] Mana Short
+hash: 85df0a41
+spell: tap @land.opp#all ; none "That player loses all unspent mana."
+
+[mb2] Manabond
+hash: a362ccd0
+endstep: none "At the beginning of your end step, you may reveal your hand and put all land cards from it onto the battlefield. If you do, discard your hand."
+
+[mb2] Map to Lorthos's Temple
+hash: 0a2ffa26
+static: todo "Whenever you complete one of the following objectives, check it off. If all three are checked off, sacrifice Map to Lorthos's Temple. If you do, create a Lorthos, the Tidemaker token. ☐ Diving Gear — An artifact enters the battlefield under your control. ☐ Merfolk — A Merfolk enters the battlefield under your control. ☐ Ritual — You cast an instant or sorcery spell."
+
+[mb2] Marchesa's Surprise Party
+hash: b5d4195f
+static: none "(Start the game with this conspiracy face up in the command zone. Before the game, secretly choose one of the following. During your end step, if you meet the condition, you may reveal your choice and turn this card face down. When you do, collect the reward.) • You've cast three or more spells this turn. • An opponent lost 6 or more life this turn. • There are nine or more cards in your graveyard. Reward — Draw a card."
+
+[mb2] Mardu Outrider
+hash: ecb2fd15
+cost: discard(1)
+
+[mb2] Meandered Towershell
+hash: a208d1b9
+kw: enchant(creature)
+static: todo "Enchanted creature has islandwalk and 'Whenever this creature attacks, exile it and Meandered Towershell. Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn, then return Meandered Towershell to the battlefield under its owner's control attached to that creature.'"
+
+[mb2] Meekstone
+hash: 9ff443a0
+static: forbid untap @creature.power>=3#all
+
+[mb2] Memnite
+hash: 811c9dc5
+vanilla
+
+[mb2] Mental Misstep
+hash: 118ff2b2
+spell: cancel @spell.mv=1
+
+[mb2] Merchant Scroll
+hash: e0ac344e
+spell: search "Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle."
+
+[mb2] Microscope
+hash: 096e8336
+act(tap): surveil 1
+act(tap): todo "{T}: Target permanent card in a graveyard becomes a 0/0 black Germ creature in addition to its other colors and types until end of turn."
+
+[mb2] Mind Twist
+hash: 786e05c3
+spell: discard X @player
+
+[mb2] Mindbreak Trap
+hash: 796c4d1d
+static: none "If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost."
+spell: cancel @spell#all
+
+[mb2] Mirri's Guile
+hash: 9cd650d0
+upkeep: none "At the beginning of your upkeep, you may look at the top three cards of your library, then put them back in any order."
+
+[mb2] Mishra's Bauble
+hash: aa936bf8
+act(tap,sac(@self)): none "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep."
+
+[mb2] Mothers Yamazaki
+hash: 997c6737
+static: none "Partner with itself"
+static: todo "As long as you control exactly two permanents named Mothers Yamazaki, the 'legend rule' doesn't apply to them, and Samurai you control get +2/+2 and have vigilance and haste."
+
+[mb2] Mox Poison
+hash: 0d993c4b
+act(tap): mana any ; put poison 2 @you
+
+[mb2] Multani, Yavimaya's Avatar
+hash: 3707bf44
+kw: reach, trample
+static: pt +1/+1 @self each(@land.you) ; pt +1/+1 @self each(@card.land.you.gy)
+static: none "{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand."
+
+[mb2] Muraganda Eldrazi
+hash: 334b07ce
+static: none "Devoid"
+static: todo "Deworded (This creature counts as having no abilities.)"
+etb: todo "When you cast this spell, put a primeval counter on target creature."
+
+[mb2] Mystic Sanctuary
+hash: 5b5fb711
+static: if(count(@land.you.other.type=Island)<=2) enters-tapped
+etb: none "When this land enters untapped, you may put target instant or sorcery card from your graveyard on top of your library."
+
+[mb2] Mystical Dispute
+hash: 20a11504
+static: cheaper @self
+spell: cancel @spell unless(mana)
+
+[mb2] Nalathni Dragon
+hash: 194e197c
+kw: flying
+static: todo "banding"
+act(mana): todo "{R}: This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step."
+
+[mb2] Narod, the Beige Flower
+hash: b88f6473
+static: todo "Each creature assigns combat damage equal to its mana value rather than its power."
+
+[mb2] Naturalize 2
+hash: bc71d98f
+spell: destroy @artifact+enchantment ; none "Or an emblem or gameplay tracker."
+
+[mb2] New Master of Arms
+hash: c88fc193
+kw: first-strike
+static: todo "Prevent all combat damage that would be dealt by blocking creatures that are tapped."
+act(mana): todo "{1}{W}: Tap target creature blocking New Master of Arms."
+
+[mb2] Night of the Flying Merfolk
+hash: b1322f82
+kw: saga(3)
+static: todo "Bedtime story (Put lore counters at the beginning of your end step, not on entering or in your main phase.)"
+chapter 1: token 2 1/1 U Merfolk
+chapter 2: grant flying @creature.you.tapped#all
+chapter 3: none "III — Draw a card for each creature you control that dealt combat damage to a player this turn."
+
+[mb2] No-Regrets Egret
+hash: 100c5c03
+kw: flying
+static: none "Any time you could mulligan and No-Regrets Egret is in your hand, you may reveal No-Regrets Egret. If you do, look at the top two cards of your library."
+
+[mb2] Noble Ox
+hash: ef2aad3e
+kw: flash
+etb: todo "When Noble Ox enters the battlefield, all unblocked creatures attacking you become blocked by Noble Ox."
+static: todo "Noble Ox can block any number of creatures."
+
+[mb2] Nomads en-Kor
+hash: 823bb98a
+act(mana): todo "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead."
+
+[mb2] Norwood Priestess
+hash: 85080b91
+act(tap): none "{T}: You may put a green creature card from your hand onto the battlefield. Activate only during your turn, before attackers are declared."
+
+[mb2] Noxious Revival
+hash: 4c446143
+spell: none "Put target card from a graveyard on top of its owner's library."
+
+[mb2] O-Kagachi, Vengeful Kami
+hash: 23f44df9
+kw: flying, trample
+hits: todo "Whenever O-Kagachi deals combat damage to a player, if that player attacked you during their last turn, exile target nonland permanent that player controls."
+
+[mb2] Oath of Druids
+hash: 3caba27f
+upkeep each: todo "At the beginning of each player's upkeep, that player chooses target player who controls more creatures than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal a creature card. If the first player does, that player puts that card onto the battlefield and all other cards revealed this way into their graveyard."
+
+[mb2] Oddric, Lunar Marquis
+hash: 783041fd
+combat each: todo "At the beginning of each combat, creatures you control gain banding until end of turn if a creature you control has banding. The same is true for changeling, devoid, fear, flanking, horsemanship, ingest, intimidate, landwalk, shroud, tantrum, wither, and the activated ability 'Sacrifice this creature: Add {C}.'"
+
+[mb2] Omenpath to Naya
+hash: 6ad11c25
+static: none "Vanishing 4"
+act(tap): mana R|G|W
+
+[mb2] Omnipresent Impostor
+hash: a5f48b19
+static: todo "Changeling"
+static: none "Omnipresent Impostor has all card names."
+static: none "As you search your library for one or more cards, you may choose Omnipresent Impostor as one of those cards."
+
+[mb2] Once Upon a Time
+hash: bbdc88d4
+static: none "If this spell is the first spell you've cast this game, you may cast it without paying its mana cost."
+spell: none "Look at the top five cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[mb2] Oracle of the Alpha
+hash: 12658f80
+kw: flying
+etb: none "When this creature enters, conjure the Power Nine into your library, then shuffle."
+attacks: scry 1
+
+[mb2] Orb of Origin
+hash: 1c64009d
+act(mana): mana any
+static: todo "Other noncreature artifacts are mono and continuous."
+
+[mb2] Pact of Negation
+hash: 91123526
+spell: cancel @spell ; todo "At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game."
+
+[mb2] Panglacial Shinobi
+hash: 71ccba5e
+static: none "Library ninjutsu {1}{U}"
+hits: draw 1 @you
+
+[mb2] Penumbra Umbra
+hash: efe0da44
+kw: enchant(creature)
+static: todo "When Penumbra Umbra is put into a graveyard from the battlefield, create a token that's a copy of enchanted creature, except the token is black."
+static: todo "Umbra armor"
+
+[mb2] Phyrexian Seedling
+hash: 05d1f8a5
+etb: put +1/+1 1 @self
+static: todo "Proliferatelink (Damage dealt by this creature also causes you to proliferate that many times, before checking for lethal damage on creatures.)"
+
+[mb2] Pinchy McStingbutt
+hash: 67a2341c
+kw: deathtouch
+hits: none "Whenever Pinchy McStingbutt deals combat damage to a player, conjure a card named Death of a Thousand Stings, Lethal Sting, or Stinging Shot at random into your hand and reveal it."
+
+[mb2] Plain Walker
+hash: 6a3f0d2f
+static: todo "Plainswalk"
+static: none "Planeswalkerwalk"
+hits: none "Whenever Plain Walker deals combat damage to a player or planeswalker, planeswalk."
+
+[mb2] Planeswalkerificate
+hash: 7fcc3fa1
+kw: enchant(creature)
+static: todo "Enchanted creature is a planeswalker in addition to its other types. Its toughness becomes its loyalty. It can't block and gains: '+1: Add {R}{R}.' '-1: Exile the top card of your library. You may play it this turn.' '-X: This planeswalker deals X damage to any target.'"
+
+[mb2] Plant a Sapling // Fully-Grown Treefolk
+hash: 54de03a0
+spell: none "Search your library for a basic land card, reveal it, put it into your hand, then shuffle this spell into its owner's library transformed."
+//
+static: pt +1/+1 @self each(@land.you)
+
+[mb2] Pokey, the Scallywagg
+hash: bdc93705
+kw: menace
+static: none "If you would flip a coin, you may instead roll a d20. 1-10 is tails and 11-20 is heads."
+static: none "If you would roll a d20, you may instead flip a coin. Tails is 1 and heads is 20."
+
+[mb2] Ponder
+hash: 07416297
+spell: none "Look at the top three cards of your library, then put them back in any order. You may shuffle." ; draw 1 @you
+
+[mb2] Power Matrix
+hash: 19a98c60
+act(tap): pt +1/+1 @creature eot ; grant flying,first-strike,trample @it eot
+
+[mb2] Pox
+hash: 595d6c76
+spell: todo "Each player loses a third of their life, then discards a third of the cards in their hand, then sacrifices a third of the creatures they control of their choice, then sacrifices a third of the lands they control of their choice. Round up each time."
+
+[mb2] Prismatic Ending
+hash: d03a77f6
+spell: todo "Converge — Exile target nonland permanent if its mana value is less than or equal to the number of colors of mana spent to cast this spell."
+
+[mb2] Processing Plant
+hash: d82161f9
+static: enters-tapped
+etb: none "When Processing Plant enters the battlefield, you may put a card an opponent owns from exile into that player's graveyard. If you do, untap Processing Plant. Otherwise, exile the top card of each opponent's library."
+act(tap): mana W|U|B|C
+
+[mb2] Proteus Staff
+hash: 5194718e
+act(mana,tap) sorcery: todo "{2}{U}, {T}: Put target creature on the bottom of its owner's library. That creature's controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield and the rest on the bottom of their library in any order. Activate only as a sorcery."
+
+[mb2] Pyromancy 101
+hash: 1e5d03db
+spell: damage 1 @any ; todo "Teach {1}{R}"
+
+[mb2] Questing Cosplayer
+hash: 7679b3ff
+etb: todo "When Questing Cosplayer enters the battlefield, create a Questing Role token and attach it to target creature."
+
+[mb2] Rain of Daggers
+hash: a8e3d94b
+spell: todo "Destroy all creatures target opponent controls. You lose 2 life for each creature destroyed this way."
+
+[mb2] Rat Colony
+hash: d1007cfd
+static: pt +1/+0 @self each(@creature.you.other.type=Rat)
+static: none "A deck can have any number of cards named Rat Colony."
+
+[mb2] Reset
+hash: 403150b7
+spell: none "Cast this spell only during an opponent's turn after their upkeep step. Untap all lands you control."
+
+[mb2] Rest in Peace
+hash: 10b8f1cf
+etb: exile @card.gy#all
+static: todo "If a card or token would be put into a graveyard from anywhere, exile it instead."
+
+[mb2] Rin and Seri, Inseparabler
+hash: 540d3df3
+static: add-type Dog @creature.you.type=Cat#all
+static: add-type Cat @creature.you.type=Dog#all
+static: grant haste @creature.you.type=Cat#all ; grant haste @creature.you.type=Dog#all
+
+[mb2] Rishadan Port
+hash: 553ffd25
+act(tap): mana C
+act(mana,tap): tap @land
+
+[mb2] Rite of Flame
+hash: 9c0d8054
+spell: mana RR ; none "Then add {R} for each card named Rite of Flame in each graveyard."
+
+[mb2] Rot Hulk
+hash: 775bec29
+kw: menace
+etb: raise @card.creature.you.gy.type=Zombie#upto1
+
+[mb2] Ruination
+hash: 704fefc3
+spell: todo "Destroy all nonbasic lands."
+
+[mb2] Rule with an Even Hand
+hash: 9df27feb
+static: none "(Start the game with this conspiracy face up in the command zone.)"
+static: todo "You can't attack with an odd number of creatures."
+on attacks @creature.you: todo "Whenever you attack, double target creature's power until end of turn."
+
+[mb2] Runed Terror
+hash: 836f29ad
+static: todo "Instead of taking turns as normal, players take their phases sequentially."
+
+[mb2] Rusko, Clockmaker
+hash: 89358958
+etb: todo "When Rusko enters, conjure a card named Midnight Clock onto the battlefield."
+on cast @spell.you.!creature: todo "Put an hour counter on each permanent you control named Midnight Clock." ; lose 1 @opp ; gain 1 @you
+
+[mb2] Sanguine Brushstroke
+hash: 1088c993
+etb: todo "When this enchantment enters, create a Blood token and conjure a card named Blood Artist onto the battlefield."
+static: todo "Whenever you sacrifice a Blood token, each opponent loses 1 life and you gain 1 life."
+
+[mb2] Scalelord Reckoner
+hash: 0a227e60
+kw: flying
+static: todo "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls."
+
+[mb2] Search Elemental
+hash: c0a5786b
+static: todo "Whenever you search your library, scry 1."
+on scry @you: put +1/+1 1 @self ; forbid be-blocked @self eot
+
+[mb2] Seedtime
+hash: cc5799cc
+spell: todo "Cast this spell only during your turn. Take an extra turn after this one if an opponent cast a blue spell this turn."
+
+[mb2] Seeker of Skybreak
+hash: 5eb5834b
+act(tap): untap @creature
+
+[mb2] Serenity
+hash: 0d0f9131
+upkeep: destroy @artifact+enchantment#all
+
+[mb2] Serra the Benevolent
+hash: 21c6fe57
+loyalty +2: pt +1/+1 @creature.you.has=flying#all eot
+loyalty -3: token 1 4/4 W Angel with=flying,vigilance
+loyalty -6: todo "-6: You get an emblem with 'If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.'"
+
+[mb2] Serum Powder
+hash: 3062766a
+act(tap): mana C
+static: none "Any time you could mulligan and this card is in your hand, you may exile all the cards from your hand, then draw that many cards."
+
+[mb2] Show and Tell
+hash: 6491a504
+spell: none "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield."
+
+[mb2] Sigardian Evangel
+hash: 8c23faf9
+etb: none "When this creature enters, conjure a card named Sigardian Evangel into your hand. Discard that card at the beginning of the next end step."
+etb: tap @permanent.opp
+
+[mb2] Simian Spirit Guide
+hash: 9d15852f
+static: none "Exile this card from your hand: Add {R}."
+
+[mb2] Skyclave Apparition
+hash: 6892d0cb
+etb: todo "When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less."
+on leaves @self: todo "When this creature leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card."
+
+[mb2] Sliver of Hope
+hash: 0702a500
+static: todo "Slivers you control have hope. (Prevent all damage that would be dealt to attacking creatures with hope.)"
+
+[mb2] Slumbering Waterways
+hash: 220b067c
+kw: flying, vigilance, trample
+static: enters-tapped
+act(tap): mana G|U
+
+[mb2] Smokestack
+hash: bb057f1d
+upkeep: todo "At the beginning of your upkeep, you may put a soot counter on this artifact."
+upkeep each: todo "At the beginning of each player's upkeep, that player sacrifices a permanent of their choice for each soot counter on this artifact."
+
+[mb2] Snap Judgment
+hash: 9450098b
+static: none "The player who wins this game also wins the match."
+kw: cycling(mana)
+
+[mb2] Snow-Covered Forest
+hash: d9e1e56c
+vanilla
+
+[mb2] Snow-Covered Island
+hash: 36abfcc6
+vanilla
+
+[mb2] Snow-Covered Mountain
+hash: ac35e901
+vanilla
+
+[mb2] Snow-Covered Plains
+hash: ae3f65fc
+vanilla
+
+[mb2] Snow-Covered Swamp
+hash: d9159cf1
+vanilla
+
+[mb2] Snow-Covered Wastes
+hash: 57a0eea7
+act(tap): mana C
+
+[mb2] Snuff Out
+hash: 453c9e7f
+static: none "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost."
+spell: destroy @creature.!color=B
+
+[mb2] Soul of Theros
+hash: ba721c48
+kw: vigilance
+act(mana): pt +2/+2 @creature.you#all eot ; grant first-strike,lifelink @creature.you#all eot
+static: todo "{4}{W}{W}, Exile this card from your graveyard: Creatures you control get +2/+2 and gain first strike and lifelink until end of turn."
+
+[mb2] Spike Weaver
+hash: 33848310
+etb: put +1/+1 3 @self
+act(mana,remove(+1/+1,1)): put +1/+1 1 @creature
+act(mana,remove(+1/+1,1)): todo "Prevent all combat damage that would be dealt this turn."
+
+[mb2] Spirit of the Labyrinth
+hash: f2bd3782
+static: none "Each player can't draw more than one card each turn."
+
+[mb2] Spuzzem Strategist
+hash: 594102f5
+static: none "You make all choices for Spuzzems you control."
+
+[mb2] Standstill
+hash: 15ace7e1
+on cast @spell: sacrifice @self > none "Each of that player's opponents draws three cards."
+
+[mb2] Starting Town NPC
+hash: 638bbf92
+static: todo "Each creature card in your hand has a {1}{G} Adventure sorcery named Fetch Herbs with 'You gain 2 life.'"
+static: todo "Each creature card you cast from exile enters the battlefield with an additional +1/+1 counter on it."
+
+[mb2] Static Orb
+hash: 3102dc18
+static: todo "As long as this artifact is untapped, players can't untap more than two permanents during their untap steps."
+
+[mb2] Stifle
+hash: 172da4c5
+spell: cancel @ability
+
+[mb2] Stitcher's Supplier
+hash: 7c97ac78
+etb+dies: mill 3 @you
+
+[mb2] Stone Drake
+hash: 5831415c
+kw: flying
+etb: choose 1
+mode: tap @land ; draw 1 @you
+mode: none "Enthrall — Target player discards a card for each spell you've cast this turn."
+
+[mb2] Street Wraith
+hash: 4692a579
+static: todo "Swampwalk"
+static: none "Cycling—Pay 2 life."
+
+[mb2] Subgoyf
+hash: 00e02581
+static: todo "Subgoyf's power and toughness are each equal to the number of different subtypes other than creature types among cards in all graveyards and its toughness is equal to that number plus 1."
+
+[mb2] Summoner's Pact
+hash: 74d6d5ce
+spell: none "Search your library for a green creature card, reveal it, put it into your hand, then shuffle." ; todo "At the beginning of your next upkeep, pay {2}{G}{G}. If you don't, you lose the game."
+
+[mb2] Sword of the Meek
+hash: ca80f06c
+static: pt +1/+2 @attached
+kw: equip(mana)
+static: todo "Whenever a 1/1 creature you control enters, you may return this card from your graveyard to the battlefield, then attach it to that creature."
+
+[mb2] TL;DR
+hash: a87c9de9
+spell: todo "Exile target creature if it has any abilities other than keywords."
+
+[mb2] Tarnished Citadel
+hash: 976cb573
+act(tap): mana C
+act(tap): mana any ; damage 3 @you
+
+[mb2] Tax Taker
+hash: f71fbdd4
+static: none "Whenever an opponent pays a tax from a spell or permanent you control, create a number of Treasure tokens equal to the amount of mana they paid."
+
+[mb2] Teferi, Druid of Argoth
+hash: a601b6cf
+kw: flash
+static: none "Creature cards you own that aren't on the battlefield have flash."
+static: none "Each opponent can cast spells only any time they could cast a sorcery."
+
+[mb2] Teferi, Hero of Dominaria
+hash: 0a8d4f25
+loyalty +1: draw 1 @you ; none "At the beginning of the next end step, untap up to two lands."
+loyalty -3: todo "Put target nonland permanent into its owner's library third from the top."
+loyalty -8: todo "-8: You get an emblem with 'Whenever you draw a card, exile target permanent an opponent controls.'"
+
+[mb2] Temporal Manipulation
+hash: 353f6cc2
+spell: todo "Take an extra turn after this one."
+
+[mb2] Temporary Truce
+hash: cf154ed1
+spell: todo "Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life."
+
+[mb2] Temur Elevator
+hash: ed2673b7
+static: none "Ascend"
+act(tap): todo "{T}: Add {G}, {U}, or {R}. If you don't have the city's blessing, you lose 1 life."
+
+[mb2] Tenacious Pup
+hash: 905dcf60
+etb: gain 1 @you ; todo "You get a one-time boon with 'When you cast a creature spell, that creature enters with an additional +1/+1 counter, trample counter, and vigilance counter on it.'"
+
+[mb2] Tendrils of Agony
+hash: b156fd98
+spell: lose 2 @opp ; gain 2 @you
+static: todo "Storm"
+
+[mb2] Terry Pin, Turboturtle
+hash: fcda3d20
+kw: flash, haste
+static: none "You may ignore the words 'Activate only as a sorcery' while activating abilities."
+
+[mb2] Thassa's Oracle
+hash: b86f43a8
+etb: todo "When this creature enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game."
+
+[mb2] The Colossal Dreadmaw
+hash: ca254293
+kw: trample
+static: todo "You may cast creature cards from your hand as though they were the card Colossal Dreadmaw."
+
+[mb2] The Heron Moon
+hash: 306d736b
+act(tap): mana C
+act(mana,tap): none "{1}, {T}: Exile the bottom card of target opponent's library."
+static: todo "Whenever one or more cards an opponent owns are put into exile, put a release counter on The Heron Moon. Then if it has thirteen or more release counters on it, sacrifice it and create a copy of Emrakul, the Promised End. Cast it without paying its mana cost."
+
+[mb2] The Many Deeds of Belzenlok
+hash: 4cea7d9d
+kw: saga(3)
+chapter 1: todo "I — Exile up to one target Saga card from a graveyard. Copy its chapter I ability."
+chapter 2: todo "II — Exile up to one target Saga card from a graveyard. Copy its chapter II ability."
+chapter 3: todo "III — Exile up to one target Saga card from a graveyard. Copy its chapter III ability."
+
+[mb2] The Rack
+hash: c99923d4
+static: none "As this artifact enters, choose an opponent."
+upkeep each: todo "At the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is 3 minus the number of cards in their hand."
+
+[mb2] There // They're // Their
+hash: ad6f1380
+spell: blink @creature.you
+//
+spell: forbid be-blocked @creature#upto3 eot
+//
+spell: todo "Target opponent gains control of target creature you control."
+
+[mb2] Thespian's Stage
+hash: d56ec575
+act(tap): mana C
+act(mana,tap): todo "{2}, {T}: This land becomes a copy of target land, except it has this ability."
+
+[mb2] Thopter Foundry
+hash: e0b1e952
+act(mana,sac(@artifact.you.!token)): token 1 1/1 U Thopter,Artifact with=flying ; gain 1 @you
+
+[mb2] Thornbite Staff
+hash: 521b99bc
+static: todo "Equipped creature has '{2}, {T}: This creature deals 1 damage to any target' and 'Whenever a creature dies, untap this creature.'"
+static: todo "Whenever a Shaman creature enters, you may attach this Equipment to it."
+kw: equip(mana)
+
+[mb2] Throes of Chaos
+hash: 72e3f237
+static: none "Cascade"
+static: none "Retrace"
+
+[mb2] Tinder Wall
+hash: f48365d0
+kw: defender
+act(sac(@self)): mana RR
+act(mana,sac(@self)): todo "{R}, Sacrifice this creature: It deals 2 damage to target creature it's blocking."
+
+[mb2] Tinker
+hash: 47496037
+cost: sac(@artifact.you)
+spell: none "Search your library for an artifact card, put that card onto the battlefield, then shuffle."
+
+[mb2] Titania, Protector of Argoth
+hash: 9913c1a0
+etb: raise @card.land.you.gy
+on dies @land.you: token 1 5/3 G Elemental
+
+[mb2] Toddler's Rage
+hash: 0d914062
+kw: flash, enchant(creature)
+static: pt +2/+1 @attached
+static: todo "Enchanted creature has tantrum. (It's like trample but for blocking.)"
+
+[mb2] Toofer, Keeper of the Full Grip
+hash: 05aa4f9a
+static: todo "Whenever a spell you control causes you to gain card advantage, each opponent loses 2 life."
+
+[mb2] Toralf's Disciple
+hash: 83ae20a1
+kw: haste
+attacks: none "Whenever this creature attacks, conjure four cards named Lightning Bolt into your library, then shuffle."
+
+[mb2] Tormod's Crypt
+hash: 9d32ec9a
+act(tap,sac(@self)): exile @card.opp.gy#all
+
+[mb2] Torpor Orb
+hash: 346a656b
+static: todo "Creatures entering don't cause abilities to trigger."
+
+[mb2] Tower of the Magistrate
+hash: f5aeed8f
+act(tap): mana C
+act(mana,tap): todo "{1}, {T}: Target creature gains protection from artifacts until end of turn."
+
+[mb2] Transcendent Master
+hash: 79224c3f
+static: todo "Level up {1}. LEVEL 6-11: 6/6, lifelink. LEVEL 12+: 9/9, lifelink, indestructible."
+
+[mb2] Treasure Cruise
+hash: f03c5821
+static: cheaper @self
+spell: draw 3 @you
+
+[mb2] Triumph of Ferocity
+hash: f30918d0
+upkeep: none "At the beginning of your upkeep, draw a card if you control the creature with the greatest power or tied for the greatest power."
+
+[mb2] Tsabo's Web
+hash: dec328f8
+etb: draw 1 @you
+static: todo "Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step."
+
+[mb2] Two by Four
+hash: 5b2868cd
+spell: choose 1+
+mode: todo "Put a base power 4 counter on target creature."
+mode: todo "Put a base toughness 4 counter on target creature."
+
+[mb2] Umbral Mantle
+hash: 9d158090
+static: todo "Equipped creature has '{3}, {Q}: This creature gets +2/+2 until end of turn.'"
+kw: equip(mana)
+
+[mb2] Under-Construction Skyscraper
+hash: 45a4472d
+act(tap): mana C
+static: none "Level up {1}. LEVEL 1-7: {T}: Add {W}, {B}, {G}, or {C}. LEVEL 8+: {T}: Add {W}, {B}, {G}, or {C}. Scry 1."
+
+[mb2] Underworld Breach
+hash: fd302c7b
+static: todo "Each nonland card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard."
+endstep each: sacrifice @self
+
+[mb2] Unholy Heat
+hash: 8e15a887
+spell: damage 2 @creature+planeswalker ; todo "Delirium — Unholy Heat deals 6 damage instead if there are four or more card types among cards in your graveyard."
+
+[mb2] Unnatural Selection
+hash: 0b2c97f2
+act(mana): todo "{1}: Choose a creature type other than Wall. Target creature becomes that type until end of turn."
+
+[mb2] Uro, Titan of Nature's Wrath
+hash: e82aea53
+etb: if(!from-gy) sacrifice @self
+etb: gain 3 @you ; draw 1 @you ; none "Then you may put a land card from your hand onto the battlefield."
+attacks: gain 3 @you ; draw 1 @you ; none "Then you may put a land card from your hand onto the battlefield."
+static: todo "Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard."
+
+[mb2] Urza's Bauble
+hash: e364c0b6
+act(tap,sac(@self)): none "{T}, Sacrifice this artifact: Look at a card at random in target player's hand. You draw a card at the beginning of the next turn's upkeep."
+
+[mb2] Urza's Saga
+hash: 1c03107e
+kw: saga(3)
+chapter 1: grant {act(tap): mana C} @self
+chapter 2: todo "II — This Saga gains '{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.''"
+chapter 3: none "III — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle."
+
+[mb2] Value Town // Take a Trip to...
+hash: e7f4fda3
+static: enters-tapped
+act(tap): mana U|R
+//
+spell: draw 2 @you ; damage 2 @opp
+
+[mb2] Veil of Summer
+hash: 2365d67e
+spell: none "Draw a card if an opponent has cast a blue or black spell this turn." ; todo "Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn."
+
+[mb2] Velukan Dragon
+hash: e204d42b
+kw: flying
+static: todo "Whenever this creature attacks or blocks, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result minus 1."
+
+[mb2] Vuzzle Spaceship
+hash: b2ab6771
+static: todo "Spaceship 6 (This creature enters with six +1/+1 counters. If it would be dealt damage, remove that many +1/+1 counters instead. Its abilities are active as long as it has at least that many +1/+1 counters.)"
+static: todo "Thrusters [6] → Flying"
+static: todo "Lasers [3] → Whenever Vuzzle Spaceship attacks, it deals 1 damage to any target."
+
+[mb2] Walking Ballista
+hash: 6e8179a3
+etb: put +1/+1 X @self
+act(mana): put +1/+1 1 @self
+act(remove(+1/+1,1)): damage 1 @any
+
+[mb2] Werewhat
+hash: 469c57b2
+static: todo "Daybound"
+etb: todo "As Werewhat enters the battlefield, you may exile a creature card from your graveyard or hand. If you do, that card becomes this creature's back face and that back face has nightbound. If you exiled a card from your hand this way, draw a card."
+
+[mb2] Whiteout
+hash: 098616ce
+spell: todo "All creatures lose flying until end of turn."
+static: todo "Sacrifice a snow land: Return this card from your graveyard to your hand."
+
+[mb2] Who's That Praetor?
+hash: 8c965256
+spell: todo "Choose one at random. Create a token that's a copy of the chosen card: Elesh Norn, Mother of Machines; Jin-Gitaxias, Progress Tyrant; Sheoldred, the Apocalypse; Urabrask, Heretic Praetor; Vorinclex, Monstrous Raider; or Ebon Praetor."
+
+[mb2] Winds of Change
+hash: 7e4779c0
+spell: none "Each player shuffles the cards from their hand into their library, then draws that many cards."
+
+[mb2] Wisedrafter's Will
+hash: c8140a33
+static: none "Your opponents play with their hands revealed."
+act(mana,sac(@self)): draw 1 @you
+act(mana,sac(@self)): cancel @spell
+
+[mb2] Wish
+hash: b504d784
+spell: none "You may play a card you own from outside the game this turn."
+
+[mb2] Wormhole Warp
+hash: 46500e49
+spell: todo "Exile target creature an opponent controls. That player reveals cards from their sideboard at random until they reveal a nonland card. They may cast that card without paying its mana cost."
+
+[mb2] Wowzer, the Aspirational
+hash: c18d3ea9
+attacks: todo "Whenever Wowzer, the Aspirational attacks, if you have an {E}, control a Blood, a Clue, a Food, a Map, a Powerstone, and a Treasure, are the monarch, and have the city's blessing and the initiative, you win the game."
+
+[mb2] Wrath of Leknif
+hash: 011abf02
+spell: destroy @creature#all ; untap @land.you#upto4
+
+[mb2] Wrenn and One
+hash: dfcd9bf1
+loyalty +1: grant {act(tap): mana G} @self next-turn
+loyalty -1: token 1 1/1 G Squirrel
+loyalty -4: todo "-4: You get an emblem with 'At the beginning of your precombat main phase, add {G} for each creature you control.'"
+
+[mb2] Yawgmoth's Day Planner
+hash: 9c51b3eb
+act(tap,life(2)): mana BB
+static: todo "You may cast spells from your graveyard. Only mana produced by abilities that caused you to lose life may be spent to cast spells this way."
+static: todo "If a card would be put into your graveyard from anywhere, exile it instead."
+
+[mb2] Yorion, Sky Nomad
+hash: 98ba2e38
+kw: flying
+static: none "Companion — Your starting deck contains at least twenty cards more than the minimum deck size."
+etb: todo "When Yorion enters, exile any number of other nonland permanents you own and control. Return those cards to the battlefield at the beginning of the next end step."
+
+[mb2] You Compleat Me
+hash: 4edac6bf
+spell: todo "If your life total is greater than 10, it becomes 10. For the rest of the game, your maximum life total is 10. You get an emblem with 'Pay 2 life: Add one mana of any color' and 'At the beginning of your upkeep, you draw a card and you lose 1 life.'"
+
+[mb2] Your Wish Is My Command
+hash: c0f85a8f
+spell: none "You may cast an instant or sorcery spell from your sideboard. If you cast a modal spell this way, you may choose an additional mode."
+
+[mb2] Zombie Master
+hash: 4e96a9a0
+static: todo "Other Zombie creatures have swampwalk."
+static: todo "Other Zombies have '{B}: Regenerate this permanent.'"
+
+[mb2] Zone of Flame
+hash: 6aa6d54f
+static: todo "Enchant zone"
+static: todo "Whenever one or more cards enter or leave enchanted zone, Zone of Flame deals 1 damage to each opponent."

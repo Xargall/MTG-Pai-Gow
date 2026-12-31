@@ -1,0 +1,1374 @@
+[dsk] Abandoned Campground
+hash: c73c2069
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana W|U
+
+[dsk] Abhorrent Oculus
+hash: a2af3e73
+kw: flying
+cost: exile(@card.you.gy#6)
+static: todo "At the beginning of each opponent's upkeep, manifest dread."
+
+[dsk] Acrobatic Cheerleader
+hash: cd4e48a7
+static: todo "Survival — At the beginning of your second main phase, if this creature is tapped, put a flying counter on it. This ability triggers only once."
+
+[dsk] Altanak, the Thrice-Called
+hash: 7078f632
+kw: trample
+static: todo "Whenever Altanak becomes the target of a spell or ability an opponent controls, draw a card."
+static: none "{1}{G}, Discard this card: Return target land card from your graveyard to the battlefield tapped."
+
+[dsk] Anthropede
+hash: 39289052
+kw: reach
+etb: todo "When this creature enters, you may discard a card or pay {2}. When you do, destroy target Room."
+
+[dsk] Appendage Amalgam
+hash: 56b3276e
+kw: flash
+attacks: surveil 1
+
+[dsk] Arabella, Abandoned Doll
+hash: c4a49cfa
+attacks: damage count(@creature.you.power<=2) @opp ; gain count(@creature.you.power<=2) @you
+
+[dsk] Attack-in-the-Box
+hash: 2357c56c
+attacks: todo "Whenever this creature attacks, you may have it get +4/+0 until end of turn. If you do, sacrifice it at the beginning of the next end step."
+
+[dsk] Balemurk Leech
+hash: 7b166fcf
+on enters @enchantment.you: lose 1 @opp
+
+[dsk] Balustrade Wurm
+hash: a3076af4
+static: none "This spell can't be countered."
+kw: trample, haste
+static: none "Delirium — {2}{G}{G}: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only if there are four or more card types among cards in your graveyard and only as a sorcery."
+
+[dsk] Baseball Bat
+hash: 859d118c
+etb: attach @self @creature.you
+static: pt +1/+1 @attached
+on attacks @attached: tap @creature#upto1
+kw: equip(mana)
+
+[dsk] Bashful Beastie
+hash: 9d88936b
+dies: todo "When this creature dies, manifest dread."
+
+[dsk] Bear Trap
+hash: c8ac68a0
+kw: flash
+act(mana,tap,sac(@self)): damage 3 @creature
+
+[dsk] Beastie Beatdown
+hash: 1d79bee1
+spell: todo "Delirium — If there are four or more card types among cards in your graveyard, put two +1/+1 counters on the creature you control."
+spell: damage power(@creature.you) @creature.opp
+
+[dsk] Bedhead Beastie
+hash: 01803518
+kw: menace, typecycling(Mountain,mana)
+
+[dsk] Betrayer's Bargain
+hash: c9265c67
+cost: sac(@creature+enchantment.you)|mana
+spell: damage 5 @creature
+spell: todo "If that creature would die this turn, exile it instead."
+
+[dsk] Blazemire Verge
+hash: f382578b
+act(tap): mana B
+act(tap): none "{T}: Add {R}. Activate only if you control a Swamp or a Mountain."
+
+[dsk] Bleeding Woods
+hash: e8f33632
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana R|G
+
+[dsk] Boilerbilges Ripper
+hash: 7c5a89dd
+etb: may sacrifice @creature+enchantment.you.other > damage 2 @any
+
+[dsk] Bottomless Pool // Locker Room
+hash: 3da2bfe2
+etb: bounce @creature#upto1
+//
+static: todo "Whenever one or more creatures you control deal combat damage to a player, draw a card."
+
+[dsk] Break Down the Door
+hash: 1e56bf4f
+spell: choose 1
+mode: exile @artifact
+mode: exile @enchantment
+mode: todo "Manifest dread."
+
+[dsk] Broodspinner
+hash: 0bbe64b6
+kw: reach
+etb: surveil 2
+act(mana,tap,sac(@self)): todo "Create a number of 1/1 black and green Insect creature tokens with flying equal to the number of card types among cards in your graveyard."
+
+[dsk] Cackling Slasher
+hash: 42b325c2
+kw: deathtouch
+etb: if(died) put +1/+1 1 @self
+
+[dsk] Cathartic Parting
+hash: f9a309b4
+spell: tuck @artifact+enchantment.opp
+spell: none "You may shuffle up to four target cards from your graveyard into your library."
+
+[dsk] Cautious Survivor
+hash: 3c739344
+static: todo "Survival — At the beginning of your second main phase, if this creature is tapped, you gain 2 life."
+
+[dsk] Central Elevator // Promising Stairs
+hash: 17b7e26a
+etb: search "When you unlock this door, search your library for a Room card that doesn't have the same name as a Room you control, reveal it, put it into your hand, then shuffle."
+//
+upkeep: surveil 1
+static: none "You win the game if there are eight or more different names among unlocked doors of Rooms you control."
+
+[dsk] Chainsaw
+hash: ef66e785
+etb: damage 3 @creature#upto1
+on dies @creature: todo "Whenever one or more creatures die, put a rev counter on this Equipment."
+static: todo "Equipped creature gets +X/+0, where X is the number of rev counters on this Equipment."
+kw: equip(mana)
+
+[dsk] Charred Foyer // Warped Space
+hash: ca089252
+upkeep: none "At the beginning of your upkeep, exile the top card of your library. You may play it this turn."
+//
+static: none "Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast from exile."
+
+[dsk] Clammy Prowler
+hash: 9acac757
+attacks: forbid be-blocked @creature.attacking.other eot
+
+[dsk] Clockwork Percussionist
+hash: 4f0f3fcf
+kw: haste
+dies: none "When this creature dies, exile the top card of your library. You may play it until the end of your next turn."
+
+[dsk] Come Back Wrong
+hash: 3bd9e16a
+spell: destroy @creature
+spell: todo "If a creature card is put into a graveyard this way, return it to the battlefield under your control. Sacrifice it at the beginning of your next end step."
+
+[dsk] Commune with Evil
+hash: 1c1174ea
+spell: search "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard." ; gain 3 @you
+
+[dsk] Conductive Machete
+hash: 56bc8e24
+etb: todo "When this Equipment enters, manifest dread, then attach this Equipment to that creature."
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[dsk] Coordinated Clobbering
+hash: 2f321a50
+spell: todo "Tap one or two target untapped creatures you control. They each deal damage equal to their power to target creature an opponent controls."
+
+[dsk] Cracked Skull
+hash: 910501ca
+kw: enchant(creature)
+etb: none "When this Aura enters, look at target player's hand. You may choose a nonland card from it. That player discards that card."
+on damaged @attached: destroy @attached
+
+[dsk] Creeping Peeper
+hash: ff2308da
+act(tap): none "{T}: Add {U}. Spend this mana only to cast an enchantment spell, unlock a door, or turn a permanent face up."
+
+[dsk] Cryptid Inspector
+hash: c3e57928
+kw: vigilance
+static: todo "Whenever a face-down permanent you control enters and whenever this creature or another permanent you control is turned face up, put a +1/+1 counter on this creature."
+
+[dsk] Cult Healer
+hash: 2114bcf2
+on enters @enchantment.you: grant lifelink @self eot
+
+[dsk] Cursed Recording
+hash: 960c80a2
+on cast @spell.you.instant-or-sorcery: todo "Whenever you cast an instant or sorcery spell, put a time counter on this artifact. Then if there are seven or more time counters on it, remove those counters and it deals 20 damage to you."
+act(tap): todo "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+
+[dsk] Cursed Windbreaker
+hash: 36dc64eb
+etb: todo "When this Equipment enters, manifest dread, then attach this Equipment to that creature."
+static: grant flying @attached
+kw: equip(mana)
+
+[dsk] Cynical Loner
+hash: fb9b4a88
+static: todo "This creature can't be blocked by Glimmers."
+static: none "Survival — At the beginning of your second main phase, if this creature is tapped, you may search your library for a card, put it into your graveyard, then shuffle."
+
+[dsk] Daggermaw Megalodon
+hash: 4d4b3afb
+kw: vigilance, typecycling(Island,mana)
+
+[dsk] Dashing Bloodsucker
+hash: e87a252d
+on enters @enchantment.you: pt +2/+0 @self eot ; grant lifelink @self eot
+
+[dsk] Dazzling Theater // Prop Room
+hash: 03c30112
+static: none "Creature spells you cast have convoke."
+//
+static: todo "Untap each creature you control during each other player's untap step."
+
+[dsk] Defiant Survivor
+hash: dc4b508c
+static: todo "Survival — At the beginning of your second main phase, if this creature is tapped, manifest dread."
+
+[dsk] Defiled Crypt // Cadaver Lab
+hash: 87104b35
+static: none "Whenever one or more cards leave your graveyard, create a 2/2 black Horror enchantment creature token. This ability triggers only once each turn."
+//
+etb: regrow @card.creature.you.gy
+
+[dsk] Demonic Counsel
+hash: 9df0a868
+spell: search "Search your library for a Demon card, or with delirium any card, and put it into your hand, then shuffle."
+
+[dsk] Derelict Attic // Widow's Walk
+hash: 42fa531c
+etb: draw 2 @you ; lose 2 @you
+//
+on attacks @creature.you: if(count(@creature.you.attacking)=1) pt +1/+0 @it eot ; if(count(@creature.you.attacking)=1) grant deathtouch @it eot
+
+[dsk] Dissection Tools
+hash: a8e2f446
+etb: todo "When this Equipment enters, manifest dread, then attach this Equipment to that creature."
+static: pt +2/+2 @attached
+static: grant deathtouch,lifelink @attached
+kw: equip(sac(@creature.you))
+
+[dsk] Disturbing Mirth
+hash: 47f892ef
+etb: may sacrifice @enchantment+creature.you.other > draw 2 @you
+static: todo "When you sacrifice this enchantment, manifest dread."
+
+[dsk] Diversion Specialist
+hash: ea960dd0
+kw: menace
+act(mana,sac(@creature+enchantment.you.other)): none "Exile the top card of your library. You may play it this turn."
+
+[dsk] Dollmaker's Shop // Porcelain Gallery
+hash: 02679dc2
+on attacks @creature.you.!type=Toy once: token 1 1/1 W Toy
+//
+static: todo "Creatures you control have base power and toughness each equal to the number of creatures you control."
+
+[dsk] Don't Make a Sound
+hash: 0f2824ae
+spell: cancel @spell unless(mana)
+spell: none "If they do, surveil 2."
+
+[dsk] Doomsday Excruciator
+hash: b07ef2aa
+kw: flying
+etb: none "When this creature enters, if it was cast, each player exiles all but the bottom six cards of their library face down."
+upkeep: draw 1 @you
+
+[dsk] Drag to the Roots
+hash: 49a6807f
+static: none "Delirium — This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard."
+spell: destroy @permanent.!land
+
+[dsk] Duskmourn's Domination
+hash: 514e935a
+kw: enchant(creature)
+static: control @attached
+static: pt -3/-0 @attached
+static: lose-abilities @attached
+
+[dsk] Emerge from the Cocoon
+hash: b2915cb0
+spell: raise @card.creature.you.gy ; gain 3 @you
+
+[dsk] Enduring Courage
+hash: 06f1cb19
+on enters @creature.you.other: pt +2/+0 @it eot ; grant haste @it eot
+dies: todo "When Enduring Courage dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment."
+
+[dsk] Enduring Curiosity
+hash: 669bb50f
+kw: flash
+static: none "Whenever a creature you control deals combat damage to a player, draw a card."
+dies: todo "When Enduring Curiosity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment."
+
+[dsk] Enduring Innocence
+hash: 9db51b82
+kw: lifelink
+on enters @creature.you.other.power<=2 once: draw 1 @you
+dies: todo "When Enduring Innocence dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment."
+
+[dsk] Enduring Tenacity
+hash: 5c5cf0a1
+on gain @you: todo "Whenever you gain life, target opponent loses that much life."
+dies: todo "When Enduring Tenacity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment."
+
+[dsk] Enduring Vitality
+hash: 9d93a6f6
+kw: vigilance
+static: grant {act(tap): mana any} @creature.you#all
+dies: todo "When Enduring Vitality dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment."
+
+[dsk] Enter the Enigma
+hash: ce9f4023
+spell: forbid be-blocked @creature eot
+spell: draw 1 @you
+
+[dsk] Entity Tracker
+hash: 5dc874dd
+kw: flash
+on enters @enchantment.you: draw 1 @you
+
+[dsk] Erratic Apparition
+hash: 7d491979
+kw: flying, vigilance
+on enters @enchantment.you: pt +1/+1 @self eot
+
+[dsk] Etched Cornfield
+hash: d127c047
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana G|W
+
+[dsk] Ethereal Armor
+hash: db4e06b2
+kw: enchant(creature)
+static: pt +1/+1 @attached each(@enchantment.you)
+static: grant first-strike @attached
+
+[dsk] Exorcise
+hash: e65f35aa
+spell: choose 1
+mode: exile @artifact+enchantment
+mode: exile @creature.power>=4
+
+[dsk] Fanatic of the Harrowing
+hash: dfe54f23
+etb: discard 1 @player#all ; draw 1 @you
+
+[dsk] Fear of Abduction
+hash: 964291d1
+cost: exile(@creature.you)
+kw: flying
+etb: exile @creature.opp while-source
+static: none "When this creature leaves the battlefield, put each card exiled with it into its owner's hand."
+
+[dsk] Fear of Being Hunted
+hash: 61c1de4a
+kw: haste
+static: todo "This creature must be blocked if able."
+
+[dsk] Fear of Burning Alive
+hash: adaeb2f6
+etb: damage 4 @opp
+static: todo "Delirium — Whenever a source you control deals noncombat damage to an opponent, if there are four or more card types among cards in your graveyard, this creature deals that amount of damage to target creature that player controls."
+
+[dsk] Fear of Exposure
+hash: 8d56c4e4
+cost: tap(@creature+land.you#2)
+kw: trample
+
+[dsk] Fear of Failed Tests
+hash: 4d99371e
+hits: draw damage-dealt @you
+
+[dsk] Fear of Falling
+hash: c14538c2
+kw: flying
+attacks: pt -2/-0 @creature.opp next-turn
+attacks: todo "The same creature loses flying until your next turn."
+
+[dsk] Fear of Immobility
+hash: df85311d
+etb: tap @creature.opp#upto1 ; put stun 1 @it
+
+[dsk] Fear of Impostors
+hash: 5378781c
+kw: flash
+etb: none "When this creature enters, counter target spell. Its controller manifests dread."
+
+[dsk] Fear of Infinity
+hash: e466784b
+kw: flying, lifelink
+static: forbid block @self
+static: none "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, you may return this card from your graveyard to your hand."
+
+[dsk] Fear of Isolation
+hash: b1198335
+cost: return(@permanent.you)
+kw: flying
+
+[dsk] Fear of Lost Teeth
+hash: 52a1b49f
+dies: damage 1 @any ; gain 1 @you
+
+[dsk] Fear of Missing Out
+hash: 9e3b3954
+etb: discard 1 @you ; draw 1 @you
+attacks: todo "Delirium — Whenever this creature attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase."
+
+[dsk] Fear of Surveillance
+hash: 535b5bf4
+kw: vigilance
+attacks: surveil 1
+
+[dsk] Fear of the Dark
+hash: a22f5d20
+attacks: if(count(@creature.opp.type=Glimmer)=0) grant menace,deathtouch @self eot
+
+[dsk] Final Vengeance
+hash: 40e9a3d4
+cost: sac(@creature+enchantment.you)
+spell: exile @creature
+
+[dsk] Flesh Burrower
+hash: bb6e4de7
+kw: deathtouch
+attacks: grant deathtouch @creature.you.other eot
+
+[dsk] Floodfarm Verge
+hash: ab6c1f70
+act(tap): mana W
+act(tap): none "{T}: Add {U}. Activate only if you control a Plains or an Island."
+
+[dsk] Floodpits Drowner
+hash: 846da261
+kw: flash, vigilance
+etb: tap @creature.opp ; put stun 1 @it
+act(mana,tap): todo "Shuffle this creature and target creature with a stun counter on it into their owners' libraries."
+
+[dsk] Found Footage
+hash: 498985c9
+static: none "You may look at face-down creatures your opponents control any time."
+act(mana,sac(@self)): surveil 2 ; draw 1 @you
+
+[dsk] Frantic Strength
+hash: 5b824554
+kw: flash, enchant(creature)
+static: pt +2/+2 @attached
+static: grant trample @attached
+
+[dsk] Friendly Ghost
+hash: c667d8ab
+kw: flying
+etb: pt +2/+4 @creature eot
+
+[dsk] Friendly Teddy
+hash: b56be413
+dies: draw 1 @player#all
+
+[dsk] Funeral Room // Awakening Hall
+hash: e9d06b11
+on dies @creature.you: lose 1 @opp ; gain 1 @you
+//
+etb: raise @card.creature.you.gy#all
+
+[dsk] Get Out
+hash: 3f41cd35
+spell: choose 1
+mode: cancel @spell
+mode: bounce @creature+enchantment.you#1-2
+
+[dsk] Ghost Vacuum
+hash: a012bb8a
+act(tap): none "{T}: Exile target card from a graveyard."
+act(mana,tap,sac(@self)) sorcery: none "{6}, {T}, Sacrifice this artifact: Put each creature card exiled with this artifact onto the battlefield under your control with a flying counter on it. Each of them is a 1/1 Spirit in addition to its other types. Activate only as a sorcery."
+
+[dsk] Ghostly Dancers
+hash: b9caaeb6
+kw: flying
+etb: regrow @enchantment.you.gy
+etb: todo "Or unlock a locked door of a Room you control."
+on enters @enchantment.you: token 1 3/1 W Spirit with=flying
+
+[dsk] Ghostly Keybearer
+hash: 0019d858
+kw: flying
+hits: todo "Whenever this creature deals combat damage to a player, unlock a locked door of up to one target Room you control."
+
+[dsk] Give In to Violence
+hash: 1c03fe13
+spell: pt +2/+2 @creature eot ; grant lifelink @it eot
+
+[dsk] Glassworks // Shattered Yard
+hash: 09bd5543
+etb: damage 4 @creature.opp
+//
+endstep: damage 1 @opp
+
+[dsk] Glimmer Seeker
+hash: 484ba51e
+static: todo "Survival — At the beginning of your second main phase, if this creature is tapped, draw a card if you control a Glimmer creature. If you don't control a Glimmer creature, create a 1/1 white Glimmer enchantment creature token."
+
+[dsk] Glimmerburst
+hash: 7273dfd5
+spell: draw 2 @you ; token 1 1/1 W Glimmer
+
+[dsk] Glimmerlight
+hash: 15dec60c
+etb: token 1 1/1 W Glimmer
+static: pt +1/+1 @attached
+kw: equip(mana)
+
+[dsk] Gloomlake Verge
+hash: e7f6afea
+act(tap): mana U
+act(tap): none "{T}: Add {B}. Activate only if you control an Island or a Swamp."
+
+[dsk] Grab the Prize
+hash: d816c1b9
+cost: discard(1)
+spell: draw 2 @you
+spell: todo "If the discarded card wasn't a land card, Grab the Prize deals 2 damage to each opponent."
+
+[dsk] Grand Entryway // Elegant Rotunda
+hash: b5de5eeb
+etb: token 1 1/1 W Glimmer
+//
+etb: put +1/+1 1 @creature#upto2
+
+[dsk] Grasping Longneck
+hash: 945a9a92
+kw: reach
+dies: gain 2 @you
+
+[dsk] Greenhouse // Rickety Gazebo
+hash: 997ea7d6
+static: grant {act(tap): mana any} @land.you#all
+//
+etb: mill 4 @you ; none "Return up to two permanent cards from among them to your hand."
+
+[dsk] Gremlin Tamer
+hash: 79e97687
+on enters @enchantment.you: token 1 1/1 R Gremlin
+
+[dsk] Grievous Wound
+hash: b7cc12f8
+kw: enchant(player)
+static: todo "Enchanted player can't gain life."
+static: todo "Whenever enchanted player is dealt damage, they lose half their life, rounded up."
+
+[dsk] Growing Dread
+hash: f35e7aaf
+kw: flash
+etb: todo "Manifest dread."
+static: todo "Whenever you turn a permanent face up, put a +1/+1 counter on it."
+
+[dsk] Hand That Feeds
+hash: 91dcf136
+attacks: todo "Delirium — Whenever this creature attacks while there are four or more card types among cards in your graveyard, it gets +2/+0 and gains menace until end of turn."
+
+[dsk] Hardened Escort
+hash: e1c55962
+attacks: pt +1/+0 @creature.you.other eot ; grant indestructible @it eot
+
+[dsk] Haunted Screen
+hash: 2495ec91
+act(tap): mana W|B
+act(tap,life(1)): mana G|U|R
+act(mana): todo "Put seven +1/+1 counters on this artifact. It becomes a 0/0 Spirit creature in addition to its other types. Activate only once."
+
+[dsk] Hauntwoods Shrieker
+hash: cdf8388f
+attacks: todo "Whenever this creature attacks, manifest dread."
+act(mana): todo "{1}{G}: Reveal target face-down permanent. If it's a creature card, you may turn it face up."
+
+[dsk] Hedge Shredder
+hash: 3d940bf7
+attacks: may mill 2 @you
+static: none "Whenever one or more land cards are put into your graveyard from your library, put them onto the battlefield tapped."
+kw: crew(1)
+
+[dsk] Horrid Vigor
+hash: 12a13639
+spell: grant deathtouch,indestructible @creature eot
+
+[dsk] House Cartographer
+hash: 4255d418
+static: none "Survival — At the beginning of your second main phase, if this creature is tapped, reveal cards from the top of your library until you reveal a land card. Put that card into your hand and the rest on the bottom of your library in a random order."
+
+[dsk] Hushwood Verge
+hash: 7c472c46
+act(tap): mana G
+act(tap): none "{T}: Add {W}. Activate only if you control a Forest or a Plains."
+
+[dsk] Impossible Inferno
+hash: 90f70776
+spell: damage 6 @creature
+spell: none "Delirium — If there are four or more card types among cards in your graveyard, exile the top card of your library. You may play it until the end of your next turn."
+
+[dsk] Infernal Phantom
+hash: 93601155
+on enters @enchantment.you: pt +2/+0 @self eot
+dies: damage power(@self) @any
+
+[dsk] Innocuous Rat
+hash: 9d88936b
+dies: todo "When this creature dies, manifest dread."
+
+[dsk] Inquisitive Glimmer
+hash: 8b44697c
+static: none "Enchantment spells you cast cost {1} less to cast."
+static: none "Unlock costs you pay cost {1} less."
+
+[dsk] Insidious Fungus
+hash: 35b0c989
+act(mana,sac(@self)): choose 1
+mode: destroy @artifact
+mode: destroy @enchantment
+mode: draw 1 @you ; none "Then you may put a land card from your hand onto the battlefield tapped."
+
+[dsk] Intruding Soulrager
+hash: f4c0c6b3
+kw: vigilance
+act(tap,sac(@permanent.you.type=Room)): damage 2 @opp ; draw 1 @you
+
+[dsk] Irreverent Gremlin
+hash: 1c6d5be1
+kw: menace
+on enters @creature.you.other.power<=2 once: may discard 1 @you > draw 1 @you
+
+[dsk] Jump Scare
+hash: 6f6198f6
+spell: pt +2/+2 @creature eot ; grant flying @it eot ; add-type Horror @it eot
+
+[dsk] Kaito, Bane of Nightmares
+hash: b1e21d9f
+static: none "Ninjutsu {1}{U}{B}"
+static: none "During your turn, as long as Kaito has one or more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof."
+loyalty +1: emblem {static: pt +1/+1 @creature.you.type=Ninja#all}
+loyalty +0: surveil 2 ; none "Then draw a card for each opponent who lost life this turn."
+loyalty -2: tap @creature ; put stun 2 @it
+
+[dsk] Keys to the House
+hash: 1f3f98ab
+act(mana,tap,sac(@self)): none "{1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+act(mana,tap,sac(@self)) sorcery: none "Lock or unlock a door of target Room you control."
+
+[dsk] Killer's Mask
+hash: fa3dcfc6
+etb: todo "When this Equipment enters, manifest dread, then attach this Equipment to that creature."
+static: grant menace @attached
+kw: equip(mana)
+
+[dsk] Kona, Rescue Beastie
+hash: 72b4d0bd
+static: none "Survival — At the beginning of your second main phase, if Kona is tapped, you may put a permanent card from your hand onto the battlefield."
+
+[dsk] Lakeside Shack
+hash: 8a4299d9
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana G|U
+
+[dsk] Let's Play a Game
+hash: 2cb7a4c5
+spell: todo "Delirium: if there are four or more card types among cards in your graveyard, choose one or more instead."
+spell: choose 1
+mode: pt -1/-1 @creature.opp#all eot
+mode: discard 2 @opp
+mode: lose 3 @opp ; gain 3 @you
+
+[dsk] Leyline of Hope
+hash: 09075091
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: todo "If you would gain life, you gain that much life plus 1 instead."
+static: todo "As long as you have at least 7 life more than your starting life total, creatures you control get +2/+2."
+
+[dsk] Leyline of Mutation
+hash: d383d95d
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: none "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast."
+
+[dsk] Leyline of Resonance
+hash: 1bd3fed3
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: todo "Whenever you cast an instant or sorcery spell that targets only a single creature you control, copy that spell. You may choose new targets for the copy."
+
+[dsk] Leyline of Transformation
+hash: 76250573
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: none "As this enchantment enters, choose a creature type."
+static: none "Creatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
+
+[dsk] Leyline of the Void
+hash: 317192b1
+static: none "If this card is in your opening hand, you may begin the game with it on the battlefield."
+static: none "If a card would be put into an opponent's graveyard from anywhere, exile it instead."
+
+[dsk] Lionheart Glimmer
+hash: 76d60109
+kw: ward(mana)
+on attacks @creature.you once: pt +1/+1 @creature.you#all eot
+
+[dsk] Live or Die
+hash: 624d563a
+spell: choose 1
+mode: raise @card.creature.you.gy
+mode: destroy @creature
+
+[dsk] Living Phone
+hash: 72250925
+dies: search "When this creature dies, look at the top five cards of your library. You may reveal a creature card with power 2 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[dsk] Malevolent Chandelier
+hash: d8894989
+kw: flying
+act(mana) sorcery: none "Put target card from a graveyard on the bottom of its owner's library."
+
+[dsk] Manifest Dread
+hash: 6aa8e8e5
+spell: todo "Manifest dread."
+
+[dsk] Marina Vendrell
+hash: 93b4d834
+etb: search "When Marina Vendrell enters, reveal the top seven cards of your library. Put all enchantment cards from among them into your hand and the rest on the bottom of your library in a random order."
+act(tap) sorcery: todo "Lock or unlock a door of target Room you control."
+
+[dsk] Marina Vendrell's Grimoire
+hash: 041e458a
+etb: if(was-cast) draw 5 @you
+static: todo "You have no maximum hand size and don't lose the game for having 0 or less life."
+static: none "Whenever you gain life, draw that many cards."
+static: todo "Whenever you lose life, discard that many cards. Then if you have no cards in hand, you lose the game."
+
+[dsk] Marvin, Murderous Mimic
+hash: 3e2f0377
+static: todo "Marvin has all activated abilities of creatures you control that don't have the same name as this creature."
+
+[dsk] Meat Locker // Drowned Diner
+hash: 5d7a38ba
+etb: tap @creature#upto1 ; put stun 2 @it
+//
+etb: draw 3 @you ; discard 1 @you
+
+[dsk] Meathook Massacre II
+hash: f789c0f4
+etb: sacrifice @creature.you#3 ; sacrifice @creature.opp#3
+on dies @creature.you: todo "Whenever a creature you control dies, you may pay 3 life. If you do, return that card under your control with a finality counter on it."
+on dies @creature.opp: todo "Whenever a creature an opponent controls dies, they may pay 3 life. If they don't, return that card under your control with a finality counter on it."
+
+[dsk] Miasma Demon
+hash: 2afdccf9
+kw: flying
+etb: todo "When this creature enters, you may discard any number of cards. When you do, up to that many target creatures each get -2/-2 until end of turn."
+
+[dsk] Midnight Mayhem
+hash: da8a8518
+spell: token 3 1/1 R Gremlin ; grant menace,lifelink,haste @creature.you.type=Gremlin#all eot
+
+[dsk] Mirror Room // Fractured Realm
+hash: 23c1c713
+etb: copy @creature.you
+etb: none "The copy is a Reflection in addition to its other creature types."
+//
+static: todo "If a triggered ability of a permanent you control triggers, that ability triggers an additional time."
+
+[dsk] Moldering Gym // Weight Room
+hash: b67f1e7b
+etb: search "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+//
+etb: todo "Manifest dread, then put three +1/+1 counters on that creature."
+
+[dsk] Monstrous Emergence
+hash: 4a1f9f71
+static: none "As an additional cost to cast this spell, choose a creature you control or reveal a creature card from your hand."
+spell: damage power(@creature.you) @creature
+
+[dsk] Most Valuable Slayer
+hash: 78bbe29f
+on attacks @creature.you once: pt +1/+0 @creature.you.attacking eot ; grant first-strike @it eot
+
+[dsk] Murky Sewer
+hash: 90ed22b6
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana U|B
+
+[dsk] Nashi, Searcher in the Dark
+hash: 5a14c032
+kw: menace
+hits: todo "Whenever Nashi deals combat damage to a player, you mill that many cards. You may put any number of legendary and/or enchantment cards from among them into your hand. If you put no cards into your hand this way, put a +1/+1 counter on Nashi."
+
+[dsk] Neglected Manor
+hash: 7194647c
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana W|B
+
+[dsk] Niko, Light of Hope
+hash: 32bca3c9
+etb: todo "When Niko enters, create two Shard tokens. (They're enchantments with '{2}, Sacrifice this token: Scry 1, then draw a card.')"
+act(mana,tap): todo "Exile target nonlegendary creature you control. Shards you control become copies of it until the next end step. Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[dsk] Norin, Swift Survivalist
+hash: d6e92a8e
+static: forbid block @self
+static: todo "Whenever a creature you control becomes blocked, you may exile it. You may play that card from exile this turn."
+
+[dsk] Nowhere to Run
+hash: cd46b3c5
+kw: flash
+etb: pt -3/-3 @creature.opp eot
+static: todo "Creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger."
+
+[dsk] Oblivious Bookworm
+hash: afdc9e03
+endstep: none "At the beginning of your end step, you may draw a card. If you do, discard a card unless a permanent entered the battlefield face down under your control this turn or you turned a permanent face up this turn."
+
+[dsk] Omnivorous Flytrap
+hash: e8d2dcba
+static: todo "Delirium — Whenever this creature enters or attacks, if there are four or more card types among cards in your graveyard, distribute two +1/+1 counters among one or two target creatures. Then if there are six or more card types among cards in your graveyard, double the number of +1/+1 counters on those creatures."
+
+[dsk] Optimistic Scavenger
+hash: b763e580
+on enters @enchantment.you: put +1/+1 1 @creature
+
+[dsk] Orphans of the Wheat
+hash: ff44e6af
+attacks: todo "Whenever this creature attacks, tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this way."
+
+[dsk] Osseous Sticktwister
+hash: 9203e4e1
+kw: lifelink
+endstep: todo "Delirium — At the beginning of your end step, if there are four or more card types among cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a permanent or discard a card this way."
+
+[dsk] Overgrown Zealot
+hash: 8dc12e2b
+act(tap): mana any
+act(tap): none "{T}: Add two mana of any one color. Spend this mana only to turn permanents face up."
+
+[dsk] Overlord of the Balemurk
+hash: 17a1c7e3
+static: none "Impending 5—{1}{B}"
+etb: mill 4 @you ; may regrow @card.creature.!type=Avatar.you.gy#upto1
+attacks: mill 4 @you ; may regrow @card.creature.!type=Avatar.you.gy#upto1
+
+[dsk] Overlord of the Boilerbilges
+hash: c6844acb
+static: none "Impending 4—{2}{R}{R}"
+etb: damage 4 @any
+attacks: damage 4 @any
+
+[dsk] Overlord of the Floodpits
+hash: 71601543
+static: none "Impending 4—{1}{U}{U}"
+kw: flying
+etb: draw 2 @you ; discard 1 @you
+attacks: draw 2 @you ; discard 1 @you
+
+[dsk] Overlord of the Hauntwoods
+hash: 612ed3c2
+static: none "Impending 4—{1}{G}{G}"
+etb: todo "Create a tapped colorless land token named Everywhere that is every basic land type."
+attacks: todo "Create a tapped colorless land token named Everywhere that is every basic land type."
+
+[dsk] Overlord of the Mistmoors
+hash: e82c7353
+static: none "Impending 4—{2}{W}{W}"
+etb: token 2 2/1 W Insect with=flying
+attacks: token 2 2/1 W Insect with=flying
+
+[dsk] Painter's Studio // Defaced Gallery
+hash: d4b6fcad
+etb: none "When you unlock this door, exile the top two cards of your library. You may play them until the end of your next turn."
+//
+on attacks @creature.you: pt +1/+0 @it eot
+
+[dsk] Paranormal Analyst
+hash: 72eb8478
+static: none "Whenever you manifest dread, put a card you put into your graveyard this way into your hand."
+
+[dsk] Patched Plaything
+hash: 7be53f40
+kw: double-strike
+etb: if(was-cast) put -1/-1 2 @self
+
+[dsk] Patchwork Beastie
+hash: 123722bc
+static: forbid attack @self
+static: forbid block @self
+upkeep: may mill 1 @you
+
+[dsk] Peculiar Lighthouse
+hash: a0f507a6
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana U|R
+
+[dsk] Peer Past the Veil
+hash: d4444292
+spell: none "Discard your hand. Then draw X cards, where X is the number of card types among cards in your graveyard."
+
+[dsk] Piggy Bank
+hash: 5e3d187f
+dies: token 1 Treasure
+
+[dsk] Piranha Fly
+hash: 9ac6b0d0
+kw: flying
+static: enters-tapped
+
+[dsk] Popular Egotist
+hash: 4d9dcd8c
+act(mana,sac(@creature+enchantment.you.other)): grant indestructible @self eot ; tap @self
+static: todo "Whenever you sacrifice a permanent, target opponent loses 1 life and you gain 1 life."
+
+[dsk] Possessed Goat
+hash: b061a4b1
+static: none "{3}, Discard a card: Put three +1/+1 counters on this creature and it becomes a black Demon in addition to its other colors and types. Activate only once."
+
+[dsk] Ragged Playmate
+hash: 5012d036
+act(mana,tap): forbid be-blocked @creature.power<=2 eot
+
+[dsk] Rampaging Soulrager
+hash: 4056643b
+static: todo "This creature gets +3/+0 as long as there are two or more unlocked doors among Rooms you control."
+
+[dsk] Raucous Carnival
+hash: d670e842
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana R|W
+
+[dsk] Razorkin Hordecaller
+hash: 93554290
+kw: haste
+on attacks @creature.you once: token 1 1/1 R Gremlin
+
+[dsk] Razorkin Needlehead
+hash: 4b04db00
+static: if(your-turn) grant first-strike @self
+static: none "Whenever an opponent draws a card, this creature deals 1 damage to them."
+
+[dsk] Razortrap Gorge
+hash: 500c443d
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana B|R
+
+[dsk] Reluctant Role Model
+hash: 7978c6c4
+static: todo "Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it."
+on dies @creature.you: todo "Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature."
+
+[dsk] Restricted Office // Lecture Hall
+hash: 72283ad4
+etb: destroy @creature.power>=3#all
+//
+static: grant hexproof @permanent.you.other#all
+
+[dsk] Resurrected Cultist
+hash: 4b69e6b1
+static: none "Delirium — {2}{B}{B}: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only if there are four or more card types among cards in your graveyard and only as a sorcery."
+
+[dsk] Rip, Spawn Hunter
+hash: eae73e8d
+static: none "Survival — At the beginning of your second main phase, if Rip is tapped, reveal the top X cards of your library, where X is its power. Put any number of creature and/or Vehicle cards with different powers from among them into your hand. Put the rest on the bottom of your library in a random order."
+
+[dsk] Ripchain Razorkin
+hash: 518d9ffe
+kw: reach
+act(mana,sac(@land.you)): draw 1 @you
+
+[dsk] Rite of the Moth
+hash: 377dbb4e
+spell: raise @card.creature.you.gy
+spell: none "It returns with a finality counter on it."
+kw: flashback(mana)
+
+[dsk] Roaring Furnace // Steaming Sauna
+hash: e2af015f
+etb: damage count(@card.hand.you) @creature.opp
+//
+static: none "You have no maximum hand size."
+endstep: draw 1 @you
+
+[dsk] Rootwise Survivor
+hash: 4ca4d765
+kw: haste
+static: todo "Survival — At the beginning of your second main phase, if this creature is tapped, put three +1/+1 counters on up to one target land you control. That land becomes a 0/0 Elemental creature in addition to its other types. It gains haste until your next turn."
+
+[dsk] Savior of the Small
+hash: e0e97afc
+static: none "Survival — At the beginning of your second main phase, if this creature is tapped, return target creature card with mana value 3 or less from your graveyard to your hand."
+
+[dsk] Saw
+hash: 40a94369
+static: pt +2/+0 @attached
+on attacks @attached: none "Whenever equipped creature attacks, you may sacrifice a permanent other than that creature or this Equipment. If you do, draw a card."
+kw: equip(mana)
+
+[dsk] Sawblade Skinripper
+hash: 5e7e51dc
+kw: menace
+act(mana,sac(@creature+enchantment.you.other)): put +1/+1 1 @self
+endstep: todo "At the beginning of your end step, if you sacrificed one or more permanents this turn, this creature deals that much damage to any target."
+
+[dsk] Say Its Name
+hash: 8ce693e3
+spell: mill 3 @you ; may regrow @creature+land.you.gy
+static: none "Exile this card and two other cards named Say Its Name from your graveyard: Search your graveyard, hand, and/or library for a card named Altanak, the Thrice-Called and put it onto the battlefield. If you search your library this way, shuffle. Activate only as a sorcery."
+
+[dsk] Scrabbling Skullcrab
+hash: 98d7c96c
+on enters @enchantment.you: mill 2 @player
+
+[dsk] Screaming Nemesis
+hash: a19b90e4
+kw: haste
+on damaged @self: todo "Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game."
+
+[dsk] Seized from Slumber
+hash: 22cb8245
+static: none "This spell costs {3} less to cast if it targets a tapped creature."
+spell: destroy @creature
+
+[dsk] Shardmage's Rescue
+hash: 11fe20c9
+kw: flash, enchant(creature)
+static: todo "As long as this Aura entered this turn, enchanted creature has hexproof."
+static: pt +1/+1 @attached
+
+[dsk] Sheltered by Ghosts
+hash: 30c7e47f
+kw: enchant(creature)
+etb: exile @permanent.!land.opp while-source
+static: pt +1/+0 @attached
+static: grant lifelink,ward(mana) @attached
+
+[dsk] Shepherding Spirits
+hash: adbca614
+kw: flying, typecycling(Plains,mana)
+
+[dsk] Shrewd Storyteller
+hash: 1cccfb80
+static: todo "Survival — At the beginning of your second main phase, if this creature is tapped, put a +1/+1 counter on target creature."
+
+[dsk] Shroudstomper
+hash: 991c3fec
+kw: deathtouch
+etb: lose 2 @opp ; gain 2 @you ; draw 1 @you
+attacks: lose 2 @opp ; gain 2 @you ; draw 1 @you
+
+[dsk] Silent Hallcreeper
+hash: 1285a002
+static: forbid be-blocked @self
+hits: todo "Choose one that hasn't been chosen: put two +1/+1 counters on this creature; or draw a card; or this creature becomes a copy of another target creature you control."
+
+[dsk] Skullsnap Nuisance
+hash: 67a7b99c
+kw: flying
+on enters @enchantment.you: surveil 1
+
+[dsk] Slavering Branchsnapper
+hash: 2859f52e
+kw: trample, typecycling(Forest,mana)
+
+[dsk] Smoky Lounge // Misty Salon
+hash: d737699f
+upkeep: none "At the beginning of your first main phase, add {R}{R}. Spend this mana only to cast Room spells and unlock doors."
+//
+etb: todo "When you unlock this door, create an X/X blue Spirit creature token with flying, where X is the number of unlocked doors among Rooms you control."
+
+[dsk] Spectral Snatcher
+hash: 93efe32a
+kw: ward(discard(1)), typecycling(Swamp,mana)
+
+[dsk] Spineseeker Centipede
+hash: a8feac1d
+etb: search "When this creature enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+static: todo "Delirium — This creature gets +1/+2 and has vigilance as long as there are four or more card types among cards in your graveyard."
+
+[dsk] Split Up
+hash: 1caace23
+spell: choose 1
+mode: destroy @creature.tapped#all
+mode: destroy @creature.!tapped#all
+
+[dsk] Splitskin Doll
+hash: 8897917b
+etb: draw 1 @you ; if(count(@creature.you.other.power<=2)=0) discard 1 @you
+
+[dsk] Sporogenic Infection
+hash: 19866b86
+kw: enchant(creature)
+etb: sacrifice @creature.opp
+on damaged @attached: destroy @attached
+
+[dsk] Stalked Researcher
+hash: a2276e84
+kw: defender
+static: todo "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature can attack this turn as though it didn't have defender."
+
+[dsk] Stay Hidden, Stay Silent
+hash: a9ffade0
+kw: enchant(creature)
+etb: tap @attached
+static: forbid untap @attached
+act(mana) sorcery: todo "Shuffle enchanted creature into its owner's library, then manifest dread."
+
+[dsk] Strangled Cemetery
+hash: 5ca49e42
+static: none "This land enters tapped unless a player has 13 or less life."
+act(tap): mana B|G
+
+[dsk] Surgical Suite // Hospital Room
+hash: 28641160
+etb: raise @card.creature.you.gy.mv<=3
+//
+on attacks @creature.you once: put +1/+1 1 @creature.you.attacking
+
+[dsk] The Jolly Balloon Man
+hash: 661c12ec
+kw: haste
+act(mana,tap) sorcery: todo "Create a token that's a copy of another target creature you control, except it's a 1/1 red Balloon creature in addition to its other colors and types and it has flying and haste. Sacrifice it at the beginning of the next end step."
+
+[dsk] The Mindskinner
+hash: 2153131d
+static: todo "The Mindskinner can't be blocked."
+static: todo "If a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards."
+
+[dsk] The Rollercrusher Ride
+hash: 7fd09380
+static: todo "Delirium — If a source you control would deal noncombat damage to a permanent or player while there are four or more card types among cards in your graveyard, it deals double that damage instead."
+etb: damage X @creature#upto3
+
+[dsk] The Swarmweaver
+hash: 6f651db8
+etb: token 2 1/1 BG Insect with=flying
+static: todo "Delirium — As long as there are four or more card types among cards in your graveyard, Insects and Spiders you control get +1/+1 and have deathtouch."
+
+[dsk] The Tale of Tamiyo
+hash: b1454d3d
+kw: saga(4)
+chapter 1,2,3: mill 2 @you ; none "If two cards that share a card type were milled this way, draw a card and repeat this process."
+chapter 4: none "Exile any number of target instant, sorcery, and/or Tamiyo planeswalker cards from your graveyard. Copy them. You may cast any number of the copies."
+
+[dsk] The Wandering Rescuer
+hash: fe2ff989
+kw: flash, convoke, double-strike
+static: grant hexproof @creature.you.other.tapped#all
+
+[dsk] Thornspire Verge
+hash: 4b3f1305
+act(tap): mana R
+act(tap): none "{T}: Add {G}. Activate only if you control a Mountain or a Forest."
+
+[dsk] Threats Around Every Corner
+hash: 85ba5666
+etb: todo "Manifest dread."
+static: none "Whenever a face-down permanent you control enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+
+[dsk] Ticket Booth // Tunnel of Hate
+hash: c8dbbf80
+etb: todo "Manifest dread."
+//
+on attacks @creature.you once: grant double-strike @creature.you.attacking eot
+
+[dsk] Toby, Beastie Befriender
+hash: d3c695c8
+etb: todo "When Toby enters, create a 4/4 white Beast creature token with 'This token can't attack or block alone.'"
+static: if(count(@creature.you.token)>=4) grant flying @creature.you.token#all
+
+[dsk] Trapped in the Screen
+hash: b529c9f9
+kw: ward(mana)
+etb: exile @artifact+creature+enchantment.opp while-source
+
+[dsk] Trial of Agony
+hash: d0d9423e
+spell: todo "Choose two target creatures controlled by the same opponent. That player chooses one of those creatures. Trial of Agony deals 5 damage to that creature, and the other can't block this turn."
+
+[dsk] Tunnel Surveyor
+hash: 704b443e
+etb: token 1 1/1 W Glimmer
+
+[dsk] Turn Inside Out
+hash: 716e8bea
+spell: pt +3/+0 @creature eot
+spell: todo "When it dies this turn, manifest dread."
+
+[dsk] Twist Reality
+hash: afcd62a7
+spell: choose 1
+mode: cancel @spell
+mode: todo "Manifest dread."
+
+[dsk] Twitching Doll
+hash: 76cd6645
+act(tap): todo "{T}: Add one mana of any color. Put a nest counter on this creature."
+act(tap,sac(@self)) sorcery: todo "Create a 2/2 green Spider creature token with reach for each counter on this creature."
+
+[dsk] Tyvar, the Pummeler
+hash: 22392000
+act(tap(@creature.you.other)): grant indestructible @self eot ; tap @self
+act(mana): todo "Creatures you control get +X/+X until end of turn, where X is the greatest power among creatures you control."
+
+[dsk] Unable to Scream
+hash: 9a6b654c
+kw: enchant(creature)
+static: lose-abilities @attached
+static: base 0/2 @attached
+static: add-type Toy @attached
+static: none "As long as enchanted creature is face down, it can't be turned face up."
+
+[dsk] Undead Sprinter
+hash: d2056fbd
+kw: trample, haste
+static: none "You may cast this card from your graveyard if a non-Zombie creature died this turn. If you do, this creature enters with a +1/+1 counter on it."
+
+[dsk] Under the Skin
+hash: a1d2d2c5
+spell: todo "Manifest dread."
+spell: regrow @permanent.you.gy#upto1
+
+[dsk] Underwater Tunnel // Slimy Aquarium
+hash: 1445a174
+etb: surveil 2
+//
+etb: todo "Manifest dread, then put a +1/+1 counter on that creature."
+
+[dsk] Unholy Annex // Ritual Chamber
+hash: 94b57d8c
+endstep: draw 1 @you ; if(count(@permanent.you.type=Demon)>=1) lose 2 @opp ; if(count(@permanent.you.type=Demon)>=1) gain 2 @you ; if(count(@permanent.you.type=Demon)=0) lose 2 @you
+//
+etb: token 1 6/6 B Demon with=flying
+
+[dsk] Unidentified Hovership
+hash: c70214e1
+kw: flying
+etb: exile @creature.toughness<=5#upto1
+on leaves @self: todo "When this Vehicle leaves the battlefield, the exiled card's owner manifests dread."
+kw: crew(1)
+
+[dsk] Unnerving Grasp
+hash: f3d5e647
+spell: bounce @permanent.!land#upto1
+spell: todo "Manifest dread."
+
+[dsk] Unsettling Twins
+hash: 547369f3
+etb: todo "When this creature enters, manifest dread."
+
+[dsk] Unstoppable Slasher
+hash: 766f494b
+kw: deathtouch
+hits: todo "Whenever this creature deals combat damage to a player, they lose half their life, rounded up."
+dies: todo "When this creature dies, if it had no counters on it, return it to the battlefield tapped under its owner's control with two stun counters on it."
+
+[dsk] Untimely Malfunction
+hash: c6af682b
+spell: choose 1
+mode: destroy @artifact
+mode: none "Change the target of target spell or ability with a single target."
+mode: forbid block @creature#1-2 eot
+
+[dsk] Unwanted Remake
+hash: 488b34f9
+spell: todo "Destroy target creature. Its controller manifests dread."
+
+[dsk] Unwilling Vessel
+hash: df16d83d
+kw: vigilance
+on enters @enchantment.you: todo "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a possession counter on this creature."
+dies: todo "When this creature dies, create an X/X blue Spirit creature token with flying, where X is the number of counters on this creature."
+
+[dsk] Valgavoth's Faithful
+hash: 425733d7
+act(mana,sac(@self)) sorcery: raise @card.creature.you.gy
+
+[dsk] Valgavoth's Lair
+hash: 8da76d3a
+kw: hexproof
+static: enters-tapped
+static: none "As it enters, choose a color."
+act(tap): mana any
+
+[dsk] Valgavoth's Onslaught
+hash: c748174a
+spell: todo "Manifest dread X times, then put X +1/+1 counters on each of those creatures."
+
+[dsk] Valgavoth, Terror Eater
+hash: fa1744d1
+kw: flying, lifelink, ward(sac(@permanent.!land.you#3))
+static: none "If a card you didn't control would be put into an opponent's graveyard from anywhere, exile it instead."
+static: none "During your turn, you may play cards exiled with Valgavoth. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost."
+
+[dsk] Vanish from Sight
+hash: 02da818e
+spell: tuck @permanent.!land ; surveil 1
+
+[dsk] Vengeful Possession
+hash: 79f7941e
+spell: control @creature eot ; untap @it ; grant haste @it eot ; may discard 1 @you > draw 1 @you
+
+[dsk] Veteran Survivor
+hash: b2f02875
+static: none "Survival — At the beginning of your second main phase, if this creature is tapped, exile up to one target card from a graveyard."
+static: none "As long as there are three or more cards exiled with this creature, it gets +3/+3 and has hexproof."
+
+[dsk] Vicious Clown
+hash: f45600a7
+on enters @creature.you.other.power<=2: pt +2/+0 @self eot
+
+[dsk] Victor, Valgavoth's Seneschal
+hash: 137f59b3
+on enters @enchantment.you: todo "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, surveil 2 if this is the first time this ability has resolved this turn. If it's the second time, each opponent discards a card. If it's the third time, put a creature card from a graveyard onto the battlefield under your control."
+
+[dsk] Vile Mutilator
+hash: 4f313c74
+cost: sac(@creature+enchantment.you)
+kw: flying, trample
+etb: sacrifice @enchantment.!token.opp ; sacrifice @creature.!token.opp
+
+[dsk] Violent Urge
+hash: 33d71cc7
+spell: pt +1/+0 @creature eot ; grant first-strike @it eot
+spell: todo "Delirium — If there are four or more card types among cards in your graveyard, that creature gains double strike until end of turn."
+
+[dsk] Walk-In Closet // Forgotten Cellar
+hash: 4daa1daf
+static: none "You may play lands from your graveyard."
+//
+etb: none "When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into your graveyard from anywhere this turn, exile it instead."
+
+[dsk] Waltz of Rage
+hash: 88c5f8b9
+spell: todo "Target creature you control deals damage equal to its power to each other creature. Until end of turn, whenever a creature you control dies, exile the top card of your library. You may play it until the end of your next turn."
+
+[dsk] Wary Watchdog
+hash: 3ac7baf0
+etb+dies: surveil 1
+
+[dsk] Wickerfolk Thresher
+hash: a6c1feaf
+attacks: none "Delirium — Whenever this creature attacks, if there are four or more card types among cards in your graveyard, look at the top card of your library. If it's a land card, you may put it onto the battlefield. If you don't put the card onto the battlefield, put it into your hand."
+
+[dsk] Wildfire Wickerfolk
+hash: cf15243b
+kw: haste
+static: todo "Delirium — This creature gets +1/+1 and has trample as long as there are four or more card types among cards in your graveyard."
+
+[dsk] Winter's Intervention
+hash: 8870ffc8
+spell: damage 2 @creature ; gain 2 @you
+
+[dsk] Winter, Misanthropic Guide
+hash: 44a4c04d
+kw: ward(mana)
+upkeep: draw 2 @player#all
+static: none "Delirium — As long as there are four or more card types among cards in your graveyard, each opponent's maximum hand size is equal to seven minus the number of those card types."
+
+[dsk] Withering Torment
+hash: af2e4289
+spell: destroy @creature+enchantment ; lose 2 @you
+
+[dsk] Zimone, All-Questioning
+hash: 52a01062
+endstep: todo "At the beginning of your end step, if a land entered the battlefield under your control this turn and you control a prime number of lands, create Primo, the Indivisible, a legendary 0/0 green and blue Fractal creature token, then put that many +1/+1 counters on it."
