@@ -298,17 +298,15 @@ namespace MtgPaiGow.Client
         private List<(string key, string name, bool special, List<Card> cards)> CollectionSections()
         {
             var sections = new List<(string, string, bool, List<Card>)>();
-            foreach (var set in Chosen)
-            {
-                sections.Add((set.code, set.name, false, set.booster));
-                // "special": tokens do not count in the header either
-                if (set.tokens.Count > 0) sections.Add((CollectionView.TokensKey + set.code, Loc.Get("collection.tokens", set.name), true, set.tokens));
-            }
+            foreach (var set in Chosen) sections.Add((set.code, set.name, false, set.booster));
             foreach (SpecialKind kind in Enum.GetValues(typeof(SpecialKind)))
             {
                 var cards = OwnedSpecials(kind).Select(o => o.card).ToList();
                 if (cards.Count > 0) sections.Add((Key(kind), Loc.Get("category." + kind), true, cards));
             }
+            // like the specials: only what is owned, from all sets in one section
+            var tokens = _sets.SelectMany(OwnedTokens).GroupBy(t => t.Id).Select(g => g.First()).OrderBy(t => t.Name).ToList();
+            if (tokens.Count > 0) sections.Add((CollectionView.TokensKey, Loc.Get("category.Tokens"), true, tokens));
             return sections;
         }
 
@@ -316,13 +314,17 @@ namespace MtgPaiGow.Client
             _sets.SelectMany(s => s.special.Where(c => _collection.CountOf(c.Id) > 0 && SpecialSets.Kind(s.code, c.SetCode) == kind)
                                            .Select(c => (s, c)));
 
+        private IEnumerable<Card> OwnedTokens(SetData set) => set.tokens.Where(t => _collection.CountOf(t.Id) > 0);
+
         // Loads what a section of the collection still lacks; true if that changed anything.
         // shortcut: a category loads every set it has a card of; keep names and picture links in the index if that gets slow.
         private async Task<bool> LoadSection(string key)
         {
-            var codes = key.StartsWith("#")
+            var codes = key == CollectionView.TokensKey
+                ? _sets.Where(s => OwnedTokens(s).Any()).Select(s => s.code).ToList()
+                : key.StartsWith("#")
                 ? OwnedSpecials((SpecialKind)Enum.Parse(typeof(SpecialKind), key.Substring(1))).Select(o => o.set.code).Distinct().ToList()
-                : new List<string> { key.StartsWith(CollectionView.TokensKey) ? key.Substring(CollectionView.TokensKey.Length) : key };
+                : new List<string> { key };
             bool loaded = false;
             foreach (var code in codes) loaded |= await EnsureLoaded(code);
             return loaded;

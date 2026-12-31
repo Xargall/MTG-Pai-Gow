@@ -9,7 +9,8 @@ Agreed with the user on 2026-12-31.
 - Packs opened earlier get nothing afterwards.
 
 ## Collection
-- Each set has its own token section. Tokens do not count for "x of y" and earn no shop points.
+- One "Tokens" category for all sets, like the special cards: it shows only owned tokens (changed on 2026-12-31,
+  before: a section per set with the missing ones). Tokens do not count for "x of y" and earn no shop points.
 - If there are several pictures of the same token, the player chooses which one appears in battle.
 
 ## Battle
@@ -20,6 +21,6 @@ Agreed with the user on 2026-12-31.
 ## Steps
 1. Data: every card knows the tokens it creates.
 2. Packs and reveal.
-3. Token section in the collection.
+3. Token category in the collection.
 4. Pictures on the battle table, Food.
 5. Choosing a picture.
