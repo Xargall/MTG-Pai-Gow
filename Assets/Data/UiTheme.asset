@@ -82,6 +82,10 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 6c7465c2eb147234d982fca90a02b709, type: 3}
   - {fileID: 4900000, guid: e1d2d8e00c7bed776a0f4b4903cb38dd, type: 3}
   - {fileID: 4900000, guid: 37654819fe56134e798e376418da2df9, type: 3}
+  - {fileID: 4900000, guid: ace0eb1d8d2b4d97ab69dcb893e4301b, type: 3}
+  - {fileID: 4900000, guid: f412742114c60aba8900dea978508daf, type: 3}
+  - {fileID: 4900000, guid: d8ecae09a3ce47c4889d9ebaac830300, type: 3}
+  - {fileID: 4900000, guid: 6691b805759a41c18a5435ba14b4f0a1, type: 3}
   softGlow: {fileID: 21300000, guid: 85c324f26b53e09a384fff68a4c8bb49, type: 3}
   ring: {fileID: 21300000, guid: 08601beb120b1275c8953c05dd126e80, type: 3}
   packPiece: {fileID: 2100000, guid: 8ff3eb7fed902a254a47d87d9c96ca5d, type: 2}

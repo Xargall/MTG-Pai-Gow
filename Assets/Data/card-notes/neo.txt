@@ -1,0 +1,1345 @@
+[neo] Acquisition Octopus
+hash: b4468860
+hits: draw 1 @you
+static: grant {hits: draw 1 @you} @attached
+static: todo "Reconfigure {2}"
+
+[neo] Akki Ember-Keeper
+hash: 2c47f98a
+on dies @creature.you.!token: todo "Whenever a nontoken modified creature you control dies, create a 1/1 colorless Spirit creature token."
+
+[neo] Akki Ronin
+hash: 21ca3b06
+on attacks @creature.you: todo "Whenever a Samurai or Warrior you control attacks alone, you may discard a card. If you do, draw a card."
+
+[neo] Akki War Paint
+hash: 3c0c3902
+kw: enchant(artifact+creature)
+static: pt +2/+1 @attached
+
+[neo] Ambitious Assault
+hash: 221142e8
+spell: pt +2/+0 @creature.you#all eot ; todo "Creatures you control get +2/+0 until end of turn. If you control a modified creature, draw a card."
+
+[neo] Ancestral Katana
+hash: c162d5e5
+on attacks @creature.you: todo "Whenever a Samurai or Warrior you control attacks alone, you may pay {1}. When you do, attach this Equipment to it."
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[neo] Anchor to Reality
+hash: 344932e1
+cost: sac(@artifact+creature.you)
+spell: todo "Search your library for an Equipment or Vehicle card, put that card onto the battlefield, then shuffle. If it has mana value less than the sacrificed permanent's mana value, scry 2."
+
+[neo] Ao, the Dawn Sky
+hash: e4d43200
+kw: flying, vigilance
+dies: choose 1
+mode: todo "• Look at the top seven cards of your library. Put any number of nonland permanent cards with total mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+mode: put +1/+1 2 @creature.you#all
+
+[neo] Armguard Familiar
+hash: f98c744a
+kw: ward(mana)
+static: pt +2/+1 @attached
+static: grant ward(mana) @attached
+static: todo "Reconfigure {4}"
+
+[neo] Asari Captain
+hash: 4182ec36
+kw: haste
+on attacks @creature.you: todo "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+0 until end of turn for each Samurai or Warrior you control."
+
+[neo] Assassin's Ink
+hash: cfee735f
+static: cheaper @self
+spell: destroy @creature+planeswalker
+
+[neo] Atsushi, the Blazing Sky
+hash: 864c2154
+kw: flying, trample
+dies: choose 1
+mode: none "Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+mode: token 3 Treasure
+
+[neo] Automated Artificer
+hash: 88bcf772
+act(tap): mana C
+
+[neo] Awakened Awareness
+hash: 50c7931b
+kw: enchant(artifact+creature)
+etb: put +1/+1 X @attached
+static: base 1/1 @attached
+
+[neo] Azusa's Many Journeys // Likeness of the Seeker
+hash: 35fc9e11
+kw: saga(3)
+chapter 1: none "You may play an additional land this turn."
+chapter 2: gain 3 @you
+chapter 3: transform @self
+//
+static: none "Whenever this creature becomes blocked, untap up to three lands you control."
+
+[neo] Bamboo Grove Archer
+hash: ab331892
+kw: defender, reach
+static: none "Channel — {4}{G}, Discard this card: Destroy target creature with flying."
+
+[neo] Banishing Slash
+hash: 86f9ed86
+spell: destroy @artifact+enchantment#upto1 ; todo "Destroy up to one target artifact, enchantment, or tapped creature. Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance."
+
+[neo] Bearer of Memory
+hash: 7a158033
+act(mana): todo "Put a +1/+1 counter on target enchantment creature. It gains trample until end of turn."
+
+[neo] Befriending the Moths // Imperial Moth
+hash: 30e29da7
+kw: saga(3)
+chapter 1,2: pt +1/+1 @creature.you eot ; grant flying @it eot
+chapter 3: transform @self
+//
+kw: flying
+
+[neo] Behold the Unspeakable // Vision of the Unspeakable
+hash: 26d26da8
+kw: saga(3)
+chapter 1: pt -2/-0 @creature.opp#all next-turn
+chapter 2: draw 2 @you ; none "If you have one or fewer cards in hand, draw four cards. Otherwise, scry 2, then draw two cards."
+chapter 3: transform @self
+//
+kw: flying, trample
+static: pt +1/+1 @self each(@card.you.hand)
+
+[neo] Biting-Palm Ninja
+hash: 2ce4de44
+static: none "Ninjutsu {2}{B}"
+static: todo "This creature enters with a menace counter on it."
+hits: todo "Whenever this creature deals combat damage to a player, you may remove a menace counter from it. When you do, that player reveals their hand and you choose a nonland card from it. Exile that card."
+
+[neo] Blade of the Oni
+hash: b24c0c02
+kw: menace
+static: base 5/5 @attached
+static: grant menace @attached
+static: add-type Demon @attached
+static: todo "Reconfigure {2}{B}{B}"
+
+[neo] Blade-Blizzard Kitsune
+hash: a06d0a97
+static: none "Ninjutsu {3}{W}"
+kw: double-strike
+
+[neo] Blossom Prancer
+hash: 402de704
+kw: reach
+etb: search "Look at the top five cards of your library for a creature or enchantment card." ; todo "When this creature enters, look at the top five cards of your library. You may reveal a creature or enchantment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, you gain 4 life."
+
+[neo] Boon of Boseiju
+hash: bf5cc4c1
+spell: todo "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. Untap it."
+
+[neo] Born to Drive
+hash: e66dbdd0
+kw: enchant(artifact+creature)
+static: pt +1/+1 @attached each(@creature.you)
+static: none "Channel — {2}{W}, Discard this card: Create two 1/1 colorless Pilot creature tokens with 'This token crews Vehicles as though its power were 2 greater.'"
+
+[neo] Boseiju Reaches Skyward // Branch of Boseiju
+hash: 1667a589
+kw: saga(3)
+chapter 1: search "up to two basic Forest cards"
+chapter 2: none "Put up to one target land card from your graveyard on top of your library."
+chapter 3: transform @self
+//
+kw: reach
+static: pt +1/+1 @self each(@land.you)
+
+[neo] Boseiju, Who Endures
+hash: fdad001b
+act(tap): mana G
+static: none "Channel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control."
+
+[neo] Brilliant Restoration
+hash: 0df55645
+spell: raise @artifact+enchantment.you.gy#all
+
+[neo] Bronze Cudgels
+hash: 1a213890
+act(mana): todo "{2}: Until end of turn, equipped creature gets +X/+0, where X is the number of times this ability has resolved this turn."
+kw: equip(mana)
+
+[neo] Bronzeplate Boar
+hash: d1004638
+kw: trample
+static: pt +3/+2 @attached
+static: grant trample @attached
+static: todo "Reconfigure {5}"
+
+[neo] Brute Suit
+hash: 1076c578
+kw: vigilance, crew(1)
+
+[neo] Careful Cultivation
+hash: fc70d4ff
+kw: enchant(artifact+creature)
+static: pt +1/+3 @attached
+static: grant reach @attached
+static: grant {act(tap): mana GG} @attached
+static: none "Channel — {1}{G}, Discard this card: Create a 1/1 green Human Monk creature token with '{T}: Add {G}.'"
+
+[neo] Chainflail Centipede
+hash: 2d09596f
+attacks: pt +2/+0 @self eot
+static: grant {attacks: pt +2/+0 @self eot} @attached
+static: todo "Reconfigure {2}"
+
+[neo] Clawing Torment
+hash: eed0fc54
+kw: enchant(artifact+creature)
+static: pt -1/-1 @attached
+static: forbid block @attached
+static: grant {upkeep: lose 1 @you} @attached
+
+[neo] Cloudsteel Kirin
+hash: e9a52b9b
+kw: flying
+static: grant flying @attached
+static: todo "Equipped creature has flying and 'You can't lose the game and your opponents can't win the game.'"
+static: todo "Reconfigure {5}"
+
+[neo] Coiling Stalker
+hash: fb959369
+static: none "Ninjutsu {1}{G}"
+hits: todo "Whenever this creature deals combat damage to a player, put a +1/+1 counter on target creature you control that doesn't have a +1/+1 counter on it."
+
+[neo] Colossal Skyturtle
+hash: 9f5fee70
+kw: flying, ward(mana)
+static: none "Channel — {2}{G}, Discard this card: Return target card from your graveyard to your hand."
+static: none "Channel — {1}{U}, Discard this card: Return target creature to its owner's hand."
+
+[neo] Commune with Spirits
+hash: 62e458ac
+spell: search "Look at the top four cards of your library for an enchantment or land card."
+
+[neo] Containment Construct
+hash: 0bf6d7c2
+static: todo "Whenever you discard a card, you may exile that card from your graveyard. If you do, you may play that card this turn."
+
+[neo] Covert Technician
+hash: 6a012f9f
+static: none "Ninjutsu {1}{U}"
+hits: none "You may put an artifact card with mana value less than or equal to that damage from your hand onto the battlefield."
+
+[neo] Crackling Emergence
+hash: 19229891
+kw: enchant(land)
+static: todo "Enchanted land is a 3/3 red Spirit creature with haste. It's still a land."
+static: todo "If enchanted land would be destroyed, instead sacrifice this Aura and that land gains indestructible until end of turn."
+
+[neo] Debt to the Kami
+hash: dff5aa2c
+spell: choose 1
+mode: sacrifice @creature.opp
+mode: sacrifice @enchantment.opp
+
+[neo] Discover the Impossible
+hash: 1ef331e9
+spell: todo "Look at the top five cards of your library. Exile one of them face down and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost if it's an instant spell with mana value 2 or less. If you don't, put that card into your hand."
+
+[neo] Disruption Protocol
+hash: d75fc37c
+cost: tap(@artifact.you)|mana
+spell: cancel @spell
+
+[neo] Dockside Chef
+hash: b63f1323
+act(mana,sac(@artifact+creature.you)): draw 1 @you
+
+[neo] Dokuchi Shadow-Walker
+hash: 89109600
+static: none "Ninjutsu {3}{B}"
+
+[neo] Dokuchi Silencer
+hash: d0ac8eca
+static: none "Ninjutsu {1}{B}"
+hits: todo "Whenever this creature deals combat damage to a player, you may discard a creature card. When you do, destroy target creature or planeswalker that player controls."
+
+[neo] Dragonfly Suit
+hash: fd1e8c5d
+kw: flying, crew(1)
+
+[neo] Dragonspark Reactor
+hash: 9df5f400
+on enters @artifact.you: put charge 1 @self
+act(mana,sac(@self)): damage counters(charge,@self) @player ; damage counters(charge,@self) @creature#upto1
+
+[neo] Dramatist's Puppet
+hash: 807f6798
+etb: todo "When this creature enters, for each kind of counter on target permanent, put another counter of that kind on it or remove one from it."
+
+[neo] Eater of Virtue
+hash: 201bfd3a
+on dies @attached: exile @it
+static: pt +2/+0 @attached
+static: todo "As long as a card exiled with Eater of Virtue has flying, equipped creature has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance."
+kw: equip(mana)
+
+[neo] Ecologist's Terrarium
+hash: 832dad4f
+etb: search "a basic land card"
+act(mana,tap,sac(@self)) sorcery: put +1/+1 1 @creature
+
+[neo] Eiganjo Exemplar
+hash: c196abf3
+on attacks @creature.you: todo "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn."
+
+[neo] Eiganjo Uprising
+hash: 195875f7
+spell: todo "Create X 2/2 white Samurai creature tokens with vigilance. They gain menace and haste until end of turn. Each opponent creates X minus one 2/2 white Samurai creature tokens with vigilance."
+
+[neo] Eiganjo, Seat of the Empire
+hash: 8aa8d0d5
+act(tap): mana W
+static: none "Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control."
+
+[neo] Enormous Energy Blade
+hash: f34764bc
+static: pt +4/+0 @attached
+static: todo "Whenever this Equipment becomes attached to a creature, tap that creature."
+kw: equip(mana)
+
+[neo] Enthusiastic Mechanaut
+hash: 3da0206c
+kw: flying
+static: cheaper @spell.you.artifact
+
+[neo] Era of Enlightenment // Hand of Enlightenment
+hash: 6969f2a0
+kw: saga(3)
+chapter 1: scry 2
+chapter 2: gain 2 @you
+chapter 3: transform @self
+//
+kw: first-strike
+
+[neo] Essence Capture
+hash: 302b59ff
+spell: cancel @spell.creature ; put +1/+1 1 @creature.you#upto1
+
+[neo] Experimental Synthesizer
+hash: 66ba46bf
+etb: none "When this artifact enters, exile the top card of your library. Until end of turn, you may play that card."
+on leaves @self: none "When this artifact leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card."
+act(mana,sac(@self)) sorcery: token 1 2/2 W Samurai with=vigilance
+
+[neo] Explosive Entry
+hash: a3168b66
+spell: destroy @artifact#upto1 ; put +1/+1 1 @creature#upto1
+
+[neo] Explosive Singularity
+hash: 5ffa5253
+static: cheaper @self
+spell: damage 10 @any
+
+[neo] Fable of the Mirror-Breaker // Reflection of Kiki-Jiki
+hash: ecf02d17
+kw: saga(3)
+chapter 1: token 1 2/2 R Goblin,Shaman {attacks: token 1 Treasure}
+chapter 2: may discard 2 @you > draw 2 @you
+chapter 3: transform @self
+//
+act(mana,tap): todo "{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step."
+
+[neo] Fade into Antiquity
+hash: 24de870b
+spell: exile @artifact+enchantment
+
+[neo] Fang of Shigeki
+hash: f4d41ef0
+kw: deathtouch
+
+[neo] Farewell
+hash: dd54f029
+spell: choose 1+
+mode: exile @artifact#all
+mode: exile @creature#all
+mode: exile @enchantment#all
+mode: exile @card.gy#all
+
+[neo] Favor of Jukai
+hash: 74ae8229
+kw: enchant(artifact+creature)
+static: pt +3/+3 @attached
+static: grant reach @attached
+static: none "Channel — {1}{G}, Discard this card: Target creature gets +3/+3 and gains reach until end of turn."
+
+[neo] Flame Discharge
+hash: 36b8a509
+spell: damage X @creature+planeswalker ; todo "Flame Discharge deals X damage to target creature or planeswalker. If you controlled a modified creature as you cast this spell, it deals X plus 2 damage instead."
+
+[neo] Futurist Operative
+hash: 64e9b634
+static: todo "As long as this creature is tapped, it's a Human Citizen with base power and toughness 1/1 and can't be blocked."
+act(mana): untap @self
+
+[neo] Futurist Sentinel
+hash: ae3ed25a
+kw: crew(3)
+
+[neo] Generous Visitor
+hash: b6af4e99
+static: todo "Whenever you cast an enchantment spell, put a +1/+1 counter on target creature."
+
+[neo] Geothermal Kami
+hash: 7b132e62
+etb: may bounce @enchantment.you > gain 3 @you
+
+[neo] Gift of Wrath
+hash: 8860929a
+kw: enchant(artifact+creature)
+static: pt +2/+2 @attached
+static: grant menace @attached
+on leaves @self: token 1 2/2 R Spirit with=menace
+
+[neo] Gloomshrieker
+hash: 0942232f
+kw: menace
+etb: regrow @permanent.you.gy
+static: todo "If this creature would die, exile it instead."
+
+[neo] Go-Shintai of Ancient Wars
+hash: c1d96be6
+kw: first-strike
+endstep: todo "At the beginning of your end step, you may pay {1}. When you do, Go-Shintai of Ancient Wars deals X damage to target player or planeswalker, where X is the number of Shrines you control."
+
+[neo] Go-Shintai of Boundless Vigor
+hash: d1d5d358
+kw: trample
+endstep: todo "At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control."
+
+[neo] Go-Shintai of Hidden Cruelty
+hash: 5093f493
+kw: deathtouch
+endstep: todo "At the beginning of your end step, you may pay {1}. When you do, destroy target creature with toughness X or less, where X is the number of Shrines you control."
+
+[neo] Go-Shintai of Lost Wisdom
+hash: a750a49b
+kw: flying
+endstep: todo "At the beginning of your end step, you may pay {1}. When you do, target player mills X cards, where X is the number of Shrines you control."
+
+[neo] Go-Shintai of Shared Purpose
+hash: 28e8ea99
+kw: vigilance
+endstep: todo "At the beginning of your end step, you may pay {1}. If you do, create a 1/1 colorless Spirit creature token for each Shrine you control."
+
+[neo] Goro-Goro, Disciple of Ryusei
+hash: bb1b75da
+act(mana): grant haste @creature.you#all eot
+act(mana): todo "{3}{R}{R}: Create a 5/5 red Dragon Spirit creature token with flying. Activate only if you control an attacking modified creature."
+
+[neo] Grafted Growth
+hash: 6b7b15df
+kw: enchant(land)
+etb: put +1/+1 1 @creature.you
+static: none "Enchanted land has '{T}: Add two mana of any one color.'"
+
+[neo] Gravelighter
+hash: 31b0ab8d
+kw: flying
+etb: todo "When this creature enters, draw a card if a creature died this turn. Otherwise, each player sacrifices a creature of their choice."
+
+[neo] Greasefang, Okiba Boss
+hash: 26e392aa
+combat: none "At the beginning of combat on your turn, return target Vehicle card from your graveyard to the battlefield. It gains haste. Return it to its owner's hand at the beginning of your next end step."
+
+[neo] Guardians of Oboro
+hash: ecdcbdff
+kw: defender
+static: todo "Modified creatures you control can attack as though they didn't have defender."
+
+[neo] Harmonious Emergence
+hash: 94ee064d
+kw: enchant(land)
+static: todo "Enchanted land is a 4/5 green Spirit creature with vigilance and haste. It's still a land."
+static: todo "If enchanted land would be destroyed, instead sacrifice this Aura and that land gains indestructible until end of turn."
+
+[neo] Heiko Yamazaki, the General
+hash: 5b59cfd9
+kw: trample
+on attacks @creature.you: none "Whenever a Samurai or Warrior you control attacks alone, you may cast target artifact card from your graveyard this turn."
+
+[neo] Hidetsugu Consumes All // Vessel of the All-Consuming
+hash: 6bba9c94
+kw: saga(3)
+chapter 1: destroy @permanent.!land.mv<=1#all
+chapter 2: exile @card.gy#all
+chapter 3: transform @self
+//
+kw: trample
+deals: put +1/+1 1 @self
+static: todo "Whenever this creature deals damage to a player, if it has dealt 10 or more damage to that player this turn, they lose the game."
+
+[neo] Hidetsugu, Devouring Chaos
+hash: 5ac711e8
+act(mana,sac(@creature.you)): scry 2
+act(mana,tap): todo "{2}{R}, {T}: Exile the top card of your library. You may play that card this turn. When you exile a nonland card this way, Hidetsugu deals damage equal to the exiled card's mana value to any target."
+
+[neo] High-Speed Hoverbike
+hash: 7645a13d
+kw: flash, flying, crew(1)
+etb: tap @creature#upto1
+
+[neo] Hinata, Dawn-Crowned
+hash: afae713f
+kw: flying, trample
+static: cheaper @spell.you
+static: cheaper @spell.opp
+
+[neo] Historian's Wisdom
+hash: 416af51d
+kw: enchant(artifact+creature)
+etb: todo "When this Aura enters, if enchanted permanent is a creature with the greatest power among creatures on the battlefield, draw a card."
+static: pt +2/+1 @attached
+
+[neo] Imperial Oath
+hash: 3d6a64a6
+spell: token 3 2/2 W Samurai with=vigilance ; scry 3
+
+[neo] Imperial Subduer
+hash: 0e00b8cc
+on attacks @creature.you: todo "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control."
+
+[neo] Inkrise Infiltrator
+hash: 22dd12bd
+kw: flying
+act(mana): pt +2/+2 @self eot
+
+[neo] Intercessor's Arrest
+hash: 19f00bea
+kw: enchant(permanent)
+static: forbid attack @attached
+static: forbid block @attached
+static: forbid activate @attached
+
+[neo] Inventive Iteration // Living Breakthrough
+hash: 5314ec53
+kw: saga(3)
+chapter 1: bounce @creature+planeswalker#upto1
+chapter 2: regrow @card.artifact.you.gy ; none "If you can't, draw a card."
+chapter 3: transform @self
+//
+kw: flying
+static: todo "Whenever you cast a spell, your opponents can't cast spells with the same mana value as that spell until your next turn."
+
+[neo] Invigorating Hot Spring
+hash: 6e59002d
+etb: put +1/+1 4 @self
+static: todo "Modified creatures you control have haste."
+act(remove(+1/+1,1)) sorcery once: put +1/+1 1 @creature.you
+
+[neo] Invoke Calamity
+hash: 361131e1
+spell: none "You may cast up to two instant and/or sorcery spells with total mana value 6 or less from your graveyard and/or hand without paying their mana costs. If those spells would be put into your graveyard, exile them instead. Exile Invoke Calamity."
+
+[neo] Invoke Despair
+hash: 8476c6d6
+spell: sacrifice @creature.opp ; sacrifice @enchantment.opp ; sacrifice @planeswalker.opp ; todo "Target opponent sacrifices a creature of their choice. If they can't, they lose 2 life and you draw a card. Then repeat this process for an enchantment and a planeswalker."
+
+[neo] Invoke Justice
+hash: dc0c5d5e
+spell: raise @permanent.you.gy ; todo "Return target permanent card from your graveyard to the battlefield, then distribute four +1/+1 counters among any number of creatures and/or Vehicles target player controls."
+
+[neo] Invoke the Ancients
+hash: e602f5b9
+spell: token 2 4/5 G Spirit ; todo "Create two 4/5 green Spirit creature tokens. For each of them, put your choice of a reach counter, a vigilance counter, or a trample counter on it."
+
+[neo] Invoke the Winds
+hash: 0a8b306e
+spell: control @artifact+creature ; untap @it
+
+[neo] Iron Apprentice
+hash: 333223c9
+etb: put +1/+1 1 @self
+dies: todo "When this creature dies, if it had counters on it, put those counters on target creature you control."
+
+[neo] Ironhoof Boar
+hash: 9b49a47c
+kw: trample, haste
+static: none "Channel — {1}{R}, Discard this card: Target creature gets +3/+1 and gains trample until end of turn."
+
+[neo] Isshin, Two Heavens as One
+hash: 601180ee
+static: todo "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+
+[neo] Jin-Gitaxias, Progress Tyrant
+hash: de6dac05
+static: todo "Whenever you cast an artifact, instant, or sorcery spell, copy that spell. You may choose new targets for the copy. This ability triggers only once each turn."
+static: todo "Whenever an opponent casts an artifact, instant, or sorcery spell, counter that spell. This ability triggers only once each turn."
+
+[neo] Jugan Defends the Temple // Remnant of the Rising Star
+hash: daf07101
+kw: saga(3)
+chapter 1: token 1 1/1 G Human,Monk {act(tap): mana G}
+chapter 2: put +1/+1 1 @creature#upto2
+chapter 3: transform @self
+//
+kw: flying
+static: todo "Whenever another creature you control enters, you may pay {X}. When you do, put X +1/+1 counters on that creature."
+static: todo "As long as you control five or more modified creatures, this creature gets +5/+5 and has trample."
+
+[neo] Jukai Preserver
+hash: d159424e
+etb: put +1/+1 1 @creature.you
+static: none "Channel — {2}{G}, Discard this card: Put a +1/+1 counter on each of up to two target creatures you control."
+
+[neo] Jukai Trainee
+hash: cf4e65f1
+static: todo "Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn."
+
+[neo] Junji, the Midnight Sky
+hash: b028e7b3
+kw: flying, menace
+dies: choose 1
+mode: discard 2 @opp ; lose 2 @opp
+mode: raise @card.creature.!type=Dragon.gy ; lose 2 @you
+
+[neo] Kairi, the Swirling Sky
+hash: 18eb7a90
+kw: flying, ward(mana)
+dies: choose 1
+mode: todo "• Return any number of target nonland permanents with total mana value 6 or less to their owners' hands."
+mode: mill 6 @you ; none "Return up to two instant and/or sorcery cards from your graveyard to your hand."
+
+[neo] Kaito Shizuki
+hash: d3905402
+endstep: todo "At the beginning of your end step, if Kaito entered this turn, he phases out."
+loyalty +1: draw 1 @you ; discard 1 @you
+loyalty -2: token 1 1/1 U Ninja {static: forbid be-blocked @self}
+loyalty -7: emblem {on combat-damage @player: todo "Whenever a creature you control deals combat damage to a player, search your library for a blue or black creature card, put it onto the battlefield, then shuffle."}
+
+[neo] Kaito's Pursuit
+hash: eb874058
+spell: discard 2 @player ; grant menace @creature.you.type=Ninja#all eot ; grant menace @creature.you.type=Rogue#all eot
+
+[neo] Kami of Industry
+hash: b6bef05a
+etb: none "When this creature enters, return target artifact card with mana value 3 or less from your graveyard to the battlefield. It gains haste. Sacrifice it at the beginning of the next end step."
+
+[neo] Kami of Restless Shadows
+hash: c9daef46
+etb: choose 1
+mode: none "Return up to one target Ninja or Rogue creature card from your graveyard to your hand."
+mode: none "Put target creature card from your graveyard on top of your library."
+
+[neo] Kami of Terrible Secrets
+hash: 40e11b9e
+etb: todo "When this creature enters, if you control an artifact and an enchantment, you draw a card and you gain 1 life."
+
+[neo] Kami of Transience
+hash: 395a2981
+kw: trample
+static: todo "Whenever you cast an enchantment spell, put a +1/+1 counter on this creature."
+endstep each: todo "At the beginning of each end step, if an enchantment was put into your graveyard from the battlefield this turn, you may return this card from your graveyard to your hand."
+
+[neo] Kami's Flare
+hash: 7bb624e8
+spell: damage 3 @creature+planeswalker ; todo "Kami's Flare deals 3 damage to target creature or planeswalker. Kami's Flare also deals 2 damage to that permanent's controller if you control a modified creature."
+
+[neo] Kappa Tech-Wrecker
+hash: 9674d296
+static: none "Ninjutsu {1}{G}"
+static: todo "This creature enters with a deathtouch counter on it."
+hits: todo "Whenever this creature deals combat damage to a player, you may remove a deathtouch counter from it. When you do, exile target artifact or enchantment that player controls."
+
+[neo] Kotose, the Silent Spider
+hash: b18ef9b2
+etb: exile @card.!land.opp.gy ; todo "When Kotose enters, exile target card other than a basic land card from an opponent's graveyard. Search that player's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles. For as long as you control Kotose, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast it."
+
+[neo] Kumano Faces Kakkazan // Etching of Kumano
+hash: 1a057e92
+kw: saga(3)
+chapter 1: damage 1 @opp ; damage 1 @planeswalker.opp#all
+chapter 2: todo "II — When you next cast a creature spell this turn, that creature enters with an additional +1/+1 counter on it."
+chapter 3: transform @self
+//
+kw: haste
+static: todo "If a creature dealt damage this turn by a source you controlled would die, exile it instead."
+
+[neo] Kura, the Boundless Sky
+hash: d056abb9
+kw: flying, deathtouch
+dies: choose 1
+mode: search "up to three land cards"
+mode: todo "• Create an X/X green Spirit creature token, where X is the number of lands you control."
+
+[neo] Kyodai, Soul of Kamigawa
+hash: 1980a39c
+kw: flash, flying
+etb: grant indestructible @permanent.other while-source
+act(mana): pt +5/+5 @self eot
+
+[neo] Leech Gauntlet
+hash: c13c704c
+kw: lifelink
+static: grant lifelink @attached
+static: todo "Reconfigure {4}"
+
+[neo] Lethal Exploit
+hash: 47f896c7
+spell: pt -2/-2 @creature eot ; todo "Target creature gets -2/-2 until end of turn. It gets an additional -1/-1 until end of turn for each modified creature you controlled as you cast this spell."
+
+[neo] Life of Toshiro Umezawa // Memory of Toshiro
+hash: 5a32b12d
+kw: saga(3)
+chapter 1,2: choose 1
+mode: pt +2/+2 @creature eot
+mode: pt -1/-1 @creature eot
+mode: gain 2 @you
+chapter 3: transform @self
+//
+act(tap,life(1)): mana B
+
+[neo] Light-Paws, Emperor's Voice
+hash: 8dc4debe
+on enters @enchantment.you.type=Aura: none "Whenever an Aura you control enters, if you cast it, you may search your library for an Aura card with mana value less than or equal to that Aura and with a different name than each Aura you control, put that card onto the battlefield attached to Light-Paws, then shuffle."
+
+[neo] Lion Sash
+hash: 2a8024e5
+act(mana): exile @card.gy ; todo "{W}: Exile target card from a graveyard. If it was a permanent card, put a +1/+1 counter on this permanent."
+static: todo "Equipped creature gets +1/+1 for each +1/+1 counter on this Equipment."
+static: todo "Reconfigure {2}"
+
+[neo] Lizard Blades
+hash: a28da9e0
+kw: double-strike
+static: grant double-strike @attached
+static: todo "Reconfigure {2}"
+
+[neo] Lucky Offering
+hash: 32673d90
+spell: destroy @artifact.mv<=3 ; gain 3 @you
+
+[neo] Malicious Malfunction
+hash: b5d2a9e5
+spell: pt -2/-2 @creature#all eot ; todo "All creatures get -2/-2 until end of turn. If a creature would die this turn, exile it instead."
+
+[neo] March of Burgeoning Life
+hash: d8494521
+static: cheaper @self
+spell: todo "Choose target creature with mana value less than X. Search your library for a creature card with the same name as that creature, put it onto the battlefield tapped, then shuffle."
+
+[neo] March of Otherworldly Light
+hash: b3f0ab6d
+static: cheaper @self
+spell: exile @artifact+creature+enchantment.mv<=X
+
+[neo] March of Reckless Joy
+hash: 782dcb4c
+static: cheaper @self
+spell: none "Exile the top X cards of your library. You may play up to two of those cards until the end of your next turn."
+
+[neo] March of Swirling Mist
+hash: 94589ded
+static: cheaper @self
+spell: todo "Up to X target creatures phase out."
+
+[neo] March of Wretched Sorrow
+hash: b09f5130
+static: cheaper @self
+spell: damage X @creature+planeswalker ; gain X @you
+
+[neo] Mech Hangar
+hash: 4b681bad
+act(tap): mana C
+act(tap): mana any
+act(mana,tap): todo "{3}, {T}: Target Vehicle becomes an artifact creature until end of turn."
+
+[neo] Mechtitan Core
+hash: b9720eb3
+act(mana): todo "{5}, Exile this Vehicle and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with this Vehicle except this card to the battlefield tapped under their owners' control."
+kw: crew(2)
+
+[neo] Michiko's Reign of Truth // Portrait of Michiko
+hash: 1f894d3d
+kw: saga(3)
+chapter 1,2: pt +1/+1 @creature eot each(@artifact+enchantment.you)
+chapter 3: transform @self
+//
+static: pt +1/+1 @self each(@artifact+enchantment.you)
+
+[neo] Mindlink Mech
+hash: 5bfdfffc
+kw: flying, crew(1)
+static: todo "Whenever this Vehicle becomes crewed for the first time each turn, until end of turn, this Vehicle becomes a copy of target nonlegendary creature that crewed it this turn, except it's 4/3, it's a Vehicle artifact in addition to its other types, and it has flying."
+
+[neo] Mirror Box
+hash: 173de90d
+static: todo "The 'legend rule' doesn't apply to permanents you control."
+static: pt +1/+1 @creature.you.legendary#all
+static: todo "Each nontoken creature you control gets +1/+1 for each other creature you control with the same name as that creature."
+
+[neo] Mirrorshell Crab
+hash: a1bd01ee
+kw: ward(mana)
+static: none "Channel — {2}{U}, Discard this card: Counter target spell or ability unless its controller pays {3}."
+
+[neo] Mnemonic Sphere
+hash: ede73b26
+act(mana,sac(@self)): draw 2 @you
+static: none "Channel — {U}, Discard this card: Draw a card."
+
+[neo] Mobilizer Mech
+hash: 14feceb5
+kw: flying, crew(3)
+static: todo "Whenever this Vehicle becomes crewed, up to one other target Vehicle you control becomes an artifact creature until end of turn."
+
+[neo] Moonsnare Prototype
+hash: 25ed866e
+act(tap,tap(@artifact+creature.you)): mana C
+static: none "Channel — {4}{U}, Discard this card: The owner of target nonland permanent puts it on their choice of the top or bottom of their library."
+
+[neo] Mothrider Patrol
+hash: b7b8857d
+kw: flying
+act(mana,tap): tap @creature
+
+[neo] Mukotai Ambusher
+hash: 8cc479f4
+static: none "Ninjutsu {1}{B}"
+kw: lifelink
+
+[neo] Mukotai Soulripper
+hash: 33b2fc20
+attacks: may sacrifice @artifact+creature.you.other > put +1/+1 1 @self ; grant menace @self eot
+kw: crew(2)
+
+[neo] Naomi, Pillar of Order
+hash: d4765a9a
+etb: todo "Whenever Naomi enters or attacks, if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance."
+attacks: todo "Whenever Naomi enters or attacks, if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance."
+
+[neo] Nashi, Moon Sage's Scion
+hash: f146f930
+static: none "Ninjutsu {3}{B}"
+hits: none "Whenever Nashi deals combat damage to a player, exile the top card of each player's library. Until end of turn, you may play one of those cards. If you cast a spell this way, pay life equal to its mana value rather than paying its mana cost."
+
+[neo] Network Terminal
+hash: 95f88756
+act(tap): mana any
+act(mana,tap,tap(@artifact.you.other)): draw 1 @you ; discard 1 @you
+
+[neo] Nezumi Bladeblesser
+hash: 3b7016e6
+static: if(count(@artifact.you)>=1) grant deathtouch @self
+static: if(count(@enchantment.you)>=1) grant menace @self
+
+[neo] Nezumi Prowler
+hash: 9e59d6b9
+static: none "Ninjutsu {1}{B}"
+etb: grant deathtouch,lifelink @creature.you eot
+
+[neo] Ninja's Kunai
+hash: 48dfabc7
+static: grant {act(mana,tap,sac(@permanent.you.type=Kunai)): damage 3 @any} @attached
+kw: equip(mana)
+
+[neo] Norika Yamazaki, the Poet
+hash: 7b0b9a13
+kw: vigilance
+on attacks @creature.you: none "Whenever a Samurai or Warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn."
+
+[neo] Ogre-Head Helm
+hash: 878599ae
+static: pt +2/+2 @attached
+static: todo "Whenever this creature or equipped creature deals combat damage to a player, you may sacrifice it. If you do, discard your hand, then draw three cards."
+static: todo "Reconfigure {3}"
+
+[neo] Okiba Reckoner Raid // Nezumi Road Captain
+hash: cef5a018
+kw: saga(3)
+chapter 1,2: lose 1 @opp ; gain 1 @you
+chapter 3: transform @self
+//
+kw: menace
+static: todo "Vehicles you control have menace."
+
+[neo] Okiba Salvage
+hash: 90c284d1
+spell: raise @card.creature.you.gy ; todo "Return target creature or Vehicle card from your graveyard to the battlefield. Then put two +1/+1 counters on that permanent if you control an artifact and an enchantment."
+
+[neo] Oni-Cult Anvil
+hash: d7a51543
+static: todo "Whenever one or more artifacts you control leave the battlefield during your turn, create a 1/1 colorless Construct artifact creature token. This ability triggers only once each turn."
+act(tap,sac(@artifact.you)): damage 1 @opp ; gain 1 @you
+
+[neo] Otawara, Soaring City
+hash: 6d6abd66
+act(tap): mana U
+static: none "Channel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+
+[neo] Papercraft Decoy
+hash: ac1c0987
+on leaves @self: todo "When this creature leaves the battlefield, you may pay {2}. If you do, draw a card."
+
+[neo] Peerless Samurai
+hash: 73d4d973
+kw: menace
+on attacks @creature.you: none "Whenever a Samurai or Warrior you control attacks alone, the next spell you cast this turn costs {1} less to cast."
+
+[neo] Planar Incision
+hash: c1b8821f
+spell: todo "Exile target artifact or creature, then return it to the battlefield under its owner's control with a +1/+1 counter on it."
+
+[neo] Prodigy's Prototype
+hash: 9ab0047e
+static: todo "Whenever one or more Vehicles you control attack, create a 1/1 colorless Pilot creature token with 'This token crews Vehicles as though its power were 2 greater.'"
+kw: crew(2)
+
+[neo] Rabbit Battery
+hash: ae9ce06d
+kw: haste
+static: pt +1/+1 @attached
+static: grant haste @attached
+static: todo "Reconfigure {R}"
+
+[neo] Raiyuu, Storm's Edge
+hash: 5aef5dc1
+kw: first-strike
+on attacks @creature.you: todo "Whenever a Samurai or Warrior you control attacks alone, untap it. If it's the first combat phase of the turn, there is an additional combat phase after this phase."
+
+[neo] Reality Heist
+hash: e206848e
+kw: affinity(artifact)
+spell: search "Look at the top seven cards of your library for up to two artifact cards."
+
+[neo] Reckoner Bankbuster
+hash: 0b63cc2f
+etb: put charge 3 @self
+act(mana,tap,remove(charge,1)): todo "{2}, {T}, Remove a charge counter from this Vehicle: Draw a card. Then if there are no charge counters on this Vehicle, create a Treasure token and a 1/1 colorless Pilot creature token with 'This token crews Vehicles as though its power were 2 greater.'"
+kw: crew(3)
+
+[neo] Reckoner Shakedown
+hash: 908ff771
+spell: todo "Target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card. If you don't, put two +1/+1 counters on a creature or Vehicle you control."
+
+[neo] Reckoner's Bargain
+hash: 8ba78282
+cost: sac(@artifact+creature.you)
+spell: todo "You gain life equal to the sacrificed permanent's mana value. Draw two cards." ; draw 2 @you
+
+[neo] Regent's Authority
+hash: c09c6c24
+spell: pt +2/+2 @creature eot ; todo "Target creature gets +2/+2 until end of turn. If it's an enchantment creature or legendary creature, instead put a +1/+1 counter on it and it gets +1/+1 until end of turn."
+
+[neo] Reinforced Ronin
+hash: d87823b5
+kw: haste
+endstep: bounce @self
+static: none "Channel — {1}{R}, Discard this card: Draw a card."
+
+[neo] Reito Sentinel
+hash: 445a990b
+kw: defender
+etb: mill 3 @player
+act(mana): none "Put target card from a graveyard on the bottom of its owner's library."
+
+[neo] Repel the Vile
+hash: 638c7846
+spell: choose 1
+mode: exile @creature.power>=4
+mode: exile @enchantment
+
+[neo] Replication Specialist
+hash: f71007fe
+kw: flying
+on enters @artifact.you.!token: todo "Whenever a nontoken artifact you control enters, you may pay {1}{U}. If you do, create a token that's a copy of that artifact."
+
+[neo] Return to Action
+hash: ae7545aa
+spell: pt +1/+0 @creature eot ; grant lifelink @it eot ; grant {dies: raise @self tapped} @it eot
+
+[neo] Risona, Asari Commander
+hash: 752f3331
+kw: haste
+hits: todo "Whenever Risona deals combat damage to a player, if it doesn't have an indestructible counter on it, put an indestructible counter on it."
+static: todo "Whenever combat damage is dealt to you, remove an indestructible counter from Risona."
+
+[neo] Roadside Reliquary
+hash: bcce8c28
+act(tap): mana C
+act(mana,tap,sac(@self)): if(count(@artifact.you)>=1) draw 1 @you ; if(count(@enchantment.you)>=1) draw 1 @you
+
+[neo] Roaring Earth
+hash: 34ff2898
+on enters @land.you: put +1/+1 1 @creature.you
+static: none "Channel — {X}{G}{G}, Discard this card: Put X +1/+1 counters on target land you control. It becomes a 0/0 green Spirit creature with haste. It's still a land."
+
+[neo] Runaway Trash-Bot
+hash: 300cdd73
+kw: trample
+static: pt +1/+0 @self each(@artifact+enchantment.you.gy)
+
+[neo] Saiba Trespassers
+hash: f88ac953
+static: none "Channel — {3}{U}, Discard this card: Tap up to two target creatures you don't control. Those creatures don't untap during their controller's next untap step."
+
+[neo] Satoru Umezawa
+hash: 18090261
+static: todo "Whenever you activate a ninjutsu ability, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. This ability triggers only once each turn."
+static: none "Each creature card in your hand has ninjutsu {2}{U}{B}."
+
+[neo] Satsuki, the Living Lore
+hash: 4b108a01
+act(tap) sorcery: todo "{T}: Put a lore counter on each Saga you control. Activate only as a sorcery."
+dies: choose 1
+mode: bounce @enchantment.you ; none "Return target Saga or enchantment creature you control to its owner's hand."
+mode: regrow @enchantment.you.gy.type=Saga
+
+[neo] Scrap Welder
+hash: 8e7085f5
+act(tap): todo "{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana value less than X from your graveyard to the battlefield. It gains haste until end of turn."
+
+[neo] Scrapyard Steelbreaker
+hash: e41d7a57
+act(mana,sac(@artifact.you.other)): pt +2/+1 @self eot
+
+[neo] Searchlight Companion
+hash: 8d2c47ad
+kw: flying
+etb: token 1 1/1 colorless Spirit
+
+[neo] Season of Renewal
+hash: 391cbd5e
+spell: choose 1+
+mode: regrow @card.creature.you.gy
+mode: regrow @enchantment.you.gy
+
+[neo] Seismic Wave
+hash: 2f37897a
+spell: damage 2 @any ; todo "Seismic Wave deals 2 damage to any target and 1 damage to each nonartifact creature target opponent controls."
+
+[neo] Selfless Samurai
+hash: 9b4e52d4
+on attacks @creature.you: todo "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn."
+act(sac(@self)): grant indestructible @creature.you.other eot
+
+[neo] Seven-Tail Mentor
+hash: 26e8be16
+etb+dies: put +1/+1 1 @creature.you
+
+[neo] Shigeki, Jukai Visionary
+hash: 475dbf8d
+act(mana,tap,return(@self)): todo "{1}{G}, {T}, Return Shigeki to its owner's hand: Reveal the top four cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest into your graveyard."
+static: none "Channel — {X}{X}{G}{G}, Discard this card: Return X target nonlegendary cards from your graveyard to your hand."
+
+[neo] Short Circuit
+hash: b7d8197a
+kw: flash, enchant(artifact+creature)
+static: pt -3/-0 @attached
+static: todo "As long as enchanted permanent is a creature, it gets -3/-0 and loses flying."
+
+[neo] Shrine Steward
+hash: 54478156
+etb: search "an Aura or Shrine card"
+
+[neo] Silver-Fur Master
+hash: c1fb5d77
+static: none "Ninjutsu {U}{B}"
+static: cheaper @ability.you
+static: pt +1/+1 @creature.you.other.type=Ninja#all
+static: todo "Other Rogue creatures you control get +1/+1."
+
+[neo] Simian Sling
+hash: 77d5613a
+static: pt +1/+1 @attached
+static: todo "Whenever this creature or equipped creature becomes blocked, it deals 1 damage to defending player."
+static: todo "Reconfigure {2}"
+
+[neo] Sky-Blessed Samurai
+hash: 4752363f
+kw: affinity(enchantment), flying
+
+[neo] Skyswimmer Koi
+hash: 85bca03f
+kw: flying
+on enters @artifact.you: may draw 1 @you > discard 1 @you
+
+[neo] Sokenzan, Crucible of Defiance
+hash: f19dab08
+act(tap): mana R
+static: none "Channel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control."
+
+[neo] Soul Transfer
+hash: 04d9470b
+spell: choose 1
+mode: exile @creature+planeswalker
+mode: regrow @creature+planeswalker.you.gy
+
+[neo] Spinning Wheel Kick
+hash: 2508f6fe
+spell: todo "Target creature you control deals damage equal to its power to each of X target creatures and/or planeswalkers."
+
+[neo] Spirit-Sister's Call
+hash: 7f6c85a8
+endstep: todo "At the beginning of your end step, choose target permanent card in your graveyard. You may sacrifice a permanent that shares a card type with the chosen card. If you do, return the chosen card from your graveyard to the battlefield and it gains 'If this permanent would leave the battlefield, exile it instead of putting it anywhere else.'"
+
+[neo] Spring-Leaf Avenger
+hash: a1488c5c
+static: none "Ninjutsu {3}{G}"
+hits: regrow @permanent.you.gy
+
+[neo] Storyweave
+hash: 8feabc80
+spell: choose 1
+mode: put +1/+1 2 @creature.you
+mode: todo "• Put two lore counters on target Saga you control. The next time one or more enchantment creatures you control enter this turn, each enters with two additional +1/+1 counters on it."
+
+[neo] Suit Up
+hash: 81a63dc9
+spell: base 4/5 @creature eot ; draw 1 @you
+
+[neo] Surgehacker Mech
+hash: 61f50169
+kw: menace, crew(4)
+etb: todo "When this Vehicle enters, it deals damage equal to twice the number of Vehicles you control to target creature or planeswalker an opponent controls."
+
+[neo] Takenuma, Abandoned Mire
+hash: 0a7e8ce5
+act(tap): mana B
+static: none "Channel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control."
+
+[neo] Tales of Master Seshiro // Seshiro's Living Legacy
+hash: 8e474229
+kw: saga(3)
+chapter 1,2: put +1/+1 1 @creature.you ; grant vigilance @it eot
+chapter 3: transform @self
+//
+kw: vigilance, haste
+
+[neo] Tameshi, Reality Architect
+hash: a6103d0e
+static: todo "Whenever one or more noncreature permanents are returned to hand, draw a card. This ability triggers only once each turn."
+act(mana,return(@land.you)) sorcery: todo "{X}{W}, Return a land you control to its owner's hand: Return target artifact or enchantment card with mana value X or less from your graveyard to the battlefield. Activate only as a sorcery."
+
+[neo] Tamiyo's Compleation
+hash: f66e4a4b
+kw: flash, enchant(artifact+creature+planeswalker)
+etb: tap @attached ; none "If it's an Equipment, unattach it."
+static: lose-abilities @attached
+static: forbid untap @attached
+
+[neo] Tamiyo's Safekeeping
+hash: fb898f2b
+spell: grant hexproof,indestructible @permanent.you eot ; gain 2 @you
+
+[neo] Tamiyo, Compleated Sage
+hash: 668085c8
+loyalty +1: tap @artifact+creature#upto1 ; forbid untap @it next-turn
+loyalty -X: exile @card.!land.you.gy.mv=X > copy @it
+loyalty -7: todo "−7: Create Tamiyo's Notebook, a legendary colorless Book artifact token with 'Spells you cast cost {2} less to cast' and '{T}: Draw a card.'"
+
+[neo] Tatsunari, Toad Rider
+hash: 831f1d5f
+static: todo "Whenever you cast an enchantment spell, if you don't control a creature named Keimi, create Keimi, a legendary 3/3 black and green Frog creature token with 'Whenever you cast an enchantment spell, each opponent loses 1 life and you gain 1 life.'"
+act(mana): todo "{1}{G/U}: Tatsunari and target Frog you control can't be blocked this turn except by creatures with flying or reach."
+
+[neo] Teachings of the Kirin // Kirin-Touched Orochi
+hash: 544b6266
+kw: saga(3)
+chapter 1: mill 3 @you ; token 1 1/1 colorless Spirit
+chapter 2: put +1/+1 1 @creature.you
+chapter 3: transform @self
+//
+attacks: choose 1
+mode: exile @card.creature.gy > token 1 1/1 colorless Spirit
+mode: exile @card.!creature.gy > put +1/+1 1 @creature.you
+
+[neo] Tempered in Solitude
+hash: 3acf5313
+on attacks @creature.you: none "Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn."
+
+[neo] Tezzeret, Betrayer of Flesh
+hash: a1e9c051
+static: cheaper @ability.you
+loyalty +1: draw 2 @you ; discard 2 @you
+loyalty -2: todo "−2: Target artifact becomes an artifact creature. If it isn't a Vehicle, it has base power and toughness 4/4."
+loyalty -6: emblem {static: todo "Whenever an artifact you control becomes tapped, draw a card."}
+
+[neo] The Dragon-Kami Reborn // Dragon-Kami's Egg
+hash: d8c39043
+kw: saga(3)
+chapter 1,2: gain 2 @you ; none "Look at the top three cards of your library. Exile one of them face down with a hatching counter on it, then put the rest on the bottom of your library in any order."
+chapter 3: transform @self
+//
+static: none "Whenever this creature or a Dragon you control dies, you may cast a creature spell from among cards you own in exile with hatching counters on them without paying its mana cost."
+
+[neo] The Fall of Lord Konda // Fragment of Konda
+hash: ab0e5439
+kw: saga(3)
+chapter 1: exile @creature.opp.mv>=4
+chapter 2: todo "II — Each player gains control of all permanents they own."
+chapter 3: transform @self
+//
+kw: defender
+dies: draw 1 @you
+
+[neo] The Kami War // O-Kagachi Made Manifest
+hash: 4665e10e
+kw: saga(3)
+chapter 1: exile @permanent.!land.opp
+chapter 2: bounce @permanent.!land.other#upto1 ; discard 1 @opp
+chapter 3: transform @self
+//
+static: none "O-Kagachi Made Manifest is all colors."
+kw: flying, trample
+attacks: todo "Whenever this creature attacks, defending player chooses a nonland card in your graveyard. Return that card to your hand. This creature gets +X/+0 until end of turn, where X is the mana value of that card."
+
+[neo] The Long Reach of Night // Animus of Night's Reach
+hash: 478a2e0c
+kw: saga(3)
+chapter 1,2: todo "I, II — Each opponent sacrifices a creature of their choice unless they discard a card."
+chapter 3: transform @self
+//
+kw: menace
+attacks: todo "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of creature cards in defending player's graveyard."
+
+[neo] The Modern Age // Vector Glider
+hash: e4fa9f41
+kw: saga(3)
+chapter 1,2: draw 1 @you ; discard 1 @you
+chapter 3: transform @self
+//
+kw: flying
+
+[neo] The Reality Chip
+hash: 51c093ac
+static: none "You may look at the top card of your library any time."
+static: none "As long as The Reality Chip is attached to a creature, you may play lands and cast spells from the top of your library."
+static: todo "Reconfigure {2}{U}"
+
+[neo] The Restoration of Eiganjo // Architect of Restoration
+hash: 7fc507ec
+kw: saga(3)
+chapter 1: search "a basic Plains card"
+chapter 2: may discard 1 @you > raise @permanent.you.gy.mv<=2 tapped
+chapter 3: transform @self
+//
+kw: vigilance
+attacks: token 1 1/1 colorless Spirit
+
+[neo] The Shattered States Era // Nameless Conqueror
+hash: ae9e5bf8
+kw: saga(3)
+chapter 1: control @creature eot ; untap @it ; grant haste @it eot
+chapter 2: pt +1/+0 @creature.you#all eot
+chapter 3: transform @self
+//
+kw: trample, haste
+
+[neo] The Wandering Emperor
+hash: 4f23df00
+kw: flash
+static: none "As long as The Wandering Emperor entered this turn, you may activate her loyalty abilities any time you could cast an instant."
+loyalty +1: put +1/+1 1 @creature#upto1 ; grant first-strike @it eot
+loyalty -1: token 1 2/2 W Samurai with=vigilance
+loyalty -2: exile @creature.tapped ; gain 2 @you
+
+[neo] Thousand-Faced Shadow
+hash: 974deada
+static: none "Ninjutsu {2}{U}{U}"
+kw: flying
+etb: todo "When this creature enters from your hand, if it's attacking, create a token that's a copy of another target attacking creature. The token enters tapped and attacking."
+
+[neo] Thundering Raiju
+hash: dac89b80
+kw: haste
+attacks: put +1/+1 1 @creature.you ; todo "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature."
+
+[neo] Thundersteel Colossus
+hash: 3265c910
+kw: trample, haste, crew(2)
+
+[neo] Touch the Spirit Realm
+hash: b41cff3c
+etb: exile @artifact+creature#upto1 while-source
+static: none "Channel — {1}{W}, Discard this card: Exile target artifact or creature. Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[neo] Towashi Guide-Bot
+hash: fa191db4
+etb: put +1/+1 1 @creature.you
+static: cheaper @self
+act(mana,tap): draw 1 @you
+
+[neo] Towashi Songshaper
+hash: 4177a36e
+on enters @artifact.you.other: pt +1/+0 @self eot
+
+[neo] Tribute to Horobi // Echo of Death's Wail
+hash: d1479cb2
+kw: saga(3)
+chapter 1,2: todo "I, II — Each opponent creates a 1/1 black Rat Rogue creature token."
+chapter 3: transform @self
+//
+kw: flying, haste
+etb: control @creature.token.type=Rat#all
+attacks: may sacrifice @creature.you.other > draw 1 @you
+
+[neo] Twinshot Sniper
+hash: 33e277d8
+kw: reach
+etb: damage 2 @any
+static: none "Channel — {1}{R}, Discard this card: It deals 2 damage to any target."
+
+[neo] Twisted Embrace
+hash: 702406cf
+kw: enchant(artifact+creature)
+etb: destroy @creature+planeswalker.opp
+static: pt +1/+1 @attached
+
+[neo] Unforgiving One
+hash: 3826e38d
+kw: menace
+attacks: todo "Whenever this creature attacks, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the number of modified creatures you control."
+
+[neo] Upriser Renegade
+hash: 362b5856
+static: todo "This creature gets +2/+0 for each other modified creature you control."
+
+[neo] Voltage Surge
+hash: 438f9d1b
+kw: kicker(sac(@artifact.you))
+spell: damage 2 @creature+planeswalker ; if(kicked) instead damage 4 @creature+planeswalker
+
+[neo] Walking Skyscraper
+hash: d941df6f
+static: cheaper @self
+kw: trample
+static: todo "This creature has hexproof as long as it's untapped."
+
+[neo] Wanderer's Intervention
+hash: a577e9ad
+spell: damage 4 @creature.attacking ; todo "Wanderer's Intervention deals 4 damage to target attacking or blocking creature."
+
+[neo] Weaver of Harmony
+hash: 2947181e
+static: todo "Other enchantment creatures you control get +1/+1."
+act(mana,tap): todo "{G}, {T}: Copy target activated or triggered ability you control from an enchantment source. You may choose new targets for the copy."
+
+[neo] Webspinner Cuff
+hash: e19e15d6
+kw: reach
+static: pt +1/+4 @attached
+static: grant reach @attached
+static: todo "Reconfigure {4}"
+
+[neo] When We Were Young
+hash: 9f3434d8
+spell: pt +2/+2 @creature#upto2 eot ; todo "Up to two target creatures each get +2/+2 until end of turn. If you control an artifact and an enchantment, those creatures also gain lifelink until end of turn."
+
+[neo] You Are Already Dead
+hash: 4d804f82
+spell: destroy @creature.damaged ; draw 1 @you

@@ -1,0 +1,1114 @@
+[mid] Abandon the Post
+hash: 4bc2bdc1
+spell: forbid block @creature#upto2 eot
+kw: flashback(mana)
+
+[mid] Arcane Infusion
+hash: a68c28d5
+spell: none "Look at the top four cards of your library. You may reveal an instant or sorcery card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+kw: flashback(mana)
+
+[mid] Ardent Elementalist
+hash: 5bf296fa
+etb: regrow @card.you.gy.instant-or-sorcery
+
+[mid] Arlinn, the Pack's Hope // Arlinn, the Moon's Fury
+hash: 5c2a9c55
+static: todo "Daybound"
+loyalty +1: none "+1: Until your next turn, you may cast creature spells as though they had flash, and each creature you control enters with an additional +1/+1 counter on it."
+loyalty -3: token 2 2/2 G Wolf
+//
+static: todo "Nightbound"
+loyalty +2: mana RG
+loyalty +0: base 5/5 @self eot ; add-type Werewolf @self eot ; grant trample,indestructible,haste @self eot
+
+[mid] Augur of Autumn
+hash: c9c88efe
+static: none "You may look at the top card of your library any time."
+static: none "You may play lands from the top of your library."
+static: none "Coven — As long as you control three or more creatures with different powers, you may cast creature spells from the top of your library."
+
+[mid] Baithook Angler // Hook-Haunt Drifter
+hash: 1ed798dc
+static: none "Disturb {1}{U}"
+//
+kw: flying
+static: none "If Hook-Haunt Drifter would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Baneblade Scoundrel // Baneclaw Marauder
+hash: e21b40ac
+static: todo "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn."
+static: todo "Daybound"
+//
+static: todo "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn."
+static: todo "Whenever a creature blocking this creature dies, that creature's controller loses 1 life."
+static: todo "Nightbound"
+
+[mid] Bat Whisperer
+hash: 2a1fa484
+etb: todo "When this creature enters, if an opponent lost life this turn, create a 1/1 black Bat creature token with flying."
+
+[mid] Beloved Beggar // Generous Soul
+hash: f42d92a1
+static: none "Disturb {4}{W}{W}"
+//
+kw: flying, vigilance
+static: none "If Generous Soul would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Bereaved Survivor // Dauntless Avenger
+hash: 5e0841c2
+on dies @creature.you.other: transform @self
+//
+attacks: raise @card.creature.you.gy.mv<=2 tapped
+
+[mid] Bird Admirer // Wing Shredder
+hash: e30e7958
+kw: reach
+static: todo "Daybound"
+//
+kw: reach
+static: todo "Nightbound"
+
+[mid] Blood Pact
+hash: 38bc35d6
+spell: draw 2 @player ; lose 2 @it
+
+[mid] Bloodline Culling
+hash: d888b644
+spell: choose 1
+mode: pt -5/-5 @creature eot
+mode: pt -2/-2 @creature.token#all eot
+
+[mid] Bloodthirsty Adversary
+hash: 7f652501
+kw: haste
+etb: todo "When this creature enters, you may pay {2}{R} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then exile up to that many target instant and/or sorcery cards with mana value 3 or less from your graveyard and copy them. You may cast any number of the copies without paying their mana costs."
+
+[mid] Borrowed Time
+hash: 5d829857
+etb: exile @permanent.!land.opp while-source
+
+[mid] Brimstone Vandal
+hash: 5a02662d
+kw: menace
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: todo "Whenever day becomes night or night becomes day, this creature deals 1 damage to each opponent."
+
+[mid] Brood Weaver
+hash: 6c182630
+kw: reach
+dies: token 1 1/2 G Spider with=reach
+
+[mid] Brutal Cathar // Moonrage Brute
+hash: e792c923
+etb: exile @creature.opp while-source
+static: todo "Whenever this creature transforms into Brutal Cathar, exile target creature an opponent controls until this creature leaves the battlefield."
+static: todo "Daybound"
+//
+kw: first-strike, ward(life(3))
+static: todo "Nightbound"
+
+[mid] Burly Breaker // Dire-Strain Demolisher
+hash: ca1e1a74
+kw: ward(mana)
+static: todo "Daybound"
+//
+kw: ward(mana)
+static: todo "Nightbound"
+
+[mid] Burn Down the House
+hash: d9be3477
+spell: choose 1
+mode: damage 5 @creature+planeswalker#all
+mode: token 3 1/1 R Devil {dies: damage 1 @any} ; grant haste @it eot
+
+[mid] Burn the Accursed
+hash: efcbf327
+spell: damage 5 @creature ; damage 2 @controller ; todo "If that creature would die this turn, exile it instead."
+
+[mid] Can't Stay Away
+hash: 111c73b1
+spell: raise @card.creature.you.gy.mv<=3 ; none "It gains 'If this creature would die, exile it instead.'"
+kw: flashback(mana)
+
+[mid] Candlegrove Witch
+hash: 63d9be70
+combat: todo "Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, this creature gains flying until end of turn."
+
+[mid] Candlelit Cavalry
+hash: 8aaf7570
+combat: todo "Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, this creature gains trample until end of turn."
+
+[mid] Candletrap
+hash: 7dbdfffd
+kw: enchant(creature)
+static: grant defender @attached
+static: todo "Prevent all combat damage that would be dealt by enchanted creature."
+static: todo "Coven — {2}{W}, Sacrifice this Aura: Exile enchanted creature. Activate only if you control three or more creatures with different powers."
+
+[mid] Cathartic Pyre
+hash: 4e734228
+spell: choose 1
+mode: damage 3 @creature+planeswalker
+mode: discard 2 @you ; draw 2 @you
+
+[mid] Celestus Sanctifier
+hash: 2fbca9a1
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: none "Whenever day becomes night or night becomes day, look at the top two cards of your library. Put one of them into your graveyard."
+
+[mid] Champion of the Perished
+hash: 7c6637d2
+on enters @creature.you.other.type=Zombie: put +1/+1 1 @self
+
+[mid] Chaplain of Alms // Chapel Shieldgeist
+hash: a179bade
+kw: first-strike, ward(mana)
+static: none "Disturb {3}{W}"
+//
+kw: flying, first-strike
+static: none "Each creature you control has ward {1}."
+static: none "If Chapel Shieldgeist would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Clarion Cathars
+hash: da637d49
+etb: token 1 1/1 W Human
+
+[mid] Component Collector
+hash: 3f3208a8
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: todo "Whenever day becomes night or night becomes day, you may tap or untap target nonland permanent."
+
+[mid] Consuming Blob
+hash: 43ab8dc3
+static: todo "Consuming Blob's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1."
+endstep: todo "At the beginning of your end step, create a green Ooze creature token with 'This token's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.'"
+
+[mid] Contortionist Troupe
+hash: 050662b6
+etb: put +1/+1 X @self
+endstep: todo "Coven — At the beginning of your end step, if you control three or more creatures with different powers, put a +1/+1 counter on target creature you control."
+
+[mid] Corpse Cobble
+hash: bf497517
+spell: todo "As an additional cost to cast this spell, sacrifice any number of creatures. Create an X/X blue and black Zombie creature token with menace, where X is the total power of the sacrificed creatures."
+kw: flashback(mana)
+
+[mid] Covert Cutpurse // Covetous Geist
+hash: 249eba1b
+etb: destroy @creature.opp.damaged
+static: none "Disturb {4}{B}"
+//
+kw: flying, deathtouch
+static: none "If Covetous Geist would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Croaking Counterpart
+hash: 85edd83e
+spell: todo "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog."
+kw: flashback(mana)
+
+[mid] Crossroads Candleguide
+hash: f9da1d69
+etb: exile @card.gy#upto1
+act(mana): mana any
+
+[mid] Curse of Leeches // Leeching Lurker
+hash: e741d27f
+kw: enchant(player)
+static: none "As this permanent transforms into Curse of Leeches, attach it to a player."
+static: todo "At the beginning of enchanted player's upkeep, they lose 1 life and you gain 1 life."
+static: todo "Daybound"
+//
+kw: lifelink
+static: todo "Nightbound"
+
+[mid] Curse of Shaken Faith
+hash: 9d743471
+kw: enchant(player)
+static: todo "Whenever enchanted player casts a spell other than the first spell they cast each turn or copies a spell, this Aura deals 2 damage to them."
+
+[mid] Curse of Silence
+hash: 40e7aed2
+kw: enchant(player)
+static: none "As this Aura enters, choose a card name."
+static: none "Spells with the chosen name enchanted player casts cost {2} more to cast."
+static: none "Whenever enchanted player casts a spell with the chosen name, you may sacrifice this Aura. If you do, draw a card."
+
+[mid] Curse of Surveillance
+hash: c3917860
+kw: enchant(player)
+static: none "At the beginning of enchanted player's upkeep, any number of target players other than that player each draw cards equal to the number of Curses attached to that player."
+
+[mid] Dawnhart Mentor
+hash: e2d994d0
+etb: token 1 1/1 W Human
+static: todo "Coven — {5}{G}: Target creature you control gets +3/+3 and gains trample until end of turn. Activate only if you control three or more creatures with different powers."
+
+[mid] Dawnhart Rejuvenator
+hash: d4b65386
+etb: gain 3 @you
+act(tap): mana any
+
+[mid] Dawnhart Wardens
+hash: 9ac16c0e
+kw: vigilance
+combat: todo "Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, creatures you control get +1/+0 until end of turn."
+
+[mid] Deathbonnet Sprout // Deathbonnet Hulk
+hash: 6dab344c
+upkeep: mill 1 @you ; if(count(@card.creature.you.gy)>=3) transform @self
+//
+upkeep: may exile @card.gy ; if(count(@it.creature)>=1) put +1/+1 1 @self
+
+[mid] Dennick, Pious Apprentice // Dennick, Pious Apparition
+hash: 0ac4e0f2
+kw: lifelink
+static: none "Cards in graveyards can't be the targets of spells or abilities."
+static: none "Disturb {2}{W}{U}"
+//
+kw: flying
+static: none "Whenever one or more creature cards are put into graveyards from anywhere, investigate. This ability triggers only once each turn."
+static: none "If Dennick would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Devious Cover-Up
+hash: 539b2a82
+spell: cancel @spell > exile @it ; none "You may shuffle up to four target cards from your graveyard into your library."
+
+[mid] Devoted Grafkeeper // Departed Soulkeeper
+hash: aa7c538b
+etb: mill 2 @you
+static: todo "Whenever you cast a spell from your graveyard, tap target creature you don't control."
+static: none "Disturb {1}{W}{U}"
+//
+kw: flying
+static: todo "This creature can block only creatures with flying."
+static: none "If Departed Soulkeeper would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Dire-Strain Rampage
+hash: 48cb9a05
+spell: destroy @artifact+enchantment+land ; none "If a land was destroyed this way, its controller may search their library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. Otherwise, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle."
+kw: flashback(mana)
+
+[mid] Diregraf Horde
+hash: 859fd939
+etb: todo "When this creature enters, create two 2/2 black Zombie creature tokens with decayed. When you do, exile up to two target cards from graveyards."
+
+[mid] Diregraf Rebirth
+hash: 15011a6f
+static: cheaper @self
+spell: raise @card.creature.you.gy
+kw: flashback(mana)
+
+[mid] Drownyard Amalgam
+hash: 01267422
+etb: mill 3 @player
+act(mana): forbid be-blocked @self eot
+
+[mid] Dryad's Revival
+hash: d702ceb9
+spell: regrow @card.you.gy
+kw: flashback(mana)
+
+[mid] Duelcraft Trainer
+hash: a22c3785
+kw: first-strike
+combat: todo "Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, target creature you control gains double strike until end of turn."
+
+[mid] Enduring Angel // Angelic Enforcer
+hash: a9a13c86
+kw: flying, double-strike
+static: todo "You have hexproof."
+static: todo "If your life total would be reduced to 0 or less, instead transform this creature and your life total becomes 3. Then if this creature didn't transform this way, you lose the game."
+//
+kw: flying
+static: todo "You have hexproof."
+static: todo "Angelic Enforcer's power and toughness are each equal to your life total."
+attacks: gain life(@you) @you
+
+[mid] Faithful Mending
+hash: f2e7ccb0
+spell: gain 2 @you ; draw 2 @you ; discard 2 @you
+kw: flashback(mana)
+
+[mid] Falcon Abomination
+hash: cfd052bd
+kw: flying
+etb: todo "When this creature enters, create a 2/2 black Zombie creature token with decayed."
+
+[mid] Falkenrath Perforator
+hash: 2ac36ea7
+attacks: damage 1 @opp
+
+[mid] Falkenrath Pit Fighter
+hash: 1f90e363
+act(mana,discard(1),sac(@creature.you.type=Vampire)): draw 2 @you
+
+[mid] Famished Foragers
+hash: c0a42eb0
+etb: none "When this creature enters, if an opponent lost life this turn, add {R}{R}{R}."
+act(mana,discard(1)): draw 1 @you
+
+[mid] Fangblade Brigand // Fangblade Eviscerator
+hash: 6213433c
+act(mana): pt +1/+0 @self eot ; grant first-strike @self eot
+static: todo "Daybound"
+//
+act(mana): pt +1/+0 @self eot ; grant first-strike @self eot
+act(mana): pt +2/+0 @creature.you#all eot
+static: todo "Nightbound"
+
+[mid] Fateful Absence
+hash: 4c34763c
+spell: destroy @creature+planeswalker ; none "Its controller investigates."
+
+[mid] Field of Ruin
+hash: 62433e1f
+act(tap): mana C
+act(mana,tap,sac(@self)): todo "Destroy target nonbasic land an opponent controls. Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles."
+
+[mid] Firmament Sage
+hash: cacd3578
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: none "Whenever day becomes night or night becomes day, draw a card."
+
+[mid] Flame Channeler // Embodiment of Flame
+hash: 9771cdd3
+static: todo "When a spell you control deals damage, transform this creature."
+//
+static: todo "Whenever a spell you control deals damage, put a flame counter on this creature."
+act(mana): todo "Remove a flame counter from this creature: Exile the top card of your library. You may play that card this turn."
+
+[mid] Flare of Faith
+hash: 61a7ec58
+spell: pt +2/+2 @creature eot ; if(count(@it.type=Human)>=1) pt +1/+1 @it eot ; if(count(@it.type=Human)>=1) grant indestructible @it eot
+
+[mid] Flip the Switch
+hash: 91e4d914
+spell: cancel @spell unless(mana) ; todo "Create a 2/2 black Zombie creature token with decayed."
+
+[mid] Florian, Voldaren Scion
+hash: 98d1efdd
+kw: first-strike
+static: none "At the beginning of each of your postcombat main phases, look at the top X cards of your library, where X is the total amount of life your opponents lost this turn. Exile one of those cards and put the rest on the bottom of your library in a random order. You may play the exiled card this turn."
+
+[mid] Galedrifter // Waildrifter
+hash: 878316f5
+kw: flying
+static: none "Disturb {4}{U}"
+//
+kw: flying
+static: none "If Waildrifter would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Gavony Dawnguard
+hash: 5df2c132
+kw: ward(mana)
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: none "Whenever day becomes night or night becomes day, look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+
+[mid] Gavony Trapper
+hash: 59038e2e
+act(mana,tap): tap @creature
+
+[mid] Geistflame Reservoir
+hash: a6bb0104
+on cast @spell.you.instant-or-sorcery: put charge 1 @self
+act(mana,tap): todo "Remove any number of charge counters from this artifact: It deals that much damage to any target."
+act(mana,tap): none "Exile the top card of your library. You may play that card this turn."
+
+[mid] Geistwave
+hash: ad3754b5
+spell: bounce @permanent.!land ; none "If you controlled that permanent, draw a card."
+
+[mid] Ghoulcaller's Harvest
+hash: ada36975
+spell: todo "Create X 2/2 black Zombie creature tokens with decayed, where X is half the number of creature cards in your graveyard, rounded up."
+kw: flashback(mana)
+
+[mid] Gisa, Glorious Resurrector
+hash: 55e02da5
+static: todo "If a creature an opponent controls would die, exile it instead."
+upkeep: todo "At the beginning of your upkeep, put all creature cards exiled with Gisa onto the battlefield under your control. They gain decayed."
+
+[mid] Grafted Identity
+hash: 32f711dd
+cost: sac(@creature.you)
+kw: enchant(creature)
+static: control @attached
+static: pt +1/+1 @attached
+
+[mid] Graveyard Trespasser // Graveyard Glutton
+hash: 277fac5a
+kw: ward(discard(1))
+etb: exile @card.gy#upto1 ; if(count(@it.creature)>=1) lose 1 @opp ; if(count(@it.creature)>=1) gain 1 @you
+attacks: exile @card.gy#upto1 ; if(count(@it.creature)>=1) lose 1 @opp ; if(count(@it.creature)>=1) gain 1 @you
+static: todo "Daybound"
+//
+kw: ward(discard(1))
+etb: exile @card.gy#upto2 ; lose count(@it.creature) @opp ; gain count(@it.creature) @you
+attacks: exile @card.gy#upto2 ; lose count(@it.creature) @opp ; gain count(@it.creature) @you
+static: todo "Nightbound"
+
+[mid] Hallowed Respite
+hash: ce937944
+spell: blink @creature.!legendary ; if(count(@it.you)>=1) put +1/+1 1 @it ; if(!count(@it.you)>=1) tap @it
+kw: flashback(mana)
+
+[mid] Harvesttide Infiltrator // Harvesttide Assailant
+hash: 09ea86e8
+kw: trample
+static: todo "Daybound"
+//
+kw: trample
+static: todo "Nightbound"
+
+[mid] Harvesttide Sentry
+hash: be3de29d
+combat: todo "Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, this creature can't be blocked by creatures with power 2 or less this turn."
+
+[mid] Hedgewitch's Mask
+hash: 33a48559
+static: pt +1/+1 @attached
+static: todo "Equipped creature can't be blocked by creatures with power 4 or greater."
+kw: equip(mana)
+
+[mid] Heirloom Mirror // Inherited Fiend
+hash: d168b3be
+static: none "{1}, {T}, Pay 1 life, Discard a card: Draw a card, mill a card, then put a ritual counter on this artifact. Then if it has three or more ritual counters on it, remove them and transform it. Activate only as a sorcery."
+//
+kw: flying
+act(mana): exile @card.creature.gy > put +1/+1 1 @self
+
+[mid] Hobbling Zombie
+hash: 3f1dc5f7
+kw: deathtouch
+dies: todo "When this creature dies, create a 2/2 black Zombie creature token with decayed."
+
+[mid] Homestead Courage
+hash: 8fb3c6f9
+spell: put +1/+1 1 @creature.you ; grant vigilance @it eot
+kw: flashback(mana)
+
+[mid] Hostile Hostel // Creeping Inn
+hash: d7214cd0
+act(tap): mana C
+act(mana,tap,sac(@creature.you)) sorcery: todo "Put a soul counter on this land. Then if there are three or more soul counters on it, remove those counters, transform it, then untap it."
+//
+attacks: todo "Whenever this creature attacks, you may exile a creature card from your graveyard. If you do, each opponent loses X life and you gain X life, where X is the number of creature cards exiled with this creature."
+act(mana): todo "This creature phases out."
+
+[mid] Hound Tamer // Untamed Pup
+hash: 95bd80a5
+kw: trample
+act(mana): put +1/+1 1 @creature
+static: todo "Daybound"
+//
+kw: trample
+static: grant trample @creature.you.other.type=Wolf#all
+static: grant trample @creature.you.other.type=Werewolf#all
+act(mana): put +1/+1 1 @creature
+static: todo "Nightbound"
+
+[mid] Hungry for More
+hash: 78e8990c
+spell: todo "Create a 3/1 black and red Vampire creature token with trample, lifelink, and haste. Sacrifice it at the beginning of the next end step."
+kw: flashback(mana)
+
+[mid] Immolation
+hash: 224847b8
+kw: enchant(creature)
+static: pt +2/-2 @attached
+
+[mid] Intrepid Adversary
+hash: 3a28d30c
+kw: lifelink
+etb: todo "When this creature enters, you may pay {1}{W} any number of times. When you pay this cost one or more times, put that many valor counters on this creature."
+static: todo "Creatures you control get +1/+1 for each valor counter on this creature."
+
+[mid] Jack-o'-Lantern
+hash: 4ca7acd8
+act(mana,tap,sac(@self)): exile @card.gy#upto1 ; draw 1 @you
+static: none "{1}, Exile this card from your graveyard: Add one mana of any color."
+
+[mid] Jadar, Ghoulcaller of Nephalia
+hash: 8d72819d
+endstep: todo "At the beginning of your end step, if you control no creatures with decayed, create a 2/2 black Zombie creature token with decayed."
+
+[mid] Jerren, Corrupted Bishop // Ormendahl, the Corrupter
+hash: 267c746a
+etb: lose 1 @you ; token 1 1/1 W Human
+on dies @creature.you.other.!token.type=Human: lose 1 @you ; token 1 1/1 W Human
+act(mana): grant lifelink @creature.you.type=Human eot
+endstep: todo "At the beginning of your end step, if you have exactly 13 life, you may pay {4}{B}{B}. If you do, transform Jerren."
+//
+kw: flying, trample, lifelink
+act(sac(@creature.you.other)): draw 1 @you
+
+[mid] Katilda, Dawnhart Prime
+hash: 0def4307
+static: todo "Protection from Werewolves"
+static: none "Human creatures you control have '{T}: Add one mana of any of this creature's colors.'"
+act(mana,tap): put +1/+1 1 @creature.you#all
+
+[mid] Kessig Naturalist // Lord of the Ulvenwald
+hash: 9fe47847
+attacks: mana R|G
+static: todo "Daybound"
+//
+static: pt +1/+1 @creature.you.other.type=Wolf#all
+static: pt +1/+1 @creature.you.other.type=Werewolf#all
+attacks: mana R|G
+static: todo "Nightbound"
+
+[mid] Lambholt Harrier
+hash: 0f8f6fad
+act(mana): forbid block @creature eot
+
+[mid] Larder Zombie
+hash: 07e5f109
+kw: defender
+act(tap(@creature.you.!tapped#3)): surveil 1
+
+[mid] Lier, Disciple of the Drowned
+hash: ea60583e
+static: none "Spells can't be countered."
+static: none "Each instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost."
+
+[mid] Light Up the Night
+hash: 2270466b
+spell: damage X @any ; if(count(@it.creature)>=1) damage 1 @it
+static: none "Flashback—{3}{R}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell this way, X can't be 0."
+
+[mid] Lord of the Forsaken
+hash: 4e90e5b9
+kw: flying, trample
+act(mana,sac(@creature.you.other)): mill 3 @player
+act(life(1)): mana C
+
+[mid] Loyal Gryff
+hash: 04644a1d
+kw: flash, flying
+etb: may bounce @creature.you.other
+
+[mid] Ludevic, Necrogenius // Olag, Ludevic's Hubris
+hash: a6834991
+etb: mill 1 @you
+attacks: mill 1 @you
+static: todo "{X}{U}{U}{B}{B}, Exile X creature cards from your graveyard: Transform Ludevic. X can't be 0. Activate only as a sorcery."
+//
+static: todo "As this creature transforms into Olag, Ludevic's Hubris, it becomes a copy of a creature card exiled with it, except its name is Olag, Ludevic's Hubris, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of +1/+1 counters on Olag equal to the number of creature cards exiled with it."
+
+[mid] Lunar Frenzy
+hash: 2a6fe8b1
+spell: pt +X/+0 @creature.you eot ; grant first-strike,trample @it eot
+
+[mid] Malevolent Hermit // Benevolent Geist
+hash: 61f7fe55
+act(mana,sac(@self)): cancel @spell.!creature unless(mana)
+static: none "Disturb {2}{U}"
+//
+kw: flying
+static: none "Noncreature spells you control can't be countered."
+static: none "If Benevolent Geist would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Mask of Griselbrand
+hash: f8a6a4e5
+static: grant flying,lifelink @attached
+on dies @attached: todo "Whenever equipped creature dies, you may pay X life, where X is its power. If you do, draw X cards."
+kw: equip(mana)
+
+[mid] Might of the Old Ways
+hash: b915b921
+spell: pt +2/+2 @creature eot ; none "Coven - Then if you control three or more creatures with different powers, draw a card."
+
+[mid] Moonrager's Slash
+hash: 6b9636e4
+static: cheaper @self
+spell: damage 3 @any
+
+[mid] Moonsilver Key
+hash: 61035aec
+act(mana,tap,sac(@self)): search "an artifact card with a mana ability or a basic land card"
+
+[mid] Moonveil Regent
+hash: 5002c18d
+kw: flying
+on cast @spell.you: none "Whenever you cast a spell, you may discard your hand. If you do, draw a card for each of that spell's colors."
+dies: todo "When this creature dies, it deals X damage to any target, where X is the number of colors among permanents you control."
+
+[mid] Mounted Dreadknight
+hash: 204a7648
+kw: trample
+etb: todo "This creature enters with a +1/+1 counter on it if an opponent lost life this turn."
+
+[mid] Mourning Patrol // Morning Apparition
+hash: 0d880d65
+kw: vigilance
+static: none "Disturb {3}{W}"
+//
+kw: flying, vigilance
+static: none "If Morning Apparition would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Mysterious Tome // Chilling Chronicle
+hash: 8d86f2eb
+act(mana,tap): draw 1 @you ; transform @self
+//
+act(mana,tap): tap @permanent.!land ; transform @self
+
+[mid] Mystic Skull // Mystic Monstrosity
+hash: f427b3db
+act(mana,tap): mana any
+act(mana,tap): transform @self
+//
+static: none "Lands you control have '{T}: Add one mana of any color.'"
+
+[mid] Nebelgast Intruder
+hash: 5ef70ac3
+kw: flash, flying
+etb: pt -2/-0 @creature.opp#upto1 eot
+
+[mid] Necrosynthesis
+hash: ef230d0f
+kw: enchant(creature)
+static: grant {on dies @creature.other: put +1/+1 1 @self} @attached
+on dies @attached: none "When enchanted creature dies, look at the top X cards of your library, where X is its power. Put one of those cards into your hand and the rest on the bottom of your library in a random order."
+
+[mid] No Way Out
+hash: bd007723
+spell: discard 2 @opp ; todo "You create a 2/2 black Zombie creature token with decayed."
+
+[mid] Novice Occultist
+hash: 87120959
+dies: draw 1 @you ; lose 1 @you
+
+[mid] Obsessive Astronomer
+hash: 81174d74
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: none "Whenever day becomes night or night becomes day, discard up to two cards, then draw that many cards."
+
+[mid] Odric's Outrider
+hash: 67623e52
+on dies @creature.you: put +1/+1 1 @creature.you
+
+[mid] Old Stickfingers
+hash: 95e11e24
+static: none "When you cast this spell, reveal cards from the top of your library until you reveal X creature cards. Put all creature cards revealed this way into your graveyard, then put the rest on the bottom of your library in a random order."
+static: todo "Old Stickfingers's power and toughness are each equal to the number of creature cards in your graveyard."
+
+[mid] Olivia's Midnight Ambush
+hash: cc3aa0c5
+spell: pt -2/-2 @creature eot ; todo "If it's night, that creature gets -13/-13 until end of turn instead."
+
+[mid] Ominous Roost
+hash: 9afc3f53
+static: todo "When this enchantment enters and whenever you cast a spell from your graveyard, create a 1/1 blue Bird creature token with flying and 'This token can block only creatures with flying.'"
+
+[mid] Otherworldly Gaze
+hash: eaefd028
+spell: surveil 3
+kw: flashback(mana)
+
+[mid] Outland Liberator // Frenzied Trapbreaker
+hash: 90f258a6
+act(mana,sac(@self)): destroy @artifact+enchantment
+static: todo "Daybound"
+//
+act(mana,sac(@self)): destroy @artifact+enchantment
+attacks: destroy @artifact+enchantment.opp
+static: todo "Nightbound"
+
+[mid] Overwhelmed Archivist // Archive Haunt
+hash: f449abf0
+etb: draw 1 @you ; discard 1 @you
+static: none "Disturb {3}{U}"
+//
+kw: flying
+attacks: draw 1 @you ; discard 1 @you
+static: none "If Archive Haunt would be put into a graveyard from anywhere, exile it instead."
+
+[mid] Pack's Betrayal
+hash: 98ae2fa2
+spell: control @creature eot ; untap @it ; grant haste @it eot ; none "If you control a Wolf or Werewolf, scry 2."
+
+[mid] Path to the Festival
+hash: 1c068ed0
+spell: none "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. Then if there are three or more basic land types among lands you control, scry 1."
+kw: flashback(mana)
+
+[mid] Patrician Geist
+hash: c8d01317
+kw: flying
+static: pt +1/+1 @creature.you.other.type=Spirit#all
+static: cheaper @spell.you
+
+[mid] Phantom Carriage
+hash: c59ee605
+kw: flying
+etb: none "When this creature enters, you may search your library for a card with flashback or disturb, put it into your graveyard, then shuffle."
+
+[mid] Poppet Stitcher // Poppet Factory
+hash: e1ce5157
+on cast @spell.you.instant-or-sorcery: todo "Whenever you cast an instant or sorcery spell, create a 2/2 black Zombie creature token with decayed."
+upkeep: if(count(@creature.you.token)>=3) may transform @self
+//
+static: lose-abilities @creature.you.token#all
+static: base 3/3 @creature.you.token#all
+upkeep: may transform @self
+
+[mid] Primal Adversary
+hash: d36360b7
+kw: trample
+etb: todo "When this creature enters, you may pay {1}{G} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then up to that many target lands you control become 3/3 Wolf creatures with haste that are still lands."
+
+[mid] Purifying Dragon
+hash: c32d0a39
+kw: flying
+attacks: damage 1 @creature.opp ; if(count(@it.type=Zombie)>=1) damage 1 @it
+
+[mid] Reckless Stormseeker // Storm-Charged Slasher
+hash: fcb14b4f
+combat: pt +1/+0 @creature.you eot ; grant haste @it eot
+static: todo "Daybound"
+//
+combat: pt +2/+0 @creature.you eot ; grant trample,haste @it eot
+static: todo "Nightbound"
+
+[mid] Rem Karolus, Stalwart Slayer
+hash: f599294a
+kw: flying, haste
+static: todo "If a spell would deal damage to you or another permanent you control, prevent that damage."
+static: todo "If a spell would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead."
+
+[mid] Revenge of the Drowned
+hash: 723adb50
+spell: tuck @creature ; todo "You create a 2/2 black Zombie creature token with decayed."
+
+[mid] Rise of the Ants
+hash: 62df4063
+spell: token 2 3/3 G Insect ; gain 2 @you
+kw: flashback(mana)
+
+[mid] Rite of Harmony
+hash: cbaa4975
+spell: none "Whenever a creature or enchantment you control enters this turn, draw a card."
+kw: flashback(mana)
+
+[mid] Rite of Oblivion
+hash: d20163de
+cost: sac(@permanent.!land.you)
+spell: exile @permanent.!land
+kw: flashback(mana)
+
+[mid] Ritual Guardian
+hash: f2460507
+combat: todo "Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, this creature gains lifelink until end of turn."
+
+[mid] Ritual of Hope
+hash: 4efb2761
+spell: pt +1/+1 @creature.you#all eot ; todo "Coven - If you control three or more creatures with different powers, creatures you control get +2/+1 until end of turn instead."
+
+[mid] Rootcoil Creeper
+hash: c9f47c5a
+act(tap): mana any
+act(tap): none "{T}: Add two mana of any one color. Spend this mana only to cast spells from your graveyard."
+act(mana,tap,exile(@self)): none "Return target card with flashback you own from exile to your hand."
+
+[mid] Rotten Reunion
+hash: a79dee44
+spell: exile @card.gy#upto1 ; todo "Create a 2/2 black Zombie creature token with decayed."
+kw: flashback(mana)
+
+[mid] Sacred Fire
+hash: c527e396
+spell: damage 2 @any ; gain 2 @you
+kw: flashback(mana)
+
+[mid] Saryth, the Viper's Fang
+hash: 67412c12
+static: grant deathtouch @creature.you.other.tapped#all
+static: grant hexproof @creature.you.other.!tapped#all
+act(mana,tap): untap @creature+land.you.other
+
+[mid] Secrets of the Key
+hash: e725fddc
+spell: none "Investigate. If this spell was cast from a graveyard, investigate twice instead."
+kw: flashback(mana)
+
+[mid] Shadowbeast Sighting
+hash: 50612949
+spell: token 1 4/4 G Beast
+kw: flashback(mana)
+
+[mid] Shady Traveler // Stalking Predator
+hash: 88b24930
+kw: menace
+static: todo "Daybound"
+//
+kw: menace
+static: todo "Nightbound"
+
+[mid] Shipwreck Sifters
+hash: 9ba0b13b
+etb: draw 1 @you ; discard 1 @you
+static: none "Whenever you discard a Spirit card or a card with disturb, put a +1/+1 counter on this creature."
+
+[mid] Sigarda's Splendor
+hash: a621086f
+static: none "As this enchantment enters, note your life total."
+upkeep: none "At the beginning of your upkeep, draw a card if your life total is greater than or equal to the last noted life total for this enchantment. Then note your life total."
+on cast @spell.you.color=W: gain 1 @you
+
+[mid] Sigarda, Champion of Light
+hash: 27d90005
+kw: flying, trample
+static: pt +1/+1 @creature.you.type=Human#all
+attacks: none "Coven — Whenever Sigarda attacks, if you control three or more creatures with different powers, look at the top five cards of your library. You may reveal a Human creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[mid] Sigardian Savior
+hash: 11449531
+kw: flying
+etb: if(was-cast) raise @card.creature.you.gy.mv<=2#upto2
+
+[mid] Silver Bolt
+hash: e097ae90
+act(mana,tap,sac(@self)): damage 3 @creature ; if(count(@it.type=Werewolf)>=1) destroy @it
+
+[mid] Siphon Insight
+hash: 4da26208
+spell: none "Look at the top two cards of target opponent's library. Exile one of them face down and put the other on the bottom of that library. You may play the exiled card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell."
+kw: flashback(mana)
+
+[mid] Skaab Wrangler
+hash: 3bd05d92
+act(tap(@creature.you.!tapped#3)): tap @creature
+
+[mid] Slaughter Specialist
+hash: e5025da0
+etb: todo "When this creature enters, each opponent creates a 1/1 white Human creature token."
+on dies @creature.opp: put +1/+1 1 @self
+
+[mid] Slogurk, the Overslime
+hash: c0001c62
+kw: trample
+static: todo "Whenever a land card is put into your graveyard from anywhere, put a +1/+1 counter on Slogurk."
+act(remove(+1/+1,3)): bounce @self
+static: none "When Slogurk leaves the battlefield, return up to three target land cards from your graveyard to your hand."
+
+[mid] Smoldering Egg // Ashmouth Dragon
+hash: a83d2b53
+kw: defender
+on cast @spell.you.instant-or-sorcery: todo "Whenever you cast an instant or sorcery spell, put a number of ember counters on this creature equal to the amount of mana spent to cast that spell. Then if this creature has seven or more ember counters on it, remove them and transform this creature."
+//
+kw: flying
+on cast @spell.you.instant-or-sorcery: damage 2 @any
+
+[mid] Spectral Adversary
+hash: 463cabd4
+kw: flash, flying
+etb: todo "When this creature enters, you may pay {1}{U} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then up to that many other target artifacts, creatures, and/or enchantments phase out."
+
+[mid] Spellrune Painter // Spellrune Howler
+hash: a8365336
+on cast @spell.you.instant-or-sorcery: pt +1/+1 @self eot
+static: todo "Daybound"
+//
+on cast @spell.you.instant-or-sorcery: pt +2/+2 @self eot
+static: todo "Nightbound"
+
+[mid] Startle
+hash: 4bbd09f4
+spell: pt -2/-0 @creature eot ; todo "Create a 2/2 black Zombie creature token with decayed." ; draw 1 @you
+
+[mid] Storm Skreelix
+hash: 2437dc07
+kw: flying
+static: cheaper @spell.you.instant-or-sorcery
+on cast @spell.you.instant-or-sorcery: pt +2/+0 @self eot
+
+[mid] Storm the Festival
+hash: cd2e974b
+spell: none "Look at the top five cards of your library. You may put up to two permanent cards with mana value 5 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+kw: flashback(mana)
+
+[mid] Stormrider Spirit
+hash: fa1ae772
+kw: flash, flying
+
+[mid] Stuffed Bear
+hash: b6c837d2
+act(mana): todo "{2}: This artifact becomes a 4/4 green Bear artifact creature until end of turn."
+
+[mid] Sungold Barrage
+hash: e06e50b6
+spell: destroy @creature.toughness>=4
+
+[mid] Sungold Sentinel
+hash: 6557f4d3
+etb: exile @card.gy#upto1
+attacks: exile @card.gy#upto1
+static: todo "Coven — {1}{W}: Choose a color. This creature gains hexproof from that color until end of turn and can't be blocked by creatures of that color this turn. Activate only if you control three or more creatures with different powers."
+
+[mid] Sunrise Cavalier
+hash: 2daf36d3
+kw: trample, haste
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: todo "Whenever day becomes night or night becomes day, put a +1/+1 counter on target creature you control."
+
+[mid] Sunset Revelry
+hash: cdf3ad47
+spell: if(!life(@opp)<=life(@you)) gain 4 @you ; if(!count(@creature.opp)<=count(@creature.you)) token 2 1/1 W Human ; if(!count(@card.opp.hand)<=count(@card.you.hand)) draw 1 @you
+
+[mid] Sunstreak Phoenix
+hash: e4d2652e
+kw: flying
+static: todo "If it's neither day nor night, it becomes day as this creature enters."
+static: none "Whenever day becomes night or night becomes day, you may pay {1}{R}. If you do, return this card from your graveyard to the battlefield tapped."
+
+[mid] Suspicious Stowaway // Seafaring Werewolf
+hash: 858cc4ae
+static: forbid be-blocked @self
+hits: draw 1 @you ; discard 1 @you
+static: todo "Daybound"
+//
+static: forbid be-blocked @self
+hits: draw 1 @you
+static: todo "Nightbound"
+
+[mid] Tainted Adversary
+hash: d7d9410f
+kw: deathtouch
+etb: todo "When this creature enters, you may pay {2}{B} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then create twice that many 2/2 black Zombie creature tokens with decayed."
+
+[mid] Tapping at the Window
+hash: 3da7af9b
+spell: none "Look at the top three cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest into your graveyard."
+kw: flashback(mana)
+
+[mid] Tavern Ruffian // Tavern Smasher
+hash: daa2da82
+static: todo "Daybound"
+//
+static: todo "Nightbound"
+
+[mid] Teferi, Who Slows the Sunset
+hash: 10a13d3e
+loyalty +1: none "+1: Choose up to one target artifact, up to one target creature, and up to one target land. Untap the chosen permanents you control. Tap the chosen permanents you don't control. You gain 2 life."
+loyalty -2: none "−2: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+loyalty -7: none "−7: You get an emblem with 'Untap all permanents you control during each opponent's untap step' and 'You draw a card during each opponent's draw step.'"
+
+[mid] The Celestus
+hash: 19d01367
+static: todo "If it's neither day nor night, it becomes day as The Celestus enters."
+act(tap): mana any
+act(mana,tap) sorcery: todo "If it's night, it becomes day. Otherwise, it becomes night."
+static: todo "Whenever day becomes night or night becomes day, you gain 1 life. You may draw a card. If you do, discard a card."
+
+[mid] Thraben Exorcism
+hash: 098fadf8
+spell: todo "Exile target Spirit, creature with disturb, or enchantment."
+
+[mid] Timberland Guide
+hash: 0ebc62c9
+etb: put +1/+1 1 @creature
+
+[mid] Tireless Hauler // Dire-Strain Brawler
+hash: 49e3961a
+kw: vigilance
+static: todo "Daybound"
+//
+kw: vigilance
+static: todo "Nightbound"
+
+[mid] Tovolar's Huntmaster // Tovolar's Packleader
+hash: abbb82c1
+etb: token 2 2/2 G Wolf
+static: todo "Daybound"
+//
+etb: token 2 2/2 G Wolf
+attacks: token 2 2/2 G Wolf
+act(mana): todo "Another target Wolf or Werewolf you control fights target creature you don't control."
+static: todo "Nightbound"
+
+[mid] Tovolar, Dire Overlord // Tovolar, the Midnight Scourge
+hash: 6224458c
+static: none "Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card."
+upkeep: todo "At the beginning of your upkeep, if you control three or more Wolves and/or Werewolves, it becomes night. Then transform any number of Human Werewolves you control."
+static: todo "Daybound"
+//
+static: none "Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card."
+act(mana(X)): todo "Target Wolf or Werewolf you control gets +X/+0 and gains trample until end of turn."
+static: todo "Nightbound"
+
+[mid] Triskaidekaphile
+hash: 9de9bed6
+static: none "You have no maximum hand size."
+upkeep: none "At the beginning of your upkeep, if you have exactly thirteen cards in your hand, you win the game."
+act(mana): draw 1 @you
+
+[mid] Turn the Earth
+hash: 5db48bd8
+spell: none "Choose up to three target cards in graveyards. The owners of those cards shuffle them into their libraries." ; gain 2 @you
+kw: flashback(mana)
+
+[mid] Unblinking Observer
+hash: ab74694e
+act(tap): mana U
+
+[mid] Unnatural Moonrise
+hash: d8aa50de
+spell: todo "It becomes night." ; pt +1/+0 @creature eot ; grant trample @it eot ; grant {hits: draw 1 @you} @it eot
+kw: flashback(mana)
+
+[mid] Vadrik, Astral Archmage
+hash: e8c78e7f
+static: todo "If it's neither day nor night, it becomes day as Vadrik enters."
+static: cheaper @spell.you.instant-or-sorcery
+static: todo "Whenever day becomes night or night becomes day, put a +1/+1 counter on Vadrik."
+
+[mid] Vampire Socialite
+hash: 969f3c8b
+kw: menace
+etb: todo "When this creature enters, if an opponent lost life this turn, put a +1/+1 counter on each other Vampire you control."
+static: todo "As long as an opponent lost life this turn, each other Vampire you control enters with an additional +1/+1 counter on it."
+
+[mid] Vengeful Strangler // Strangling Grasp
+hash: 52478595
+static: forbid block @self
+dies: todo "When this creature dies, return it to the battlefield transformed under your control attached to target creature or planeswalker an opponent controls."
+//
+kw: enchant(creature+planeswalker)
+upkeep: todo "At the beginning of your upkeep, enchanted permanent's controller sacrifices a nonland permanent of their choice, then that player loses 1 life."
+
+[mid] Village Watch // Village Reavers
+hash: fe78f94e
+kw: haste
+static: todo "Daybound"
+//
+static: grant haste @creature.you.type=Wolf#all
+static: grant haste @creature.you.type=Werewolf#all
+static: todo "Nightbound"
+
+[mid] Vivisection
+hash: 1e975f00
+cost: sac(@creature.you)
+spell: draw 3 @you
+
+[mid] Voldaren Stinger
+hash: b4d5ffb3
+static: if(count(@self.attacking)>=1) grant first-strike @self
+act(mana): pt +2/+0 @self eot
+
+[mid] Wake to Slaughter
+hash: f41b7656
+spell: none "Choose up to two target creature cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste. Exile it at the beginning of the next end step."
+kw: flashback(mana)
+
+[mid] Willow Geist
+hash: e0e610c7
+kw: trample
+static: todo "Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature."
+dies: gain power(@self) @you
+
+[mid] Winterthorn Blessing
+hash: 4955d88d
+spell: put +1/+1 1 @creature.you#upto1 ; tap @creature.opp#upto1 ; forbid untap @it next-turn
+kw: flashback(mana)
