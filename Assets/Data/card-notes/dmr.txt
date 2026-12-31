@@ -1,0 +1,834 @@
+[dmr] Absorb
+hash: a36adc93
+spell: cancel @spell ; gain 3 @you
+
+[dmr] Arboria
+hash: ee9acc12
+static: todo "Creatures can't attack a player unless that player cast a spell or put a nontoken permanent onto the battlefield during their last turn."
+
+[dmr] Arcades Sabboth
+hash: 6cf928e2
+kw: flying
+upkeep: todo "At the beginning of your upkeep, sacrifice Arcades Sabboth unless you pay {G}{W}{U}."
+static: pt +0/+2 @creature.you.!tapped.!attacking#all
+act(mana): pt +0/+1 @self eot
+
+[dmr] Assault // Battery
+hash: 17d34f48
+spell: damage 2 @any
+//
+spell: token 1 3/3 G Elephant
+
+[dmr] Auramancer
+hash: 05288126
+etb: may regrow @enchantment.you.gy
+
+[dmr] Aven Fateshaper
+hash: 444df5e1
+kw: flying
+etb: search "When this creature enters, look at the top four cards of your library, then put them back in any order."
+act(mana): search "{4}{U}: Look at the top four cards of your library, then put them back in any order."
+
+[dmr] Battlefield Scrounger
+hash: 79cd337b
+static: todo "Threshold — Put three cards from your graveyard on the bottom of your library: This creature gets +3/+3 until end of turn. Activate only once each turn and only if there are seven or more cards in your graveyard."
+
+[dmr] Body Snatcher
+hash: f457a47f
+etb: todo "When this creature enters, exile it unless you discard a creature card."
+dies: exile @self ; raise @card.creature.you.gy
+
+[dmr] Break Asunder
+hash: 334f24fd
+spell: destroy @artifact+enchantment
+kw: cycling(mana)
+
+[dmr] Cackling Fiend
+hash: 1c98e471
+etb: discard 1 @opp
+
+[dmr] Call of the Herd
+hash: 11e1c5f8
+spell: token 1 3/3 G Elephant
+kw: flashback(mana)
+
+[dmr] Cleric of the Forward Order
+hash: ad8df354
+etb: todo "When this creature enters, you gain 2 life for each creature you control named Cleric of the Forward Order."
+
+[dmr] Cloud of Faeries
+hash: 7aa40c6f
+kw: flying
+etb: untap @land#upto2
+kw: cycling(mana)
+
+[dmr] Coal Stoker
+hash: 94c82e6e
+etb: if(was-cast) mana RRR
+
+[dmr] Congregate
+hash: ad292d28
+spell: todo "Target player gains 2 life for each creature on the battlefield."
+
+[dmr] Crawlspace
+hash: 4c572d5a
+static: todo "No more than two creatures can attack you each combat."
+
+[dmr] Crop Rotation
+hash: bcba225b
+cost: sac(@land.you)
+spell: search "Search your library for a land card, put that card onto the battlefield, then shuffle."
+
+[dmr] Crosis's Catacombs
+hash: e4da1f60
+etb: todo "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand."
+act(tap): mana U|B|R
+
+[dmr] Cryptic Gateway
+hash: ed2f34b3
+static: none "Tap two untapped creatures you control: You may put a creature card from your hand that shares a creature type with each creature tapped this way onto the battlefield."
+
+[dmr] Damping Sphere
+hash: 782e09ba
+static: none "If a land is tapped for two or more mana, it produces {C} instead of any other type and amount."
+static: cheaper @spell
+
+[dmr] Darigaaz's Caldera
+hash: 7251f7e4
+etb: todo "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand."
+act(tap): mana B|R|G
+
+[dmr] Dark Depths
+hash: c72a084a
+static: todo "Dark Depths enters with ten ice counters on it."
+act(mana): todo "{3}: Remove an ice counter from Dark Depths."
+static: todo "When Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible."
+
+[dmr] Dark Withering
+hash: 1273cdb1
+spell: destroy @creature.!color=B
+static: none "Madness {B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+
+[dmr] Deadapult
+hash: 8f6dcfc0
+act(mana,sac(@creature.you.type=Zombie)): damage 2 @any
+
+[dmr] Deadwood Treefolk
+hash: 77828a77
+static: todo "Vanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)"
+etb: regrow @creature.you.other.gy
+on leaves @self: regrow @creature.you.other.gy
+
+[dmr] Denizen of the Deep
+hash: e030392a
+etb: bounce @creature.you.other#all
+
+[dmr] Divine Sacrament
+hash: c7b54c61
+static: pt +1/+1 @creature.color=W#all
+static: if(count(@card.you.gy)>=7) pt +1/+1 @creature.color=W#all
+
+[dmr] Dodecapod
+hash: fc89f7d8
+static: none "If a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield with two +1/+1 counters on it instead of putting it into your graveyard."
+
+[dmr] Dragon Blood
+hash: 25401332
+act(mana,tap): put +1/+1 1 @creature
+
+[dmr] Dragon Engine
+hash: 163a0a5a
+act(mana): pt +1/+0 @self eot
+
+[dmr] Dralnu's Crusade
+hash: 05e71ab5
+static: pt +1/+1 @creature.type=Goblin#all
+static: todo "All Goblins are black and are Zombies in addition to their other creature types."
+
+[dmr] Drifting Meadow
+hash: 53278276
+static: enters-tapped
+act(tap): mana W
+kw: cycling(mana)
+
+[dmr] Dromar's Cavern
+hash: cf2062fb
+etb: todo "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand."
+act(tap): mana W|U|B
+
+[dmr] Elvish Aberration
+hash: cdbc1201
+act(tap): mana GGG
+kw: typecycling(Forest,mana)
+
+[dmr] Emerald Charm
+hash: dfe6a71c
+spell: choose 1
+mode: untap @permanent
+mode: destroy @enchantment.!type=Aura
+mode: todo "Target creature loses flying until end of turn."
+
+[dmr] Empty the Warrens
+hash: 2ebf39e9
+spell: token 2 1/1 R Goblin
+static: todo "Storm"
+
+[dmr] Evil Eye of Orms-by-Gore
+hash: d3d28ed1
+static: forbid attack @creature.you.!type=Eye#all
+static: todo "This creature can't be blocked except by Walls."
+
+[dmr] Exploration
+hash: 1b147d62
+static: none "You may play an additional land on each of your turns."
+
+[dmr] Fa'adiyah Seer
+hash: 20f7f13f
+act(tap): draw 1 @you ; none "Reveal it. If it isn't a land card, discard it."
+
+[dmr] Fire // Ice
+hash: fccda408
+spell: todo "Fire deals 2 damage divided as you choose among one or two targets."
+//
+spell: tap @permanent ; draw 1 @you
+
+[dmr] Fireblast
+hash: cd63485d
+static: none "You may sacrifice two Mountains rather than pay this spell's mana cost."
+spell: damage 4 @any
+
+[dmr] Flametongue Kavu
+hash: 6c6111bd
+etb: damage 4 @creature
+
+[dmr] Flesh Reaver
+hash: ed2f01d8
+deals: damage damage-dealt @you
+
+[dmr] Floodgate
+hash: eefe1158
+kw: defender
+static: todo "When this creature has flying, sacrifice it."
+on leaves @self: todo "When this creature leaves the battlefield, it deals damage to each nonblue creature without flying equal to half the number of Islands you control, rounded down."
+
+[dmr] Gamekeeper
+hash: fd8c67bf
+dies: todo "When this creature dies, you may exile it. If you do, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and put all other cards revealed this way into your graveyard."
+
+[dmr] Gauntlet of Power
+hash: a5b49236
+static: todo "As this artifact enters, choose a color."
+static: todo "Creatures of the chosen color get +1/+1."
+static: none "Whenever a basic land is tapped for mana of the chosen color, its controller adds an additional one mana of that color."
+
+[dmr] Gempalm Incinerator
+hash: 70cf1be6
+kw: cycling(mana)
+static: none "When you cycle this card, you may have it deal X damage to target creature, where X is the number of Goblins on the battlefield."
+
+[dmr] Gemstone Mine
+hash: d5d248f5
+static: none "This land enters with three mining counters on it."
+act(tap): none "{T}, Remove a mining counter from this land: Add one mana of any color. If there are no mining counters on this land, sacrifice it."
+
+[dmr] Gerrard's Verdict
+hash: 51e44cbb
+spell: discard 2 @player ; none "You gain 3 life for each land card discarded this way."
+
+[dmr] Glintwing Invoker
+hash: 1f53621d
+act(mana): pt +3/+3 @self eot ; grant flying @self eot
+
+[dmr] Glory
+hash: 0f34561c
+kw: flying
+act(mana): todo "{2}{W}: Choose a color. Creatures you control gain protection from the chosen color until end of turn. Activate only if this card is in your graveyard."
+
+[dmr] Goblin Matron
+hash: 9a87f16c
+etb: search "When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle."
+
+[dmr] Goblin Medics
+hash: b19aa15c
+static: todo "Whenever this creature becomes tapped, it deals 1 damage to any target."
+
+[dmr] Goblin Turncoat
+hash: c6d847b1
+act(sac(@creature.you.type=Goblin)): todo "Regenerate this creature."
+
+[dmr] Grapeshot
+hash: c63fe9f1
+spell: damage 1 @any
+static: todo "Storm"
+
+[dmr] Griffin Guide
+hash: b0ca7a65
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: grant flying @attached
+on dies @attached: token 1 2/2 W Griffin with=flying
+
+[dmr] Helm of Awakening
+hash: 882520ed
+static: cheaper @spell
+
+[dmr] Hermetic Study
+hash: c65f1fda
+kw: enchant(creature)
+static: grant {act(tap): damage 1 @any} @attached
+
+[dmr] High Tide
+hash: 9608f663
+spell: none "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}."
+
+[dmr] Horseshoe Crab
+hash: 8ddbc5f3
+act(mana): untap @self
+
+[dmr] Howl from Beyond
+hash: d78346f6
+spell: pt +X/+0 @creature eot
+
+[dmr] Hunting Grounds
+hash: 9b33c36f
+static: none "Threshold — As long as there are seven or more cards in your graveyard, this enchantment has 'Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield.'"
+
+[dmr] Hyalopterous Lemure
+hash: 73019b96
+act(mana): pt -1/-0 @self eot ; grant flying @self eot
+
+[dmr] Icatian Javelineers
+hash: ed4a1e6c
+static: todo "This creature enters with a javelin counter on it."
+act(tap): todo "{T}, Remove a javelin counter from this creature: It deals 1 damage to any target."
+
+[dmr] Ichor Slick
+hash: 390e3f28
+spell: pt -3/-3 @creature eot
+kw: cycling(mana)
+static: none "Madness {3}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+
+[dmr] Illusion // Reality
+hash: 25aaa812
+spell: todo "Target spell or permanent becomes the color of your choice until end of turn."
+//
+spell: destroy @artifact
+
+[dmr] Improvised Armor
+hash: 8adcadaa
+kw: enchant(creature)
+static: pt +2/+5 @attached
+kw: cycling(mana)
+
+[dmr] Invigorating Boon
+hash: c0acfca9
+static: none "Whenever a player cycles a card, you may put a +1/+1 counter on target creature."
+
+[dmr] Kamahl, Fist of Krosa
+hash: dd1d1455
+act(mana): todo "{G}: Target land becomes a 1/1 creature until end of turn. It's still a land."
+act(mana): pt +3/+3 @creature.you#all eot ; grant trample @creature.you#all eot
+
+[dmr] Kjeldoran Gargoyle
+hash: 07ed5d67
+kw: flying, first-strike
+deals: gain damage-dealt @you
+
+[dmr] Last Chance
+hash: b79c1edc
+spell: todo "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game."
+
+[dmr] Leaden Fists
+hash: 41b6c046
+kw: flash, enchant(creature)
+static: pt +3/+3 @attached
+static: forbid untap @attached
+
+[dmr] Legacy Weapon
+hash: dff39283
+act(mana): exile @permanent
+static: none "If Legacy Weapon would be put into a graveyard from anywhere, reveal Legacy Weapon and shuffle it into its owner's library instead."
+
+[dmr] Lieutenant Kirtar
+hash: feb889ec
+kw: flying
+act(mana,sac(@self)): exile @creature.attacking
+
+[dmr] Life // Death
+hash: 095d94a6
+spell: todo "All lands you control become 1/1 creatures until end of turn. They're still lands."
+//
+spell: none "Return target creature card from your graveyard to the battlefield. You lose life equal to its mana value."
+
+[dmr] Lightning Reflexes
+hash: 6d68dae3
+static: none "You may cast this spell as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step."
+kw: enchant(creature)
+static: pt +1/+0 @attached
+static: grant first-strike @attached
+
+[dmr] Lightning Rift
+hash: 3d35ae62
+static: none "Whenever a player cycles a card, you may pay {1}. If you do, this enchantment deals 2 damage to any target."
+
+[dmr] Lotus Blossom
+hash: a490595c
+static: none "At the beginning of your upkeep, you may put a petal counter on this artifact."
+act(tap,sac(@self)): none "{T}, Sacrifice this artifact: Add X mana of any one color, where X is the number of petal counters on this artifact."
+
+[dmr] Lull
+hash: 9c976cc2
+spell: todo "Prevent all combat damage that would be dealt this turn."
+kw: cycling(mana)
+
+[dmr] Macetail Hystrodon
+hash: de330271
+kw: first-strike, haste, cycling(mana)
+
+[dmr] Momentary Blink
+hash: 568741f3
+spell: blink @creature.you
+kw: flashback(mana)
+
+[dmr] Mystic Enforcer
+hash: 0ee31596
+static: todo "Protection from black"
+static: if(count(@card.you.gy)>=7) pt +3/+3 @self
+static: if(count(@card.you.gy)>=7) grant flying @self
+
+[dmr] Mystic Remora
+hash: 675ff77a
+static: todo "Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)"
+static: none "Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}."
+
+[dmr] Mystic Zealot
+hash: 629f5b4e
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self
+static: if(count(@card.you.gy)>=7) grant flying @self
+
+[dmr] Nantuko Monastery
+hash: 679bec9f
+act(tap): mana C
+act(mana): todo "Threshold — {G}{W}: This land becomes a 4/4 green and white Insect Monk creature with first strike until end of turn. It's still a land. Activate only if there are seven or more cards in your graveyard."
+
+[dmr] Necrosavant
+hash: f1a20398
+static: none "{3}{B}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield. Activate only during your upkeep."
+
+[dmr] Night // Day
+hash: 82a96e3e
+spell: pt -1/-1 @creature eot
+//
+spell: pt +1/+1 @creature.you#all eot
+
+[dmr] Nightscape Familiar
+hash: 67a2c0f4
+static: cheaper @spell.you.color=U|R
+act(mana): todo "Regenerate this creature."
+
+[dmr] No Mercy
+hash: 66a914d8
+static: todo "Whenever a creature deals damage to you, destroy it."
+
+[dmr] Nomad Decoy
+hash: 1dea6b17
+act(mana,tap): tap @creature
+act(mana,tap): todo "Threshold — {W}{W}, {T}: Tap two target creatures. Activate only if there are seven or more cards in your graveyard."
+
+[dmr] Nut Collector
+hash: d421f6b4
+upkeep: may token 1 1/1 G Squirrel
+static: if(count(@card.you.gy)>=7) pt +2/+2 @creature.type=Squirrel#all
+
+[dmr] Opposition
+hash: efce7050
+act(tap(@creature.you)): tap @artifact+creature+land
+
+[dmr] Order // Chaos
+hash: 270bb4eb
+spell: exile @creature.attacking
+//
+spell: forbid block @creature#all eot
+
+[dmr] Orim's Thunder
+hash: 549cb131
+kw: kicker(mana)
+spell: destroy @artifact+enchantment ; if(kicked) damage mv(@it) @creature
+
+[dmr] Oversold Cemetery
+hash: 248ae800
+upkeep: if(count(@creature.you.gy)>=4) may regrow @creature.you.gy
+
+[dmr] Ovinize
+hash: dcd3aa1f
+spell: lose-abilities @creature eot ; base 0/1 @it eot
+
+[dmr] Ovinomancer
+hash: bf11167e
+etb: todo "When this creature enters, sacrifice it unless you return three basic lands you control to their owner's hand."
+act(tap,return(@self)): todo "{T}, Return this creature to its owner's hand: Destroy target creature. It can't be regenerated. That creature's controller creates a 0/1 green Sheep creature token."
+
+[dmr] Pain // Suffering
+hash: 9a7e5c43
+spell: discard 1 @player
+//
+spell: destroy @land
+
+[dmr] Pashalik Mons
+hash: 9f41d982
+on dies @creature.you.type=Goblin: damage 1 @any
+act(mana,sac(@creature.you.type=Goblin)): token 2 1/1 R Goblin
+
+[dmr] Penumbra Bobcat
+hash: 23e0d893
+dies: token 1 2/1 B Cat
+
+[dmr] Phantom Flock
+hash: babb3931
+kw: flying
+etb: put +1/+1 3 @self
+static: todo "If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature."
+
+[dmr] Phantom Nishoba
+hash: b26d44bb
+kw: trample
+etb: put +1/+1 7 @self
+deals: gain damage-dealt @you
+static: todo "If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature."
+
+[dmr] Phyrexian Debaser
+hash: df94468d
+kw: flying
+act(tap,sac(@self)): pt -2/-2 @creature eot
+
+[dmr] Phyrexian Ghoul
+hash: fc5d64f6
+act(sac(@creature.you)): pt +2/+2 @self eot
+
+[dmr] Phyrexian Scuta
+hash: 0f9c4c25
+static: todo "Kicker—Pay 3 life. (You may pay 3 life in addition to any other costs as you cast this spell.)"
+static: todo "If this creature was kicked, it enters with two +1/+1 counters on it."
+
+[dmr] Polluted Mire
+hash: c24a97c7
+static: enters-tapped
+act(tap): mana B
+kw: cycling(mana)
+
+[dmr] Primal Boost
+hash: 45bbfa2e
+spell: pt +4/+4 @creature eot
+kw: cycling(mana)
+static: none "When you cycle this card, you may have target creature get +1/+1 until end of turn."
+
+[dmr] Pyre Zombie
+hash: 02b9811c
+upkeep: none "At the beginning of your upkeep, if this card is in your graveyard, you may pay {1}{B}{B}. If you do, return it to your hand."
+act(mana,sac(@self)): damage 2 @any
+
+[dmr] Quicksilver Dagger
+hash: 8530077d
+kw: enchant(creature)
+static: grant {act(tap): damage 1 @player+planeswalker ; draw 1 @you} @attached
+
+[dmr] Radha, Heir to Keld
+hash: 72ce2a35
+attacks: may mana RR
+act(tap): mana G
+
+[dmr] Radiant's Judgment
+hash: f82356ba
+spell: destroy @creature.power>=4
+kw: cycling(mana)
+
+[dmr] Recoil
+hash: 1831532e
+spell: bounce @permanent ; discard 1 @controller
+
+[dmr] Remedy
+hash: 3e637fab
+spell: todo "Prevent the next 5 damage that would be dealt this turn to any number of targets, divided as you choose."
+
+[dmr] Remote Isle
+hash: c2970780
+static: enters-tapped
+act(tap): mana U
+kw: cycling(mana)
+
+[dmr] Renewed Faith
+hash: 68f64b86
+spell: gain 6 @you
+kw: cycling(mana)
+static: none "When you cycle this card, you may gain 2 life."
+
+[dmr] Ridgetop Raptor
+hash: 6a928ecf
+kw: double-strike
+
+[dmr] Rith's Grove
+hash: 3aebdd87
+etb: todo "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand."
+act(tap): mana R|G|W
+
+[dmr] Rith, the Awakener
+hash: 27a903ed
+kw: flying
+hits: todo "Whenever Rith deals combat damage to a player, you may pay {2}{G}. If you do, choose a color, then create a 1/1 green Saproling creature token for each permanent of that color."
+
+[dmr] Sandstorm
+hash: 674119a6
+spell: damage 1 @creature.attacking#all
+
+[dmr] Saproling Symbiosis
+hash: f5490a0f
+static: none "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)"
+spell: token count(@creature.you) 1/1 G Saproling
+
+[dmr] Sawtooth Loon
+hash: 321eb037
+kw: flying
+etb: bounce @creature.you.color=W|U
+etb: draw 2 @you ; none "Put two cards from your hand on the bottom of your library."
+
+[dmr] Serra Avatar
+hash: 3586dc3e
+static: todo "Serra Avatar's power and toughness are each equal to your life total."
+static: none "When Serra Avatar is put into a graveyard from anywhere, shuffle it into its owner's library."
+
+[dmr] Seton's Desire
+hash: 5e9b6b6d
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: todo "Threshold — As long as there are seven or more cards in your graveyard, all creatures able to block enchanted creature do so."
+
+[dmr] Skirk Prospector
+hash: e89491a9
+act(sac(@creature.you.type=Goblin)): mana R
+
+[dmr] Slippery Karst
+hash: 082a8326
+static: enters-tapped
+act(tap): mana G
+kw: cycling(mana)
+
+[dmr] Smoldering Crater
+hash: 62d46797
+static: enters-tapped
+act(tap): mana R
+kw: cycling(mana)
+
+[dmr] Snap
+hash: e3a68040
+spell: bounce @creature ; untap @land#upto2
+
+[dmr] Sol'kanar the Swamp King
+hash: b9c5da6d
+static: todo "Swampwalk"
+on cast @spell.color=B: gain 1 @you
+
+[dmr] Solar Blast
+hash: c1f255c2
+spell: damage 3 @any
+kw: cycling(mana)
+static: none "When you cycle this card, you may have it deal 1 damage to any target."
+
+[dmr] Spark Spray
+hash: 3bf3dc05
+spell: damage 1 @any
+kw: cycling(mana)
+
+[dmr] Spectral Lynx
+hash: c31a90f8
+static: todo "Protection from green"
+act(mana): todo "Regenerate this creature."
+
+[dmr] Spinal Embrace
+hash: 48394392
+spell: todo "Cast this spell only during combat. Untap target creature you don't control and gain control of it. It gains haste until end of turn. At the beginning of the next end step, sacrifice it. If you do, you gain life equal to its toughness."
+
+[dmr] Spiritmonger
+hash: 34500c9d
+static: todo "Whenever this creature deals damage to a creature, put a +1/+1 counter on this creature."
+act(mana): todo "Regenerate this creature."
+act(mana): todo "{G}: This creature becomes the color of your choice until end of turn."
+
+[dmr] Spite // Malice
+hash: 53f36c71
+spell: cancel @spell.!creature
+//
+spell: destroy @creature.!color=B ; none "It can't be regenerated."
+
+[dmr] Squirrel Nest
+hash: 25381cde
+kw: enchant(land)
+static: grant {act(tap): token 1 1/1 G Squirrel} @attached
+
+[dmr] Stand // Deliver
+hash: 95d627bd
+spell: todo "Prevent the next 2 damage that would be dealt to target creature this turn."
+//
+spell: bounce @permanent
+
+[dmr] Stonewood Invoker
+hash: 265f5663
+act(mana): pt +5/+5 @self eot
+
+[dmr] Storm Entity
+hash: c9e33fb8
+kw: haste
+static: todo "This creature enters with a +1/+1 counter on it for each other spell cast this turn."
+
+[dmr] Stroke of Genius
+hash: 562297f9
+spell: draw X @player
+
+[dmr] Subterranean Scout
+hash: 11fe6f81
+etb: forbid be-blocked @creature.power<=2 eot
+
+[dmr] Sun Clasp
+hash: b7225b0d
+kw: enchant(creature)
+static: pt +1/+3 @attached
+act(mana): bounce @attached
+
+[dmr] Suq'Ata Lancer
+hash: b7ca3c60
+kw: haste
+static: todo "Flanking"
+
+[dmr] Symbiotic Beast
+hash: 760c8870
+dies: token 4 1/1 G Insect
+
+[dmr] Terminal Moraine
+hash: 0432a38b
+act(tap): mana C
+act(mana,tap,sac(@self)): search "{2}, {T}, Sacrifice this land: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+
+[dmr] Terravore
+hash: 2562cdb3
+kw: trample
+static: todo "Terravore's power and toughness are each equal to the number of land cards in all graveyards."
+
+[dmr] Terror
+hash: 6475ab07
+spell: destroy @creature.!artifact.!color=B ; none "It can't be regenerated."
+
+[dmr] Test of Endurance
+hash: 9d92e039
+upkeep: todo "At the beginning of your upkeep, if you have 50 or more life, you win the game."
+
+[dmr] Time Stretch
+hash: bd9c1f01
+spell: todo "Target player takes two extra turns after this one."
+
+[dmr] Treva's Ruins
+hash: 15706bc0
+etb: todo "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand."
+act(tap): mana G|W|U
+
+[dmr] Triskelion
+hash: 91dfc31a
+etb: put +1/+1 3 @self
+act(remove(+1/+1,1)): damage 1 @any
+
+[dmr] Twisted Experiment
+hash: b17828f0
+kw: enchant(creature)
+static: pt +3/-1 @attached
+
+[dmr] Umbilicus
+hash: 1c019f4a
+static: todo "At the beginning of each player's upkeep, that player may pay 2 life. If they don't, they return a permanent they control to its owner's hand."
+
+[dmr] Undead Gladiator
+hash: 2d0c21ae
+act(mana,discard(1)): regrow @self ; none "Activate only during your upkeep."
+kw: cycling(mana)
+
+[dmr] Urborg Syphon-Mage
+hash: 2061de8f
+act(mana,tap,discard(1)): lose 2 @opp ; gain 2 @you
+
+[dmr] Urza's Blueprints
+hash: 0f363e77
+static: todo "Echo {6} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)"
+act(tap): draw 1 @you
+
+[dmr] Veiled Serpent
+hash: 8ecbeb6a
+static: todo "When an opponent casts a spell, if this permanent is an enchantment, it becomes a 4/4 Serpent creature with 'This creature can't attack unless defending player controls an Island.'"
+kw: cycling(mana)
+
+[dmr] Vexing Sphinx
+hash: 1c231f94
+kw: flying
+static: todo "Cumulative upkeep—Discard a card. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)"
+dies: none "When this creature dies, draw a card for each age counter on it."
+
+[dmr] Vigilant Sentry
+hash: f13379f2
+static: if(count(@card.you.gy)>=7) pt +1/+1 @self
+static: todo "Threshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has '{T}: Target attacking or blocking creature gets +3/+3 until end of turn.'"
+
+[dmr] Voice of All
+hash: a5243e79
+kw: flying
+static: todo "As this creature enters, choose a color. This creature has protection from the chosen color."
+
+[dmr] Wall of Junk
+hash: bf3ddd0f
+kw: defender
+static: todo "When this creature blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)"
+
+[dmr] Wax // Wane
+hash: 8bb00870
+spell: pt +2/+2 @creature eot
+//
+spell: destroy @enchantment
+
+[dmr] Wild Dogs
+hash: 535e498d
+upkeep: todo "At the beginning of your upkeep, if a player has more life than each other player, the player with the most life gains control of this creature."
+kw: cycling(mana)
+
+[dmr] Wild Growth
+hash: ce93054b
+kw: enchant(land)
+static: none "Whenever enchanted land is tapped for mana, its controller adds an additional {G}."
+
+[dmr] Windborn Muse
+hash: fa3f5923
+kw: flying
+static: todo "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you."
+
+[dmr] Worldly Tutor
+hash: e4250dc5
+spell: search "Search your library for a creature card, reveal it, then shuffle and put the card on top."
+
+[dmr] Wormfang Drake
+hash: cb483096
+kw: flying
+etb: todo "When this creature enters, sacrifice it unless you exile a creature you control other than this creature."
+on leaves @self: todo "When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+
+[dmr] Wretched Anurid
+hash: a7297695
+on enters @creature.other: lose 1 @you
+
+[dmr] Xira Arien
+hash: 1a4a5aa7
+kw: flying
+act(mana,tap): draw 1 @player
+
+[dmr] Yawgmoth, Thran Physician
+hash: 83fc7434
+static: todo "Protection from Humans"
+act(life(1),sac(@creature.you.other)): put -1/-1 1 @creature#upto1 ; draw 1 @you
+act(mana,discard(1)): proliferate
+
+[dmr] Zombie Infestation
+hash: ce450047
+act(discard(2)): token 1 2/2 B Zombie

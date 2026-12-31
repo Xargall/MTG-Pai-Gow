@@ -1,0 +1,1505 @@
+[mom] Aerial Boost
+hash: c51afa9e
+kw: convoke
+spell: pt +2/+2 @creature eot ; grant flying @it eot
+
+[mom] Aetherblade Agent // Gitaxian Mindstinger
+hash: a69affe4
+kw: deathtouch
+act(mana) sorcery: transform @self
+//
+kw: deathtouch
+hits: draw 1 @you
+
+[mom] Akki Scrapchomper
+hash: de4abb3d
+act(mana,tap,sac(@artifact+land.you)): draw 1 @you
+
+[mom] Alabaster Host Intercessor
+hash: 351d5644
+etb: exile @creature.opp while-source
+kw: typecycling(Plains,mana)
+
+[mom] Alabaster Host Sanctifier
+hash: 8f3f9b53
+kw: lifelink
+
+[mom] Ancient Imperiosaur
+hash: b99b460a
+kw: convoke, trample, ward(mana)
+static: todo "This creature enters with two +1/+1 counters on it for each creature that convoked it."
+
+[mom] Angelic Intervention
+hash: c06e4134
+spell: todo "Target creature or planeswalker you control gains protection from colorless or from the color of your choice until end of turn." ; put +1/+1 1 @creature.you
+
+[mom] Arachnoid Adaptation
+hash: e2509535
+spell: pt +2/+2 @creature eot ; grant reach @it eot ; untap @it
+
+[mom] Archangel Elspeth
+hash: 8dfa01a3
+loyalty +1: token 1 1/1 W Soldier with=lifelink
+loyalty -2: put +1/+1 2 @creature ; add-type Angel @it ; grant flying @it
+loyalty -6: raise @permanent.!land.you.gy.mv<=3#all
+
+[mom] Archpriest of Shadows
+hash: 08853dd7
+etb: put +1/+1 1 @creature ; grant deathtouch @it eot ; todo "If that's another creature, it also gains the damage trigger of this creature until end of turn."
+kw: deathtouch
+hits: raise @card.creature.you.gy
+
+[mom] Artistic Refusal
+hash: 57baaa74
+kw: convoke
+spell: choose 1+
+mode: cancel @spell
+mode: draw 2 @you ; discard 1 @you
+
+[mom] Assimilate Essence
+hash: 23bb9e98
+spell: cancel @spell.creature unless(mana) ; todo "If they do, you incubate 2."
+
+[mom] Astral Wingspan
+hash: bfeba5f5
+kw: convoke, enchant(creature)
+etb: draw 1 @you
+static: pt +2/+2 @attached
+static: grant flying @attached
+
+[mom] Atraxa's Fall
+hash: b0ada206
+spell: choose 1
+mode: destroy @artifact+enchantment
+mode: destroy @creature.has=flying
+
+[mom] Attentive Skywarden
+hash: 25b04628
+kw: flying
+hits: todo "Whenever this creature deals combat damage to a player or battle, transform up to one target Incubator token you control."
+
+[mom] Axgard Artisan
+hash: 1c3ffc8f
+static: none "Whenever one or more +1/+1 counters are put on this creature for the first time each turn, create a Treasure token."
+
+[mom] Ayara, Widow of the Realm // Ayara, Furnace Queen
+hash: 56821704
+act(tap,sac(@creature+artifact.you.other)): todo "Ayara deals X damage to target opponent or battle and you gain X life, where X is the sacrificed permanent's mana value."
+act(mana) sorcery: transform @self
+//
+combat: raise @artifact+creature.you.gy#upto1 ; grant haste @it ; todo "Exile it at the beginning of the next end step."
+
+[mom] Baral and Kari Zev
+hash: 4dbc9df8
+kw: first-strike, menace
+on cast @spell.you.instant-or-sorcery once: todo "Whenever you cast your first instant or sorcery spell each turn, you may cast a spell with lesser mana value that shares a card type with it from your hand without paying its mana cost. If you don't, create First Mate Ragavan, a legendary 2/1 red Monkey Pirate creature token. It gains haste until end of turn."
+
+[mom] Beamtown Beatstick
+hash: cb21e9f0
+static: pt +1/+0 @attached ; grant menace @attached
+static: grant {hits: token 1 Treasure} @attached
+kw: equip(mana)
+
+[mom] Bladed Battle-Fan
+hash: d83c8379
+kw: flash
+etb: attach @self @creature.you ; grant indestructible @it eot
+static: pt +1/+0 @attached
+kw: equip(mana)
+
+[mom] Blighted Burgeoning
+hash: c76ade0b
+kw: enchant(land)
+etb: todo "When this Aura enters, incubate 2."
+static: none "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color."
+
+[mom] Blightreaper Thallid // Blightsower Thallid
+hash: c1c74e83
+act(mana) sorcery: transform @self
+//
+static: todo "When this creature transforms into Blightsower Thallid, create a 1/1 green Phyrexian Saproling creature token."
+dies: token 1 1/1 G Phyrexian,Saproling
+
+[mom] Bloated Processor
+hash: fbd9ce5e
+act(sac(@creature.you.other.type=Phyrexian)): put +1/+1 1 @self
+dies: todo "When this creature dies, incubate X, where X is its power."
+
+[mom] Bloodfeather Phoenix
+hash: bb5e6567
+kw: flying
+static: forbid block @self
+static: todo "Whenever an instant or sorcery spell you control deals damage to an opponent or battle, you may pay {R}. If you do, return this card from your graveyard to the battlefield. It gains haste until end of turn."
+
+[mom] Bola Slinger
+hash: 1ff67a11
+etb: put +1/+1 1 @creature ; todo "If that's another creature, it gains the following ability until end of turn."
+attacks: tap @artifact+creature.opp
+
+[mom] Bonded Herdbeast // Plated Kilnbeast
+hash: 4af313dc
+act(mana) sorcery: transform @self
+//
+kw: menace
+
+[mom] Boon-Bringer Valkyrie
+hash: 6c0cdba8
+etb: put +1/+1 1 @creature ; grant flying,first-strike,lifelink @it eot
+kw: flying, first-strike, lifelink
+
+[mom] Borborygmos and Fblthp
+hash: 36b4c680
+etb: draw 1 @you ; todo "Then you may discard any number of land cards. When you discard one or more cards this way, Borborygmos and Fblthp deals twice that much damage to target creature."
+attacks: draw 1 @you ; todo "Then you may discard any number of land cards. When you discard one or more cards this way, Borborygmos and Fblthp deals twice that much damage to target creature."
+act(mana): tuck @self
+
+[mom] Botanical Brawler
+hash: 80fce742
+kw: trample
+etb: put +1/+1 2 @self
+static: todo "Whenever one or more +1/+1 counters are put on another permanent you control, if it's the first time +1/+1 counters have been put on that permanent this turn, put a +1/+1 counter on this creature."
+
+[mom] Breach the Multiverse
+hash: ff931f8d
+spell: mill 10 @player#all ; raise @card.creature.you.gy ; raise @card.creature.opp.gy ; add-type Phyrexian @creature.you#all
+
+[mom] Burning Sun's Fury
+hash: df66a3a4
+kw: convoke
+spell: pt +2/+0 @creature#upto2 eot ; grant haste @it eot
+
+[mom] Captive Weird // Compleated Conjurer
+hash: e15e98fc
+kw: defender
+act(mana) sorcery: transform @self
+//
+static: none "When this creature transforms into Compleated Conjurer, exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[mom] Chandra, Hope's Beacon
+hash: 0d8d7360
+on cast @spell.you.instant-or-sorcery once: todo "Whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy. This ability triggers only once each turn."
+loyalty +2: mana any
+loyalty +1: none "Exile the top five cards of your library. Until the end of your next turn, you may cast an instant or sorcery spell from among those exiled cards."
+loyalty -X: damage X @any#upto2
+
+[mom] Change the Equation
+hash: e21a4ddf
+spell: choose 1
+mode: cancel @spell.mv<=2
+mode: cancel @spell.color=R|G.mv<=6
+
+[mom] Chomping Kavu
+hash: 7139c7ce
+etb: put +1/+1 1 @creature ; forbid blocked-by-weak @it eot
+static: forbid blocked-by-weak @self
+
+[mom] Chrome Host Seedshark
+hash: d22841d9
+kw: flying
+on cast @spell.you.!creature: todo "Whenever you cast a noncreature spell, incubate X, where X is that spell's mana value."
+
+[mom] City on Fire
+hash: 84f1bd86
+kw: convoke
+static: todo "If a source you control would deal damage to a permanent or player, it deals triple that damage instead."
+
+[mom] Collective Nightmare
+hash: 2ac50d26
+kw: convoke
+spell: pt -3/-3 @creature eot
+
+[mom] Coming In Hot
+hash: a6eaa39d
+spell: pt +1/+0 @creature eot ; grant first-strike @it eot ; scry 1
+
+[mom] Compleated Huntmaster
+hash: 5925f627
+act(mana,tap,sac(@creature+artifact.you.other)): todo "Incubate 3."
+
+[mom] Complete the Circuit
+hash: 2237165d
+kw: convoke
+spell: none "You may cast sorcery spells this turn as though they had flash." ; todo "When you next cast an instant or sorcery spell this turn, copy that spell twice. You may choose new targets for the copies."
+
+[mom] Consuming Aetherborn
+hash: 33e3101b
+etb: put +1/+1 1 @creature ; grant lifelink @it eot
+kw: lifelink
+
+[mom] Converter Beast
+hash: 90ee38dc
+etb: todo "When this creature enters, incubate 5."
+
+[mom] Copper Host Crusher
+hash: b5f0c626
+kw: trample, hexproof
+
+[mom] Corruption of Towashi
+hash: 82035558
+etb: todo "When this enchantment enters, incubate 4."
+static: none "Whenever a permanent you control transforms or a permanent you control enters transformed, you may draw a card. Do this only once each turn."
+
+[mom] Cosmic Hunger
+hash: b54b9177
+spell: damage power(@creature.you) @creature+planeswalker.other
+
+[mom] Cragsmasher Yeti
+hash: e42d1f99
+kw: typecycling(Mountain,mana)
+etb: put +1/+1 2 @creature ; grant trample @it eot
+kw: trample
+
+[mom] Crystal Carapace
+hash: 9a0543c6
+kw: enchant(creature)
+static: pt +3/+3 @attached
+static: none "Enchanted creature has ward {2}."
+kw: cycling(mana)
+
+[mom] Cut Short
+hash: 8a47cf13
+kw: convoke
+spell: destroy @creature.tapped
+
+[mom] Deadly Derision
+hash: 0f5a9ebb
+spell: destroy @creature+planeswalker ; token 1 Treasure
+
+[mom] Deeproot Wayfinder
+hash: a1003cd0
+hits: surveil 1 ; may raise @card.land.you.gy tapped
+
+[mom] Disturbing Conversion
+hash: faf112b1
+kw: flash, enchant(creature)
+etb: mill 2 @player#all
+static: todo "Enchanted creature gets -X/-0, where X is the number of cards in its controller's graveyard."
+
+[mom] Djeru and Hazoret
+hash: de040dcd
+static: todo "As long as you have one or fewer cards in hand, Djeru and Hazoret has vigilance and haste."
+attacks: todo "Whenever Djeru and Hazoret attacks, look at the top six cards of your library. You may exile a legendary creature card from among them. Put the rest on the bottom of your library in a random order. Until end of turn, you may cast the exiled card without paying its mana cost."
+
+[mom] Doomskar Warrior
+hash: a64a9503
+etb: put +1/+1 1 @creature ; grant trample @it eot ; todo "If that's another creature, it also gains the damage trigger of this creature until end of turn."
+kw: trample
+hits: search "look at that many cards from the top of your library, put a creature or land card into your hand"
+
+[mom] Drana and Linvala
+hash: f7ffba7f
+kw: flying, vigilance
+static: forbid activate @creature.opp#all
+static: todo "Drana and Linvala has all activated abilities of all creatures your opponents control. You may spend mana as though it were mana of any color to activate those abilities."
+
+[mom] Dreg Recycler
+hash: 90eba5cc
+act(tap,sac(@artifact+creature.you)): lose 1 @opp ; gain 1 @you
+
+[mom] Dusk Legion Duelist
+hash: e2c1c7b3
+kw: vigilance
+static: todo "Whenever one or more +1/+1 counters are put on this creature, draw a card. This ability triggers only once each turn."
+
+[mom] Elesh Norn // The Argent Etchings
+hash: 96622848
+kw: vigilance
+static: todo "Whenever a source an opponent controls deals damage to you or a permanent you control, that source's controller loses 2 life unless they pay {1}."
+act(mana,sac(@creature.you.other#3)) sorcery: transform @self
+//
+kw: saga(3)
+chapter 1: todo "Incubate 2 five times, then transform all Incubator tokens you control."
+chapter 2: pt +1/+1 @creature.you#all eot ; grant double-strike @it eot
+chapter 3: destroy @permanent.other.!artifact.!land.!type=Phyrexian#all ; transform @self
+
+[mom] Elvish Vatkeeper
+hash: db6f0575
+etb: todo "When this creature enters, incubate 2."
+act(mana): todo "{5}: Transform target Incubator token you control. Double the number of +1/+1 counters on it."
+
+[mom] Enduring Bondwarden
+hash: fd9e4762
+etb: put +1/+1 1 @creature ; todo "If that's another creature, it gains the following ability until end of turn."
+dies: todo "When this creature dies, put its counters on target creature you control."
+
+[mom] Ephara's Dispersal
+hash: c74e63cc
+static: cheaper @self
+spell: bounce @creature ; surveil 2
+
+[mom] Errant and Giada
+hash: a31004df
+kw: flash, flying
+static: none "You may look at the top card of your library any time."
+static: none "You may cast spells with flash or flying from the top of your library."
+
+[mom] Essence of Orthodoxy
+hash: 6aac8d68
+kw: flying
+on enters @creature.you.type=Phyrexian: todo "Whenever this creature or another Phyrexian you control enters, incubate 2."
+
+[mom] Etali, Primal Conqueror // Etali, Primal Sickness
+hash: de6fe3a2
+kw: trample
+etb: todo "When Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs."
+act(mana) sorcery: transform @self
+//
+kw: trample, indestructible
+hits: put poison damage-dealt @opp
+
+[mom] Etched Familiar
+hash: 247728de
+dies: lose 2 @opp ; gain 2 @you
+
+[mom] Etched Host Doombringer
+hash: 7fd83fdd
+etb: choose 1
+mode: lose 2 @opp ; gain 2 @you
+mode: none "Choose target battle. If an opponent protects it, remove three defense counters from it. Otherwise, put three defense counters on it."
+
+[mom] Expedition Lookout
+hash: ae4479fa
+kw: defender
+static: todo "As long as an opponent has eight or more cards in their graveyard, this creature can attack as though it didn't have defender and it can't be blocked."
+
+[mom] Eyes of Gitaxias
+hash: b63c7e07
+spell: todo "Incubate 3." ; draw 1 @you
+
+[mom] Faerie Mastermind
+hash: 986406b3
+kw: flash, flying
+static: none "Whenever an opponent draws their second card each turn, you draw a card."
+act(mana): draw 1 @player#all
+
+[mom] Failed Conversion
+hash: cdbefe5f
+kw: enchant(creature)
+static: pt -4/-4 @attached
+on dies @attached: surveil 2
+
+[mom] Fearless Skald
+hash: 880eea8a
+etb: put +1/+1 1 @creature ; grant double-strike @it eot
+kw: double-strike
+
+[mom] Fertilid's Favor
+hash: 7c5e1541
+spell: search "target player: a basic land card onto the battlefield tapped, then shuffle" ; put +1/+1 2 @artifact+creature#upto1
+
+[mom] Final Flourish
+hash: 8ae75f40
+kw: kicker(sac(@artifact+creature.you))
+spell: pt -2/-2 @creature eot ; if(kicked) instead pt -6/-6 @creature eot
+
+[mom] Flitting Guerrilla
+hash: 2a252f88
+kw: flying
+dies: mill 2 @player#all ; none "Then you may exile this card. When you do, put target creature or battle card from your graveyard on top of your library."
+
+[mom] Flywheel Racer
+hash: 40d1dc28
+kw: vigilance
+act(tap): mana any
+kw: crew(1)
+
+[mom] Furnace Gremlin
+hash: 07a2abc7
+act(mana): pt +1/+0 @self eot
+dies: todo "When this creature dies, incubate X, where X is its power."
+
+[mom] Furnace Host Charger
+hash: 3ecb8bc2
+kw: haste
+kw: typecycling(Mountain,mana)
+
+[mom] Furnace Reins
+hash: b62d8774
+spell: control @creature eot ; untap @it ; grant haste @it eot ; grant {hits: token 1 Treasure} @it eot
+
+[mom] Furtive Analyst
+hash: 05bfbe9a
+kw: vigilance
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[mom] Ghalta and Mavren
+hash: f40c906f
+kw: trample
+attacks: choose 1
+mode: todo "Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures."
+mode: token count(@creature.you.attacking.other) 1/1 W Vampire with=lifelink
+
+[mom] Gift of Compleation
+hash: c00d9c11
+etb: todo "When this enchantment enters, incubate 3."
+on dies @creature.you.type=Phyrexian: surveil 1
+
+[mom] Glissa, Herald of Predation
+hash: c209e142
+combat: choose 1
+mode: todo "Incubate 2 twice."
+mode: todo "Transform all Incubator tokens you control."
+mode: grant first-strike,deathtouch @creature.you.type=Phyrexian#all eot
+
+[mom] Glistening Dawn
+hash: 13e2215f
+spell: todo "Incubate X twice, where X is the number of lands you control."
+
+[mom] Glistening Deluge
+hash: 45fe3894
+spell: pt -1/-1 @creature#all eot ; pt -2/-2 @creature.color=G|W#all eot
+
+[mom] Gloomfang Mauler
+hash: 2ee0e895
+kw: typecycling(Swamp,mana)
+etb: put +1/+1 2 @creature ; grant menace @it eot
+kw: menace
+
+[mom] Gnottvold Hermit // Chrome Host Hulk
+hash: 6751df50
+act(mana) sorcery: transform @self
+//
+attacks: base 5/5 @creature.other#upto1 eot
+
+[mom] Golden-Scale Aeronaut
+hash: f5ecb126
+etb: put +1/+1 1 @creature ; grant flying @it eot
+kw: flying
+
+[mom] Grafted Butcher
+hash: 7ad70ccb
+etb: grant menace @creature.you.type=Phyrexian#all eot
+static: pt +1/+1 @creature.you.other.type=Phyrexian#all
+static: none "{3}{B}, Sacrifice an artifact or creature: Return this card from your graveyard to the battlefield. Activate only as a sorcery."
+
+[mom] Guardian of Ghirapur
+hash: 2355811c
+kw: flying
+etb: exile @creature+artifact.you.other#upto1 ; todo "Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[mom] Halo Forager
+hash: 30b7afd2
+kw: flying
+etb: todo "When this creature enters, you may pay {X}. When you do, you may cast target instant or sorcery card with mana value X from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead."
+
+[mom] Halo Hopper
+hash: 5491dbb7
+kw: convoke
+
+[mom] Halo-Charged Skaab
+hash: bceef621
+etb: mill 2 @player#all ; none "Then you may put an instant, sorcery, or battle card from your graveyard on top of your library."
+
+[mom] Hangar Scrounger
+hash: cc151653
+etb: put +1/+1 1 @creature ; none "If that's another creature, it gains the following ability until end of turn."
+static: none "Whenever this creature becomes tapped, you may discard a card. If you do, draw a card."
+
+[mom] Harried Artisan // Phyrexian Skyflayer
+hash: 82a29d0c
+kw: haste
+act(mana) sorcery: transform @self
+//
+kw: flying, haste
+
+[mom] Heliod, the Radiant Dawn // Heliod, the Warped Eclipse
+hash: 9d29993f
+etb: regrow @enchantment.you.gy.!type=God
+act(mana) sorcery: transform @self
+//
+static: none "You may cast spells as though they had flash."
+static: cheaper @spell.you
+
+[mom] Herbology Instructor // Malady Invoker
+hash: 2804fc6e
+etb: gain 3 @you
+act(mana) sorcery: transform @self
+//
+static: todo "When this creature transforms into Malady Invoker, target creature an opponent controls gets -0/-X until end of turn, where X is this creature's power."
+
+[mom] Hidetsugu and Kairi
+hash: 2990e2ad
+kw: flying
+etb: draw 3 @you ; none "Then put two cards from your hand on top of your library in any order."
+dies: todo "When Hidetsugu and Kairi dies, exile the top card of your library. Target opponent loses life equal to its mana value. If it's an instant or sorcery card, you may cast it without paying its mana cost."
+
+[mom] Hoarding Broodlord
+hash: fe815308
+kw: convoke, flying
+etb: search "a card, exile it face down, you may play it while it remains exiled"
+static: none "Spells you cast from exile have convoke."
+
+[mom] Ichor Drinker
+hash: 34395dbd
+kw: lifelink
+static: todo "{B}, Exile this card from your graveyard: Incubate 2. Activate only as a sorcery."
+
+[mom] Ichor Shade
+hash: e75b2c1e
+endstep: if(died) put +1/+1 1 @self
+
+[mom] Infected Defector
+hash: 71037782
+dies: todo "When this creature dies, incubate 3."
+
+[mom] Inga and Esika
+hash: 0c4ed94c
+static: grant vigilance @creature.you#all
+static: none "Creatures you control have '{T}: Add one mana of any color. Spend this mana only to cast a creature spell.'"
+static: none "Whenever you cast a creature spell, if three or more mana from creatures was spent to cast it, draw a card."
+
+[mom] Injector Crocodile
+hash: ef8ff324
+dies: todo "When this creature dies, incubate 3."
+kw: typecycling(Swamp,mana)
+
+[mom] Interdisciplinary Mascot
+hash: b0d4c49f
+kw: convoke, ward(mana)
+etb: search "look at the top four cards of your library, put one into your hand"
+
+[mom] Into the Fire
+hash: ce6b0d2c
+spell: choose 1
+mode: damage 2 @creature+planeswalker#all
+mode: none "Put any number of cards from your hand on the bottom of your library, then draw that many cards plus one."
+
+[mom] Invasion of Alara // Awaken the Maelstrom
+hash: 4cf69ebe
+etb: todo "When this Siege enters, exile cards from the top of your library until you exile two nonland cards with mana value 4 or less. You may cast one of those two cards without paying its mana cost. Put one of them into your hand. Then put the other cards exiled this way on the bottom of your library in a random order."
+//
+static: none "Awaken the Maelstrom is all colors."
+spell: draw 2 @player ; none "You may put an artifact card from your hand onto the battlefield." ; copy @permanent.you ; todo "Distribute three +1/+1 counters among one, two, or three creatures you control." ; destroy @permanent.opp
+
+[mom] Invasion of Amonkhet // Lazotep Convert
+hash: 232e8a70
+etb: mill 3 @player#all ; discard 1 @opp ; draw 1 @you
+//
+static: todo "You may have this creature enter as a copy of any creature card in a graveyard, except it's a 4/4 black Zombie in addition to its other colors and types."
+
+[mom] Invasion of Arcavios // Invocation of the Founders
+hash: a34a4645
+etb: search "your library, graveyard or outside the game for an instant or sorcery card, put it into your hand"
+//
+on cast @spell.you.instant-or-sorcery: todo "Whenever you cast an instant or sorcery spell from your hand, you may copy that spell. You may choose new targets for the copy."
+
+[mom] Invasion of Azgol // Ashen Reaper
+hash: cc1f81aa
+etb: sacrifice @creature+planeswalker.opp ; lose 1 @opp
+//
+kw: menace
+endstep: if(died) put +1/+1 1 @self
+
+[mom] Invasion of Belenon // Belenon War Anthem
+hash: 59fd5568
+etb: token 1 2/2 WU Knight with=vigilance
+//
+static: pt +1/+1 @creature.you#all
+
+[mom] Invasion of Dominaria // Serra Faithkeeper
+hash: 75c23643
+etb: gain 4 @you ; draw 1 @you
+//
+kw: flying, vigilance
+
+[mom] Invasion of Eldraine // Prickle Faeries
+hash: 10e056f3
+etb: discard 2 @opp
+//
+kw: flying
+static: todo "At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, this creature deals 2 damage to them."
+
+[mom] Invasion of Ergamon // Truga Cliffcharger
+hash: 92a7149a
+etb: token 1 Treasure ; may discard 1 @you > draw 1 @you
+//
+kw: trample
+etb: may discard 1 @you > search "a land or battle card, put it into your hand"
+
+[mom] Invasion of Fiora // Marchesa, Resolute Monarch
+hash: af73e41f
+etb: choose 1+
+mode: destroy @creature.legendary#all
+mode: destroy @creature.!legendary#all
+//
+kw: menace, deathtouch
+attacks: todo "Whenever Marchesa attacks, remove all counters from up to one target permanent."
+upkeep: todo "At the beginning of your upkeep, if you haven't been dealt combat damage since your last turn, you draw a card and you lose 1 life."
+
+[mom] Invasion of Gobakhan // Lightshield Array
+hash: 003eed09
+etb: none "When this Siege enters, look at target opponent's hand. You may exile a nonland card from it. For as long as that card remains exiled, its owner may play it. A spell cast this way costs {2} more to cast."
+//
+endstep: todo "At the beginning of your end step, put a +1/+1 counter on each creature that attacked this turn."
+act(sac(@self)): grant hexproof,indestructible @creature.you#all eot
+
+[mom] Invasion of Ikoria // Zilortha, Apex of Ikoria
+hash: d2d8ab33
+etb: search "library or graveyard for a non-Human creature card with mana value X or less and put it onto the battlefield"
+//
+kw: reach
+static: todo "For each non-Human creature you control, you may have that creature assign its combat damage as though it weren't blocked."
+
+[mom] Invasion of Ixalan // Belligerent Regisaur
+hash: 9452cb9d
+etb: search "look at the top five cards of your library, put a permanent card into your hand"
+//
+kw: trample
+on cast @spell.you: grant indestructible @self eot
+
+[mom] Invasion of Kaladesh // Aetherwing, Golden-Scale Flagship
+hash: bbe634d1
+etb: token 1 1/1 colorless Thopter with=flying
+//
+kw: flying
+static: todo "Aetherwing's power is equal to the number of artifacts you control."
+kw: crew(1)
+
+[mom] Invasion of Kaldheim // Pyre of the World Tree
+hash: e9cdee5a
+etb: none "When this Siege enters, exile all cards from your hand, then draw that many cards. Until the end of your next turn, you may play cards exiled this way."
+//
+act(discard(1)): damage 2 @any
+static: none "Whenever you discard a land card, exile the top card of your library. You may play that card this turn."
+
+[mom] Invasion of Kamigawa // Rooftop Saboteurs
+hash: 7559cc04
+etb: tap @artifact+creature.opp ; put stun 1 @it
+//
+kw: flying
+hits: draw 1 @you
+
+[mom] Invasion of Karsus // Refraction Elemental
+hash: ed9c2f15
+etb: damage 3 @creature+planeswalker#all
+//
+kw: ward(life(2))
+on cast @spell.you: damage 2 @opp
+
+[mom] Invasion of Kylem // Valor's Reach Tag Team
+hash: 28e3367d
+etb: pt +2/+0 @creature#upto2 eot ; grant vigilance,haste @it eot
+//
+spell: token 2 3/2 RW Warrior ; todo "The tokens have 'Whenever this token and at least one other creature token attack, put a +1/+1 counter on this token.'"
+
+[mom] Invasion of Lorwyn // Winnowing Forces
+hash: 24f95133
+etb: todo "When this Siege enters, destroy target non-Elf creature an opponent controls with power X or less, where X is the number of lands you control."
+//
+static: todo "Winnowing Forces's power and toughness are each equal to the number of lands you control."
+
+[mom] Invasion of Mercadia // Kyren Flamewright
+hash: a5b9ead1
+etb: may discard 1 @you > draw 2 @you
+//
+act(mana,tap,discard(1)): token 2 1/1 UR Elemental ; pt +1/+0 @creature.you#all eot ; grant haste @it eot
+
+[mom] Invasion of Moag // Bloomwielder Dryads
+hash: f4e2d283
+etb: put +1/+1 1 @creature.you#all
+//
+kw: ward(mana)
+endstep: put +1/+1 1 @creature.you
+
+[mom] Invasion of Muraganda // Primordial Plasm
+hash: baea4d0f
+etb: put +1/+1 1 @creature.you ; fight @it @creature.opp#upto1
+//
+combat: pt +2/+2 @creature.other eot ; lose-abilities @it eot
+
+[mom] Invasion of New Capenna // Holy Frazzle-Cannon
+hash: c3e4d08f
+etb: may sacrifice @artifact+creature.you > exile @artifact+creature.opp
+//
+static: todo "Whenever equipped creature attacks, put a +1/+1 counter on that creature and each other creature you control that shares a creature type with it."
+kw: equip(mana)
+
+[mom] Invasion of New Phyrexia // Teferi Akosa of Zhalfir
+hash: cab1c19d
+etb: token X 2/2 WU Knight with=vigilance
+//
+loyalty +1: draw 2 @you ; discard 2 @you
+loyalty -2: emblem {static: pt +1/+0 @creature.you.type=Knight#all} ; todo "Knights you control have ward {1}."
+loyalty -3: todo "Tap any number of untapped creatures you control. When you do, shuffle target nonland permanent an opponent controls with mana value X or less into its owner's library, where X is the number of creatures tapped this way."
+
+[mom] Invasion of Pyrulea // Gargantuan Slabhorn
+hash: b7b21b49
+etb: scry 3 ; none "Then reveal the top card of your library. If it's a land or double-faced card, draw a card."
+//
+kw: trample, ward(mana)
+static: todo "Other transformed permanents you control have trample and ward {2}."
+
+[mom] Invasion of Ravnica // Guildpact Paragon
+hash: 5c0991f5
+etb: todo "When this Siege enters, exile target nonland permanent an opponent controls that isn't exactly two colors."
+//
+on cast @spell.you: none "Whenever you cast a spell that's exactly two colors, look at the top six cards of your library. You may reveal a card that's exactly two colors from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[mom] Invasion of Regatha // Disciples of the Inferno
+hash: a01ae102
+etb: damage 4 @opp ; damage 1 @creature#upto1
+//
+kw: prowess
+static: todo "If a noncreature source you control would deal damage to a creature, battle, or opponent, it deals that much damage plus 2 instead."
+
+[mom] Invasion of Segovia // Caetus, Sea Tyrant of Segovia
+hash: 92ea34d8
+etb: token 2 1/1 U Kraken with=trample
+//
+static: none "Noncreature spells you cast have convoke."
+endstep: untap @creature#upto4
+
+[mom] Invasion of Shandalar // Leyline Surge
+hash: c50cef13
+etb: regrow @permanent.you.gy#upto3
+//
+upkeep: none "At the beginning of your upkeep, you may put a permanent card from your hand onto the battlefield."
+
+[mom] Invasion of Tarkir // Defiant Thundermaw
+hash: 6dd2d554
+etb: damage 2 @any ; todo "Reveal any number of Dragon cards from your hand. This Siege deals 1 more damage for each card revealed this way."
+//
+kw: flying, trample
+on attacks @creature.you.type=Dragon: damage 2 @any
+
+[mom] Invasion of Theros // Ephara, Ever-Sheltering
+hash: a2572e64
+etb: search "an Aura, God, or Demigod card, put it into your hand"
+//
+static: if(count(@enchantment.you.other)>=3) grant lifelink,indestructible @self
+on enters @enchantment.you.other: draw 1 @you
+
+[mom] Invasion of Tolvada // The Broken Sky
+hash: 9ef9c747
+etb: raise @permanent.you.gy
+//
+static: pt +1/+0 @creature.you.token#all ; grant lifelink @creature.you.token#all
+endstep: token 1 1/1 WB Spirit with=flying
+
+[mom] Invasion of Ulgrotha // Grandmother Ravi Sengir
+hash: 8a85b993
+etb: damage 3 @any ; gain 3 @you
+//
+kw: flying
+on dies @creature.opp: put +1/+1 1 @self ; gain 1 @you
+
+[mom] Invasion of Vryn // Overloaded Mage-Ring
+hash: e204278c
+etb: draw 3 @you ; discard 1 @you
+//
+act(mana,tap,sac(@self)): todo "Copy target spell you control. You may choose new targets for the copy."
+
+[mom] Invasion of Xerex // Vertex Paladin
+hash: 50ff31a0
+etb: bounce @creature#upto1
+//
+kw: flying
+static: todo "Vertex Paladin's power and toughness are each equal to the number of creatures you control."
+
+[mom] Invasion of Zendikar // Awakened Skyclave
+hash: 75dd2d03
+etb: search "up to two basic land cards onto the battlefield tapped"
+//
+kw: vigilance, haste
+static: none "As long as this creature is on the battlefield, it's a land in addition to its other types."
+act(tap): mana any
+
+[mom] Iridescent Blademaster
+hash: 3a0ed399
+act(mana): pt +2/+2 @self eot
+
+[mom] Jin-Gitaxias // The Great Synthesis
+hash: 1cdf6bda
+kw: ward(mana)
+on cast @spell.you.!creature.mv>=3: draw 1 @you
+act(mana) sorcery: todo "{3}{U}: Exile Jin-Gitaxias, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you have seven or more cards in hand."
+//
+kw: saga(3)
+chapter 1: none "Draw cards equal to the number of cards in your hand. You have no maximum hand size for as long as you control this Saga."
+chapter 2: bounce @creature.!type=Phyrexian#all
+chapter 3: none "You may cast any number of spells from your hand without paying their mana costs." ; transform @self
+
+[mom] Joyful Stormsculptor
+hash: f79c4305
+etb: token 2 1/1 UR Elemental
+static: todo "Whenever you cast a spell that has convoke, this creature deals 1 damage to each opponent and each battle they protect."
+
+[mom] Kami of Whispered Hopes
+hash: 7705bb29
+static: todo "If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead."
+act(tap): mana any
+
+[mom] Karsus Depthguard
+hash: 31009a7a
+kw: defender
+static: todo "As long as this creature's power is 5 or greater, it can attack as though it didn't have defender."
+
+[mom] Khenra Spellspear // Gitaxian Spellstalker
+hash: 754118c6
+kw: trample, prowess
+act(mana) sorcery: transform @self
+//
+kw: trample, ward(mana), prowess
+static: todo "A second instance of prowess, which triggers separately."
+
+[mom] Kithkin Billyrider
+hash: 62dfbef2
+kw: double-strike
+
+[mom] Knight of the New Coalition
+hash: ef5d326e
+kw: vigilance
+etb: token 1 2/2 WU Knight with=vigilance
+
+[mom] Knight-Errant of Eos
+hash: 7a366075
+kw: convoke
+etb: search "look at the top six cards of your library, put up to two creature cards into your hand"
+
+[mom] Kogla and Yidaro
+hash: a9677944
+etb: choose 1
+mode: grant trample,haste @self eot
+mode: fight @self @creature.opp
+static: todo "{2}{R}{G}, Discard this card: Destroy up to one target artifact or enchantment. Shuffle this card into your library from your graveyard, then draw a card."
+
+[mom] Kor Halberd
+hash: 46f275df
+static: pt +1/+1 @attached ; grant vigilance @attached
+kw: equip(mana)
+
+[mom] Kroxa and Kunoros
+hash: 477620fa
+kw: vigilance, menace, lifelink
+etb: may exile @card.you.gy#5 > raise @card.creature.you.gy
+attacks: may exile @card.you.gy#5 > raise @card.creature.you.gy
+
+[mom] Lithomantic Barrage
+hash: 6874b365
+static: none "This spell can't be countered."
+spell: damage 1 @creature+planeswalker ; if(count(@it.color=W|U)>=1) instead damage 5 @it
+
+[mom] Marauding Dreadship
+hash: e5deb866
+kw: haste
+etb: todo "When this Vehicle enters, incubate 2."
+kw: crew(2)
+
+[mom] Marshal of Zhalfir
+hash: 3f21811a
+static: pt +1/+1 @creature.you.other.type=Knight#all
+act(mana,tap): tap @creature.other
+
+[mom] Meeting of Minds
+hash: a89a8bde
+kw: convoke
+spell: draw 2 @you
+
+[mom] Merciless Repurposing
+hash: aedcf691
+spell: exile @creature ; todo "Incubate 3."
+
+[mom] Mirran Banesplitter
+hash: a435022a
+kw: flash
+etb: attach @self @creature.you
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[mom] Mirrodin Avenged
+hash: 4d804f82
+spell: destroy @creature.damaged ; draw 1 @you
+
+[mom] Mirror-Shield Hoplite
+hash: 79ea526f
+kw: vigilance
+static: todo "Whenever a creature you control becomes the target of a backup ability, copy that ability. You may choose new targets for the copy. This ability triggers only once each turn."
+
+[mom] Moment of Truth
+hash: e18e1664
+spell: search "look at the top three cards: one into your hand, one into your graveyard, one on the bottom"
+
+[mom] Monastery Mentor
+hash: 77f504ae
+kw: prowess
+on cast @spell.you.!creature: token 1 1/1 W Monk with=prowess
+
+[mom] Mutagen Connoisseur
+hash: acb09525
+kw: flying, vigilance
+static: todo "This creature gets +1/+0 for each transformed permanent you control."
+
+[mom] Nahiri's Warcrafting
+hash: a0c78fa5
+spell: damage 5 @creature+planeswalker ; none "Look at the top X cards of your library, where X is the excess damage dealt this way. You may exile one of those cards and play it this turn."
+
+[mom] Nezumi Freewheeler // Hideous Fleshwheeler
+hash: 7064c2fc
+kw: menace
+etb: mill 3 @player#all
+act(mana) sorcery: transform @self
+//
+kw: menace
+static: none "When this creature transforms into Hideous Fleshwheeler, put target permanent card with mana value 2 or less from a graveyard onto the battlefield under your control."
+
+[mom] Nezumi Informant
+hash: 1c98e471
+etb: discard 1 @opp
+
+[mom] Norn's Inquisitor
+hash: b5ad0c55
+etb: todo "When this creature enters, incubate 2."
+static: todo "Whenever a permanent you control transforms into a Phyrexian, put a +1/+1 counter on it."
+
+[mom] Oculus Whelp
+hash: 80b00e2e
+kw: flying
+static: none "As long as you control a transformed permanent, this creature has 'When this creature dies, draw a card.'"
+
+[mom] Omen Hawker
+hash: c6127a53
+act(tap): mana CU
+
+[mom] Omnath, Locus of All
+hash: aefedea2
+static: none "If you would lose unspent mana, that mana becomes black instead."
+static: none "At the beginning of your first main phase, look at the top card of your library. You may reveal that card if it has three or more colored mana symbols in its mana cost. If you do, add three mana in any combination of its colors and put it into your hand. If you don't reveal it, put it into your hand."
+
+[mom] Onakke Javelineer
+hash: 37f7487b
+kw: reach
+act(tap): damage 2 @player
+
+[mom] Oracle of Tragedy
+hash: 9181a82e
+etb+dies: choose 1
+mode: draw 1 @you ; discard 1 @you
+mode: none "Shuffle up to four target cards with mana value 3 or greater from your graveyard into your library."
+
+[mom] Order of the Mirror // Order of the Alabaster Host
+hash: 0d227697
+act(mana) sorcery: transform @self
+//
+static: todo "Whenever this creature becomes blocked by a creature, the blocking creature gets -1/-1 until end of turn."
+
+[mom] Orthion, Hero of Lavabrink
+hash: eb591598
+act(mana,tap) sorcery: todo "Create a token that's a copy of another target creature you control. It gains haste. Sacrifice it at the beginning of the next end step."
+act(mana,tap) sorcery: todo "Create five tokens that are copies of another target creature you control. They gain haste. Sacrifice them at the beginning of the next end step."
+
+[mom] Overgrown Pest
+hash: c6403a06
+etb: search "look at the top five cards of your library, put a land or double-faced card into your hand"
+
+[mom] Ozolith, the Shattered Spire
+hash: bf93860d
+static: todo "If one or more +1/+1 counters would be put on an artifact or creature you control, that many plus one +1/+1 counters are put on it instead."
+act(mana,tap) sorcery: put +1/+1 1 @artifact+creature.you
+kw: cycling(mana)
+
+[mom] Phyrexian Archivist
+hash: aab585e4
+kw: reach
+act(mana,tap): none "{2}, {T}: Put target card from a graveyard on the bottom of its owner's library."
+
+[mom] Phyrexian Awakening
+hash: b85b8ff6
+etb: todo "When this enchantment enters, incubate 4."
+static: grant vigilance @creature.you.type=Phyrexian#all
+
+[mom] Phyrexian Censor
+hash: 7bb2ec93
+static: todo "Each player can't cast more than one non-Phyrexian spell each turn."
+static: todo "Non-Phyrexian creatures enter tapped."
+
+[mom] Phyrexian Pegasus
+hash: 614036f4
+kw: flying
+attacks: grant flying @creature.attacking.other.!has=flying eot
+
+[mom] Pile On
+hash: 77c75b70
+kw: convoke
+spell: destroy @creature+planeswalker ; surveil 2
+
+[mom] Placid Rottentail
+hash: 4b9aeb36
+kw: vigilance
+static: todo "{2}{G}, Exile this card from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery."
+
+[mom] Polukranos Reborn // Polukranos, Engine of Ruin
+hash: da985384
+kw: reach
+act(mana) sorcery: transform @self
+//
+kw: reach, lifelink
+on dies @creature.you.!token.type=Hydra: token 1 3/3 GW Phyrexian,Hydra with=reach ; token 1 3/3 GW Phyrexian,Hydra with=lifelink
+
+[mom] Portent Tracker
+hash: 86718f7e
+act(tap): untap @land
+act(tap) sorcery: none "Choose target battle. If an opponent protects it, remove a defense counter from it. Otherwise, put a defense counter on it."
+
+[mom] Preening Champion
+hash: 56039a1d
+kw: flying
+etb: token 1 1/1 UR Elemental
+
+[mom] Progenitor Exarch
+hash: 250faf86
+etb: todo "When this creature enters, incubate 3 X times."
+act(tap): todo "{T}: Transform target Incubator token you control."
+
+[mom] Protocol Knight
+hash: ff47b944
+etb: tap @creature.opp ; if(count(@creature.you.other.type=Knight)>=1) put stun 1 @it
+
+[mom] Pyretic Prankster // Glistening Goremonger
+hash: 12d2cac5
+act(mana) sorcery: transform @self
+//
+dies: sacrifice @artifact+creature.opp
+
+[mom] Quintorius, Loremaster
+hash: bb8bdf2d
+kw: vigilance
+endstep: exile @card.!creature.!land.you.gy ; token 1 3/2 RW Spirit
+act(mana,tap,sac(@creature.you.type=Spirit)): todo "Choose target card exiled with Quintorius. You may cast that card this turn without paying its mana cost. If that spell would be put into a graveyard, put it on the bottom of its owner's library instead."
+
+[mom] Ral's Reinforcements
+hash: 232f6aec
+spell: token 2 1/1 UR Elemental
+
+[mom] Ramosian Greatsword
+hash: ad85b42a
+kw: convoke
+static: pt +3/+1 @attached ; grant trample @attached
+kw: equip(mana)
+
+[mom] Rampaging Geoderm
+hash: fa4fdee3
+kw: trample, haste
+attacks: pt +1/+1 @creature.you.attacking eot
+
+[mom] Rampaging Raptor
+hash: dd8fc95a
+kw: trample, haste
+act(mana): pt +2/+0 @self eot
+hits: none "Whenever this creature deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls or battle that player protects."
+
+[mom] Rankle and Torbran
+hash: 94b740da
+kw: flying, first-strike, haste
+hits: choose 1+
+mode: token 1 Treasure
+mode: sacrifice @creature.you ; sacrifice @creature.opp
+mode: todo "If a source would deal damage to a player or battle this turn, it deals that much damage plus 2 instead."
+
+[mom] Ravenous Sailback
+hash: 3d9bb8aa
+etb: choose 1
+mode: grant haste @self eot
+mode: destroy @artifact+enchantment
+
+[mom] Realmbreaker's Grasp
+hash: 06f7cd15
+kw: enchant(artifact+creature)
+static: forbid attack @attached ; forbid block @attached ; forbid activate @attached
+
+[mom] Realmbreaker, the Invasion Tree
+hash: 1ce42939
+act(mana,tap): mill 3 @opp ; todo "Put a land card from their graveyard onto the battlefield tapped under your control. It gains 'If this land would leave the battlefield, exile it instead of putting it anywhere else.'"
+act(mana,tap,sac(@self)): search "any number of Praetor cards onto the battlefield"
+
+[mom] Redcap Heelslasher
+hash: 925daae1
+etb: put +1/+1 1 @creature ; grant first-strike @it eot
+kw: first-strike
+
+[mom] Referee Squad
+hash: 79df2ced
+kw: convoke, vigilance
+etb: tap @creature.opp ; put stun 1 @it
+
+[mom] Render Inert
+hash: 1438714c
+spell: todo "Remove up to five counters from target permanent." ; draw 1 @you
+
+[mom] Rona, Herald of Invasion // Rona, Tolarian Obliterator
+hash: d34a885d
+on cast @spell.you.legendary: untap @self
+act(tap): draw 1 @you ; discard 1 @you
+act(mana) sorcery: transform @self
+//
+kw: trample
+on damaged @self: todo "Whenever a source deals damage to Rona, that source's controller exiles a card from their hand at random. If it's a land card, you may put it onto the battlefield under your control. Otherwise, you may cast it without paying its mana cost."
+
+[mom] Ruins Recluse
+hash: 4847c0de
+kw: reach, deathtouch
+act(mana): put +1/+1 1 @self
+
+[mom] Saiba Cryptomancer
+hash: 1d67fcf0
+kw: flash
+etb: put +1/+1 1 @creature ; grant hexproof @it eot
+kw: hexproof
+
+[mom] Sandstalker Moloch
+hash: c5511b91
+kw: flash
+etb: search "look at the top four cards of your library, put a permanent card into your hand"
+
+[mom] Scorn-Blade Berserker
+hash: 414c825f
+etb: put +1/+1 1 @creature ; none "If that's another creature, it gains the following ability until end of turn."
+act(mana,sac(@self)): draw 1 @you
+
+[mom] Scrappy Bruiser
+hash: e85c9f3e
+attacks: todo "Whenever this creature attacks, up to one target attacking creature gets +2/+0 and gains trample until end of turn. Return that creature to its owner's hand at end of combat."
+
+[mom] Scrollshift
+hash: 3d6872fd
+spell: blink @artifact+creature+enchantment.you#upto1 ; draw 1 @you
+
+[mom] Sculpted Perfection
+hash: f2e24f85
+etb: todo "When this enchantment enters, incubate 2."
+static: pt +1/+1 @creature.you.type=Phyrexian#all
+
+[mom] Seal from Existence
+hash: afed3ee0
+kw: ward(mana)
+etb: exile @permanent.!land.opp while-source
+
+[mom] Searing Barb
+hash: 5d8b1d08
+spell: damage 2 @any ; forbid block @it eot ; todo "Incubate 1."
+
+[mom] See Double
+hash: 950cb1e4
+static: none "This spell can't be copied."
+static: none "If an opponent has eight or more cards in their graveyard, you may choose both instead."
+spell: choose 1
+mode: todo "Copy target spell. You may choose new targets for the copy."
+mode: copy @creature
+
+[mom] Seed of Hope
+hash: ac302b05
+spell: mill 2 @you ; none "You may put a permanent card from among the milled cards into your hand." ; gain 2 @you
+
+[mom] Seedpod Caretaker
+hash: 924bfcf0
+etb: choose 1
+mode: put +1/+1 1 @artifact+creature.you
+mode: todo "Transform target Incubator token you control."
+
+[mom] Seer of Stolen Sight
+hash: bd184903
+kw: menace
+on dies @artifact+creature.you: surveil 1
+
+[mom] Seraph of New Capenna // Seraph of New Phyrexia
+hash: 5e136f8f
+kw: flying
+act(mana) sorcery: transform @self
+//
+kw: flying
+attacks: may sacrifice @creature+artifact.you.other > pt +2/+1 @self eot
+
+[mom] Serpent-Blade Assailant
+hash: 9158f0c8
+etb: put +1/+1 1 @creature ; grant deathtouch @it eot
+kw: deathtouch
+
+[mom] Shatter the Source
+hash: c0bda451
+kw: convoke
+spell: choose 1
+mode: damage 6 @creature+planeswalker
+mode: destroy @artifact
+
+[mom] Sheoldred // The True Scriptures
+hash: 1823e9bb
+kw: menace
+etb: sacrifice @creature+planeswalker.opp.!token
+act(mana) sorcery: if(count(@card.opp.gy)>=8) transform @self
+//
+kw: saga(3)
+chapter 1: destroy @creature+planeswalker.opp#upto1
+chapter 2: discard 3 @opp ; mill 3 @opp
+chapter 3: raise @card.creature.gy#all ; transform @self
+
+[mom] Shivan Branch-Burner
+hash: 6ec06ee3
+kw: convoke, flying, haste
+
+[mom] Sigiled Sentinel
+hash: 23baa18b
+etb: put +1/+1 1 @creature ; grant vigilance @it eot
+kw: vigilance
+
+[mom] Skittering Surveyor
+hash: 5f78ba5a
+etb: may search "a basic land card, put it into your hand"
+
+[mom] Skyclave Aerialist // Skyclave Invader
+hash: 3795e5ae
+kw: flying
+act(mana) sorcery: transform @self
+//
+kw: flying
+static: none "When this creature transforms into Skyclave Invader, look at the top card of your library. If it's a land card, you may put it onto the battlefield. If you don't put the card onto the battlefield, put it into your hand."
+
+[mom] Stasis Field
+hash: 53ccf557
+kw: enchant(creature)
+static: base 0/2 @attached ; lose-abilities @attached ; grant defender @attached
+
+[mom] Stoke the Flames
+hash: 47262384
+kw: convoke
+spell: damage 4 @any
+
+[mom] Storm the Seedcore
+hash: 46d6df29
+spell: todo "Distribute four +1/+1 counters among up to four target creatures you control." ; grant vigilance,trample @creature.you#all eot
+
+[mom] Stormclaw Rager
+hash: 2efaee74
+act(mana,sac(@creature+artifact.you.other)) sorcery: put +1/+1 1 @self ; draw 1 @you
+
+[mom] Streetwise Negotiator
+hash: 7b58f640
+etb: put +1/+1 1 @creature ; todo "If that's another creature, it gains the following ability until end of turn."
+static: todo "This creature assigns combat damage equal to its toughness rather than its power."
+
+[mom] Sun-Blessed Guardian // Furnace-Blessed Conqueror
+hash: f1adeff9
+act(mana) sorcery: transform @self
+//
+attacks: todo "Whenever this creature attacks, create a tapped and attacking token that's a copy of it. Put a +1/+1 counter on that token for each +1/+1 counter on this creature. Sacrifice that token at the beginning of the next end step."
+
+[mom] Sunder the Gateway
+hash: 16ecbb3a
+spell: choose 1
+mode: destroy @artifact+enchantment.opp.!token ; todo "Incubate 2."
+mode: todo "Incubate 2, then transform an Incubator token you control."
+
+[mom] Sunfall
+hash: 1cf3a371
+spell: exile @creature#all ; todo "Incubate X, where X is the number of creatures exiled this way."
+
+[mom] Surge of Salvation
+hash: 44bb79f8
+spell: grant hexproof @you eot ; grant hexproof @permanent.you#all eot ; todo "Prevent all damage that black and/or red sources would deal to creatures you control this turn."
+
+[mom] Surrak and Goreclaw
+hash: eae0b292
+kw: trample
+static: grant trample @creature.you.other#all
+on enters @creature.you.other.!token: put +1/+1 1 @it ; grant haste @it eot
+
+[mom] Sword of Once and Future
+hash: 95da1a9f
+static: pt +2/+2 @attached
+static: todo "Equipped creature has protection from blue and from black."
+static: todo "Whenever equipped creature deals combat damage to a player, surveil 2. Then you may cast an instant or sorcery spell with mana value 2 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead."
+kw: equip(mana)
+
+[mom] Swordsworn Cavalier
+hash: eeb7fb1d
+static: todo "This creature has first strike as long as another Knight entered the battlefield under your control this turn."
+
+[mom] Tandem Takedown
+hash: 5f9ee544
+spell: pt +1/+0 @creature.you#upto2 eot ; damage power(@it) @creature+planeswalker.other
+
+[mom] Tangled Skyline
+hash: 96388880
+etb: gain 5 @you ; todo "Incubate 5."
+static: grant reach @creature.you.type=Phyrexian#all
+
+[mom] Tarkir Duneshaper // Burnished Dunestomper
+hash: fc16d70f
+act(mana) sorcery: transform @self
+//
+kw: trample
+
+[mom] Tenured Oilcaster
+hash: e983d161
+kw: menace
+static: if(count(@card.opp.gy)>=8) pt +3/+0 @self
+attacks: mill 1 @player#all
+static: none "Whenever this creature blocks, each player mills a card."
+
+[mom] Terror of Towashi
+hash: 7165fbc6
+kw: deathtouch
+attacks: may raise @card.creature.you.gy ; add-type Phyrexian @it
+
+[mom] Thalia and The Gitrog Monster
+hash: 29c127b8
+kw: first-strike, deathtouch
+static: none "You may play an additional land on each of your turns."
+static: todo "Creatures and nonbasic lands your opponents control enter tapped."
+attacks: sacrifice @creature+land.you ; draw 1 @you
+
+[mom] Thrashing Frontliner
+hash: 99bd826d
+kw: trample
+static: none "Whenever this creature attacks a battle, it gets +1/+1 until end of turn."
+
+[mom] Thunderhead Squadron
+hash: 7df67afc
+kw: convoke, flying
+
+[mom] Tidal Terror
+hash: d26d7b24
+attacks: may tap @creature.you.other.!tapped#2 > forbid be-blocked @self eot
+kw: typecycling(Island,mana)
+
+[mom] Tiller of Flesh
+hash: c11f8bf4
+static: todo "Whenever you cast a spell that targets one or more permanents, incubate 2."
+
+[mom] Timberland Ancient
+hash: 7971f037
+kw: reach, trample
+kw: typecycling(Forest,mana)
+
+[mom] Trailblazing Historian
+hash: cfb7cbbd
+kw: haste
+act(tap): grant haste @creature.other eot
+
+[mom] Transcendent Message
+hash: 34365530
+kw: convoke
+spell: draw X @you
+
+[mom] Traumatic Revelation
+hash: f1c7047d
+spell: todo "Target opponent reveals their hand. You may choose a creature or battle card from it. If you do, that player discards that card. If you don't, incubate 3."
+
+[mom] Tribute to the World Tree
+hash: 93952f5e
+on enters @creature.you: todo "Whenever a creature you control enters, draw a card if its power is 3 or greater. Otherwise, put two +1/+1 counters on it."
+
+[mom] Unseal the Necropolis
+hash: 3be70eb7
+spell: mill 3 @player#all ; regrow @card.creature.you.gy#upto2
+
+[mom] Urabrask // The Great Work
+hash: 9b3d8d54
+kw: first-strike
+on cast @spell.you.instant-or-sorcery: damage 1 @opp ; mana R
+act(mana) sorcery: todo "Exile Urabrask, then return it to the battlefield transformed. Activate only if you've cast three or more instant and/or sorcery spells this turn."
+//
+kw: saga(3)
+chapter 1: damage 3 @opp ; damage 3 @creature.opp#all
+chapter 2: token 3 Treasure
+chapter 3: todo "Until end of turn, you may cast instant and sorcery spells from any graveyard. If a spell cast this way would be put into a graveyard, exile it instead." ; transform @self
+
+[mom] Urn of Godfire
+hash: 8a8f5052
+act(mana): mana any
+act(mana,tap,sac(@self)): destroy @creature+enchantment
+
+[mom] Vanquish the Weak
+hash: 554adf97
+spell: destroy @creature.power<=3
+
+[mom] Vengeant Earth
+hash: e568c543
+spell: todo "Target creature or land you control becomes a 4/4 Elemental creature with haste in addition to its other types until end of turn. It must be blocked this turn if able."
+
+[mom] Volcanic Spite
+hash: f1b18d33
+spell: damage 3 @creature+planeswalker ; none "You may put a card from your hand on the bottom of your library. If you do, draw a card."
+
+[mom] Voldaren Thrillseeker
+hash: 5699e770
+etb: put +1/+1 2 @creature ; todo "If that's another creature, it gains the following ability until end of turn."
+act(mana,sac(@self)): damage power(@self) @any
+
+[mom] Vorinclex // The Grand Evolution
+hash: 02fa182a
+kw: reach, trample
+etb: search "up to two Forest cards, put them into your hand"
+act(mana) sorcery: transform @self
+//
+kw: saga(3)
+chapter 1: mill 10 @you ; todo "Put up to two creature cards from among the milled cards onto the battlefield."
+chapter 2: todo "Distribute seven +1/+1 counters among any number of target creatures you control."
+chapter 3: grant {act(mana): fight @self @creature.opp} @creature.you#all eot ; transform @self
+
+[mom] War Historian
+hash: 694eec1e
+kw: reach
+static: none "This creature has indestructible as long as it attacked a battle this turn."
+
+[mom] War-Trained Slasher
+hash: cbfe94fa
+kw: menace
+static: none "Whenever this creature attacks a battle, double its power until end of turn."
+
+[mom] Wicked Slumber
+hash: c82916a6
+kw: convoke
+spell: tap @creature#upto2 ; todo "Put a stun counter on either of them. Then put a stun counter on either of them."
+
+[mom] Wildwood Escort
+hash: a418d632
+etb: regrow @card.creature.you.gy
+static: todo "If this creature would die, exile it instead."
+
+[mom] Wrenn and Realmbreaker
+hash: 6f302a5a
+static: none "Lands you control have '{T}: Add one mana of any color.'"
+loyalty +1: todo "Up to one target land you control becomes a 3/3 Elemental creature with vigilance, hexproof, and haste until your next turn. It's still a land."
+loyalty -2: mill 3 @you ; none "You may put a permanent card from among the milled cards into your hand."
+loyalty -7: todo "You get an emblem with 'You may play lands and cast permanent spells from your graveyard.'"
+
+[mom] Wrenn's Resolve
+hash: 78f3dd82
+spell: none "Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+
+[mom] Xerex Strobe-Knight
+hash: c63c2325
+kw: flying, vigilance
+act(tap): todo "Create a 2/2 white and blue Knight creature token with vigilance. Activate only if you've cast two or more spells this turn."
+
+[mom] Yargle and Multani
+hash: 811c9dc5
+vanilla
+
+[mom] Zephyr Singer
+hash: 588c544d
+kw: convoke, flying, vigilance
+etb: todo "When this creature enters, put a flying counter on each creature that convoked it."
+
+[mom] Zephyr Winder
+hash: 62f1ae9e
+kw: flying
+hits: untap @creature#upto1
+
+[mom] Zhalfirin Lancer
+hash: e67be873
+on enters @creature.you.other.type=Knight: pt +1/+1 @self eot ; grant vigilance @self eot
+
+[mom] Zhalfirin Shapecraft
+hash: bce755f8
+spell: base 4/3 @creature eot ; draw 1 @you
+
+[mom] Zimone and Dina
+hash: dfdd694f
+static: none "Whenever you draw your second card each turn, target opponent loses 2 life and you gain 2 life."
+act(tap,sac(@creature.you.other)): draw 1 @you ; none "You may put a land card from your hand onto the battlefield tapped. If you control eight or more lands, repeat this process once."
+
+[mom] Zurgo and Ojutai
+hash: 2cad45fc
+kw: flying, haste
+etb: grant hexproof @self eot
+hits: search "look at the top three cards of your library, put one into your hand" ; todo "You may return one of those Dragons to its owner's hand."

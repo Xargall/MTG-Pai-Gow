@@ -1,0 +1,1355 @@
+[woe] A Tale for the Ages
+hash: 3b350b1a
+static: todo "Enchanted creatures you control get +2/+2."
+
+[woe] Agatha of the Vile Cauldron
+hash: 88a716f8
+static: cheaper @ability.you
+act(mana): pt +1/+1 @creature.you.other#all eot ; grant trample,haste @creature.you.other#all eot
+
+[woe] Agatha's Champion
+hash: 003475b6
+kw: trample
+etb: todo "When this creature enters, if it was bargained, it fights up to one target creature you don't control."
+
+[woe] Agatha's Soul Cauldron
+hash: f9f95be0
+static: none "You may spend mana as though it were mana of any color to activate abilities of creatures you control."
+static: todo "Creatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with Agatha's Soul Cauldron."
+act(tap): none "{T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control."
+
+[woe] Aquatic Alchemist // Bubble Up
+hash: 1436b420
+on cast @spell.you.instant-or-sorcery once: pt +2/+0 @self eot
+//
+spell: none "Put target instant or sorcery card from your graveyard on top of your library."
+
+[woe] Archive Dragon
+hash: 122d5c74
+kw: flying, ward(mana)
+etb: scry 2
+
+[woe] Archon of the Wild Rose
+hash: d194e246
+kw: flying
+static: todo "Other creatures you control that are enchanted by Auras you control have base power and toughness 4/4 and have flying."
+
+[woe] Archon's Glory
+hash: 249cc183
+spell: pt +2/+2 @creature eot ; todo "If this spell was bargained, that creature also gains flying and lifelink until end of turn."
+
+[woe] Armory Mice
+hash: da38882e
+static: todo "Celebration — This creature gets +0/+2 as long as two or more nonland permanents entered the battlefield under your control this turn."
+
+[woe] Ash, Party Crasher
+hash: 51b63fe6
+kw: haste
+attacks: todo "Celebration — Whenever Ash attacks, if two or more nonland permanents entered the battlefield under your control this turn, put a +1/+1 counter on Ash."
+
+[woe] Ashiok's Reaper
+hash: 6a74cf50
+on dies @enchantment.you: draw 1 @you
+
+[woe] Ashiok, Wicked Manipulator
+hash: 55e6bf31
+static: none "If you would pay life while your library has at least that many cards in it, exile that many cards from the top of your library instead."
+loyalty +1: none "+1: Look at the top two cards of your library. Exile one of them and put the other into your hand."
+loyalty -2: none "−2: Create two 1/1 black Nightmare creature tokens with 'At the beginning of combat on your turn, if a card was put into exile this turn, put a +1/+1 counter on this token.'"
+loyalty -7: none "−7: Target player exiles the top X cards of their library, where X is the total mana value of cards you own in exile."
+
+[woe] Asinine Antics
+hash: 5db82804
+static: none "You may cast this spell as though it had flash if you pay {2} more to cast it."
+spell: todo "For each creature your opponents control, create a Cursed Role token attached to that creature."
+
+[woe] Back for Seconds
+hash: fe1c6fbc
+spell: regrow @card.creature.you.gy#upto2 ; none "If this spell was bargained, you may put one of those cards with mana value 4 or less onto the battlefield instead of putting it into your hand."
+
+[woe] Barrow Naughty
+hash: f8116897
+kw: flying
+static: if(count(@creature.you.other.type=Faerie)>=1) grant lifelink @self
+act(mana): pt +1/+0 @self eot
+
+[woe] Beanstalk Wurm // Plant Beans
+hash: 9de3d913
+kw: reach
+//
+spell: none "You may play an additional land this turn."
+
+[woe] Become Brutes
+hash: 1bec405b
+spell: grant haste @creature#1-2 eot ; todo "For each of those creatures, create a Monster Role token attached to it."
+
+[woe] Belligerent of the Ball
+hash: 321913d5
+combat: todo "Celebration — At the beginning of combat on your turn, if two or more nonland permanents entered the battlefield under your control this turn, target creature you control gets +1/+0 and gains menace until end of turn."
+
+[woe] Bellowing Bruiser // Beat a Path
+hash: 2a54a40d
+kw: haste
+//
+spell: forbid block @creature#upto2 eot
+
+[woe] Beluna Grandsquall // Seek Thrills
+hash: de7f5813
+kw: trample
+static: cheaper @spell.you
+//
+spell: mill 7 @you ; none "Then put all cards that have an Adventure from among the milled cards into your hand."
+
+[woe] Beluna's Gatekeeper // Entry Denied
+hash: 0867937c
+//
+spell: bounce @creature.opp.mv<=3
+
+[woe] Beseech the Mirror
+hash: 102a3475
+spell: search "a card, exile it face down, then shuffle" ; todo "If this spell was bargained, you may cast the exiled card without paying its mana cost if that spell's mana value is 4 or less." ; none "Put the exiled card into your hand if it wasn't cast this way."
+
+[woe] Besotted Knight // Betroth the Beast
+hash: ec1a9e0f
+//
+spell: todo "Create a Royal Role token attached to target creature you control."
+
+[woe] Bespoke Battlegarb
+hash: eab390f6
+static: pt +2/+0 @attached
+combat: todo "Celebration — At the beginning of combat on your turn, if two or more nonland permanents entered the battlefield under your control this turn, attach this Equipment to up to one target creature you control."
+kw: equip(mana)
+
+[woe] Bestial Bloodline
+hash: d20e8ece
+kw: enchant(creature)
+static: pt +2/+2 @attached
+static: none "{4}{G}: Return this card from your graveyard to your hand."
+
+[woe] Bitter Chill
+hash: 078c7548
+kw: enchant(creature)
+etb: tap @attached
+static: forbid untap @attached
+dies: none "When this Aura is put into a graveyard from the battlefield, you may pay {1}. If you do, scry 1, then draw a card."
+
+[woe] Blossoming Tortoise
+hash: af74a9b8
+etb: mill 3 @you ; raise @card.land.you.gy tapped
+attacks: mill 3 @you ; raise @card.land.you.gy tapped
+static: cheaper @ability.you
+static: pt +1/+1 @creature.you.land#all
+
+[woe] Boundary Lands Ranger
+hash: dce9c6c4
+combat: none "At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may discard a card. If you do, draw a card."
+
+[woe] Bramble Familiar // Fetch Quest
+hash: 9333f899
+act(tap): mana G
+act(mana,tap,discard(1)): bounce @self
+//
+spell: mill 7 @you ; todo "Then put a creature, enchantment, or land card from among the milled cards onto the battlefield."
+
+[woe] Brave the Wilds
+hash: 3099bcf9
+spell: todo "If this spell was bargained, target land you control becomes a 3/3 Elemental creature with haste that's still a land." ; search "a basic land card, reveal it, put it into your hand, then shuffle"
+
+[woe] Break the Spell
+hash: a2021723
+spell: destroy @enchantment ; none "If a permanent you controlled or a token was destroyed this way, draw a card."
+
+[woe] Callous Sell-Sword // Burn Together
+hash: 7ed7e6e7
+static: todo "This creature enters with a +1/+1 counter on it for each creature that died under your control this turn."
+//
+spell: todo "Target creature you control deals damage equal to its power to any other target. Then sacrifice it."
+
+[woe] Candy Grapple
+hash: c1062f9e
+spell: pt -3/-3 @creature eot ; todo "If this spell was bargained, that creature gets -5/-5 until end of turn instead."
+
+[woe] Candy Trail
+hash: 31732d85
+etb: scry 2
+act(mana,tap,sac(@self)): gain 3 @you ; draw 1 @you
+
+[woe] Chancellor of Tales
+hash: 73189725
+kw: flying
+static: todo "Whenever you cast an Adventure spell, you may copy it. You may choose new targets for the copy."
+
+[woe] Charging Hooligan
+hash: 1aae2a65
+attacks: pt +1/+0 @self eot each(@creature.attacking) ; if(count(@creature.attacking.type=Rat)>=1) grant trample @self eot
+
+[woe] Charmed Clothier
+hash: 33bd8885
+kw: flying
+etb: todo "When this creature enters, create a Royal Role token attached to another target creature you control."
+
+[woe] Charming Scoundrel
+hash: b1e13dcd
+kw: haste
+etb: choose 1
+mode: discard 1 @you ; draw 1 @you
+mode: token 1 Treasure
+mode: todo "• Create a Wicked Role token attached to target creature you control."
+
+[woe] Cheeky House-Mouse // Squeak By
+hash: fc9d7a12
+//
+spell: pt +1/+1 @creature.you eot ; todo "It can't be blocked by creatures with power 3 or greater this turn."
+
+[woe] Collector's Vault
+hash: db98b760
+act(mana,tap): draw 1 @you ; discard 1 @you ; token 1 Treasure
+
+[woe] Conceited Witch // Price of Beauty
+hash: 0f2d0621
+kw: menace
+//
+spell: todo "Create a Wicked Role token attached to target creature you control."
+
+[woe] Cooped Up
+hash: ebcdc49a
+kw: enchant(creature)
+static: forbid attack @attached
+static: forbid block @attached
+act(mana): exile @attached
+
+[woe] Cruel Somnophage // Can't Wake Up
+hash: 64491e13
+static: todo "Cruel Somnophage's power and toughness are each equal to the number of creature cards in all graveyards."
+//
+spell: mill 4 @player
+
+[woe] Crystal Grotto
+hash: 80c6760c
+etb: scry 1
+act(tap): mana C
+act(mana,tap): mana any
+
+[woe] Curse of the Werefox
+hash: 692414ae
+spell: todo "Create a Monster Role token attached to target creature you control." ; fight @creature.you @creature.opp#upto1
+
+[woe] Cursed Courtier
+hash: 21974652
+kw: lifelink
+etb: base 1/1 @self
+
+[woe] Cut In
+hash: cf57d437
+spell: damage 4 @creature ; todo "Create a Young Hero Role token attached to up to one target creature you control."
+
+[woe] Decadent Dragon // Expensive Taste
+hash: 54b9c782
+kw: flying, trample
+attacks: token 1 Treasure
+//
+spell: none "Exile the top two cards of target opponent's library face down. You may look at and play those cards for as long as they remain exiled."
+
+[woe] Devouring Sugarmaw // Have for Dinner
+hash: f6a7b795
+kw: menace, trample
+upkeep: todo "At the beginning of your upkeep, you may sacrifice an artifact, enchantment, or token. If you don't, tap this creature."
+//
+spell: token 1 1/1 W Human ; token 1 Food
+
+[woe] Diminisher Witch
+hash: 2faafdd9
+etb: todo "When this creature enters, if it was bargained, create a Cursed Role token attached to target creature an opponent controls."
+
+[woe] Discerning Financier
+hash: 1595f776
+upkeep: if(!count(@land.you)>=count(@land.opp)) token 1 Treasure
+act(mana): none "{2}{W}: Choose another player. That player gains control of target Treasure you control. You draw a card."
+
+[woe] Disdainful Stroke
+hash: 0f1719b7
+spell: cancel @spell.mv>=4
+
+[woe] Dream Spoilers
+hash: 2002c25a
+kw: flying
+on cast @spell.you: if(!your-turn) pt -1/-1 @creature.opp#upto1 eot
+
+[woe] Dutiful Griffin
+hash: 83ba018f
+kw: flying
+static: none "{2}{W}, Sacrifice two enchantments: Return this card from your graveyard to your hand."
+
+[woe] Edgewall Inn
+hash: ba4c1388
+static: enters-tapped
+static: none "As this land enters, choose a color."
+act(tap): mana any
+act(mana,tap,sac(@self)): none "{3}, {T}, Sacrifice this land: Return target card that has an Adventure from your graveyard to your hand."
+
+[woe] Edgewall Pack
+hash: b8f56217
+kw: menace
+etb: token 1 1/1 B Rat {static: forbid block @self}
+
+[woe] Eerie Interference
+hash: a66ca43f
+spell: todo "Prevent all damage that would be dealt to you and creatures you control this turn by creatures."
+
+[woe] Ego Drain
+hash: 29491032
+spell: discard 1 @opp ; if(count(@creature.you.type=Faerie)=0) none "Exile a card from your hand."
+
+[woe] Elusive Otter // Grove's Bounty
+hash: b7b784c7
+kw: prowess
+static: todo "Creatures with power less than this creature's power can't block it."
+//
+spell: put +1/+1 X @creature.you
+
+[woe] Elvish Archivist
+hash: 0bf5ca88
+on enters @artifact.you once: put +1/+1 2 @self
+on enters @enchantment.you once: draw 1 @you
+
+[woe] Embereth Veteran
+hash: f3b60a5f
+act(mana,sac(@self)): todo "{1}, Sacrifice this creature: Create a Young Hero Role token attached to another target creature."
+
+[woe] Eriette of the Charmed Apple
+hash: cd36c9cf
+static: todo "Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control."
+endstep: lose count(@enchantment.you.type=Aura) @opp ; gain count(@enchantment.you.type=Aura) @you
+
+[woe] Eriette's Tempting Apple
+hash: 561bee59
+etb: control @creature eot ; untap @it ; grant haste @it eot
+act(mana,tap,sac(@self)): gain 3 @you
+act(mana,tap,sac(@self)): lose 3 @opp
+
+[woe] Eriette's Whisper
+hash: 8822d67c
+spell: discard 2 @opp ; todo "Create a Wicked Role token attached to up to one target creature you control."
+
+[woe] Expel the Interlopers
+hash: 67ccfcab
+spell: todo "Choose a number between 0 and 10. Destroy all creatures with power greater than or equal to the chosen number."
+
+[woe] Experimental Confectioner
+hash: cd3276cf
+etb: token 1 Food
+static: todo "Whenever you sacrifice a Food, create a 1/1 black Rat creature token with 'This token can't block.'"
+
+[woe] Extraordinary Journey
+hash: 24587d69
+etb: todo "When this enchantment enters, exile up to X target creatures. For each of those cards, its owner may play it for as long as it remains exiled."
+static: none "Whenever one or more nontoken creatures enter, if one or more of them entered from exile or was cast from exile, you draw a card. This ability triggers only once each turn."
+
+[woe] Faerie Dreamthief
+hash: 1ca72612
+kw: flying
+etb: surveil 1
+static: none "{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life."
+
+[woe] Faerie Fencing
+hash: 9256f9fe
+spell: pt -X/-X @creature eot ; if(count(@creature.you.type=Faerie)>=1) pt -3/-3 @it eot
+
+[woe] Faerie Slumber Party
+hash: a579002f
+spell: bounce @creature#all ; todo "For each opponent who controlled a creature returned this way, you create two 1/1 blue Faerie creature tokens with flying and 'This token can block only creatures with flying.'"
+
+[woe] Farsight Ritual
+hash: af4294a6
+spell: search "look at the top four cards, or eight if bargained; put two into your hand and the rest on the bottom in a random order"
+
+[woe] Faunsbane Troll
+hash: 737a9f05
+etb: todo "When this creature enters, create a Monster Role token attached to it."
+act(mana): todo "{1}, Sacrifice an Aura attached to this creature: This creature fights target creature you don't control. If that creature would die this turn, exile it instead. Activate only as a sorcery."
+
+[woe] Feed the Cauldron
+hash: 02cc75e8
+spell: destroy @creature.mv<=3 ; if(your-turn) token 1 Food
+
+[woe] Fell Horseman // Deathly Ride
+hash: 96b9c439
+dies: tuck @self
+//
+spell: regrow @card.creature.you.gy
+
+[woe] Feral Encounter
+hash: 92bedb82
+spell: search "look at the top five cards, you may exile a creature card from among them and cast it this turn, put the rest on the bottom in a random order" ; damage power(@creature.you) @creature.opp#upto1
+
+[woe] Ferocious Werefox // Guard Change
+hash: 8d4b3a13
+kw: trample
+//
+spell: todo "Create a Monster Role token attached to target creature you control."
+
+[woe] Flick a Coin
+hash: a004d641
+spell: damage 1 @any ; token 1 Treasure ; draw 1 @you
+
+[woe] Food Coma
+hash: d90dd500
+etb: exile @creature.opp while-source ; token 1 Food
+
+[woe] Food Fight
+hash: 3a73ef07
+static: todo "Artifacts you control have '{2}, Sacrifice this artifact: It deals damage to any target equal to 1 plus the number of permanents named Food Fight you control.'"
+
+[woe] Frantic Firebolt
+hash: 66cfffa5
+spell: damage 2 @creature ; none "X is 2 plus the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure."
+
+[woe] Freeze in Place
+hash: a87bcf7e
+spell: tap @creature.opp ; put stun 3 @it ; scry 2
+
+[woe] Frolicking Familiar // Blow Off Steam
+hash: bb7536b5
+kw: flying
+on cast @spell.you.instant-or-sorcery: pt +1/+1 @self eot
+//
+spell: damage 1 @any
+
+[woe] Frostbridge Guard
+hash: 844076d7
+act(mana,tap): tap @creature
+
+[woe] Gadwick's First Duel
+hash: 6c3402e9
+kw: saga(3)
+chapter 1: todo "I — Create a Cursed Role token attached to up to one target creature."
+chapter 2: scry 2
+chapter 3: todo "III — When you next cast an instant or sorcery spell with mana value 3 or less this turn, copy that spell. You may choose new targets for the copy."
+
+[woe] Gallant Pie-Wielder
+hash: cd83b393
+kw: first-strike
+static: todo "Celebration — This creature has double strike as long as two or more nonland permanents entered the battlefield under your control this turn."
+
+[woe] Galvanic Giant // Storm Reading
+hash: d194be0e
+on cast @spell.you.mv>=5: tap @creature.opp ; put stun 1 @it
+//
+spell: draw 4 @you ; discard 2 @you
+
+[woe] Gingerbread Hunter // Puny Snack
+hash: 2f8ff8b9
+etb: token 1 Food
+//
+spell: pt -2/-2 @creature eot
+
+[woe] Glass Casket
+hash: 822f09b9
+etb: exile @creature.opp.mv<=3 while-source
+
+[woe] Gnawing Crescendo
+hash: 1f0b8dfc
+spell: pt +2/+0 @creature.you#all eot ; todo "Whenever a nontoken creature you control dies this turn, create a 1/1 black Rat creature token with 'This token can't block.'"
+
+[woe] Goddric, Cloaked Reveler
+hash: 9a0790d6
+kw: haste
+static: todo "Celebration — As long as two or more nonland permanents entered the battlefield under your control this turn, Goddric is a Dragon with base power and toughness 4/4, flying, and '{R}: Dragons you control get +1/+0 until end of turn.'"
+
+[woe] Grabby Giant // That's Mine
+hash: 124fa3cb
+kw: reach
+act(mana,sac(@artifact+land.you)): draw 1 @you
+//
+spell: token 1 Treasure
+
+[woe] Graceful Takedown
+hash: 24ad4600
+spell: todo "Any number of target enchanted creatures you control and up to one other target creature you control each deal damage equal to their power to target creature you don't control."
+
+[woe] Grand Ball Guest
+hash: 87914fd8
+static: todo "Celebration — This creature gets +1/+1 and has trample as long as two or more nonland permanents entered the battlefield under your control this turn."
+
+[woe] Greta, Sweettooth Scourge
+hash: 3656b73e
+etb: token 1 Food
+act(mana,sac(@artifact.you.type=Food)) sorcery: put +1/+1 1 @creature
+act(mana,sac(@artifact.you.type=Food)): draw 1 @you ; lose 1 @you
+
+[woe] Gruff Triplets
+hash: d766ac0a
+kw: trample
+etb: todo "When this creature enters, if it isn't a token, create two tokens that are copies of it."
+dies: todo "When this creature dies, put a number of +1/+1 counters equal to its power on each creature you control named Gruff Triplets."
+
+[woe] Gumdrop Poisoner // Tempt with Treats
+hash: 22830ea2
+kw: lifelink
+etb: todo "When this creature enters, up to one target creature gets -X/-X until end of turn, where X is the amount of life you gained this turn."
+//
+spell: token 1 Food
+
+[woe] Hamlet Glutton
+hash: 8eb41c53
+static: cheaper @self
+kw: trample
+etb: gain 3 @you
+
+[woe] Harried Spearguard
+hash: bbd62eb5
+kw: haste
+dies: token 1 1/1 B Rat {static: forbid block @self}
+
+[woe] Heartflame Duelist // Heartflame Slash
+hash: 33941f65
+static: todo "Instant and sorcery spells you control have lifelink."
+//
+spell: damage 3 @any
+
+[woe] Hearth Elemental // Stoke Genius
+hash: e9acdb58
+static: cheaper @self
+//
+spell: none "Discard your hand." ; draw 2 @you
+
+[woe] High Fae Negotiator
+hash: 6faf3e35
+kw: flying
+etb: todo "When this creature enters, if it was bargained, each opponent loses 3 life and you gain 3 life."
+
+[woe] Hollow Scavenger // Bakery Raid
+hash: 5466210b
+act(mana,sac(@artifact.you.type=Food)) once: pt +2/+2 @self eot
+//
+spell: token 1 Food
+
+[woe] Hopeful Vigil
+hash: 0edddcfc
+etb: token 1 2/2 W Knight with=vigilance
+dies: scry 2
+act(mana): sacrifice @self
+
+[woe] Hopeless Nightmare
+hash: 080964bc
+etb: discard 1 @opp ; lose 2 @opp
+dies: scry 2
+act(mana): sacrifice @self
+
+[woe] Horned Loch-Whale // Lagoon Breach
+hash: 5eec2a09
+kw: flash, ward(mana)
+static: if(!your-turn) enters-tapped
+//
+spell: tuck @creature.opp.attacking
+
+[woe] Howling Galefang
+hash: 9c4a490d
+kw: vigilance
+static: none "This creature has haste as long as you own a card in exile that has an Adventure."
+
+[woe] Hylda of the Icy Crown
+hash: 617e53ba
+static: todo "Whenever you tap an untapped creature an opponent controls, you may pay {1}. When you do, choose one — • Create a 4/4 white and blue Elemental creature token. • Put a +1/+1 counter on each creature you control. • Scry 2, then draw a card."
+
+[woe] Hylda's Crown of Winter
+hash: 607afbbf
+act(mana,tap): tap @creature ; none "This ability costs {1} less to activate during your turn."
+act(mana,sac(@self)): draw count(@creature.opp.tapped) @you
+
+[woe] Ice Out
+hash: b4a30aed
+static: cheaper @self
+spell: cancel @spell
+
+[woe] Icewrought Sentry
+hash: 2f425662
+kw: vigilance
+attacks: todo "Whenever this creature attacks, you may pay {1}{U}. When you do, tap target creature an opponent controls."
+static: todo "Whenever you tap an untapped creature an opponent controls, this creature gets +2/+1 until end of turn."
+
+[woe] Imodane's Recruiter // Train Troops
+hash: 1a9b6278
+etb: pt +1/+0 @creature.you#all eot ; grant haste @creature.you#all eot
+//
+spell: token 2 2/2 W Knight with=vigilance
+
+[woe] Imodane, the Pyrohammer
+hash: a89fc897
+static: todo "Whenever an instant or sorcery spell you control that targets only a single creature deals damage to that creature, Imodane deals that much damage to each opponent."
+
+[woe] Ingenious Prodigy
+hash: a13682e9
+static: todo "Skulk"
+etb: put +1/+1 X @self
+upkeep: none "At the beginning of your upkeep, if this creature has one or more +1/+1 counters on it, you may remove a +1/+1 counter from it. If you do, draw a card."
+
+[woe] Into the Fae Court
+hash: 02696afb
+spell: draw 3 @you ; todo "Create a 1/1 blue Faerie creature token with flying and 'This token can block only creatures with flying.'"
+
+[woe] Intrepid Trufflesnout // Go Hog Wild
+hash: 015fe73c
+attacks: todo "Whenever this creature attacks alone, create a Food token."
+//
+spell: pt +2/+2 @creature eot
+
+[woe] Johann's Stopgap
+hash: c7e827fe
+static: cheaper @self
+spell: bounce @permanent.!land ; draw 1 @you
+
+[woe] Johann, Apprentice Sorcerer
+hash: 0918f401
+static: none "You may look at the top card of your library any time."
+static: none "Once each turn, you may cast an instant or sorcery spell from the top of your library."
+
+[woe] Kellan's Lightblades
+hash: 0ca14274
+spell: todo "Kellan's Lightblades deals 3 damage to target attacking or blocking creature. If this spell was bargained, destroy that creature instead."
+
+[woe] Kellan, the Fae-Blooded // Birthright Boon
+hash: 0188341c
+kw: double-strike
+static: todo "Other creatures you control get +1/+0 for each Aura and Equipment attached to Kellan."
+//
+spell: search "an Aura or Equipment card, reveal it, put it into your hand, then shuffle"
+
+[woe] Kindled Heroism
+hash: 0df2ba2e
+spell: pt +1/+0 @creature eot ; grant first-strike @it eot ; scry 1
+
+[woe] Knight of Doves
+hash: 737d137c
+on dies @enchantment.you: token 1 1/1 W Bird with=flying
+
+[woe] Korvold and the Noble Thief
+hash: 37c0a440
+kw: saga(3)
+chapter 1,2: token 1 Treasure
+chapter 3: none "III — Exile the top three cards of target opponent's library. You may play those cards this turn."
+
+[woe] Lady of Laughter
+hash: 7cca869c
+kw: flying
+endstep: none "Celebration — At the beginning of your end step, if two or more nonland permanents entered the battlefield under your control this turn, draw a card."
+
+[woe] Leaping Ambush
+hash: b15eed01
+spell: pt +1/+3 @creature eot ; grant reach @it eot ; untap @it
+
+[woe] Lich-Knights' Conquest
+hash: 1952c9f4
+spell: none "Sacrifice any number of artifacts, enchantments, and/or tokens. Return that many creature cards from your graveyard to the battlefield."
+
+[woe] Likeness Looter
+hash: e2ae7e8f
+kw: flying
+act(tap): draw 1 @you ; discard 1 @you
+act(mana) sorcery: none "{X}: This creature becomes a copy of target creature card in your graveyard with mana value X, except it has flying and this ability. Activate only as a sorcery."
+
+[woe] Living Lectern
+hash: 2447bbbf
+act(mana,sac(@self)) sorcery: draw 1 @you ; todo "Create a Sorcerer Role token attached to up to one other target creature you control."
+
+[woe] Lord Skitter's Blessing
+hash: 40ca8173
+etb: todo "When this enchantment enters, create a Wicked Role token attached to target creature you control."
+static: todo "At the beginning of your draw step, if you control an enchanted creature, you lose 1 life and you draw an additional card."
+
+[woe] Lord Skitter's Butcher
+hash: 85da3173
+etb: choose 1
+mode: token 1 1/1 B Rat {static: forbid block @self}
+mode: may sacrifice @creature.you.other > scry 2 ; draw 1 @you
+mode: grant menace @creature.you#all eot
+
+[woe] Lord Skitter, Sewer King
+hash: 0f82ad85
+on enters @creature.you.other.type=Rat: exile @card.opp.gy#upto1
+combat: token 1 1/1 B Rat {static: forbid block @self}
+
+[woe] Malevolent Witchkite
+hash: ede32ba9
+kw: flying
+etb: none "When this creature enters, sacrifice any number of artifacts, enchantments, and/or tokens, then draw that many cards."
+
+[woe] Merfolk Coralsmith
+hash: 3ba65483
+act(mana): pt +1/-1 @self eot
+dies: scry 2
+
+[woe] Merry Bards
+hash: 0a7855fc
+etb: todo "When this creature enters, you may pay {1}. When you do, create a Young Hero Role token attached to target creature you control."
+
+[woe] Minecart Daredevil // Ride the Rails
+hash: 6261af26
+//
+spell: pt +2/+1 @creature eot
+
+[woe] Mintstrosity
+hash: d3da2b7d
+dies: token 1 Food
+
+[woe] Misleading Motes
+hash: bd071d60
+spell: tuck @creature
+
+[woe] Moment of Valor
+hash: ce427fe9
+spell: choose 1
+mode: untap @creature ; pt +1/+0 @it eot ; grant indestructible @it eot
+mode: destroy @creature.power>=4
+
+[woe] Monstrous Rage
+hash: 60521b66
+spell: pt +2/+0 @creature eot ; todo "Create a Monster Role token attached to it."
+
+[woe] Moonshaker Cavalry
+hash: 7abf9389
+kw: flying
+etb: grant flying @creature.you#all eot ; pt +1/+1 @creature.you#all eot each(@creature.you)
+
+[woe] Mosswood Dreadknight // Dread Whispers
+hash: 14cd6d6a
+kw: trample
+dies: none "When this creature dies, you may cast it from your graveyard as an Adventure until the end of your next turn."
+//
+spell: draw 1 @you ; lose 1 @you
+
+[woe] Neva, Stalked by Nightmares
+hash: daed7e0d
+kw: menace
+etb: regrow @creature+enchantment.you.gy
+on dies @enchantment.you: put +1/+1 1 @self ; scry 1
+
+[woe] Night of the Sweets' Revenge
+hash: 6a48e6df
+etb: token 1 Food
+static: none "Foods you control have '{T}: Add {G}.'"
+act(mana,sac(@self)) sorcery: pt +1/+1 @creature.you#all eot each(@artifact.you.type=Food)
+
+[woe] Not Dead After All
+hash: c651716e
+spell: todo "Until end of turn, target creature you control gains 'When this creature dies, return it to the battlefield tapped under its owner's control, then create a Wicked Role token attached to it.'"
+
+[woe] Obyra's Attendants // Desperate Parry
+hash: 673a1980
+kw: flying
+//
+spell: pt -4/-0 @creature eot
+
+[woe] Obyra, Dreaming Duelist
+hash: d9520c31
+kw: flash, flying
+on enters @creature.you.other.type=Faerie: lose 1 @opp
+
+[woe] Ogre Chitterlord
+hash: 7d22968c
+kw: menace
+etb: token 2 1/1 B Rat {static: forbid block @self} ; if(count(@creature.you.type=Rat)>=5) pt +2/+0 @creature.you.type=Rat#all eot
+attacks: token 2 1/1 B Rat {static: forbid block @self} ; if(count(@creature.you.type=Rat)>=5) pt +2/+0 @creature.you.type=Rat#all eot
+
+[woe] Old Flitterfang
+hash: 70af6bb2
+kw: flying
+endstep each: if(died) token 1 Food
+act(mana,sac(@creature+artifact.you.other)): pt +2/+2 @self eot
+
+[woe] Pests of Honor
+hash: 073f0f16
+combat: todo "Celebration — At the beginning of combat on your turn, if two or more nonland permanents entered the battlefield under your control this turn, put a +1/+1 counter on this creature."
+
+[woe] Picklock Prankster // Free the Fae
+hash: 8b4187e8
+kw: flying, vigilance
+//
+spell: mill 4 @you ; none "Then put an instant, sorcery, or Faerie card from among the milled cards into your hand."
+
+[woe] Picnic Ruiner // Stolen Goodies
+hash: 138f9015
+attacks: if(count(@creature.you.power>=4)>=1) grant double-strike @self eot
+//
+spell: put +1/+1 3 @creature.you
+
+[woe] Plunge into Winter
+hash: 6e51edc0
+spell: tap @creature#upto1 ; scry 1 ; draw 1 @you
+
+[woe] Pollen-Shield Hare // Hare Raising
+hash: 98e1255b
+static: pt +1/+1 @creature.you.token#all
+//
+spell: grant vigilance @creature.you eot ; pt +1/+1 @it eot each(@creature.you)
+
+[woe] Protective Parents
+hash: d0acc315
+dies: todo "When this creature dies, create a Young Hero Role token attached to up to one target creature you control."
+
+[woe] Provisions Merchant
+hash: c3c0abe3
+etb: token 1 Food
+attacks: may sacrifice @artifact.you.type=Food > pt +1/+1 @creature.you.attacking#all eot ; grant trample @creature.you.attacking#all eot
+
+[woe] Questing Druid // Seek the Beast
+hash: 9177b070
+on cast @spell.you.color=W|U|B|R: put +1/+1 1 @self
+//
+spell: none "Exile the top two cards of your library. Until your next end step, you may play those cards."
+
+[woe] Raging Battle Mouse
+hash: b581edc5
+static: cheaper @spell.you
+combat: todo "Celebration — At the beginning of combat on your turn, if two or more nonland permanents entered the battlefield under your control this turn, target creature you control gets +1/+1 until end of turn."
+
+[woe] Rankle's Prank
+hash: 9de1c9fe
+spell: choose 1+
+mode: discard 2 @player#all
+mode: lose 4 @player#all
+mode: sacrifice @creature.you#2 ; sacrifice @creature.opp#2
+
+[woe] Rat Out
+hash: f4d5e1ac
+spell: pt -1/-1 @creature#upto1 eot ; token 1 1/1 B Rat {static: forbid block @self}
+
+[woe] Ratcatcher Trainee // Pest Problem
+hash: 363ef89f
+static: if(your-turn) grant first-strike @self
+//
+spell: token 2 1/1 B Rat {static: forbid block @self}
+
+[woe] Realm-Scorcher Hellkite
+hash: 66bbd61b
+kw: flying, haste
+etb: none "When this creature enters, if it was bargained, add four mana in any combination of colors."
+act(mana): damage 1 @any
+
+[woe] Redcap Thief
+hash: 467161a7
+etb: token 1 Treasure
+
+[woe] Redtooth Genealogist
+hash: 0439089a
+etb: todo "When this creature enters, create a Royal Role token attached to another target creature you control."
+
+[woe] Redtooth Vanguard
+hash: c1b1efc9
+kw: trample
+on enters @enchantment.you: none "Whenever an enchantment you control enters, you may pay {2}. If you do, return this card from your graveyard to your hand."
+
+[woe] Regal Bunnicorn
+hash: ff2aac82
+static: pt +1/+1 @self each(@permanent.you.!land)
+
+[woe] Restless Bivouac
+hash: 271deee2
+static: enters-tapped
+act(tap): mana R|W
+act(mana): todo "{1}{R}{W}: This land becomes a 2/2 red and white Ox creature until end of turn. It's still a land."
+attacks: put +1/+1 1 @creature.you
+
+[woe] Restless Cottage
+hash: 15a57a33
+static: enters-tapped
+act(tap): mana B|G
+act(mana): todo "{2}{B}{G}: This land becomes a 4/4 black and green Horror creature until end of turn. It's still a land."
+attacks: token 1 Food ; exile @card.gy#upto1
+
+[woe] Restless Fortress
+hash: 02ac9590
+static: enters-tapped
+act(tap): mana W|B
+act(mana): todo "{2}{W}{B}: This land becomes a 1/4 white and black Nightmare creature until end of turn. It's still a land."
+attacks: lose 2 @opp ; gain 2 @you
+
+[woe] Restless Spire
+hash: 56ca36bd
+static: enters-tapped
+act(tap): mana U|R
+act(mana): todo "{U}{R}: Until end of turn, this land becomes a 2/1 blue and red Elemental creature with 'During your turn, this creature has first strike.' It's still a land."
+attacks: scry 1
+
+[woe] Restless Vinestalk
+hash: 5c74300b
+static: enters-tapped
+act(tap): mana G|U
+act(mana): todo "{3}{G}{U}: Until end of turn, this land becomes a 5/5 green and blue Plant creature with trample. It's still a land."
+attacks: base 3/3 @creature.other#upto1 eot
+
+[woe] Return Triumphant
+hash: 4bbe9299
+spell: raise @card.creature.you.gy.mv<=3 ; none "Create a Young Hero Role token attached to it."
+
+[woe] Return from the Wilds
+hash: a32449c4
+spell: choose 2
+mode: search "a basic land card, put it onto the battlefield tapped, then shuffle"
+mode: token 1 1/1 W Human
+mode: token 1 Food
+
+[woe] Rimefur Reindeer
+hash: 91f2b5e5
+on enters @enchantment.you: tap @creature.opp
+
+[woe] Rootrider Faun
+hash: 93a22b76
+act(tap): mana G
+act(mana,tap): mana any
+
+[woe] Rotisserie Elemental
+hash: ae8ee4cb
+kw: menace
+hits: todo "Whenever this creature deals combat damage to a player, put a skewer counter on this creature. Then you may sacrifice it. If you do, exile the top X cards of your library, where X is the number of skewer counters on this creature. You may play those cards this turn."
+
+[woe] Rowan's Grim Search
+hash: 0fe1fcbd
+spell: none "If this spell was bargained, look at the top four cards of your library, then put up to two of them back on top of your library in any order and the rest into your graveyard." ; draw 2 @you ; lose 2 @you
+
+[woe] Rowan, Scion of War
+hash: 681f9f60
+kw: menace
+act(tap) sorcery: cheaper @spell.you
+
+[woe] Rowdy Research
+hash: 175c90c0
+static: cheaper @self
+spell: draw 3 @you
+
+[woe] Royal Treatment
+hash: afa9f839
+spell: grant hexproof @creature.you eot ; todo "Create a Royal Role token attached to that creature."
+
+[woe] Savior of the Sleeping
+hash: 3663cfdc
+kw: vigilance
+on dies @enchantment.you: put +1/+1 1 @self
+
+[woe] Scalding Viper // Steam Clean
+hash: c95e881d
+on cast @spell.opp.mv<=3: damage 1 @controller
+//
+spell: bounce @permanent.!land
+
+[woe] Scarecrow Guide
+hash: aa32f393
+kw: reach
+act(mana) once: mana any
+
+[woe] Scream Puff
+hash: 9a0d93de
+kw: deathtouch
+hits: token 1 Food
+
+[woe] Sentinel of Lost Lore
+hash: 1fa8b2a0
+etb: choose 1+
+mode: none "• Return target card you own in exile that has an Adventure to your hand."
+mode: none "• Put target card you don't own in exile that has an Adventure on the bottom of its owner's library."
+mode: exile @card.gy#all
+
+[woe] Sharae of Numbing Depths
+hash: f01c570a
+etb: tap @creature.opp ; put stun 1 @it
+static: none "Whenever you tap one or more untapped creatures your opponents control, draw a card. This ability triggers only once each turn."
+
+[woe] Shatter the Oath
+hash: 3fc7b3cc
+spell: destroy @creature+enchantment ; todo "Create a Wicked Role token attached to up to one target creature you control."
+
+[woe] Shrouded Shepherd // Cleave Shadows
+hash: 191a997d
+etb: pt +2/+2 @creature.you eot
+//
+spell: pt -1/-1 @creature.opp#all eot
+
+[woe] Skewer Slinger
+hash: 8ce47cfc
+kw: reach
+static: todo "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature."
+
+[woe] Skybeast Tracker
+hash: 47edd335
+kw: reach
+on cast @spell.you.mv>=5: token 1 Food
+
+[woe] Sleep-Cursed Faerie
+hash: e84debd0
+kw: flying, ward(mana)
+static: enters-tapped
+etb: put stun 3 @self
+act(mana): untap @self
+
+[woe] Slumbering Keepguard
+hash: 37af7104
+on enters @enchantment.you: scry 1
+act(mana): pt +1/+1 @self eot each(@enchantment.you)
+
+[woe] Snaremaster Sprite
+hash: 2069d3e4
+kw: flying
+etb: todo "When this creature enters, you may pay {2}. When you do, tap target creature an opponent controls and put a stun counter on it."
+
+[woe] Solitary Sanctuary
+hash: 2c6376de
+etb: tap @creature.opp ; put stun 1 @it
+static: todo "Whenever you tap an untapped creature an opponent controls, put a +1/+1 counter on target creature you control."
+
+[woe] Song of Totentanz
+hash: 917f2a57
+spell: token X 1/1 B Rat {static: forbid block @self} ; grant haste @creature.you#all eot
+
+[woe] Specter of Mortality
+hash: 38735031
+kw: flying
+etb: none "When this creature enters, you may exile one or more creature cards from your graveyard. When you do, each other creature gets -X/-X until end of turn, where X is the number of cards exiled this way."
+
+[woe] Spell Stutter
+hash: 99702a5c
+spell: cancel @spell unless(mana)
+
+[woe] Spellbook Vendor
+hash: 7f3e5cc4
+kw: vigilance
+combat: todo "At the beginning of combat on your turn, you may pay {1}. When you do, create a Sorcerer Role token attached to target creature you control."
+
+[woe] Spellscorn Coven // Take It Back
+hash: c03fa6c9
+kw: flying
+etb: discard 1 @opp
+//
+spell: bounce @spell
+
+[woe] Spider Food
+hash: b7278a7a
+spell: todo "Destroy up to one target artifact, enchantment, or creature with flying." ; token 1 Food
+
+[woe] Spiteful Hexmage
+hash: c109ab7d
+etb: base 1/1 @creature.you
+
+[woe] Splashy Spellcaster
+hash: 06d444c2
+on cast @spell.you.instant-or-sorcery: todo "Whenever you cast an instant or sorcery spell, create a Sorcerer Role token attached to up to one other target creature you control."
+
+[woe] Stingblade Assassin
+hash: b3d43d0c
+kw: flash, flying
+etb: destroy @creature.opp.damaged
+
+[woe] Stockpiling Celebrant
+hash: a84f7d6c
+etb: may bounce @permanent.you.other.!land > scry 2
+
+[woe] Stonesplitter Bolt
+hash: 60ea5291
+spell: damage X @creature+planeswalker ; todo "If this spell was bargained, it deals twice X damage to that permanent instead."
+
+[woe] Stormkeld Prowler
+hash: 0af01075
+on cast @spell.you.mv>=5: put +1/+1 2 @self
+
+[woe] Stormkeld Vanguard // Bear Down
+hash: ce1ad0bc
+static: forbid blocked-by-weak @self
+//
+spell: destroy @artifact+enchantment
+
+[woe] Storyteller Pixie
+hash: 4283c346
+kw: flying
+static: none "Whenever you cast an Adventure spell, draw a card."
+
+[woe] Succumb to the Cold
+hash: 4b89c377
+spell: tap @creature.opp#1-2 ; put stun 1 @it
+
+[woe] Sugar Rush
+hash: 12624b1e
+spell: pt +3/+0 @creature eot ; draw 1 @you
+
+[woe] Sweettooth Witch
+hash: f2f1e20b
+etb: token 1 Food
+act(mana,sac(@artifact.you.type=Food)): lose 2 @player
+
+[woe] Syr Armont, the Redeemer
+hash: a379f996
+etb: todo "When Syr Armont enters, create a Monster Role token attached to another target creature you control."
+static: todo "Enchanted creatures you control get +1/+1."
+
+[woe] Syr Ginger, the Meal Ender
+hash: 1678649c
+static: if(count(@planeswalker.opp)>=1) grant trample,hexproof,haste @self
+on dies @artifact.you.other: put +1/+1 1 @self ; scry 1
+act(mana,tap,sac(@self)): gain power(@self) @you
+
+[woe] Taken by Nightmares
+hash: 79d6a6ce
+spell: exile @creature ; if(count(@enchantment.you)>=1) scry 2
+
+[woe] Talion's Messenger
+hash: 60596e0b
+kw: flying
+static: todo "Whenever you attack with one or more Faeries, draw a card, then discard a card. When you discard a card this way, put a +1/+1 counter on target Faerie you control."
+
+[woe] Talion, the Kindly Lord
+hash: c9d72043
+kw: flying
+static: none "As Talion enters, choose a number between 1 and 10."
+static: todo "Whenever an opponent casts a spell with mana value, power, or toughness equal to the chosen number, that player loses 2 life and you draw a card."
+
+[woe] Tangled Colony
+hash: 85b8354c
+static: forbid block @self
+dies: todo "When this creature dies, create X 1/1 black Rat creature tokens with 'This token can't block,' where X is the amount of damage dealt to it this turn."
+
+[woe] Tanglespan Lookout
+hash: e57b0439
+on enters @enchantment.you.type=Aura: draw 1 @you
+
+[woe] Tattered Ratter
+hash: ee7f2891
+static: todo "Whenever a Rat you control becomes blocked, it gets +2/+0 until end of turn."
+
+[woe] Tempest Hart // Scan the Clouds
+hash: f5e48dc8
+kw: trample
+on cast @spell.you.mv>=5: put +1/+1 1 @self
+//
+spell: draw 2 @you ; discard 2 @you
+
+[woe] Tenacious Tomeseeker
+hash: b4053b82
+etb: none "When this creature enters, if it was bargained, return target instant or sorcery card from your graveyard to your hand."
+
+[woe] Territorial Witchstalker
+hash: 4905d5dc
+kw: defender
+combat: if(count(@creature.you.power>=4)>=1) pt +1/+0 @self eot ; if(count(@creature.you.power>=4)>=1) todo "This creature can attack this turn as though it didn't have defender."
+
+[woe] The Apprentice's Folly
+hash: 7c41345b
+kw: saga(3)
+chapter 1,2: todo "I, II — Choose target nontoken creature you control that doesn't have the same name as a token you control. Create a token that's a copy of it, except it isn't legendary, is a Reflection in addition to its other types, and has haste."
+chapter 3: todo "III — Sacrifice all Reflections you control."
+
+[woe] The End
+hash: 2275cdbd
+static: cheaper @self
+spell: exile @creature+planeswalker ; none "Search its controller's graveyard, hand, and library for any number of cards with the same name as that permanent and exile them. That player shuffles, then draws a card for each card exiled from their hand this way."
+
+[woe] The Goose Mother
+hash: e627914d
+kw: flying
+etb: put +1/+1 X @self ; todo "Create half X Food tokens, rounded up."
+attacks: may sacrifice @artifact.you.type=Food > draw 1 @you
+
+[woe] The Huntsman's Redemption
+hash: 56e00765
+kw: saga(3)
+chapter 1: token 1 3/3 G Beast
+chapter 2: may sacrifice @creature.you > search "a creature or basic land card, reveal it, put it into your hand, then shuffle"
+chapter 3: pt +2/+2 @creature#upto2 eot ; grant trample @it eot
+
+[woe] The Irencrag
+hash: 0f69e8b6
+act(tap): mana C
+on enters @creature.you.legendary: todo "Whenever a legendary creature you control enters, you may have The Irencrag become a legendary Equipment artifact named Everflame, Heroes' Legacy. If you do, it gains equip {3} and 'Equipped creature gets +3/+3' and loses all other abilities."
+
+[woe] The Princess Takes Flight
+hash: 57b1445d
+kw: saga(3)
+chapter 1: exile @creature#upto1 while-source
+chapter 2: pt +2/+2 @creature.you eot ; grant flying @it eot
+
+[woe] The Witch's Vanity
+hash: f4e8f097
+kw: saga(3)
+chapter 1: destroy @creature.opp.mv<=2
+chapter 2: token 1 Food
+chapter 3: todo "III — Create a Wicked Role token attached to target creature you control."
+
+[woe] Threadbind Clique // Rip the Seams
+hash: 27c5ac97
+kw: flying
+//
+spell: destroy @creature.tapped
+
+[woe] Three Blind Mice
+hash: 8396e580
+kw: saga(4)
+chapter 1: token 1 1/1 W Mouse
+chapter 2,3: copy @permanent.you.token
+chapter 4: pt +1/+1 @creature.you#all eot ; grant vigilance @creature.you#all eot
+
+[woe] Three Bowls of Porridge
+hash: e4de018e
+act(mana,tap): todo "{2}, {T}: Choose one that hasn't been chosen — • This artifact deals 2 damage to target creature. • Tap target creature. • Sacrifice this artifact. You gain 3 life."
+
+[woe] Thunderous Debut
+hash: 9b7010c9
+spell: search "look at the top twenty cards, reveal up to two creature cards, put them into your hand, then shuffle" ; todo "If this spell was bargained, put the revealed cards onto the battlefield."
+
+[woe] Toadstool Admirer
+hash: 57f49bd7
+kw: ward(mana)
+act(mana): put +1/+1 1 @self
+
+[woe] Torch the Tower
+hash: 6c4ae41f
+spell: damage 2 @creature+planeswalker ; todo "If this spell was bargained, instead it deals 3 damage to that permanent and you scry 1. If a permanent dealt damage by Torch the Tower would die this turn, exile it instead."
+
+[woe] Totentanz, Swarm Piper
+hash: d1d339c8
+on dies @creature.you.!token: token 1 1/1 B Rat {static: forbid block @self}
+act(mana): grant deathtouch @creature.you.attacking.type=Rat eot
+
+[woe] Troublemaker Ouphe
+hash: 27c2fed9
+etb: todo "When this creature enters, if it was bargained, exile target artifact or enchantment an opponent controls."
+
+[woe] Troyan, Gutsy Explorer
+hash: d3cbe724
+act(tap): none "{T}: Add {G}{U}. Spend this mana only to cast spells with mana value 5 or greater or spells with {X} in their mana costs."
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[woe] Tuinvale Guide
+hash: 3e3008d9
+kw: flying
+static: todo "Celebration — This creature gets +1/+0 and has lifelink as long as two or more nonland permanents entered the battlefield under your control this turn."
+
+[woe] Twining Twins // Swift Spiral
+hash: e2de63ba
+kw: flying, vigilance, ward(mana)
+//
+spell: todo "Exile target nontoken creature. Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[woe] Twisted Fealty
+hash: be3988e3
+spell: control @creature eot ; untap @it ; grant haste @it eot ; todo "Create a Wicked Role token attached to up to one target creature."
+
+[woe] Twisted Sewer-Witch
+hash: 581b7e7f
+etb: token 1 1/1 B Rat {static: forbid block @self} ; todo "For each Rat you control, create a Wicked Role token attached to that Rat."
+
+[woe] Two-Headed Hunter // Twice the Rage
+hash: 41498569
+kw: menace
+//
+spell: grant double-strike @creature eot
+
+[woe] Unassuming Sage
+hash: 2ac3d42e
+etb: todo "When this creature enters, you may pay {2}. If you do, create a Sorcerer Role token attached to it."
+
+[woe] Unruly Catapult
+hash: d34c12ac
+kw: defender
+act(tap): damage 1 @opp
+on cast @spell.you.instant-or-sorcery: untap @self
+
+[woe] Up the Beanstalk
+hash: fb0e99cc
+etb: draw 1 @you
+on cast @spell.you.mv>=5: draw 1 @you
+
+[woe] Vantress Transmuter // Croaking Curse
+hash: 4e2ea98d
+//
+spell: tap @creature ; todo "Create a Cursed Role token attached to it."
+
+[woe] Verdant Outrider
+hash: 04a7838d
+act(mana): forbid blocked-by-weak @self eot
+
+[woe] Virtue of Courage // Embereth Blaze
+hash: 7a20aa52
+static: none "Whenever a source you control deals noncombat damage to an opponent, you may exile that many cards from the top of your library. You may play those cards this turn."
+//
+spell: damage 2 @any
+
+[woe] Virtue of Knowledge // Vantress Visions
+hash: 4dddefa2
+static: todo "If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+//
+spell: todo "Copy target activated or triggered ability you control. You may choose new targets for the copy."
+
+[woe] Virtue of Loyalty // Ardenvale Fealty
+hash: 439212f3
+endstep: put +1/+1 1 @creature.you#all ; untap @creature.you#all
+//
+spell: token 1 2/2 W Knight with=vigilance
+
+[woe] Virtue of Persistence // Locthwain Scorn
+hash: d8cd91b5
+upkeep: raise @card.creature.gy
+//
+spell: pt -3/-3 @creature eot ; gain 2 @you
+
+[woe] Virtue of Strength // Garenbrig Growth
+hash: 37fced50
+static: none "If you tap a basic land for mana, it produces three times as much of that mana instead."
+//
+spell: regrow @creature+land.you.gy
+
+[woe] Voracious Vermin
+hash: de8e2b10
+etb: token 1 1/1 B Rat {static: forbid block @self}
+on dies @creature.you.other: put +1/+1 1 @self
+
+[woe] Warehouse Tabby
+hash: 3110008e
+on dies @enchantment.you: token 1 1/1 B Rat {static: forbid block @self}
+act(mana): grant deathtouch @self eot
+
+[woe] Water Wings
+hash: 4978147b
+spell: base 4/4 @creature.you eot ; grant flying,hexproof @it eot
+
+[woe] Welcome to Sweettooth
+hash: 02589c2a
+kw: saga(3)
+chapter 1: token 1 1/1 W Human
+chapter 2: token 1 Food
+chapter 3: put +1/+1 1 @creature.you ; put +1/+1 count(@artifact.you.type=Food) @it
+
+[woe] Werefox Bodyguard
+hash: e31867f9
+kw: flash
+etb: exile @creature.other.!type=Fox#upto1 while-source
+act(mana,sac(@self)): gain 2 @you
+
+[woe] Wicked Visitor
+hash: 583d2c1c
+on dies @enchantment.you: lose 1 @opp
+
+[woe] Wildwood Mentor
+hash: 1c077df4
+on enters @permanent.you.token: put +1/+1 1 @self
+attacks: todo "Whenever this creature attacks, another target attacking creature gets +X/+X until end of turn, where X is this creature's power."
+
+[woe] Will, Scion of Peace
+hash: f26d0146
+kw: vigilance
+act(tap) sorcery: cheaper @spell.you
+
+[woe] Witch's Mark
+hash: c2598727
+spell: may discard 1 @you > draw 2 @you ; todo "Create a Wicked Role token attached to up to one target creature you control."
+
+[woe] Witchstalker Frenzy
+hash: 5a51e106
+static: cheaper @self
+spell: damage 5 @creature
+
+[woe] Woodland Acolyte // Mend the Wilds
+hash: 6ccba768
+etb: draw 1 @you
+//
+spell: none "Put target permanent card from your graveyard on top of your library."
+
+[woe] Yenna, Redtooth Regent
+hash: e8fd25f6
+act(mana,tap) sorcery: todo "{2}, {T}: Choose target enchantment you control that doesn't have the same name as another permanent you control. Create a token that's a copy of it, except it isn't legendary. If the token is an Aura, untap Yenna, then scry 2. Activate only as a sorcery."

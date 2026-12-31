@@ -1,0 +1,1403 @@
+[ltr] Andúril, Flame of the West
+hash: 80bb8ce7
+static: pt +3/+1 @attached
+on attacks @attached: token 2 1/1 W Spirit with=flying tapped ; todo "If equipped creature is legendary, instead create two of those tokens that are tapped and attacking."
+kw: equip(mana)
+
+[ltr] Aragorn and Arwen, Wed
+hash: ae32f922
+kw: vigilance
+etb: put +1/+1 1 @creature.you.other#all ; gain count(@creature.you.other) @you
+attacks: put +1/+1 1 @creature.you.other#all ; gain count(@creature.you.other) @you
+
+[ltr] Aragorn, Company Leader
+hash: 03da28b1
+static: todo "Whenever the Ring tempts you, if you chose a creature other than Aragorn as your Ring-bearer, put your choice of a counter from among first strike, vigilance, deathtouch, and lifelink on Aragorn."
+static: todo "Whenever you put one or more counters on Aragorn, put one of each of those kinds of counters on up to one other target creature."
+
+[ltr] Aragorn, the Uniter
+hash: 73075c96
+on cast @spell.you.color=W: token 1 1/1 W Human,Soldier
+on cast @spell.you.color=U: scry 2
+on cast @spell.you.color=R: damage 3 @opp
+on cast @spell.you.color=G: pt +4/+4 @creature eot
+
+[ltr] Arwen Undómiel
+hash: 8cd8533a
+on scry @you: put +1/+1 1 @creature
+act(mana): scry 2
+
+[ltr] Arwen's Gift
+hash: d932bc46
+static: cheaper @self
+spell: scry 2 ; draw 2 @you
+
+[ltr] Arwen, Mortal Queen
+hash: 75f0e255
+static: todo "Arwen enters with an indestructible counter on her."
+static: todo "{1}, Remove an indestructible counter from Arwen: Another target creature gains indestructible until end of turn. Put a +1/+1 counter and a lifelink counter on that creature and a +1/+1 counter and a lifelink counter on Arwen."
+
+[ltr] Assault on Osgiliath
+hash: 53494d9d
+spell: amass Orcs X ; grant double-strike,haste @creature.you.type=Goblin#all eot ; grant double-strike,haste @creature.you.type=Orc#all eot
+
+[ltr] Bag End Porter
+hash: e8cf62e4
+attacks: pt +1/+1 @self eot each(@creature.you.legendary)
+
+[ltr] Banish from Edoras
+hash: 99aca7a1
+static: cheaper @self
+spell: exile @creature
+
+[ltr] Barad-dûr
+hash: 3cde978a
+static: if(count(@creature.you.legendary)=0) enters-tapped
+act(tap): mana B
+act(mana,tap): if(died) amass Orcs X
+
+[ltr] Barrow-Blade
+hash: 452134a4
+static: pt +1/+1 @attached
+static: todo "Whenever equipped creature blocks or becomes blocked by a creature, that creature loses all abilities until end of turn."
+kw: equip(mana)
+
+[ltr] Battle-Scarred Goblin
+hash: 69185cb3
+static: todo "Whenever this creature becomes blocked, it deals 1 damage to each creature blocking it."
+
+[ltr] Bewitching Leechcraft
+hash: 1716733a
+kw: enchant(creature)
+etb: tap @attached
+static: todo "Enchanted creature has 'If this creature would untap during your untap step, remove a +1/+1 counter from it instead. If you do, untap it.' (Otherwise, it doesn't untap.)"
+
+[ltr] Bilbo's Ring
+hash: 43601351
+static: if(your-turn) grant hexproof @attached
+static: if(your-turn) forbid be-blocked @attached
+on attacks @attached: if(count(@creature.you.attacking)=1) draw 1 @you ; if(count(@creature.you.attacking)=1) lose 1 @you
+kw: equip(mana)
+
+[ltr] Bilbo, Retired Burglar
+hash: 7afdb97b
+static: todo "When Bilbo enters or leaves the battlefield, the Ring tempts you."
+hits: token 1 Treasure
+
+[ltr] Bill Ferny, Bree Swindler
+hash: c5c72992
+static: todo "Whenever Bill Ferny becomes blocked, choose one - Create a Treasure token; or target opponent gains control of target Horse you control. If they do, remove Bill Ferny from combat and create three Treasure tokens."
+
+[ltr] Bill the Pony
+hash: 7e5342d4
+etb: token 2 Food
+act(sac(@artifact.you.type=Food)): todo "Until end of turn, target creature you control assigns combat damage equal to its toughness rather than its power."
+
+[ltr] Birthday Escape
+hash: 0a5b5cb9
+spell: draw 1 @you ; todo "The Ring tempts you."
+
+[ltr] Bitter Downfall
+hash: f51af45b
+static: cheaper @self
+spell: destroy @creature ; lose 2 @controller
+
+[ltr] Bombadil's Song
+hash: 3c0b4e38
+spell: pt +1/+1 @creature.you eot ; grant hexproof @it eot ; todo "The Ring tempts you."
+
+[ltr] Book of Mazarbul
+hash: 1d4623d9
+kw: saga(3)
+chapter 1: amass Orcs 1
+chapter 2: amass Orcs 2
+chapter 3: pt +1/+0 @creature.you#all eot ; grant menace @creature.you#all eot
+
+[ltr] Borne Upon a Wind
+hash: 7dcb0271
+spell: none "You may cast spells this turn as though they had flash." ; draw 1 @you
+
+[ltr] Boromir, Warden of the Tower
+hash: 0e6daca7
+kw: vigilance
+static: none "Whenever an opponent casts a spell, if no mana was spent to cast it, counter that spell."
+act(sac(@self)): grant indestructible @creature.you#all eot ; todo "The Ring tempts you."
+
+[ltr] Brandywine Farmer
+hash: 5b04201b
+etb: token 1 Food
+on leaves @self: token 1 Food
+
+[ltr] Breaking of the Fellowship
+hash: 54a304bc
+spell: todo "Target creature an opponent controls deals damage equal to its power to another target creature that player controls. The Ring tempts you."
+
+[ltr] Butterbur, Bree Innkeeper
+hash: 20bb925d
+endstep: if(count(@artifact.you.type=Food)=0) token 1 Food
+
+[ltr] Call of the Ring
+hash: aa699454
+upkeep: todo "The Ring tempts you."
+static: todo "Whenever you choose a creature as your Ring-bearer, you may pay 2 life. If you do, draw a card."
+
+[ltr] Captain of Umbar
+hash: cf62032f
+act(mana,tap): draw 1 @you ; discard 1 @you
+
+[ltr] Cast into the Fire
+hash: a3b6443b
+spell: choose 1
+mode: damage 1 @creature#upto2
+mode: exile @artifact
+
+[ltr] Celeborn the Wise
+hash: 09fb678c
+on attacks @creature.you.type=Elf once: scry 1
+on scry @you: todo "Celeborn gets +1/+1 until end of turn for each card looked at while scrying this way."
+
+[ltr] Chance-Met Elves
+hash: b5c6ef20
+on scry @you once: put +1/+1 1 @self
+
+[ltr] Cirith Ungol Patrol
+hash: c16c7a3b
+act(mana,tap,sac(@creature.you.other)): draw 1 @you ; token 1 Food
+
+[ltr] Claim the Precious
+hash: 2e5186ec
+spell: destroy @creature ; todo "The Ring tempts you."
+
+[ltr] Council's Deliberation
+hash: ffd6b440
+spell: draw 1 @you
+static: none "Whenever you scry, if you control an Island, you may exile this card from your graveyard. If you do, draw a card."
+
+[ltr] Dawn of a New Age
+hash: 50f2bca9
+static: todo "This enchantment enters with a hope counter on it for each creature you control."
+endstep: todo "Remove a hope counter from this enchantment. If you do, draw a card. Then if this enchantment has no hope counters on it, sacrifice it and you gain 4 life."
+
+[ltr] Deceive the Messenger
+hash: b98b17c3
+spell: pt -3/-0 @creature eot ; amass Orcs 1
+
+[ltr] Delighted Halfling
+hash: 8cd51d8b
+act(tap): mana C
+act(tap): mana any ; none "Spend this mana only to cast a legendary spell, and that spell can't be countered."
+
+[ltr] Denethor, Ruling Steward
+hash: 4f6708e7
+endstep: todo "If a creature died under your control this turn, create a 1/1 white Human Soldier creature token."
+act(mana,sac(@creature.you.other)): lose 1 @opp ; gain 1 @you
+
+[ltr] Display of Power
+hash: a655b279
+spell: none "This spell can't be copied. Copy any number of target instant and/or sorcery spells. You may choose new targets for the copies."
+
+[ltr] Doors of Durin
+hash: 6fb5fd44
+static: todo "Whenever you attack, scry 2, then you may reveal the top card of your library. If a creature card is revealed this way, put it onto the battlefield tapped and attacking. Until your next turn, it gains trample if you control a Dwarf and hexproof if you control an Elf."
+
+[ltr] Dreadful as the Storm
+hash: 6d69dacb
+spell: base 5/5 @creature eot ; todo "The Ring tempts you."
+
+[ltr] Dunland Crebain
+hash: f027a2e5
+kw: flying
+etb: amass Orcs 2
+
+[ltr] Dúnedain Blade
+hash: 95fbbda1
+static: pt +2/+1 @attached
+kw: equip(mana)
+
+[ltr] Dúnedain Rangers
+hash: c7b871c5
+on enters @land.you: todo "If you don't control a Ring-bearer, the Ring tempts you."
+
+[ltr] Eagle of Deliverance
+hash: 8e5b5a18
+kw: flying
+etb: todo "Put an indestructible counter on another target creature you control. Draw a card if that creature's power is 2 or less."
+
+[ltr] Eagles of the North
+hash: 4b930e0d
+kw: flying
+etb: pt +1/+0 @creature.you#all eot ; grant first-strike @creature.you#all eot
+kw: typecycling(Plains,mana)
+
+[ltr] East-Mark Cavalier
+hash: ad4cd13c
+kw: vigilance
+deals: todo "Whenever this creature deals damage to a Goblin or Orc, destroy that creature."
+
+[ltr] Easterling Vanguard
+hash: 09b2176f
+dies: amass Orcs 1
+
+[ltr] Eastfarthing Farmer
+hash: 92322cf3
+etb: token 1 Food ; todo "When you do, target creature you control gets +1/+1 until end of turn for each Food you control."
+
+[ltr] Elanor Gardner
+hash: 1f529400
+etb: token 1 Food
+endstep: none "If you sacrificed a Food this turn, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+
+[ltr] Elrond, Lord of Rivendell
+hash: 5f04e3e2
+on enters @creature.you: scry 1 ; todo "If this is the second time this ability has resolved this turn, the Ring tempts you."
+
+[ltr] Elrond, Master of Healing
+hash: 6f96dbf7
+on scry @you: todo "Put a +1/+1 counter on each of up to X target creatures, where X is the number of cards looked at while scrying this way."
+static: none "Whenever a creature you control with a +1/+1 counter on it becomes the target of a spell or ability an opponent controls, you may draw a card."
+
+[ltr] Elven Chorus
+hash: 873a8755
+static: none "You may look at the top card of your library any time."
+static: none "You may cast creature spells from the top of your library."
+static: none "Creatures you control have '{T}: Add one mana of any color.'"
+
+[ltr] Elven Farsight
+hash: cfdb8933
+spell: scry 3 ; none "Then you may reveal the top card of your library. If a creature card is revealed this way, draw a card."
+
+[ltr] Elvish Mariner
+hash: a9ad68b9
+attacks: scry 1
+on scry @you: todo "Tap up to X target nonland permanents, where X is the number of cards looked at while scrying this way."
+
+[ltr] Enraged Huorn
+hash: d9db2fff
+kw: trample
+etb: todo "The Ring tempts you."
+
+[ltr] Ent's Fury
+hash: c0d11e9c
+spell: todo "Put a +1/+1 counter on target creature you control if its power is 4 or greater. Then that creature gets +1/+1 until end of turn and fights target creature you don't control."
+
+[ltr] Ent-Draught Basin
+hash: ed3db13d
+act(mana,tap) sorcery: todo "Put a +1/+1 counter on target creature with power X."
+
+[ltr] Entish Restoration
+hash: 03b6325b
+spell: sacrifice @land.you ; none "Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. If you control a creature with power 4 or greater, instead search for up to three."
+
+[ltr] Erebor Flamesmith
+hash: c19fcaa8
+on cast @spell.you.instant-or-sorcery: damage 1 @opp
+
+[ltr] Erkenbrand, Lord of Westfold
+hash: 711668c4
+on enters @creature.you.type=Human: pt +1/+0 @creature.you#all eot
+
+[ltr] Errand-Rider of Gondor
+hash: 6c2c1ae7
+etb: draw 1 @you ; none "Then if you don't control a legendary creature, put a card from your hand on the bottom of your library."
+
+[ltr] Escape from Orthanc
+hash: c6991515
+spell: pt +1/+3 @creature eot ; grant flying @it eot ; untap @it
+
+[ltr] Esquire of the King
+hash: 442f0787
+act(mana,tap): pt +1/+1 @creature.you#all eot
+static: cheaper @self
+
+[ltr] Fall of Cair Andros
+hash: 9f8c34b7
+static: todo "Whenever a creature an opponent controls is dealt excess noncombat damage, amass Orcs X, where X is that excess damage."
+act(mana): damage 7 @creature
+
+[ltr] Fall of Gil-galad
+hash: b1b6dc92
+kw: saga(3)
+chapter 1: scry 2
+chapter 2: put +1/+1 2 @creature.you
+chapter 3: grant {dies: draw 2 @you} @creature.you eot ; fight @it @creature.other#upto1
+
+[ltr] Fangorn, Tree Shepherd
+hash: fd6c0a83
+static: grant vigilance @creature.you.type=Treefolk#all
+static: none "Whenever one or more Treefolk you control attack, add twice that much {G}."
+static: none "You don't lose unspent green mana as steps and phases end."
+
+[ltr] Faramir, Field Commander
+hash: 55b23a9b
+endstep: todo "If a creature died under your control this turn, draw a card."
+static: todo "Whenever the Ring tempts you, if you chose a creature other than Faramir as your Ring-bearer, create a 1/1 white Human Soldier creature token."
+
+[ltr] Faramir, Prince of Ithilien
+hash: 15f71700
+endstep: todo "Choose an opponent. At the beginning of that player's next end step, you draw a card if they didn't attack you that turn. Otherwise, create three 1/1 white Human Soldier creature tokens."
+
+[ltr] Fear, Fire, Foes!
+hash: f3da548e
+spell: todo "Damage can't be prevented this turn. Fear, Fire, Foes! deals X damage to target creature and 1 damage to each other creature with the same controller."
+
+[ltr] Fiery Inscription
+hash: bbf0cf2e
+etb: todo "The Ring tempts you."
+on cast @spell.you.instant-or-sorcery: damage 2 @opp
+
+[ltr] Fire of Orthanc
+hash: 7ce59710
+spell: destroy @artifact+land ; forbid block @creature.!has=flying#all eot
+
+[ltr] Fires of Mount Doom
+hash: 23303172
+etb: damage 2 @creature.opp ; todo "Destroy all Equipment attached to that creature."
+act(mana): none "Exile the top card of your library. You may play that card this turn. When you play a card this way, Fires of Mount Doom deals 2 damage to each player."
+
+[ltr] Flame of Anor
+hash: 361335a5
+static: todo "If you control a Wizard as you cast this spell, you may choose two instead."
+spell: choose 1
+mode: draw 2 @player
+mode: destroy @artifact
+mode: damage 5 @creature
+
+[ltr] Flowering of the White Tree
+hash: 64a3e13f
+static: pt +2/+1 @creature.you.legendary#all ; none "Legendary creatures you control have ward {1}."
+static: pt +1/+1 @creature.you.!legendary#all
+
+[ltr] Fog on the Barrow-Downs
+hash: 132df307
+kw: enchant(creature)
+static: forbid attack @attached ; forbid block @attached
+static: todo "Enchanted creature is a Spirit and loses all other creature types."
+
+[ltr] Foray of Orcs
+hash: 9fc15c87
+spell: amass Orcs 2 ; todo "When you do, Foray of Orcs deals X damage to target creature an opponent controls, where X is the amassed Army's power."
+
+[ltr] Forge Anew
+hash: 5b31e0b7
+etb: raise @card.equipment.you.gy
+static: none "During your turn, you may activate equip abilities any time you could cast an instant."
+static: none "You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns."
+
+[ltr] Friendly Rivalry
+hash: 1ae791e0
+spell: todo "Target creature you control and up to one other target legendary creature you control each deal damage equal to their power to target creature you don't control."
+
+[ltr] Frodo Baggins
+hash: c831ec8e
+on enters @creature.you.legendary: todo "The Ring tempts you."
+static: todo "As long as Frodo Baggins is your Ring-bearer, it must be blocked if able."
+
+[ltr] Frodo, Determined Hero
+hash: edcaf2f8
+static: todo "Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo."
+static: if(your-turn) prevent damage @self
+
+[ltr] Frodo, Sauron's Bane
+hash: c3e9a463
+act(mana): todo "If Frodo is a Citizen, it becomes a Halfling Scout with base power and toughness 2/3 and lifelink."
+act(mana): todo "If Frodo is a Scout, it becomes a Halfling Rogue with 'Whenever this creature deals combat damage to a player, that player loses the game if the Ring has tempted you four or more times this game. Otherwise, the Ring tempts you.'"
+
+[ltr] Galadhrim Bow
+hash: 7e6ab0a5
+kw: flash
+etb: attach @self @creature.you ; untap @it
+static: pt +1/+2 @attached
+static: grant reach @attached
+kw: equip(mana)
+
+[ltr] Galadhrim Guide
+hash: 1afbe654
+etb: scry 2
+
+[ltr] Galadriel of Lothlórien
+hash: 357ff256
+static: todo "Whenever the Ring tempts you, if you chose a creature other than Galadriel as your Ring-bearer, scry 3."
+on scry @you: todo "You may reveal the top card of your library. If a land card is revealed this way, put it onto the battlefield tapped."
+
+[ltr] Galadriel, Gift-Giver
+hash: a21c54b7
+etb: choose 1
+mode: put +1/+1 1 @creature.other
+mode: token 1 Food
+mode: token 1 Treasure
+attacks: choose 1
+mode: put +1/+1 1 @creature.other
+mode: token 1 Food
+mode: token 1 Treasure
+
+[ltr] Gandalf the Grey
+hash: c4375a86
+on cast @spell.you.instant-or-sorcery: todo "Choose one that hasn't been chosen - You may tap or untap target permanent; Gandalf deals 3 damage to each opponent; copy target instant or sorcery spell you control, you may choose new targets for the copy; or put Gandalf on top of its owner's library."
+
+[ltr] Gandalf the White
+hash: 97ff78b1
+kw: flash
+static: none "You may cast legendary spells and artifact spells as though they had flash."
+static: todo "If a legendary permanent or an artifact entering or leaving the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+
+[ltr] Gandalf's Sanction
+hash: 30d292f6
+spell: todo "Gandalf's Sanction deals X damage to target creature, where X is the number of instant and sorcery cards in your graveyard. Excess damage is dealt to that creature's controller instead."
+
+[ltr] Gandalf, Friend of the Shire
+hash: b1b19195
+kw: flash
+static: none "You may cast sorcery spells as though they had flash."
+static: none "Whenever the Ring tempts you, if you chose a creature other than Gandalf as your Ring-bearer, draw a card."
+
+[ltr] Gandalf, White Rider
+hash: d5edaa58
+kw: vigilance
+on cast @spell.you: pt +1/+0 @creature.you#all eot ; scry 1
+dies: none "You may put it into its owner's library fifth from the top."
+
+[ltr] Generous Ent
+hash: 93c372ae
+kw: reach
+etb: token 1 Food
+kw: typecycling(Forest,mana)
+
+[ltr] Gift of Strands
+hash: 0fdb03e5
+kw: flash, enchant(creature)
+etb: scry 2
+static: pt +3/+3 @attached
+
+[ltr] Gimli's Axe
+hash: 692858d8
+static: pt +3/+0 @attached
+static: todo "As long as equipped creature is legendary, it has menace."
+kw: equip(mana)
+
+[ltr] Gimli's Fury
+hash: b5eac482
+spell: pt +3/+2 @creature eot ; todo "If it's legendary, it also gains trample until end of turn."
+
+[ltr] Gimli, Counter of Kills
+hash: 66e5769d
+kw: trample
+on dies @creature.opp: damage 1 @controller
+
+[ltr] Gimli, Mournful Avenger
+hash: b4f813a1
+static: todo "Gimli has indestructible as long as two or more creatures died under your control this turn."
+on dies @creature.you.other: put +1/+1 1 @self ; todo "When this ability resolves for the third time this turn, Gimli fights up to one target creature you don't control."
+
+[ltr] Glamdring
+hash: 39d9faf4
+static: grant first-strike @attached
+static: pt +1/+0 @attached each(@card.instant-or-sorcery.you.gy)
+static: none "Whenever equipped creature deals combat damage to a player, you may cast an instant or sorcery spell from your hand with mana value less than or equal to that damage without paying its mana cost."
+kw: equip(mana)
+
+[ltr] Glorfindel, Dauntless Rescuer
+hash: 0956d9e2
+on scry @you: todo "Choose one and Glorfindel gets +1/+1 until end of turn - Glorfindel must be blocked this turn if able; or Glorfindel can't be blocked by more than one creature each combat this turn."
+
+[ltr] Glorious Gale
+hash: 2c6cef17
+spell: cancel @spell.creature ; none "If it was a legendary spell, the Ring tempts you."
+
+[ltr] Glóin, Dwarf Emissary
+hash: 99ebee44
+static: none "Whenever you cast a historic spell, create a Treasure token. This ability triggers only once each turn."
+act(tap,sac(@artifact.you.type=Treasure)): todo "Goad target creature."
+
+[ltr] Goblin Fireleaper
+hash: 30b3a9a1
+act(mana): pt +1/+0 @self eot
+dies: damage power(@self) @creature.opp
+
+[ltr] Goldberry, River-Daughter
+hash: 53168c64
+act(tap): todo "Move a counter of each kind not on Goldberry from another target permanent you control onto Goldberry."
+act(mana,tap): todo "Move one or more counters from Goldberry onto another target permanent you control. If you do, draw a card."
+
+[ltr] Gollum's Bite
+hash: f3c405c8
+spell: pt -2/-2 @creature eot
+static: todo "{3}{B}, Exile this card from your graveyard: The Ring tempts you. Activate only as a sorcery."
+
+[ltr] Gollum, Patient Plotter
+hash: 9becdc38
+on leaves @self: todo "The Ring tempts you."
+static: none "{B}, Sacrifice a creature: Return this card from your graveyard to your hand. Activate only as a sorcery."
+
+[ltr] Gollum, Scheming Guide
+hash: 304457fc
+attacks: todo "Look at the top two cards of your library, put them back in any order, then choose land or nonland. An opponent guesses whether the top card of your library is the chosen kind. Reveal that card. If they guessed right, remove Gollum from combat. Otherwise, you draw a card and Gollum can't be blocked this turn."
+
+[ltr] Gorbag of Minas Morgul
+hash: dbcc838f
+static: none "Whenever a Goblin or Orc you control deals combat damage to a player, you may sacrifice it. When you do, choose one - Draw a card; or create a Treasure token."
+
+[ltr] Gothmog, Morgul Lieutenant
+hash: 8f4606ef
+etb: amass Orcs 1
+static: grant deathtouch @creature.you.token#all
+
+[ltr] Great Hall of the Citadel
+hash: 8a1153dc
+act(tap): mana C
+act(mana,tap): mana any ; none "Add two mana in any combination of colors. Spend this mana only to cast legendary spells."
+
+[ltr] Grey Havens Navigator
+hash: 5dc93557
+kw: flash
+etb: scry 1
+
+[ltr] Grishnákh, Brash Instigator
+hash: 7e462afb
+etb: amass Orcs 2 ; todo "When you do, until end of turn, gain control of target nonlegendary creature an opponent controls with power less than or equal to the amassed Army's power. Untap that creature. It gains haste until end of turn."
+
+[ltr] Grond, the Gatebreaker
+hash: 2216bf27
+kw: trample, crew(3)
+static: todo "As long as it's your turn and you control an Army, Grond is an artifact creature."
+
+[ltr] Gríma Wormtongue
+hash: 5485702e
+static: todo "Your opponents can't gain life."
+act(tap,sac(@creature.you.other)): lose 1 @player ; todo "If the sacrificed creature was legendary, amass Orcs 2."
+
+[ltr] Gwaihir the Windlord
+hash: 66cf799c
+static: cheaper @self
+kw: flying, vigilance
+static: grant vigilance @creature.you.other.type=Bird#all
+
+[ltr] Haradrim Spearmaster
+hash: 1d4ff362
+kw: reach
+combat: pt +1/+0 @creature.you.other eot
+
+[ltr] Haunt of the Dead Marshes
+hash: 735362d6
+etb: scry 1
+static: none "{2}{B}: Return this card from your graveyard to the battlefield tapped. Activate only if you control a legendary creature."
+
+[ltr] Hew the Entwood
+hash: e5df7d82
+spell: none "Sacrifice any number of lands. Reveal the top X cards of your library, where X is the number of lands sacrificed this way. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order."
+
+[ltr] Hithlain Knots
+hash: 5a44e90f
+spell: tap @creature ; scry 1 ; draw 1 @you
+
+[ltr] Hobbit's Sting
+hash: a572cd69
+spell: todo "Hobbit's Sting deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control."
+
+[ltr] Horn of Gondor
+hash: d33401fa
+etb: token 1 1/1 W Human,Soldier
+act(mana,tap): token count(@creature.you.type=Human) 1/1 W Human,Soldier
+
+[ltr] Horn of the Mark
+hash: ea513a20
+static: none "Whenever two or more creatures you control attack a player, look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[ltr] Horses of the Bruinen
+hash: a3fbc255
+spell: bounce @creature#upto2 ; scry 1 ; todo "The Ring tempts you."
+
+[ltr] Improvised Club
+hash: b228f646
+cost: sac(@artifact+creature.you)
+spell: damage 4 @any
+
+[ltr] Inherited Envelope
+hash: e7f2c815
+etb: todo "The Ring tempts you."
+act(tap): mana any
+
+[ltr] Ioreth of the Healing House
+hash: a22fb2a1
+act(tap): untap @permanent.other
+act(tap): untap @creature.legendary.other#2
+
+[ltr] Isildur's Fateful Strike
+hash: 51c6d798
+spell: todo "You may cast a legendary instant only if you control a legendary creature or planeswalker. Destroy target creature. If its controller has more than four cards in hand, they exile cards from their hand equal to the difference."
+
+[ltr] Isolation at Orthanc
+hash: 0a328ec0
+spell: tuck @creature
+
+[ltr] Ithilien Kingfisher
+hash: bb81b445
+kw: flying
+dies: draw 1 @you
+
+[ltr] King of the Oathbreakers
+hash: 9d335ccd
+kw: flying
+static: todo "Whenever King of the Oathbreakers or another Spirit you control becomes the target of a spell, it phases out."
+static: todo "Whenever King of the Oathbreakers or another Spirit you control phases in, create a tapped 1/1 white Spirit creature token with flying."
+
+[ltr] Knight of the Keep
+hash: 811c9dc5
+vanilla
+
+[ltr] Knights of Dol Amroth
+hash: 4abfe626
+static: none "Whenever you draw your second card each turn, put a +1/+1 counter on this creature."
+
+[ltr] Landroval, Horizon Witness
+hash: 6be5259d
+kw: flying
+static: todo "Whenever two or more creatures you control attack a player, target attacking creature without flying gains flying until end of turn."
+
+[ltr] Lash of the Balrog
+hash: 83d8a5aa
+cost: sac(@creature.you)|mana
+spell: destroy @creature
+
+[ltr] Last March of the Ents
+hash: 64e1026f
+static: none "This spell can't be countered."
+spell: none "Draw cards equal to the greatest toughness among creatures you control, then put any number of creature cards from your hand onto the battlefield."
+
+[ltr] Legolas, Counter of Kills
+hash: 5b96af2d
+kw: reach
+on scry @you once: may untap @self
+on dies @creature.opp: put +1/+1 1 @self
+
+[ltr] Legolas, Master Archer
+hash: 5eb0d0ee
+kw: reach
+static: todo "Whenever you cast a spell that targets Legolas, put a +1/+1 counter on Legolas."
+static: todo "Whenever you cast a spell that targets a creature you don't control, Legolas deals damage equal to its power to up to one target creature."
+
+[ltr] Lembas
+hash: 8405648f
+etb: scry 1 ; draw 1 @you
+act(mana,tap,sac(@self)): gain 3 @you
+static: none "When this artifact is put into a graveyard from the battlefield, its owner shuffles it into their library."
+
+[ltr] Lobelia Sackville-Baggins
+hash: d0a54e9e
+kw: flash, menace
+etb: none "Exile target creature card from an opponent's graveyard that was put there from the battlefield this turn, then create X Treasure tokens, where X is the exiled card's power."
+
+[ltr] Long List of the Ents
+hash: 1885603c
+kw: saga(6)
+chapter 1,2,3,4,5,6: todo "Note a creature type that hasn't been noted for this Saga. When you next cast a creature spell of that type this turn, that creature enters with an additional +1/+1 counter on it."
+
+[ltr] Lost Isle Calling
+hash: 1e1aa7fa
+on scry @you: none "Put a verse counter on this enchantment."
+static: todo "{4}{U}{U}, Exile this enchantment: Draw a card for each verse counter on this enchantment. If it had seven or more verse counters on it, take an extra turn after this one. Activate only as a sorcery."
+
+[ltr] Lost to Legend
+hash: 6f4caf6a
+spell: todo "Put target nonland historic permanent into its owner's library fourth from the top."
+
+[ltr] Lothlórien Lookout
+hash: 3ed8665d
+attacks: scry 1
+
+[ltr] Lotho, Corrupt Shirriff
+hash: 417d3589
+static: todo "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token."
+
+[ltr] Lórien Revealed
+hash: 3d426094
+spell: draw 3 @you
+kw: typecycling(Island,mana)
+
+[ltr] Many Partings
+hash: d595bfa2
+spell: search "a basic land card" ; token 1 Food
+
+[ltr] March from the Black Gate
+hash: 11d86bdb
+etb: amass Orcs 1
+on attacks @creature.you.type=Army: amass Orcs 1
+
+[ltr] Mauhúr, Uruk-hai Captain
+hash: 5718684e
+kw: menace
+static: todo "If one or more +1/+1 counters would be put on an Army, Goblin, or Orc you control, that many plus one +1/+1 counters are put on it instead."
+
+[ltr] Meneldor, Swift Savior
+hash: 5533185d
+kw: flying
+hits: blink @creature.you#upto1
+
+[ltr] Meriadoc Brandybuck
+hash: 4a4eb54d
+on attacks @creature.you.type=Halfling once: token 1 Food
+
+[ltr] Merry, Esquire of Rohan
+hash: 2badac68
+kw: haste
+static: todo "Merry has first strike as long as it's equipped."
+static: todo "Whenever you attack with Merry and another legendary creature, draw a card."
+
+[ltr] Minas Tirith
+hash: 2ac87ea3
+static: if(count(@creature.you.legendary)=0) enters-tapped
+act(tap): mana W
+act(mana,tap): none "Draw a card. Activate only if you attacked with two or more creatures this turn."
+
+[ltr] Minas Tirith Garrison
+hash: f8475be6
+static: todo "Minas Tirith Garrison's power is equal to the number of cards in your hand."
+attacks: none "You may tap any number of untapped Humans you control. Draw a card for each Human tapped this way."
+
+[ltr] Mines of Moria
+hash: 99c38685
+static: if(count(@creature.you.legendary)=0) enters-tapped
+act(tap): mana R
+act(mana,tap,exile(@card.you.gy#3)): token 2 Treasure
+
+[ltr] Mirkwood Bats
+hash: 279a5e20
+kw: flying
+static: todo "Whenever you create or sacrifice a token, each opponent loses 1 life."
+
+[ltr] Mirkwood Channeler
+hash: d5261f01
+combat: grant trample @creature.you.type=Elf eot ; pt +1/+1 @it each(@land.you.type=Forest) eot
+
+[ltr] Mirkwood Spider
+hash: beab7d23
+kw: deathtouch
+attacks: grant deathtouch @creature.you.legendary eot
+
+[ltr] Mirror of Galadriel
+hash: c4aee22c
+act(mana,tap): scry 1 ; draw 1 @you
+static: cheaper @self
+
+[ltr] Mirrormere Guardian
+hash: dc08b9ca
+dies: todo "The Ring tempts you."
+
+[ltr] Mithril Coat
+hash: aebbaab3
+kw: flash, indestructible, equip(mana)
+etb: attach @self @creature.you.legendary
+static: grant indestructible @attached
+
+[ltr] Mordor Muster
+hash: 0492344b
+spell: draw 1 @you ; lose 1 @you ; amass Orcs 1
+
+[ltr] Mordor Trebuchet
+hash: b50b8e27
+kw: defender
+static: todo "Whenever you attack with one or more Goblins and/or Orcs, create a 2/1 colorless Construct artifact creature token with flying named Ballistic Boulder that's tapped and attacking. Sacrifice that token at end of combat."
+
+[ltr] Morgul-Knife Wound
+hash: efc4ee42
+kw: enchant(creature)
+static: pt -3/-0 @attached
+static: todo "Enchanted creature has 'At the beginning of your upkeep, exile this creature unless you pay 2 life.'"
+
+[ltr] Moria Marauder
+hash: b789acd0
+kw: double-strike
+static: none "Whenever a Goblin or Orc you control deals combat damage to a player, exile the top card of your library. You may play that card this turn."
+
+[ltr] Mount Doom
+hash: 98d2e1cc
+act(tap,life(1)): mana B|R
+act(mana,tap): damage 1 @opp
+act(mana,tap,sac(@self),sac(@artifact.legendary.you)) sorcery: todo "Choose up to two creatures, then destroy the rest."
+
+[ltr] Mushroom Watchdogs
+hash: 839528c9
+static: todo "Sacrifice a Food: Put a +1/+1 counter on this creature. It gains vigilance until end of turn. Activate only as a sorcery."
+
+[ltr] Nasty End
+hash: 155866fd
+cost: sac(@creature.you)
+spell: draw 2 @you ; none "If the sacrificed creature was legendary, draw three cards instead."
+
+[ltr] Nazgûl
+hash: 0bece91a
+kw: deathtouch
+etb: todo "The Ring tempts you."
+static: todo "Whenever the Ring tempts you, put a +1/+1 counter on each Wraith you control."
+static: none "A deck can have up to nine cards named Nazgûl."
+
+[ltr] Nimble Hobbit
+hash: 6bd5810c
+attacks: todo "You may sacrifice a Food or pay {2}{W}. When you do, tap target creature an opponent controls."
+
+[ltr] Nimrodel Watcher
+hash: 92c23696
+static: none "Whenever you scry, this creature gets +1/+0 until end of turn and can't be blocked this turn. This ability triggers only once each turn."
+
+[ltr] Now for Wrath, Now for Ruin!
+hash: a722f60a
+spell: put +1/+1 1 @creature.you#all ; grant vigilance @creature.you#all eot ; todo "The Ring tempts you."
+
+[ltr] Oath of the Grey Host
+hash: ac0c2cf5
+kw: saga(3)
+chapter 1: todo "You and target opponent each create a Food token."
+chapter 2: lose 3 @opp ; token 1 Treasure
+chapter 3: token 3 1/1 W Spirit with=flying tapped
+
+[ltr] Old Man Willow
+hash: a89e443c
+static: pt +1/+1 @self each(@land.you)
+attacks: may sacrifice @creature.you.other > pt -2/-2 @creature.opp eot
+
+[ltr] Oliphaunt
+hash: 8e8eecbe
+kw: trample, typecycling(Mountain,mana)
+attacks: pt +2/+0 @creature.you.other eot ; grant trample @it eot
+
+[ltr] Olog-hai Crusher
+hash: 515b3122
+kw: trample
+static: todo "This creature can't block unless you control a Goblin or Orc."
+
+[ltr] One Ring to Rule Them All
+hash: c4bf65f1
+kw: saga(3)
+chapter 1: todo "The Ring tempts you, then each player mills cards equal to your Ring-bearer's power."
+chapter 2: destroy @creature.!legendary#all
+chapter 3: todo "Each opponent loses 1 life for each creature card in that player's graveyard."
+
+[ltr] Orcish Bowmasters
+hash: a8e35e84
+kw: flash
+etb: damage 1 @any ; amass Orcs 1
+static: none "Whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1."
+
+[ltr] Orcish Medicine
+hash: 08127d19
+spell: choose 1
+mode: grant lifelink @creature eot ; amass Orcs 1
+mode: grant indestructible @creature eot ; amass Orcs 1
+
+[ltr] Palantír of Orthanc
+hash: 4f35af87
+endstep: todo "Put an influence counter on Palantír of Orthanc and scry 2. Then target opponent may have you draw a card. If that player doesn't, you mill X cards, where X is the number of influence counters on Palantír of Orthanc, and that player loses life equal to the total mana value of those cards."
+
+[ltr] Pelargir Survivor
+hash: 6661413c
+act(tap): mana any
+act(mana,tap): mill 3 @player
+
+[ltr] Peregrin Took
+hash: 76c7c079
+static: todo "If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead."
+static: none "Sacrifice three Foods: Draw a card."
+
+[ltr] Phial of Galadriel
+hash: e5970afb
+static: none "If you would draw a card while you have no cards in hand, draw two cards instead."
+static: todo "If you would gain life while you have 5 or less life, you gain twice that much life instead."
+act(tap): mana any
+
+[ltr] Pippin's Bravery
+hash: c1f9e114
+spell: pt +2/+2 @creature eot ; todo "You may sacrifice a Food. If you do, the creature gets +4/+4 until end of turn instead."
+
+[ltr] Pippin, Guard of the Citadel
+hash: 919dca17
+kw: vigilance, ward(mana)
+act(tap): todo "Another target creature you control gains protection from the card type of your choice until end of turn."
+
+[ltr] Press the Enemy
+hash: 22753824
+spell: bounce @permanent.!land.opp ; todo "You may cast an instant or sorcery spell with equal or lesser mana value from your hand without paying its mana cost." ; none "The first target may also be a spell."
+
+[ltr] Prince Imrahil the Fair
+hash: 95f1642d
+static: none "Whenever you draw your second card each turn, create a 1/1 white Human Soldier creature token."
+
+[ltr] Protector of Gondor
+hash: a5c52f33
+etb: token 1 1/1 W Human,Soldier
+
+[ltr] Quarrel's End
+hash: e9a20019
+cost: discard(1)
+spell: draw 2 @you ; token 1 1/1 W Human,Soldier
+
+[ltr] Quickbeam, Upstart Ent
+hash: a9fb1b05
+etb: pt +2/+2 @creature#upto2 eot ; grant trample @it eot
+on enters @creature.you.other.type=Treefolk: pt +2/+2 @creature#upto2 eot ; grant trample @it eot
+
+[ltr] Radagast the Brown
+hash: ab0911a4
+static: none "Whenever Radagast or another nontoken creature you control enters, look at the top X cards of your library, where X is that creature's mana value. You may reveal a creature card that doesn't share a creature type with a creature you control from among those cards and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[ltr] Rally at the Hornburg
+hash: 94d5a454
+spell: token 2 1/1 W Human,Soldier ; grant haste @creature.you.type=Human#all eot
+
+[ltr] Ranger's Firebrand
+hash: ee99b10c
+spell: damage 2 @any ; todo "The Ring tempts you."
+
+[ltr] Rangers of Ithilien
+hash: b7180429
+kw: vigilance
+etb: todo "Gain control of up to one target creature with lesser power for as long as you control this creature." ; todo "Then the Ring tempts you."
+
+[ltr] Relentless Rohirrim
+hash: 3ec4edf2
+etb: todo "The Ring tempts you."
+
+[ltr] Reprieve
+hash: 11442f2c
+spell: none "Return target spell to its owner's hand." ; draw 1 @you
+
+[ltr] Revive the Shire
+hash: 39c11bf7
+spell: regrow @permanent.you.gy ; token 1 Food
+
+[ltr] Riders of the Mark
+hash: e8869ca7
+kw: affinity(Human), trample, haste
+endstep: todo "If this creature attacked this turn, return it to its owner's hand. If you do, create a number of 1/1 white Human Soldier creature tokens equal to its toughness."
+
+[ltr] Ringsight
+hash: 2853d992
+spell: todo "The Ring tempts you." ; search "a card that shares a color with a legendary creature you control"
+
+[ltr] Ringwraiths
+hash: 4ab78c1b
+etb: pt -3/-3 @creature.opp eot ; todo "If that creature is legendary, its controller loses 3 life."
+static: none "When the Ring tempts you, return this card from your graveyard to your hand."
+
+[ltr] Rise of the Witch-king
+hash: f29ce5b4
+spell: sacrifice @creature.you ; sacrifice @creature.opp ; none "If you sacrificed a creature this way, you may return another permanent card from your graveyard to the battlefield."
+
+[ltr] Rising of the Day
+hash: d5544727
+static: grant haste @creature.you#all
+static: pt +1/+0 @creature.you.legendary#all
+
+[ltr] Rivendell
+hash: 455c131a
+static: if(count(@creature.you.legendary)=0) enters-tapped
+act(tap): mana U
+act(mana,tap): none "Scry 2. Activate only if you control a legendary creature."
+
+[ltr] Rohirrim Lancer
+hash: 1bfcdda1
+kw: menace
+dies: todo "The Ring tempts you."
+
+[ltr] Rosie Cotton of South Lane
+hash: 3d3fcb9e
+etb: token 1 Food
+on enters @permanent.you.token: put +1/+1 1 @creature.you.other
+
+[ltr] Rush the Room
+hash: 4a891f2b
+spell: pt +1/+0 @creature eot ; grant first-strike @it eot ; none "If it's a Goblin or Orc, it also gains haste until end of turn."
+
+[ltr] Sam's Desperate Rescue
+hash: 53d2d00f
+spell: regrow @card.creature.you.gy ; todo "The Ring tempts you."
+
+[ltr] Samwise Gamgee
+hash: 9bebe8cb
+on enters @creature.you.other.!token: token 1 Food
+static: none "Sacrifice three Foods: Return target historic card from your graveyard to your hand."
+
+[ltr] Samwise the Stouthearted
+hash: b810ca9f
+kw: flash
+etb: regrow @permanent.you.gy#upto1 ; todo "The Ring tempts you."
+
+[ltr] Saradoc, Master of Buckland
+hash: ffcaffd2
+etb: token 1 1/1 W Halfling
+on enters @creature.you.other.!token.power<=2: token 1 1/1 W Halfling
+act(tap(@creature.you.other.type=Halfling#2)): pt +2/+0 @self eot ; grant lifelink @self eot
+
+[ltr] Saruman of Many Colors
+hash: c6bd2f14
+static: none "Ward—Discard an enchantment, instant, or sorcery card."
+on cast @spell.you.second: mill 2 @opp ; todo "When one or more cards are milled this way, exile target enchantment, instant, or sorcery card with equal or lesser mana value than that spell from an opponent's graveyard. Copy the exiled card. You may cast the copy without paying its mana cost."
+
+[ltr] Saruman the White
+hash: 1414da01
+kw: ward(mana)
+on cast @spell.you.second: amass Orcs 2
+
+[ltr] Saruman's Trickery
+hash: 50eeb44c
+spell: cancel @spell ; amass Orcs 1
+
+[ltr] Sauron's Ransom
+hash: 3c28c69e
+spell: none "Choose an opponent. They look at the top four cards of your library and separate them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard." ; todo "The Ring tempts you."
+
+[ltr] Sauron, the Dark Lord
+hash: 8a4e8ac8
+static: none "Ward—Sacrifice a legendary artifact or legendary creature."
+on cast @spell.opp: amass Orcs 1
+static: todo "Whenever an Army you control deals combat damage to a player, the Ring tempts you."
+static: todo "Whenever the Ring tempts you, you may discard your hand. If you do, draw four cards."
+
+[ltr] Sauron, the Lidless Eye
+hash: 0389ca8f
+etb: control @creature.opp eot ; untap @it ; grant haste @it eot
+act(mana): pt +2/+0 @creature.you#all eot ; lose 2 @opp
+
+[ltr] Sauron, the Necromancer
+hash: 70af8f52
+kw: menace
+attacks: todo "Exile target creature card from your graveyard. Create a tapped and attacking token that's a copy of that card, except it's a 3/3 black Wraith with menace. At the beginning of the next end step, exile that token unless Sauron is your Ring-bearer."
+
+[ltr] Scroll of Isildur
+hash: 1bf3901a
+kw: saga(3)
+chapter 1: control @artifact#upto1 while-source ; todo "The Ring tempts you."
+chapter 2: tap @creature#upto2 ; put stun 1 @it
+chapter 3: draw count(@creature.opp.tapped) @you
+
+[ltr] Second Breakfast
+hash: 0b6b1f66
+spell: pt +2/+1 @creature#upto2 eot ; token 1 Food
+
+[ltr] Shadow Summoning
+hash: cc3b06fe
+spell: token 2 1/1 W Spirit with=flying tapped
+
+[ltr] Shadow of the Enemy
+hash: d16888aa
+spell: none "Exile all creature cards from target player's graveyard. You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them."
+
+[ltr] Shadowfax, Lord of Horses
+hash: 435a4d37
+static: grant haste @creature.you.type=Horse#all
+attacks: todo "You may put a creature card with lesser power from your hand onto the battlefield tapped and attacking."
+
+[ltr] Shagrat, Loot Bearer
+hash: 181f817d
+attacks: todo "Attach up to one target Equipment to it. Then amass Orcs X, where X is the number of Equipment attached to Shagrat."
+
+[ltr] Sharkey, Tyrant of the Shire
+hash: 4776e43b
+static: todo "Activated abilities of lands your opponents control can't be activated unless they're mana abilities."
+static: todo "Sharkey has all activated abilities of lands your opponents control except mana abilities."
+static: none "Mana of any type can be spent to activate Sharkey's abilities."
+
+[ltr] Shelob's Ambush
+hash: 8ef63d95
+spell: pt +1/+2 @creature eot ; grant deathtouch @it eot ; token 1 Food
+
+[ltr] Shelob, Child of Ungoliant
+hash: 22b0f559
+kw: deathtouch, ward(mana)
+static: grant deathtouch @creature.you.other.type=Spider#all
+static: none "Other Spiders you control have ward {2}."
+static: todo "Whenever another creature dealt damage this turn by a Spider you controlled dies, create a token that's a copy of that creature, except it's a Food artifact with '{2}, {T}, Sacrifice this token: You gain 3 life,' and it loses all other card types."
+
+[ltr] Shire Scarecrow
+hash: a08338d9
+kw: defender
+act(mana) once: mana any
+
+[ltr] Shire Shirriff
+hash: 10a11415
+kw: vigilance
+etb: may sacrifice @creature.you.token > exile @creature.opp while-source
+
+[ltr] Shire Terrace
+hash: af8e51e2
+act(tap): mana C
+act(mana,tap,sac(@self)): search "a basic land card, put it onto the battlefield tapped"
+
+[ltr] Shortcut to Mushrooms
+hash: f51aa7a2
+etb: todo "The Ring tempts you."
+endstep: todo "If a permanent you controlled left the battlefield this turn, put a +1/+1 counter on target creature you control."
+
+[ltr] Shower of Arrows
+hash: c69a5d1a
+spell: choose 1
+mode: destroy @artifact+enchantment ; scry 1
+mode: destroy @creature.has=flying ; scry 1
+
+[ltr] Slip On the Ring
+hash: 98bcc9d2
+spell: blink @creature.you ; todo "The Ring tempts you."
+
+[ltr] Smite the Deathless
+hash: 7ebb5b60
+spell: damage 3 @creature ; todo "That creature loses indestructible until end of turn. If that creature would die this turn, exile it instead."
+
+[ltr] Sméagol, Helpful Guide
+hash: 288ec10d
+endstep: todo "If a creature died under your control this turn, the Ring tempts you."
+static: todo "Whenever the Ring tempts you, target opponent reveals cards from the top of their library until they reveal a land card. Put that card onto the battlefield tapped under your control and the rest into their graveyard."
+
+[ltr] Snarling Warg
+hash: 23b76785
+kw: menace
+static: todo "As long as you control a Goblin or Orc, this creature gets +1/+0."
+
+[ltr] Soldier of the Grey Host
+hash: 47446adb
+kw: flash, flying
+etb: pt +2/+0 @creature eot
+
+[ltr] Soothing of Sméagol
+hash: 327404d5
+spell: bounce @creature.!token ; todo "The Ring tempts you."
+
+[ltr] Spiteful Banditry
+hash: 3ef58f83
+etb: damage X @creature#all
+on dies @creature.opp once: token 1 Treasure
+
+[ltr] Stalwarts of Osgiliath
+hash: 1b2d3455
+etb: todo "The Ring tempts you."
+static: none "Whenever you draw your second card each turn, put a +1/+1 counter on this creature."
+
+[ltr] Stern Scolding
+hash: c7b712b9
+spell: none "Counter target creature spell with power or toughness 2 or less."
+
+[ltr] Stew the Coneys
+hash: d2e109b2
+spell: damage power(@creature.you) @creature.opp ; token 1 Food
+
+[ltr] Sting, the Glinting Dagger
+hash: 3b339bb3
+static: pt +1/+1 @attached
+static: grant haste @attached
+combat each: untap @attached
+static: todo "Equipped creature has first strike as long as it's blocking or blocked by a Goblin or Orc."
+kw: equip(mana)
+
+[ltr] Stone of Erech
+hash: 49f38b8e
+static: todo "If a creature an opponent controls would die, exile it instead."
+act(mana,tap,sac(@self)): none "Exile target player's graveyard." ; draw 1 @you
+
+[ltr] Storm of Saruman
+hash: 6379fceb
+kw: ward(mana)
+on cast @spell.you.second: todo "Copy it, except the copy isn't legendary. You may choose new targets for the copy."
+
+[ltr] Strider, Ranger of the North
+hash: 393a5a09
+on enters @land.you: pt +1/+1 @creature eot ; if(power(@it)>=4) grant first-strike @it eot
+
+[ltr] Surrounded by Orcs
+hash: 1d2514c6
+spell: amass Orcs 3 ; none "Target player mills X cards, where X is the amassed Army's power."
+
+[ltr] Swarming of Moria
+hash: 0c9f7648
+spell: token 1 Treasure ; amass Orcs 2
+
+[ltr] Tale of Tinúviel
+hash: 5e096c3f
+kw: saga(3)
+chapter 1: grant indestructible @creature.you while-source
+chapter 2: raise @card.creature.you.gy
+chapter 3: grant lifelink @creature.you#upto2 eot
+
+[ltr] The Balrog, Durin's Bane
+hash: bbeed297
+static: cheaper @self
+kw: haste
+static: todo "The Balrog can't be blocked except by legendary creatures."
+dies: destroy @artifact+creature.opp
+
+[ltr] The Balrog, Flame of Udûn
+hash: 67fc0c8f
+kw: trample
+on dies @creature.opp.legendary: tuck @self
+
+[ltr] The Bath Song
+hash: 60d88a12
+kw: saga(3)
+chapter 1,2: draw 2 @you ; discard 1 @you
+chapter 3: none "Shuffle any number of target cards from your graveyard into your library." ; mana UU
+
+[ltr] The Battle of Bywater
+hash: f64b18ad
+spell: destroy @creature.power>=3#all ; token count(@creature.you) Food
+
+[ltr] The Black Breath
+hash: 97c07294
+spell: pt -1/-1 @creature.opp#all eot ; todo "The Ring tempts you."
+
+[ltr] The Grey Havens
+hash: 6e624d9d
+etb: scry 1
+act(tap): mana C
+act(tap): mana any
+
+[ltr] The Mouth of Sauron
+hash: 5a0d536f
+etb: mill 3 @player ; todo "Then amass Orcs X, where X is the number of instant and sorcery cards in that player's graveyard."
+
+[ltr] The One Ring
+hash: a1d13d9f
+kw: indestructible
+etb: todo "If you cast it, you gain protection from everything until your next turn."
+upkeep: todo "You lose 1 life for each burden counter on The One Ring."
+act(tap): todo "Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring."
+
+[ltr] The Ring Goes South
+hash: e36dbf11
+spell: todo "The Ring tempts you." ; search "land cards up to the number of legendary creatures you control, put them onto the battlefield tapped"
+
+[ltr] The Shire
+hash: 172f6d5d
+static: if(count(@creature.you.legendary)=0) enters-tapped
+act(tap): mana G
+act(mana,tap,tap(@creature.you)): token 1 Food
+
+[ltr] The Torment of Gollum
+hash: 64bced11
+spell: discard 1 @opp ; amass Orcs 2
+
+[ltr] The Watcher in the Water
+hash: be35f39d
+static: enters-tapped
+etb: put stun 9 @self
+static: none "Whenever you draw a card during an opponent's turn, create a 1/1 blue Tentacle creature token."
+on dies @creature.you.type=Tentacle: untap @creature.type=Kraken#upto1 ; put stun 1 @permanent.!land#upto1
+
+[ltr] There and Back Again
+hash: 4318a931
+kw: saga(3)
+chapter 1: forbid block @creature#upto1 while-source ; todo "The Ring tempts you."
+chapter 2: search "a Mountain card, put it onto the battlefield"
+chapter 3: token 1 6/6 R Dragon "Smaug" with=flying,haste {dies: token 14 Treasure}
+
+[ltr] Théoden, King of Rohan
+hash: b2798e43
+etb: grant double-strike @creature eot
+on enters @creature.you.other.type=Human: grant double-strike @creature eot
+
+[ltr] Tom Bombadil
+hash: e7654fb9
+static: todo "As long as there are four or more lore counters among Sagas you control, Tom Bombadil has hexproof and indestructible."
+static: todo "Whenever the final chapter ability of a Saga you control resolves, reveal cards from the top of your library until you reveal a Saga card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. This ability triggers only once each turn."
+
+[ltr] Took Reaper
+hash: dc08b9ca
+dies: todo "The Ring tempts you."
+
+[ltr] Trailblazer's Boots
+hash: 1774ed26
+static: todo "Equipped creature has nonbasic landwalk."
+kw: equip(mana)
+
+[ltr] Treason of Isengard
+hash: 8e71bcfb
+spell: none "Put up to one target instant or sorcery card from your graveyard on top of your library." ; amass Orcs 2
+
+[ltr] Troll of Khazad-dûm
+hash: 5be1fa7c
+static: todo "This creature can't be blocked except by three or more creatures."
+kw: typecycling(Swamp,mana)
+
+[ltr] Uglúk of the White Hand
+hash: d0558cd9
+on dies @creature.you.other: put +1/+1 1 @self ; todo "If that creature was a Goblin or Orc, put two +1/+1 counters on Uglúk instead."
+
+[ltr] Uruk-hai Berserker
+hash: 3ec4edf2
+etb: todo "The Ring tempts you."
+
+[ltr] Voracious Fell Beast
+hash: c338c591
+kw: flying
+etb: sacrifice @creature.opp > token 1 Food
+
+[ltr] War of the Last Alliance
+hash: 927a4585
+kw: saga(3)
+chapter 1,2: search "a legendary creature card"
+chapter 3: grant double-strike @creature.you#all eot ; todo "The Ring tempts you."
+
+[ltr] Warbeast of Gorgoroth
+hash: 72c448e5
+dies: amass Orcs 2
+on dies @creature.you.other.power>=4: amass Orcs 2
+
+[ltr] Warg Rider
+hash: 5c1d0325
+kw: menace
+static: grant menace @creature.you.other.type=Orc#all
+static: grant menace @creature.you.other.type=Goblin#all
+combat: amass Orcs 2
+
+[ltr] Westfold Rider
+hash: 5f4463af
+act(sac(@self)) sorcery: destroy @artifact+enchantment
+
+[ltr] Willow-Wind
+hash: 5c4b49f5
+kw: flying
+etb: scry 2
+
+[ltr] Witch-king of Angmar
+hash: 24ee1b1d
+kw: flying
+static: todo "Whenever one or more creatures deal combat damage to you, each opponent sacrifices a creature of their choice that dealt combat damage to you this turn. The Ring tempts you."
+act(discard(1)): grant indestructible @self eot ; tap @self
+
+[ltr] Witch-king, Bringer of Ruin
+hash: 2ac824d3
+kw: flying
+attacks: todo "Defending player sacrifices a creature with the least power among creatures they control."
+
+[ltr] Wizard's Rockets
+hash: fa419d6d
+static: enters-tapped
+act(mana(X),tap,sac(@self)): mana any
+dies: draw 1 @you
+
+[ltr] Wose Pathfinder
+hash: eb8d8e0c
+act(tap): mana any
+act(mana,tap): pt +3/+3 @creature.other eot ; grant trample @it eot
+
+[ltr] You Cannot Pass!
+hash: 9414dc8f
+spell: todo "Destroy target creature that blocked or was blocked by a legendary creature this turn."
+
+[ltr] Éomer of the Riddermark
+hash: 48f51922
+kw: haste
+attacks: todo "If you control a creature with the greatest power among creatures on the battlefield, create a 1/1 white Human Soldier creature token."
+
+[ltr] Éomer, Marshal of Rohan
+hash: e4b92500
+kw: haste
+static: todo "Whenever one or more other attacking legendary creatures you control die, untap all creatures you control. After this phase, there is an additional combat phase. This ability triggers only once each turn."
+
+[ltr] Éowyn, Fearless Knight
+hash: ca2956c6
+kw: haste
+etb: todo "Exile target creature an opponent controls with greater power. Legendary creatures you control gain protection from each of that creature's colors until end of turn."
+
+[ltr] Éowyn, Lady of Rohan
+hash: d407bac9
+combat: choose 1
+mode: grant first-strike @creature eot
+mode: grant vigilance @creature eot
+combat: todo "If that creature is equipped, it gains first strike and vigilance until end of turn instead."
+static: none "Equip abilities you activate cost {1} less to activate."
