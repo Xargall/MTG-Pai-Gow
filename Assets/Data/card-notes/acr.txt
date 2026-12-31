@@ -1,0 +1,663 @@
+[acr] Abstergo Entertainment
+hash: 617d3eab
+act(tap): mana C
+act(mana,tap): mana any
+act(mana,tap,exile(@self)): none "{3}, {T}, Exile Abstergo Entertainment: Return up to one target historic card from your graveyard to your hand, then exile all graveyards."
+
+[acr] Achilles Davenport
+hash: 80d57990
+static: none "Freerunning {U}{B}"
+kw: menace
+static: pt +1/+1 @creature.you.other.type=Assassin#all
+
+[acr] Adrestia
+hash: f29e5839
+static: todo "Islandwalk"
+attacks: todo "Whenever Adrestia attacks, if an Assassin crewed it this turn, draw a card. Adrestia becomes an Assassin in addition to its other types until end of turn."
+kw: crew(1)
+
+[acr] Adéwalé, Breaker of Chains
+hash: 7c987efb
+etb: none "When Adéwalé enters, reveal the top six cards of your library. Put an Assassin, Pirate, or Vehicle card from among them into your hand and the rest on the bottom of your library in a random order."
+static: none "Whenever a Vehicle you control deals combat damage to a player, you may return this card from your graveyard to your hand."
+
+[acr] Alexios, Deimos of Kosmos
+hash: ae29e267
+kw: trample
+static: todo "Alexios attacks each combat if able, can't be sacrificed, and can't attack its owner."
+upkeep each: todo "At the beginning of each player's upkeep, that player gains control of Alexios, untaps it, and puts a +1/+1 counter on it. It gains haste until end of turn."
+
+[acr] Altaïr Ibn-La'Ahad
+hash: d8baef8e
+kw: first-strike
+attacks: todo "Whenever Altaïr attacks, exile up to one target Assassin creature card from your graveyard with a memory counter on it. Then for each creature card you own in exile with a memory counter on it, create a tapped and attacking token that's a copy of it. Exile those tokens at end of combat."
+
+[acr] Apple of Eden, Isu Relic
+hash: 051fbcd9
+act(tap,life(4),sac(@self)) sorcery: none "{T}, Pay 4 life, Sacrifice Apple of Eden: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand. Activate only as a sorcery."
+
+[acr] Arbaaz Mir
+hash: 338bc053
+static: todo "Whenever Arbaaz Mir or another nontoken historic permanent you control enters, Arbaaz Mir deals 1 damage to each opponent and you gain 1 life."
+
+[acr] Arno Dorian
+hash: eadf1278
+kw: deathtouch
+static: pt +2/+0 @creature.you.other.type=Assassin#all
+static: none "Disguise {B}{R}"
+
+[acr] Assassin Den
+hash: 5cde2c5e
+kw: defender
+act(mana) sorcery: put +1/+1 1 @creature.you ; forbid be-blocked @it eot
+
+[acr] Assassin Gauntlet
+hash: bdfd6dc5
+etb: attach @self @creature.you#upto1 ; tap @creature.opp#all
+static: pt +1/+1 @attached
+static: grant {hits: draw 1 @you ; discard 1 @you} @attached
+kw: equip(mana)
+
+[acr] Assassin Initiate
+hash: 3e97bc5e
+act(mana): choose 1
+mode: grant flying @self eot
+mode: grant deathtouch @self eot
+mode: grant lifelink @self eot
+
+[acr] Assassin's Trophy
+hash: 6016b810
+spell: destroy @permanent.opp ; none "Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle."
+
+[acr] Auditore Ambush
+hash: e4272447
+spell: choose 1+
+mode: bounce @creature
+mode: none "• Target player searches their library and/or graveyard for a card named Ezio, Blade of Vengeance, reveals it, and puts it into their hand. If they search their library this way, they shuffle."
+
+[acr] Aveline de Grandpré
+hash: 72dab872
+kw: deathtouch
+static: todo "Whenever a creature you control with deathtouch deals combat damage to a player, put that many +1/+1 counters on that creature."
+static: none "Disguise {B}{G}"
+
+[acr] Aya of Alexandria
+hash: 9b973d69
+kw: menace, lifelink
+static: todo "Whenever a historic creature you control deals combat damage to a player, create a 1/1 black Assassin creature token with menace."
+
+[acr] Ballad of the Black Flag
+hash: ef994997
+kw: saga(4)
+chapter 1,2,3: mill 3 @you ; none "You may put a historic card from among them into your hand."
+chapter 4: none "Historic spells you cast this turn cost {2} less to cast."
+
+[acr] Basim Ibn Ishaq
+hash: cf5bf9eb
+static: todo "Whenever you cast a historic spell, draw a card. Basim Ibn Ishaq can't be blocked this turn. This ability triggers only once each turn."
+hits: put +1/+1 1 @self
+
+[acr] Battlefield Improvisation
+hash: 984f8d6c
+spell: pt +2/+2 @creature eot ; todo "If that creature is attacking, you may attach any number of Equipment you control to it."
+
+[acr] Bayek of Siwa
+hash: 7c3562b0
+kw: double-strike
+static: todo "During your turn, other historic creatures you control have double strike."
+static: none "Disguise {1}{R}{W}"
+
+[acr] Become Anonymous
+hash: 7fdff6fd
+spell: todo "Exile target nontoken creature you own and the top two cards of your library in a face-down pile, shuffle that pile, then cloak those cards. They enter tapped."
+
+[acr] Bleeding Effect
+hash: d3414484
+combat: todo "At the beginning of combat on your turn, creatures you control gain flying until end of turn if a creature card in your graveyard has flying. The same is true for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance."
+
+[acr] Brotherhood Ambushers
+hash: 335aef1c
+static: none "Freerunning {3}{B}"
+
+[acr] Brotherhood Headquarters
+hash: f5e09916
+act(tap): mana C
+act(tap): mana any
+
+[acr] Brotherhood Patriarch
+hash: 247728de
+dies: lose 2 @opp ; gain 2 @you
+
+[acr] Brotherhood Regalia
+hash: f5bb7def
+static: add-type Assassin @attached
+static: forbid be-blocked @attached
+static: none "Equipped creature has ward {2}."
+static: none "Equip legendary creature {1}"
+kw: equip(mana)
+
+[acr] Brotherhood Spy
+hash: a799c92b
+combat: if(count(@creature.you.legendary.type=Assassin)>=1) pt +1/+0 @self eot ; if(count(@creature.you.legendary.type=Assassin)>=1) forbid be-blocked @self eot
+
+[acr] Bureau Headmaster
+hash: ed3c6dae
+static: cheaper @spell.you.equipment
+static: cheaper @ability.you
+
+[acr] Caduceus, Staff of Hermes
+hash: dc4e68f3
+static: grant lifelink @attached
+static: todo "As long as you have 30 or more life, equipped creature gets +5/+5 and has indestructible and 'Prevent all damage that would be dealt to this creature.'"
+kw: equip(mana)
+
+[acr] Chain Assassination
+hash: 3095176d
+static: none "Freerunning {1}{B}"
+spell: destroy @creature ; if(died) draw 1 @you
+
+[acr] Cleopatra, Exiled Pharaoh
+hash: 4b1239b1
+endstep: put +1/+1 1 @creature.legendary.other#upto2
+static: todo "Betrayal — Whenever a legendary creature with counters on it dies, draw a card for each counter on it. You lose 2 life."
+
+[acr] Coastal Piracy
+hash: 9e330c13
+static: none "Whenever a creature you control deals combat damage to an opponent, you may draw a card."
+
+[acr] Conspiracy
+hash: e7aa738d
+static: todo "As this enchantment enters, choose a creature type."
+static: todo "Creatures you control are the chosen type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
+
+[acr] Cover of Darkness
+hash: e2052b0d
+static: todo "As this enchantment enters, choose a creature type."
+static: todo "Creatures of the chosen type have fear."
+
+[acr] Crystal Skull, Isu Spyglass
+hash: 0abd41b9
+static: none "You may look at the top card of your library any time."
+static: none "You may play historic lands and cast historic spells from the top of your library."
+act(tap): mana U
+
+[acr] Desmond Miles
+hash: 9992c937
+kw: menace
+static: pt +1/+0 @self each(@creature.you.other.type=Assassin)
+static: pt +1/+0 @self each(@card.type=Assassin.you.gy)
+hits: none "Whenever Desmond Miles deals combat damage to a player, surveil X, where X is the amount of damage it dealt to that player."
+
+[acr] Desynchronization
+hash: 7939fbec
+spell: todo "Return each nonland permanent that's not historic to its owner's hand."
+
+[acr] Detained by Legionnaires
+hash: d7628847
+kw: enchant(creature)
+static: forbid attack @attached ; forbid block @attached
+
+[acr] Distract the Guards
+hash: c5eb6a81
+static: none "Freerunning {1}{W}"
+spell: token 3 1/1 W Human,Rogue
+
+[acr] Eagle Vision
+hash: aeb6e810
+static: none "Freerunning {1}{U}"
+spell: draw 3 @you
+
+[acr] Edward Kenway
+hash: 0083b300
+endstep: none "At the beginning of your end step, create a Treasure token for each tapped Assassin, Pirate, and/or Vehicle you control."
+static: none "Whenever a Vehicle you control deals combat damage to a player, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled."
+
+[acr] Eivor, Battle-Ready
+hash: 387a7600
+kw: vigilance, haste
+attacks: damage count(@artifact.you.equipment) @opp
+
+[acr] Eivor, Wolf-Kissed
+hash: f78e18e5
+kw: trample, haste
+hits: mill damage-dealt @you ; todo "You may put a Saga card and/or a land card from among them onto the battlefield."
+
+[acr] Escape Detection
+hash: 5cc7929c
+static: none "Freerunning—Return a blue creature you control to its owner's hand."
+spell: bounce @creature
+spell: draw 1 @you
+
+[acr] Escarpment Fortress
+hash: 289b28fe
+kw: defender, reach
+static: pt +1/+0 @creature.you.other#all
+static: none "Whenever you attack with two or more creatures, draw a card."
+
+[acr] Evie Frye
+hash: 869e6d05
+static: none "Partner with Jacob Frye"
+act(mana,tap): draw 1 @you ; discard 1 @you ; todo "When you discard a creature card this way, target creature you control can't be blocked this turn."
+
+[acr] Excalibur, Sword of Eden
+hash: f22f9109
+static: cheaper @self
+static: pt +10/+0 @attached
+static: grant vigilance @attached
+static: todo "Equip legendary creature {2}"
+
+[acr] Ezio Auditore da Firenze
+hash: 452e8d71
+kw: menace
+static: none "Assassin spells you cast have freerunning {B}{B}."
+hits: todo "Whenever Ezio deals combat damage to a player, you may pay {W}{U}{B}{R}{G} if that player has 10 or less life. When you do, that player loses the game."
+
+[acr] Ezio, Blade of Vengeance
+hash: cd0ccf37
+kw: deathtouch
+static: none "Whenever an Assassin you control deals combat damage to a player, draw a card."
+
+[acr] Ezio, Brash Novice
+hash: 901c3c4f
+attacks: put +1/+1 1 @self
+static: if(counters(+1/+1,@self)>=2) grant first-strike @self
+static: if(counters(+1/+1,@self)>=2) add-type Assassin @self
+
+[acr] Fall of the First Civilization
+hash: 8d48a4e7
+kw: saga(3)
+chapter 1: draw 2 @you ; draw 2 @opp
+chapter 2: exile @artifact.opp
+chapter 3: todo "Each player chooses three nonland permanents they control. Destroy all other nonland permanents."
+
+[acr] Fatal Push
+hash: 8f6926ca
+spell: destroy @creature.mv<=2
+spell: todo "Revolt — Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn."
+
+[acr] Fiery Islet
+hash: 72f08cf7
+act(tap,life(1)): mana U|R
+act(mana,tap,sac(@self)): draw 1 @you
+
+[acr] Havi, the All-Father
+hash: 16271d00
+static: todo "Havi has indestructible as long as there are four or more historic cards in your graveyard."
+static: none "Sage Project — Whenever Havi or another legendary creature you control dies, return target legendary creature card with lesser mana value from your graveyard to the battlefield tapped."
+
+[acr] Haystack
+hash: e5e4bd85
+act(mana,tap): todo "{2}, {T}: Target creature you control phases out."
+
+[acr] Haytham Kenway
+hash: 85157beb
+static: todo "Protection from Assassins"
+static: pt +2/+2 @creature.you.other.type=Knight#all
+static: todo "Other Knights you control have protection from Assassins."
+etb: exile @creature.opp#upto1 while-source
+
+[acr] Headsplitter
+hash: da6190cd
+etb: token 1 1/1 B Assassin with=menace ; attach @self @it
+static: pt +1/+0 @attached
+kw: equip(mana)
+
+[acr] Hemlock Vial
+hash: 1f3b728b
+etb: draw 1 @you ; lose 1 @you
+act(mana,tap,sac(@self)): todo "{B}, {T}, Sacrifice this artifact: Each equipped creature and Equipment you control gains deathtouch until end of turn."
+
+[acr] Hidden Blade
+hash: e85ddb91
+kw: flash
+etb: attach @self @creature.you ; todo "If that creature is an Assassin, it gains deathtouch until end of turn."
+static: pt +1/+0 @attached
+static: grant first-strike @attached
+kw: equip(mana)
+
+[acr] Hidden Footblade
+hash: 88b82610
+kw: flash
+etb: attach @self @creature.you ; grant first-strike @attached eot
+static: pt +1/+0 @attached
+static: grant haste @attached
+kw: equip(mana)
+
+[acr] Hired Blade
+hash: dc38f3ed
+kw: flash
+
+[acr] Hookblade
+hash: bc9b48ed
+etb: attach @self @creature.you
+static: pt +1/+0 @attached
+static: if(your-turn) grant flying @attached
+kw: equip(mana)
+
+[acr] Hookblade Veteran
+hash: c30182f5
+static: if(your-turn) grant flying @self
+
+[acr] Hunter's Bow
+hash: 40b1761b
+etb: attach @self @creature.you ; damage power(@attached) @creature.opp#upto1
+static: grant reach @attached
+static: none "Equipped creature has ward {2}."
+kw: equip(mana)
+
+[acr] Jackdaw
+hash: 807e34c7
+hits: none "Whenever Jackdaw deals combat damage to a player, you may discard your hand. If you do, draw a card for each artifact you control."
+kw: crew(3)
+
+[acr] Jacob Frye
+hash: 181f3569
+static: none "Partner with Evie Frye"
+static: todo "Whenever one or more Assassins you control deal combat damage to a player, exile up to one target Assassin card or card with freerunning from your graveyard. If you do, copy it. You may cast the copy."
+
+[acr] Kassandra, Eagle Bearer
+hash: 8c4513f4
+kw: haste
+etb: todo "When Kassandra enters, search your graveyard, hand, and library for a card named The Spear of Leonidas, put it onto the battlefield, then shuffle."
+static: none "Whenever a creature you control with a legendary Equipment attached to it deals combat damage to a player, draw a card."
+
+[acr] Keen-Eyed Raven
+hash: e63535b4
+kw: flying
+etb: put +1/+1 1 @creature.you.other
+
+[acr] Labyrinth Adversary
+hash: 893693af
+kw: trample
+on attacks @creature.you once: forbid block @creature eot
+
+[acr] Layla Hassan
+hash: 3a2cba9f
+kw: first-strike
+etb: none "When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand."
+
+[acr] Leonardo da Vinci
+hash: 1953c58e
+act(mana): todo "{3}{U}{U}: Until end of turn, Thopters you control have base power and toughness X/X, where X is the number of cards in your hand."
+act(mana,tap): draw 1 @you ; discard 1 @you ; todo "If the discarded card was an artifact card, exile it from your graveyard. If you do, create a token that's a copy of it, except it's a 0/2 Thopter artifact creature with flying in addition to its other types."
+
+[acr] Loyal Inventor
+hash: aa8834d1
+kw: vigilance
+etb: none "When this creature enters, you may search your library for an artifact card, reveal it, then shuffle. Put that card into your hand if you control an Assassin. Otherwise, put that card on top of your library."
+
+[acr] Lydia Frye
+hash: 516e3d67
+static: todo "Lydia Frye can't be blocked by creatures with power 3 or greater."
+endstep: surveil count(@creature.you.tapped.type=Assassin)
+
+[acr] Mary Read and Anne Bonny
+hash: cf0127ef
+kw: haste
+act(tap): draw 1 @you ; discard 1 @you
+static: none "Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token."
+
+[acr] Merciless Harlequin
+hash: 10796362
+static: none "Freerunning {1}{B}"
+etb: draw 1 @you ; lose 1 @you
+
+[acr] Misthios's Fury
+hash: a847d193
+spell: damage 3 @creature ; if(count(@artifact.you.equipment)>=1) damage 2 @controller
+
+[acr] Mjölnir, Storm Hammer
+hash: e9c274ce
+etb: attach @self @creature.you.legendary
+on attacks @attached: tap @creature.opp ; put stun 1 @it ; damage count(@creature.opp.tapped) @opp
+kw: equip(mana)
+
+[acr] Monastery Raid
+hash: 3534847e
+static: none "Freerunning {X}{R}"
+spell: none "Exile the top two cards of your library. If this spell's freerunning cost was paid, exile the top X cards of your library instead. You may play the exiled cards until the end of your next turn."
+
+[acr] Nurturing Peatland
+hash: 9d9fa427
+act(tap,life(1)): mana B|G
+act(mana,tap,sac(@self)): draw 1 @you
+
+[acr] Origin of the Hidden Ones
+hash: 5c21d6f7
+kw: saga(3)
+chapter 1: damage 4 @any
+chapter 2: token 2 1/1 B Assassin with=menace
+chapter 3: todo "Whenever an Assassin you control attacks this turn, create a 1/1 black Assassin creature token with menace that's tapped and attacking."
+
+[acr] Overpowering Attack
+hash: c135e6ff
+static: none "Freerunning {2}{R}"
+spell: todo "Untap all creatures you control that attacked this turn. If it's your main phase, there is an additional combat phase after this phase, followed by an additional main phase."
+
+[acr] Palazzo Archers
+hash: 6caf0dce
+kw: reach
+on attacks @creature.opp.has=flying: damage power(@self) @it
+
+[acr] Petty Larceny
+hash: 5fb432a9
+static: none "Freerunning {1}{B}"
+spell: none "Look at the top two cards of target opponent's library and exile those cards face down. You may play those cards for as long as they remain exiled, and mana of any type can be spent to cast them." ; token 1 Treasure
+
+[acr] Phantom Blade
+hash: 0425782f
+etb: attach @self @creature.you#upto1 ; destroy @creature.opp#upto1
+static: pt +1/+1 @attached
+static: grant menace @attached
+kw: equip(mana)
+
+[acr] Poison-Blade Mentor
+hash: 746581fe
+kw: deathtouch
+attacks: grant deathtouch @creature.you.other.type=Assassin eot
+
+[acr] Ratonhnhaké꞉ton
+hash: 29c9027d
+static: todo "As long as Ratonhnhaké꞉ton hasn't dealt damage yet, it has hexproof and can't be blocked."
+hits: token 1 1/1 B Assassin with=menace ; todo "When you do, return target Equipment card from your graveyard to the battlefield, then attach it to that token."
+
+[acr] Raven Clan War-Axe
+hash: 6e963be7
+etb: none "When this Equipment enters, you may search your library and/or graveyard for a card named Eivor, Battle-Ready, reveal it, and put it into your hand. If you search your library this way, shuffle."
+static: pt +2/+0 @attached
+static: grant trample @attached
+kw: equip(mana)
+
+[acr] Reconnaissance
+hash: 94efc443
+act(mana): todo "{0}: Remove target attacking creature you control from combat and untap it."
+
+[acr] Reconstruct History
+hash: 0b555993
+spell: none "Return up to one target artifact card, up to one target enchantment card, up to one target instant card, up to one target sorcery card, and up to one target planeswalker card from your graveyard to your hand."
+spell: none "Exile Reconstruct History."
+
+[acr] Restart Sequence
+hash: d50ea4aa
+static: none "Freerunning {1}{B}"
+spell: raise @card.creature.you.gy
+
+[acr] Rooftop Bypass
+hash: d97803be
+static: todo "Whenever one or more nontoken creatures you control deal combat damage to a player, create a 1/1 black Assassin creature token with menace."
+
+[acr] Roshan, Hidden Magister
+hash: 5d2be20c
+static: add-type Assassin @creature.you.other#all
+static: none "The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
+static: todo "Face-down creatures you control have menace."
+static: todo "Whenever a permanent you control is turned face up, you draw a card and you lose 1 life."
+
+[acr] Senu, Keen-Eyed Protector
+hash: b84afceb
+kw: flying, vigilance
+act(tap,exile(@self)): gain 2 @you ; scry 2
+static: todo "When a legendary creature you control attacks and isn't blocked, if this card is exiled, put it onto the battlefield attacking."
+
+[acr] Settlement Blacksmith
+hash: c91a25c8
+etb: if(count(@artifact.you.equipment)>=1) draw 1 @you
+
+[acr] Shao Jun
+hash: 87ec0476
+static: if(your-turn) grant flying,first-strike @self
+act(tap(@artifact.you#2)): damage 1 @opp
+
+[acr] Shaun & Rebecca, Agents
+hash: 174d0b25
+kw: vigilance
+etb: todo "When Shaun & Rebecca enters, search your graveyard, hand, and library for a card named The Animus and put it onto the battlefield, then shuffle."
+act(tap): mana C ; mill 2 @you
+
+[acr] Shay Cormac
+hash: 6c095edc
+act(mana): todo "{1}: Permanents your opponents control lose hexproof, indestructible, protection, shroud, and ward until end of turn."
+static: todo "Whenever a creature an opponent controls becomes the target of a spell or ability you control, put a bounty counter on that creature."
+static: todo "Whenever a creature with a bounty counter on it dies, put two +1/+1 counters on Shay Cormac."
+
+[acr] Sigurd, Jarl of Ravensthorpe
+hash: 64e835cb
+kw: vigilance, trample, lifelink
+act(mana) once: todo "Boast — {1}: Put a lore counter on target Saga you control or remove one from it."
+static: todo "Whenever you put a lore counter on a Saga you control, put a +1/+1 counter on up to one other target creature."
+
+[acr] Silent Clearing
+hash: 3146b6cd
+act(tap,life(1)): mana W|B
+act(mana,tap,sac(@self)): draw 1 @you
+
+[acr] Smoke Bomb
+hash: 5d1a60fb
+kw: flash
+static: todo "All creatures have shroud."
+upkeep: sacrifice @self > forbid be-blocked @creature.you eot
+
+[acr] Sokrates, Athenian Teacher
+hash: af18a11b
+kw: defender
+static: todo "Sokrates has hexproof as long as it's untapped."
+act(tap): todo "Sokratic Dialogue — {T}: Until end of turn, target creature gains 'If this creature would deal combat damage to a player, prevent that damage. This creature's controller and that player each draw half that many cards, rounded down.'"
+
+[acr] Spartan Veteran
+hash: 763bcc19
+static: if(your-turn) grant first-strike @self
+act(mana): pt +1/+0 @self eot
+
+[acr] Staff of Eden, Vault's Key
+hash: 7db1b10b
+etb: none "When Staff of Eden enters, put target legendary permanent card not named Staff of Eden, Vault's Key from a graveyard onto the battlefield under your control."
+act(tap): none "{T}: Draw a card for each permanent you control but don't own."
+
+[acr] Sunbaked Canyon
+hash: eab89187
+act(tap,life(1)): mana R|W
+act(mana,tap,sac(@self)): draw 1 @you
+
+[acr] Surtr, Fiery Jötun
+hash: 78be52a9
+kw: trample
+static: todo "Whenever you cast a historic spell, Surtr deals 3 damage to any target."
+
+[acr] Sword of Feast and Famine
+hash: 03d50b86
+static: pt +2/+2 @attached
+static: todo "Equipped creature has protection from black and from green."
+static: none "Whenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control."
+kw: equip(mana)
+
+[acr] Sword of Light and Shadow
+hash: 16fc1fcc
+static: pt +2/+2 @attached
+static: todo "Equipped creature has protection from white and from black."
+static: grant {hits: gain 3 @you ; may regrow @card.creature.you.gy#upto1} @attached
+kw: equip(mana)
+
+[acr] Tax Collector
+hash: 510e1fd4
+etb: choose 1
+mode: none "• Tax — Until your next turn, spells your opponents cast cost {1} more to cast."
+mode: forbid attack @creature.opp next-turn ; forbid block @it next-turn ; forbid activate @it next-turn
+
+[acr] Templar Knight
+hash: a7e85421
+kw: vigilance
+act(mana): todo "{W}, Tap five untapped attacking creatures you control named Templar Knight: Search your library for a legendary artifact card, put it onto the battlefield, then shuffle."
+static: none "A deck can have any number of cards named Templar Knight."
+
+[acr] Temporal Trespass
+hash: d3ac2429
+static: none "Delve"
+spell: todo "Take an extra turn after this one."
+spell: none "Exile Temporal Trespass."
+
+[acr] Terminate
+hash: 416937fe
+spell: destroy @creature
+
+[acr] The Aesir Escape Valhalla
+hash: 9a3500ee
+kw: saga(3)
+chapter 1: todo "Exile a permanent card from your graveyard. You gain life equal to its mana value."
+chapter 2: todo "Put a number of +1/+1 counters on target creature you control equal to the mana value of the exiled card."
+chapter 3: none "Return this Saga and the exiled card to their owner's hand."
+
+[acr] The Animus
+hash: 81c2dd69
+endstep: none "At the beginning of your end step, exile up to one target legendary creature card from a graveyard with a memory counter on it."
+act(tap) sorcery: todo "{T}: Until your next turn, target legendary creature you control becomes a copy of target creature card in exile with a memory counter on it. Activate only as a sorcery."
+
+[acr] The Capitoline Triad
+hash: d8d665d0
+static: cheaper @self
+static: todo "Exile any number of historic cards from your graveyard with total mana value 30 or greater: You get an emblem with 'Creatures you control have base power and toughness 9/9.'"
+
+[acr] The Revelations of Ezio
+hash: 90bf7d86
+kw: saga(3)
+chapter 1: destroy @creature.opp.tapped
+chapter 2: todo "Whenever an Assassin you control attacks this turn, put a +1/+1 counter on it."
+chapter 3: raise @card.creature.you.gy.type=Assassin ; put +1/+1 1 @it
+
+[acr] The Spear of Leonidas
+hash: 747f41ed
+on attacks @attached: choose 1
+mode: grant double-strike @it eot
+mode: token 1 3/2 R Horse "Phobos"
+mode: discard 2 @you ; draw 2 @you
+kw: equip(mana)
+
+[acr] Towering Viewpoint
+hash: bbbee925
+kw: defender, reach
+act(mana): grant flying @creature eot
+
+[acr] Tranquilize
+hash: 6508258f
+spell: tap @creature.opp ; put stun 3 @it
+
+[acr] Viewpoint Synchronization
+hash: 8eda9822
+static: none "Freerunning {2}{G}"
+spell: none "Search your library for up to three basic land cards and reveal them. Put two of them onto the battlefield tapped and the other into your hand, then shuffle."
+
+[acr] Waterlogged Grove
+hash: 4be6da88
+act(tap,life(1)): mana G|U
+act(mana,tap,sac(@self)): draw 1 @you
+
+[acr] What Must Be Done
+hash: 4d85d056
+spell: choose 1
+mode: destroy @artifact+creature#all
+mode: none "• Release Juno — Return target historic permanent card from your graveyard to the battlefield. It enters with two additional +1/+1 counters on it if it's a creature."
+
+[acr] Yggdrasil, Rebirth Engine
+hash: ba82c708
+etb: exile @card.creature.you.gy#all
+act(tap): none "{T}: Exile the top three cards of your library."
+act(mana,tap) sorcery: todo "{4}, {T}: Put a creature card exiled with Yggdrasil onto the battlefield under your control. It gains haste until end of turn. Activate only as a sorcery."

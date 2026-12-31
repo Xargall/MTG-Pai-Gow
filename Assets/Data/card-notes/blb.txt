@@ -1,0 +1,1329 @@
+[blb] Agate Assault
+hash: a9f9ff65
+spell: choose 1
+mode: damage 4 @creature ; todo "If that creature would die this turn, exile it instead."
+mode: exile @artifact
+
+[blb] Agate-Blade Assassin
+hash: b91d929d
+attacks: lose 1 @opp ; gain 1 @you
+
+[blb] Alania's Pathmaker
+hash: eddc4bae
+etb: none "When this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card."
+
+[blb] Alania, Divergent Storm
+hash: 70efac6c
+static: todo "Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy."
+
+[blb] Artist's Talent
+hash: fcd94d84
+on cast @spell.you.!creature: may discard 1 @you > draw 1 @you
+static: todo "{2}{R}: Level 2 Noncreature spells you cast cost {1} less to cast."
+static: todo "{2}{R}: Level 3 If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead."
+
+[blb] Azure Beastbinder
+hash: fbd72592
+kw: vigilance
+static: todo "This creature can't be blocked by creatures with power 2 or greater."
+attacks: lose-abilities @artifact+creature+planeswalker.opp#upto1 next-turn ; base 2/2 @it next-turn
+
+[blb] Bakersbane Duo
+hash: 851c080b
+etb: token 1 Food
+static: todo "Whenever you expend 4, this creature gets +1/+1 until end of turn."
+
+[blb] Bandit's Talent
+hash: 22436d57
+etb: none "When this Class enters, each opponent discards two cards unless they discard a nonland card."
+static: todo "{B}: Level 2 At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 2 life."
+static: todo "{3}{B}: Level 3 At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand."
+
+[blb] Bark-Knuckle Boxer
+hash: 4cd5003a
+static: todo "Whenever you expend 4, this creature gains indestructible until end of turn."
+
+[blb] Barkform Harvester
+hash: d2252af1
+kw: reach
+static: todo "Changeling"
+act(mana): tuck @card.you.gy
+
+[blb] Baylen, the Haymaker
+hash: 22cf9e10
+act(tap(@permanent.you.token#2)): mana any
+act(tap(@permanent.you.token#3)): draw 1 @you
+act(tap(@permanent.you.token#4)): put +1/+1 3 @self ; grant trample @self eot
+
+[blb] Bellowing Crier
+hash: 7d15b6ba
+etb: draw 1 @you ; discard 1 @you
+
+[blb] Beza, the Bounding Spring
+hash: 77fd09f1
+etb: if(!count(@land.opp)<=count(@land.you)) token 1 Treasure ; if(!life(@opp)<=life(@you)) gain 4 @you ; if(!count(@creature.opp)<=count(@creature.you)) token 2 1/1 U Fish ; if(!count(@card.opp.hand)<=count(@card.you.hand)) draw 1 @you
+
+[blb] Blacksmith's Talent
+hash: 8b7dfb9e
+etb: todo "When this Class enters, create a colorless Equipment artifact token named Sword with 'Equipped creature gets +1/+1' and equip {2}."
+static: todo "{2}{R}: Level 2 At the beginning of combat on your turn, attach target Equipment you control to up to one target creature you control."
+static: todo "{3}{R}: Level 3 During your turn, equipped creatures you control have double strike and haste."
+
+[blb] Blooming Blast
+hash: c60f5027
+spell: damage 2 @creature
+static: todo "Gift a Treasure. If the gift was promised, Blooming Blast also deals 3 damage to that creature's controller."
+
+[blb] Bonebind Orator
+hash: 922bb08d
+act(mana,exile(@self)): regrow @card.creature.you.gy.other
+
+[blb] Bonecache Overseer
+hash: 6b42885e
+act(tap,life(1)): todo "{T}, Pay 1 life: Draw a card. Activate only if three or more cards left your graveyard this turn or if you've sacrificed a Food this turn."
+
+[blb] Brambleguard Captain
+hash: 54daa480
+combat: todo "At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is this creature's power."
+
+[blb] Brambleguard Veteran
+hash: 9368ccd3
+static: todo "Whenever you expend 4, Raccoons you control get +1/+1 and gain vigilance until end of turn."
+
+[blb] Brave-Kin Duo
+hash: 273d478a
+act(mana,tap) sorcery: pt +1/+1 @creature eot
+
+[blb] Brazen Collector
+hash: a88490c1
+kw: first-strike
+attacks: mana R
+
+[blb] Bria, Riptide Rogue
+hash: 4291fe8f
+kw: prowess
+static: grant prowess @creature.you.other#all
+on cast @spell.you.!creature: forbid be-blocked @creature.you eot
+
+[blb] Brightblade Stoat
+hash: 6cc8271b
+kw: first-strike, lifelink
+
+[blb] Builder's Talent
+hash: 1a66535c
+etb: token 1 0/4 W Wall with=defender
+static: todo "{W}: Level 2 Whenever one or more noncreature, nonland permanents you control enter, put a +1/+1 counter on target creature you control."
+static: todo "{4}{W}: Level 3 When this Class becomes level 3, return target noncreature, nonland permanent card from your graveyard to the battlefield."
+
+[blb] Bumbleflower's Sharepot
+hash: f1795c5a
+etb: token 1 Food
+act(mana,tap,sac(@self)) sorcery: destroy @permanent.!land
+
+[blb] Burrowguard Mentor
+hash: 9c24b4ce
+kw: trample
+static: pt +1/+1 @self each(@creature.you)
+
+[blb] Bushy Bodyguard
+hash: cdd306a4
+static: todo "Offspring {2}"
+etb: todo "When this creature enters, you may forage. If you do, put two +1/+1 counters on it."
+
+[blb] Byrke, Long Ear of the Law
+hash: 6d338afb
+kw: vigilance
+etb: put +1/+1 1 @creature#upto2
+on attacks @creature.you.countered: put +1/+1 counters(+1/+1,@it) @it
+
+[blb] Byway Barterer
+hash: e75dffe6
+kw: menace
+static: todo "Whenever you expend 4, you may discard your hand. If you do, draw two cards."
+
+[blb] Cache Grab
+hash: 170b59a3
+spell: mill 4 @you ; none "You may put a permanent card from among the milled cards into your hand." ; todo "If you control a Squirrel or returned a Squirrel card to your hand this way, create a Food token."
+
+[blb] Calamitous Tide
+hash: 0ccdd05b
+spell: bounce @creature#upto2 ; draw 2 @you ; discard 1 @you
+
+[blb] Camellia, the Seedmiser
+hash: cde54959
+kw: menace
+static: grant menace @creature.you.other.type=Squirrel#all
+static: todo "Whenever you sacrifice one or more Foods, create a 1/1 green Squirrel creature token."
+act(mana): todo "{2}, Forage: Put a +1/+1 counter on each other Squirrel you control."
+
+[blb] Caretaker's Talent
+hash: 4c2afdf2
+on enters @permanent.you.token once: draw 1 @you
+static: todo "{W}: Level 2 When this Class becomes level 2, create a token that's a copy of target token you control."
+static: todo "{3}{W}: Level 3 Creature tokens you control get +2/+2."
+
+[blb] Carrot Cake
+hash: 833c0667
+etb+dies: token 1 1/1 W Rabbit ; scry 1
+act(mana,tap,sac(@self)): gain 3 @you
+
+[blb] Charmed Sleep
+hash: 196f75dd
+kw: enchant(creature)
+etb: tap @attached
+static: forbid untap @attached
+
+[blb] Cindering Cutthroat
+hash: f58cb58e
+static: todo "This creature enters with a +1/+1 counter on it if an opponent lost life this turn."
+act(mana): grant menace @self eot
+
+[blb] Clement, the Worrywort
+hash: b1f7c918
+kw: vigilance
+static: todo "Whenever Clement or another creature you control enters, return up to one target creature you control with lesser mana value to its owner's hand."
+static: todo "Frogs you control have '{T}: Add {G} or {U}. Spend this mana only to cast a creature spell.'"
+
+[blb] Clifftop Lookout
+hash: 4dde4803
+kw: reach
+etb: search "land card onto the battlefield tapped"
+
+[blb] Coiling Rebirth
+hash: a8406cf1
+spell: raise @card.creature.you.gy
+static: todo "Gift a card. Then if the gift was promised and that creature isn't legendary, create a token that's a copy of that creature, except it's 1/1."
+
+[blb] Colossification
+hash: c0d5469c
+kw: enchant(creature)
+etb: tap @attached
+static: pt +20/+20 @attached
+
+[blb] Conduct Electricity
+hash: ee61732b
+spell: damage 6 @creature ; damage 2 @creature.token#upto1
+
+[blb] Consumed by Greed
+hash: 5b652adb
+spell: todo "Target opponent sacrifices a creature with the greatest power among creatures they control. If the gift was promised, return target creature card from your graveyard to your hand."
+
+[blb] Corpseberry Cultivator
+hash: cc5216d0
+combat: todo "At the beginning of combat on your turn, you may forage."
+static: todo "Whenever you forage, put a +1/+1 counter on this creature."
+
+[blb] Coruscation Mage
+hash: 2a9fc651
+static: todo "Offspring {2}"
+on cast @spell.you.!creature: damage 1 @opp
+
+[blb] Cruelclaw's Heist
+hash: 29c41fae
+spell: none "Target opponent reveals their hand. You choose a nonland card from it. Exile that card. If the gift was promised, you may cast that card for as long as it remains exiled, and mana of any type can be spent to cast it."
+
+[blb] Crumb and Get It
+hash: 99f5efd6
+spell: pt +2/+2 @creature.you eot
+static: todo "Gift a Food. If the gift was promised, that creature also gains indestructible until end of turn."
+
+[blb] Curious Forager
+hash: 637d81d0
+etb: todo "When this creature enters, you may forage. When you do, return target permanent card from your graveyard to your hand."
+
+[blb] Daggerfang Duo
+hash: bfb18e19
+kw: deathtouch
+etb: may mill 2 @you
+
+[blb] Daring Waverider
+hash: 43184abf
+etb: todo "When this creature enters, you may cast target instant or sorcery card with mana value 4 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead."
+
+[blb] Darkstar Augur
+hash: d0d877d9
+static: todo "Offspring {B}"
+kw: flying
+upkeep: todo "At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value."
+
+[blb] Dawn's Truce
+hash: a791a9d1
+spell: grant hexproof @permanent.you#all eot
+static: todo "Gift a card. If the gift was promised, permanents you control also gain indestructible until end of turn."
+
+[blb] Dazzling Denial
+hash: bc5ab298
+spell: cancel @spell unless(mana) ; todo "If you control a Bird, counter that spell unless its controller pays {4} instead."
+
+[blb] Dewdrop Cure
+hash: 7610dfbc
+spell: raise @card.creature.you.gy.mv<=2#upto2
+static: todo "Gift a card. If the gift was promised, instead return up to three target creature cards each with mana value 2 or less from your graveyard to the battlefield."
+
+[blb] Dire Downdraft
+hash: e62c754f
+static: cheaper @self
+spell: tuck @creature
+
+[blb] Diresight
+hash: 3c851b1b
+spell: surveil 2 ; draw 2 @you ; lose 2 @you
+
+[blb] Dour Port-Mage
+hash: 1c4c78c5
+static: none "Whenever one or more other creatures you control leave the battlefield without dying, draw a card."
+act(mana,tap): bounce @creature.you.other
+
+[blb] Downwind Ambusher
+hash: 71ecdb19
+kw: flash
+etb: choose 1
+mode: pt -1/-1 @creature.opp eot
+mode: destroy @creature.opp.damaged
+
+[blb] Dragonhawk, Fate's Tempest
+hash: 5e0141fe
+kw: flying
+static: todo "Whenever Dragonhawk enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater. You may play those cards until your next end step. At the beginning of your next end step, Dragonhawk deals 2 damage to each opponent for each of those cards that are still exiled."
+
+[blb] Dreamdew Entrancer
+hash: e6405c8c
+kw: reach
+etb: tap @creature#upto1 ; put stun 3 @it ; none "If you control that creature, draw two cards."
+
+[blb] Driftgloom Coyote
+hash: 1dc4c828
+etb: exile @creature.opp while-source ; if(power(@it)<=2) put +1/+1 1 @self
+
+[blb] Druid of the Spade
+hash: 3b44e0c8
+static: if(count(@permanent.you.token)>=1) pt +2/+0 @self
+static: if(count(@permanent.you.token)>=1) grant trample @self
+
+[blb] Early Winter
+hash: 4ffc6be8
+spell: choose 1
+mode: exile @creature
+mode: exile @enchantment.opp
+
+[blb] Eddymurk Crab
+hash: ba03c37e
+kw: flash
+static: cheaper @self
+static: if(!your-turn) enters-tapped
+etb: tap @creature#upto2
+
+[blb] Eluge, the Shoreless Sea
+hash: c6885c6a
+static: pt +1/+1 @self each(@land.you.type=Island)
+static: todo "Whenever Eluge enters or attacks, put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it."
+static: none "The first instant or sorcery spell you cast each turn costs {U} less to cast for each land you control with a flood counter on it."
+
+[blb] Emberheart Challenger
+hash: 6c9285eb
+kw: haste, prowess
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, exile the top card of your library. Until end of turn, you may play that card."
+
+[blb] Essence Channeler
+hash: a9314a6c
+static: todo "As long as you've lost life this turn, this creature has flying and vigilance."
+on gain @you: put +1/+1 1 @self
+dies: todo "When this creature dies, put its counters on target creature you control."
+
+[blb] Fabled Passage
+hash: 6c8d7f13
+act(tap,sac(@self)): search "basic land card onto the battlefield tapped" ; none "Then if you control four or more lands, untap that land."
+
+[blb] Feather of Flight
+hash: 71c72f8a
+kw: flash, enchant(creature)
+etb: draw 1 @you
+static: pt +1/+0 @attached
+static: grant flying @attached
+
+[blb] Fecund Greenshell
+hash: ed95c8ff
+kw: reach
+static: if(count(@land.you)>=10) pt +2/+2 @creature.you#all
+static: none "Whenever this creature or another creature you control with toughness greater than its power enters, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. Otherwise, put it into your hand."
+
+[blb] Feed the Cycle
+hash: 84b5d0b6
+cost: mana
+spell: destroy @creature+planeswalker
+
+[blb] Fell
+hash: 55674ec3
+spell: destroy @creature
+
+[blb] Festival of Embers
+hash: b3904196
+static: todo "During your turn, you may cast instant and sorcery spells from your graveyard by paying 1 life in addition to their other costs."
+static: todo "If a card or token would be put into your graveyard from anywhere, exile it instead."
+act(mana): sacrifice @self
+
+[blb] Finch Formation
+hash: 793975b4
+static: todo "Offspring {3}"
+kw: flying
+etb: grant flying @creature.you eot
+
+[blb] Finneas, Ace Archer
+hash: eff02738
+kw: reach, vigilance
+attacks: todo "Whenever Finneas attacks, put a +1/+1 counter on each other creature you control that's a token or a Rabbit. Then if creatures you control have total power 10 or greater, draw a card."
+
+[blb] Fireglass Mentor
+hash: f982e705
+static: none "At the beginning of your second main phase, if an opponent lost life this turn, exile the top two cards of your library. Choose one of them. Until end of turn, you may play that card."
+
+[blb] Flamecache Gecko
+hash: 1667d795
+etb: none "When this creature enters, if an opponent lost life this turn, add {B}{R}."
+act(mana,discard(1)): draw 1 @you
+
+[blb] Flowerfoot Swordmaster
+hash: f33ef94a
+static: todo "Offspring {2}"
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, Mice you control get +1/+0 until end of turn."
+
+[blb] For the Common Good
+hash: 64d16306
+spell: todo "Create X tokens that are copies of target token you control. Then tokens you control gain indestructible until your next turn. You gain 1 life for each token you control."
+
+[blb] Fountainport
+hash: 3fa1274e
+act(tap): mana C
+act(mana,tap,sac(@permanent.you.token)): draw 1 @you
+act(mana,tap,life(1)): token 1 1/1 U Fish
+act(mana,tap): token 1 Treasure
+
+[blb] Fountainport Bell
+hash: 1845df5f
+etb: may search "basic land card to the top of your library"
+act(mana,sac(@self)): draw 1 @you
+
+[blb] Frilled Sparkshooter
+hash: 96d80dcb
+kw: reach, menace
+static: todo "This creature enters with a +1/+1 counter on it if an opponent lost life this turn."
+
+[blb] Galewind Moose
+hash: 9e8c8ec3
+kw: flash, reach, vigilance, trample
+
+[blb] Gev, Scaled Scorch
+hash: 52459c86
+kw: ward(life(2))
+static: todo "Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn."
+on cast @spell.you.type=Lizard: damage 1 @opp
+
+[blb] Glarb, Calamity's Augur
+hash: 3d22b665
+kw: deathtouch
+static: none "You may look at the top card of your library any time."
+static: none "You may play lands and cast spells with mana value 4 or greater from the top of your library."
+act(tap): surveil 2
+
+[blb] Glidedive Duo
+hash: 516d653f
+kw: flying
+etb: lose 2 @opp ; gain 2 @you
+
+[blb] Gossip's Talent
+hash: 5128fb15
+on enters @creature.you: surveil 1
+static: todo "{1}{U}: Level 2 Whenever you attack, target attacking creature with power 3 or less can't be blocked this turn."
+static: todo "{3}{U}: Level 3 Whenever a creature you control deals combat damage to a player, you may exile it, then return it to the battlefield under its owner's control."
+
+[blb] Harnesser of Storms
+hash: 457d9bc3
+static: none "Whenever you cast a noncreature or Otter spell, you may exile the top card of your library. Until end of turn, you may play that card. This ability triggers only once each turn."
+
+[blb] Harvestrite Host
+hash: 56073a5f
+etb: pt +1/+0 @creature.you eot ; none "Then draw a card if this is the second time this ability has resolved this turn."
+on enters @creature.you.other.type=Rabbit: pt +1/+0 @creature.you eot ; none "Then draw a card if this is the second time this ability has resolved this turn."
+
+[blb] Hazardroot Herbalist
+hash: ad491a6f
+on attacks @creature.you once: pt +1/+0 @creature.you eot ; todo "If that creature is a token, it also gains deathtouch until end of turn."
+
+[blb] Hazel's Nocturne
+hash: 5b5276ee
+spell: regrow @card.creature.you.gy#upto2 ; lose 2 @opp ; gain 2 @you
+
+[blb] Head of the Homestead
+hash: 82937dbe
+etb: token 2 1/1 W Rabbit
+
+[blb] Heaped Harvest
+hash: bae12508
+etb+dies: may search "basic land card onto the battlefield tapped"
+act(mana,tap,sac(@self)): gain 3 @you
+
+[blb] Heartfire Hero
+hash: ef07862a
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it."
+dies: damage power(@self) @opp
+
+[blb] Hearthborn Battler
+hash: e9359c1a
+kw: haste
+static: todo "Whenever a player casts their second spell each turn, this creature deals 2 damage to target opponent."
+
+[blb] Heirloom Epic
+hash: d3cd5c3b
+act(mana,tap) sorcery: draw 1 @you
+
+[blb] Helga, Skittish Seer
+hash: 10e6d442
+static: todo "Whenever you cast a creature spell with mana value 4 or greater, you draw a card, gain 1 life, and put a +1/+1 counter on Helga."
+act(tap): none "{T}: Add X mana of any one color, where X is Helga's power. Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs."
+
+[blb] Hidden Grotto
+hash: 87d02df9
+etb: surveil 1
+act(tap): mana C
+act(mana,tap): mana any
+
+[blb] High Stride
+hash: b15eed01
+spell: pt +1/+3 @creature eot ; grant reach @it eot ; untap @it
+
+[blb] Hired Claw
+hash: 93cdb33f
+on attacks @creature.you.type=Lizard once: damage 1 @opp
+act(mana): todo "{1}{R}: Put a +1/+1 counter on this creature. Activate only if an opponent lost life this turn and only once each turn."
+
+[blb] Hivespine Wolverine
+hash: c290e39a
+etb: choose 1
+mode: put +1/+1 1 @creature.you
+mode: fight @self @creature.token
+mode: destroy @artifact+enchantment
+
+[blb] Hoarder's Overflow
+hash: c01f6b8c
+static: todo "When this enchantment enters and whenever you expend 4, put a stash counter on it."
+act(mana,sac(@self)): none "{1}{R}, Sacrifice this enchantment: Discard your hand, then draw cards equal to the number of stash counters on this enchantment."
+
+[blb] Honored Dreyleader
+hash: 704b5cc8
+kw: trample
+etb: put +1/+1 count(@permanent.you.other.type=Squirrel) @self
+on enters @permanent.you.other.type=Squirrel: put +1/+1 1 @self
+
+[blb] Hop to It
+hash: be574222
+spell: token 3 1/1 W Rabbit
+
+[blb] Hugs, Grisly Guardian
+hash: b454df22
+kw: trample
+etb: none "When Hugs enters, exile the top X cards of your library. Until the end of your next turn, you may play those cards."
+static: none "You may play an additional land on each of your turns."
+
+[blb] Hunter's Talent
+hash: 44403207
+etb: damage power(@creature.you) @creature.opp
+static: todo "{1}{G}: Level 2 Whenever you attack, target attacking creature gets +1/+0 and gains trample until end of turn."
+static: todo "{3}{G}: Level 3 At the beginning of your end step, if you control a creature with power 4 or greater, draw a card."
+
+[blb] Huskburster Swarm
+hash: 3722f1c1
+static: cheaper @self
+kw: menace, deathtouch
+
+[blb] Innkeeper's Talent
+hash: ae9a7623
+combat: put +1/+1 1 @creature.you
+static: todo "{G}: Level 2 Permanents you control with counters on them have ward {1}."
+static: todo "{3}{G}: Level 3 If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead."
+
+[blb] Into the Flood Maw
+hash: a45ef466
+spell: bounce @creature.opp
+static: todo "Gift a tapped Fish. If the gift was promised, instead return target nonland permanent an opponent controls to its owner's hand."
+
+[blb] Intrepid Rabbit
+hash: 42fc62f8
+static: todo "Offspring {1}"
+etb: pt +1/+1 @creature.you eot
+
+[blb] Iridescent Vinelasher
+hash: e233c35b
+static: todo "Offspring {2}"
+on enters @land.you: damage 1 @opp
+
+[blb] Jackdaw Savior
+hash: 618b8fc3
+kw: flying
+static: todo "Whenever this creature or another creature you control with flying dies, return another target creature card with lesser mana value from your graveyard to the battlefield."
+
+[blb] Jolly Gerbils
+hash: 3a239f77
+static: todo "Whenever you give a gift, draw a card."
+
+[blb] Junkblade Bruiser
+hash: e0c29695
+kw: trample
+static: todo "Whenever you expend 4, this creature gets +2/+1 until end of turn."
+
+[blb] Kastral, the Windcrested
+hash: b132e676
+kw: flying
+static: todo "Whenever one or more Birds you control deal combat damage to a player, choose one — • You may put a Bird creature card from your hand or graveyard onto the battlefield with a finality counter on it. • Put a +1/+1 counter on each Bird you control. • Draw a card."
+
+[blb] Keen-Eyed Curator
+hash: 7f983523
+static: todo "As long as there are four or more card types among cards exiled with this creature, it gets +4/+4 and has trample."
+act(mana): exile @card.gy
+
+[blb] Kindlespark Duo
+hash: 6562e964
+act(tap): damage 1 @opp
+on cast @spell.you.!creature: untap @self
+
+[blb] Kitnap
+hash: 6600bc03
+kw: enchant(creature)
+etb: tap @attached ; put stun 3 @attached
+static: control @attached
+static: todo "Gift a card. If the gift was promised, no stun counters are put on enchanted creature."
+
+[blb] Kitsa, Otterball Elite
+hash: 4fd07ad9
+kw: vigilance, prowess
+act(tap): draw 1 @you ; discard 1 @you
+act(mana,tap): todo "{2}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy. Activate only if Kitsa's power is 3 or greater."
+
+[blb] Knightfisher
+hash: 281f2a21
+kw: flying
+on enters @creature.you.other.type=Bird.!token: token 1 1/1 U Fish
+
+[blb] Lifecreed Duo
+hash: bb421420
+kw: flying
+on enters @creature.you.other: gain 1 @you
+
+[blb] Lilypad Village
+hash: fcebf174
+act(tap): mana C
+act(tap): none "{T}: Add {U}. Spend this mana only to cast a creature spell."
+act(mana,tap): none "{U}, {T}: Surveil 2. Activate only if a Bird, Frog, Otter, or Rat entered the battlefield under your control this turn."
+
+[blb] Lilysplash Mentor
+hash: b56ee334
+kw: reach
+act(mana) sorcery: blink @creature.you.other ; put +1/+1 1 @it
+
+[blb] Long River Lurker
+hash: 5252c2d4
+kw: ward(mana)
+static: none "Other Frogs you control have ward {1}."
+etb: forbid be-blocked @creature.you eot ; todo "Whenever that creature deals combat damage this turn, you may exile it. If you do, return it to the battlefield under its owner's control."
+
+[blb] Long River's Pull
+hash: 6fb9e723
+spell: cancel @spell.creature
+static: todo "Gift a card. If the gift was promised, instead counter target spell."
+
+[blb] Longstalk Brawl
+hash: a119d6ba
+spell: fight @creature.you @creature.opp
+static: todo "Gift a tapped Fish. Put a +1/+1 counter on the creature you control if the gift was promised."
+
+[blb] Lumra, Bellow of the Woods
+hash: 9c239835
+kw: reach, vigilance
+static: pt +1/+1 @self each(@land.you)
+etb: mill 4 @you ; raise @card.land.you.gy#all tapped
+
+[blb] Lunar Convocation
+hash: eb1b1eb6
+endstep: if(life-gained>=1) lose 1 @opp
+endstep: todo "At the beginning of your end step, if you gained and lost life this turn, create a 1/1 black Bat creature token with flying."
+act(mana,life(2)): draw 1 @you
+
+[blb] Lupinflower Village
+hash: 7a88ecea
+act(tap): mana C
+act(tap): none "{T}: Add {W}. Spend this mana only to cast a creature spell."
+act(mana,tap,sac(@self)): none "{1}{W}, {T}, Sacrifice this land: Look at the top six cards of your library. You may reveal a Bat, Bird, Mouse, or Rabbit card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[blb] Mabel's Mettle
+hash: 52e3e5d5
+spell: pt +2/+2 @creature eot ; pt +1/+1 @creature.other#upto1 eot
+
+[blb] Mabel, Heir to Cragflame
+hash: 00cfd55a
+static: pt +1/+1 @creature.you.other.type=Mouse#all
+etb: todo "When Mabel enters, create Cragflame, a legendary colorless Equipment artifact token with 'Equipped creature gets +1/+1 and has vigilance, trample, and haste' and equip {2}."
+
+[blb] Maha, Its Feathers Night
+hash: 1a2fd3ba
+kw: flying, trample, ward(discard(1))
+static: todo "Creatures your opponents control have base toughness 1."
+
+[blb] Manifold Mouse
+hash: af52d289
+static: todo "Offspring {2}"
+combat: choose 1
+mode: grant double-strike @creature.you.type=Mouse eot
+mode: grant trample @creature.you.type=Mouse eot
+
+[blb] Might of the Meek
+hash: 32dca0f5
+spell: grant trample @creature eot ; if(count(@creature.you.type=Mouse)>=1) pt +1/+0 @it eot ; draw 1 @you
+
+[blb] Mind Drill Assailant
+hash: 878ef064
+static: if(count(@card.you.gy)>=7) pt +3/+0 @self
+act(mana): surveil 1
+
+[blb] Mind Spiral
+hash: 03f80193
+spell: draw 3 @player
+static: todo "Gift a tapped Fish. If the gift was promised, tap target creature an opponent controls and put a stun counter on it."
+
+[blb] Mind Spring
+hash: 5f969de2
+spell: draw X @you
+
+[blb] Mindwhisker
+hash: 988647f9
+upkeep: surveil 1
+static: if(count(@card.you.gy)>=7) pt -1/-0 @creature.opp#all
+
+[blb] Mistbreath Elder
+hash: bb3a82eb
+upkeep: todo "At the beginning of your upkeep, return another creature you control to its owner's hand. If you do, put a +1/+1 counter on this creature. Otherwise, you may return this creature to its owner's hand."
+
+[blb] Mockingbird
+hash: 7c5ad069
+kw: flying
+static: todo "You may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying."
+
+[blb] Moonrise Cleric
+hash: d1643dc9
+kw: flying
+attacks: gain 1 @you
+
+[blb] Moonstone Harbinger
+hash: 528e8618
+kw: flying, deathtouch
+static: todo "Whenever you gain or lose life during your turn, Bats you control get +1/+0 and gain deathtouch until end of turn. This ability triggers only once each turn."
+
+[blb] Mouse Trapper
+hash: a6009c38
+kw: flash
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, tap target creature an opponent controls."
+
+[blb] Mudflat Village
+hash: 23e3716a
+act(tap): mana C
+act(tap): none "{T}: Add {B}. Spend this mana only to cast a creature spell."
+act(mana,tap,sac(@self)): none "{1}{B}, {T}, Sacrifice this land: Return target Bat, Lizard, Rat, or Squirrel card from your graveyard to your hand."
+
+[blb] Muerra, Trash Tactician
+hash: b45ca3cd
+static: none "At the beginning of your first main phase, add {R} or {G} for each Raccoon you control."
+static: todo "Whenever you expend 4, you gain 3 life."
+static: todo "Whenever you expend 8, exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+
+[blb] Nettle Guard
+hash: a43afd7f
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, it gets +0/+2 until end of turn."
+act(mana,sac(@self)): destroy @artifact+enchantment
+
+[blb] Nightwhorl Hermit
+hash: 58f2f9b8
+kw: vigilance
+static: if(count(@card.you.gy)>=7) pt +1/+0 @self
+static: if(count(@card.you.gy)>=7) forbid be-blocked @self
+
+[blb] Nocturnal Hunger
+hash: 3eb52ba9
+spell: destroy @creature ; lose 2 @you
+static: todo "Gift a Food. If the gift was promised, you do not lose 2 life."
+
+[blb] Oakhollow Village
+hash: 47d1dc13
+act(tap): mana C
+act(tap): none "{T}: Add {G}. Spend this mana only to cast a creature spell."
+act(mana,tap): todo "{G}, {T}: Put a +1/+1 counter on each Frog, Rabbit, Raccoon, or Squirrel you control that entered the battlefield this turn."
+
+[blb] Osteomancer Adept
+hash: 21f2c73d
+kw: deathtouch
+act(tap): todo "{T}: Until end of turn, you may cast creature spells from your graveyard by foraging in addition to paying their other costs. If you cast a spell this way, that creature enters with a finality counter on it."
+
+[blb] Otterball Antics
+hash: 17ae5bbc
+spell: token 1 1/1 UR Otter with=prowess ; if(from-gy) put +1/+1 1 @it
+kw: flashback(mana)
+
+[blb] Overprotect
+hash: 10f1562d
+spell: pt +3/+3 @creature.you eot ; grant trample,hexproof,indestructible @it eot
+
+[blb] Parting Gust
+hash: a71c2b4d
+spell: todo "Exile target nontoken creature. If the gift wasn't promised, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step."
+static: todo "Gift a tapped Fish. If the gift wasn't promised, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step."
+
+[blb] Patchwork Banner
+hash: cb561976
+static: todo "As this artifact enters, choose a creature type. Creatures you control of the chosen type get +1/+1."
+act(tap): mana any
+
+[blb] Pawpatch Formation
+hash: 8c973f7c
+spell: choose 1
+mode: destroy @creature.has=flying
+mode: destroy @enchantment
+mode: draw 1 @you ; token 1 Food
+
+[blb] Pawpatch Recruit
+hash: 0db34224
+static: todo "Offspring {2}"
+kw: trample
+static: todo "Whenever a creature you control becomes the target of a spell or ability an opponent controls, put a +1/+1 counter on target creature you control other than that creature."
+
+[blb] Pearl of Wisdom
+hash: 3c44b084
+static: cheaper @self
+spell: draw 2 @you
+
+[blb] Peerless Recycling
+hash: fffdd18b
+spell: regrow @permanent.you.gy
+static: todo "Gift a card. If the gift was promised, instead return two target permanent cards from your graveyard to your hand."
+
+[blb] Persistent Marshstalker
+hash: c27197be
+static: pt +1/+0 @self each(@creature.you.other.type=Rat)
+static: todo "Threshold — Whenever you attack with one or more Rats, if there are seven or more cards in your graveyard, you may pay {2}{B}. If you do, return this card from your graveyard to the battlefield tapped and attacking."
+
+[blb] Pileated Provisioner
+hash: 87105c17
+kw: flying
+etb: put +1/+1 1 @creature.you.!has=flying
+
+[blb] Playful Shove
+hash: d4d0b86d
+spell: damage 1 @any ; draw 1 @you
+
+[blb] Plumecreed Escort
+hash: 5027cf32
+kw: flash, flying
+etb: grant hexproof @creature.you eot
+
+[blb] Plumecreed Mentor
+hash: d8137929
+kw: flying
+etb: put +1/+1 1 @creature.you.!has=flying
+on enters @creature.you.other.has=flying: put +1/+1 1 @creature.you.!has=flying
+
+[blb] Polliwallop
+hash: 7b41d455
+kw: affinity(Frogs)
+spell: todo "Target creature you control deals damage equal to twice its power to target creature you don't control."
+
+[blb] Pond Prophet
+hash: 66735f56
+etb: draw 1 @you
+
+[blb] Portent of Calamity
+hash: e90e178b
+spell: none "Reveal the top X cards of your library. For each card type, you may exile a card of that type from among them. Put the rest into your graveyard. You may cast a spell from among the exiled cards without paying its mana cost if you exiled four or more cards this way. Then put the rest of the exiled cards into your hand."
+
+[blb] Psychic Whorl
+hash: 2915f488
+spell: discard 2 @opp ; if(count(@creature.you.type=Rat)>=1) surveil 2
+
+[blb] Quaketusk Boar
+hash: 3563c90a
+kw: reach, trample, haste
+
+[blb] Rabbit Response
+hash: 2ad06884
+spell: pt +2/+1 @creature.you#all eot ; if(count(@creature.you.type=Rabbit)>=1) scry 2
+
+[blb] Rabid Bite
+hash: 011ffc32
+spell: damage power(@creature.you) @creature.opp
+
+[blb] Rabid Gnaw
+hash: 0e9791f6
+spell: pt +1/+0 @creature.you eot ; damage power(@it) @creature.opp
+
+[blb] Raccoon Rallier
+hash: 43ff3cae
+act(tap) sorcery: grant haste @creature.you eot
+
+[blb] Ral, Crackling Wit
+hash: a90d0d5b
+on cast @spell.you.!creature: put loyalty 1 @self
+loyalty +1: token 1 1/1 UR Otter with=prowess
+loyalty -3: draw 3 @you ; discard 2 @you
+loyalty -10: draw 3 @you ; todo "You get an emblem with 'Instant and sorcery spells you cast have storm.'"
+
+[blb] Ravine Raider
+hash: c5139595
+kw: menace
+act(mana): pt +1/+1 @self eot
+
+[blb] Repel Calamity
+hash: 32348906
+spell: choose 1
+mode: destroy @creature.power>=4
+mode: destroy @creature.toughness>=4
+
+[blb] Reptilian Recruiter
+hash: 1c1d1c97
+kw: trample
+etb: todo "When this creature enters, choose target creature. If that creature's power is 2 or less or if you control another Lizard, gain control of that creature until end of turn, untap it, and it gains haste until end of turn."
+
+[blb] Rockface Village
+hash: a5ab6482
+act(tap): mana C
+act(tap): none "{T}: Add {R}. Spend this mana only to cast a creature spell."
+act(mana,tap) sorcery: todo "{R}, {T}: Target Lizard, Mouse, Otter, or Raccoon you control gets +1/+0 and gains haste until end of turn. Activate only as a sorcery."
+
+[blb] Rottenmouth Viper
+hash: c9e027f5
+static: todo "As an additional cost to cast this spell, you may sacrifice any number of nonland permanents. This spell costs {1} less to cast for each permanent sacrificed this way."
+static: todo "Whenever this creature enters or attacks, put a blight counter on it. Then for each blight counter on it, each opponent loses 4 life unless that player sacrifices a nonland permanent of their choice or discards a card."
+
+[blb] Roughshod Duo
+hash: 2f0b2747
+kw: trample
+static: todo "Whenever you expend 4, target creature you control gets +1/+1 and gains trample until end of turn."
+
+[blb] Rust-Shield Rampager
+hash: 37743cd8
+static: todo "Offspring {2}"
+static: forbid blocked-by-weak @self
+
+[blb] Ruthless Negotiation
+hash: 1a61e8c6
+spell: none "Target opponent exiles a card from their hand." ; if(from-gy) draw 1 @you
+kw: flashback(mana)
+
+[blb] Salvation Swan
+hash: 819f2005
+kw: flash, flying
+static: todo "Whenever this creature or another Bird you control enters, exile up to one target creature you control without flying. Return it to the battlefield under its owner's control with a flying counter on it at the beginning of the next end step."
+
+[blb] Savor
+hash: 0870184e
+spell: pt -2/-2 @creature eot ; token 1 Food
+
+[blb] Sazacap's Brew
+hash: df8d5ec0
+cost: discard(1)
+spell: draw 2 @player
+static: todo "Gift a tapped Fish. If the gift was promised, target creature you control gets +2/+0 until end of turn."
+
+[blb] Scales of Shale
+hash: 929df0c4
+kw: affinity(Lizards)
+spell: pt +2/+0 @creature eot ; grant lifelink,indestructible @it eot
+
+[blb] Scavenger's Talent
+hash: 85ce641a
+static: todo "Whenever one or more creatures you control die, create a Food token. This ability triggers only once each turn."
+static: todo "{1}{B}: Level 2 Whenever you sacrifice a permanent, target player mills two cards."
+static: todo "{2}{B}: Level 3 At the beginning of your end step, you may sacrifice three other nonland permanents. If you do, return a creature card from your graveyard to the battlefield with a finality counter on it."
+
+[blb] Scrapshooter
+hash: 70d06d29
+kw: reach
+etb: todo "Gift a card. When this creature enters, if the gift was promised, destroy target artifact or enchantment an opponent controls."
+
+[blb] Season of Gathering
+hash: 56b3196b
+spell: todo "Choose up to five {P} worth of modes. You may choose the same mode more than once. {P} — Put a +1/+1 counter on a creature you control. It gains vigilance and trample until end of turn. {P}{P} — Choose artifact or enchantment. Destroy all permanents of the chosen type. {P}{P}{P} — Draw cards equal to the greatest power among creatures you control."
+
+[blb] Season of Loss
+hash: 501aee9e
+spell: todo "Choose up to five {P} worth of modes. You may choose the same mode more than once. {P} — Each player sacrifices a creature of their choice. {P}{P} — Draw a card for each creature that died under your control this turn. {P}{P}{P} — Each opponent loses X life, where X is the number of creature cards in your graveyard."
+
+[blb] Season of Weaving
+hash: 7660fbf9
+spell: todo "Choose up to five {P} worth of modes. You may choose the same mode more than once. {P} — Draw a card. {P}{P} — Choose an artifact or creature you control. Create a token that's a copy of it. {P}{P}{P} — Return each nonland, nontoken permanent to its owner's hand."
+
+[blb] Season of the Bold
+hash: a933a685
+spell: todo "Choose up to five {P} worth of modes. You may choose the same mode more than once. {P} — Create a tapped Treasure token. {P}{P} — Exile the top two cards of your library. Until the end of your next turn, you may play them. {P}{P}{P} — Until the end of your next turn, whenever you cast a spell, Season of the Bold deals 2 damage to up to one target creature."
+
+[blb] Season of the Burrow
+hash: 6735d46c
+spell: todo "Choose up to five {P} worth of modes. You may choose the same mode more than once. {P} — Create a 1/1 white Rabbit creature token. {P}{P} — Exile target nonland permanent. Its controller draws a card. {P}{P}{P} — Return target permanent card with mana value 3 or less from your graveyard to the battlefield with an indestructible counter on it."
+
+[blb] Seasoned Warrenguard
+hash: 9cf90b2c
+attacks: if(count(@permanent.you.token)>=1) pt +2/+0 @self eot
+
+[blb] Seedglaive Mentor
+hash: 227cb045
+kw: vigilance, haste
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it."
+
+[blb] Seedpod Squire
+hash: de2b401a
+kw: flying
+attacks: pt +1/+1 @creature.you.!has=flying eot
+
+[blb] Serra Redeemer
+hash: 4f8b20ae
+kw: flying
+on enters @creature.you.other.power<=2: put +1/+1 2 @it
+
+[blb] Shore Up
+hash: 78f3bef0
+spell: pt +1/+1 @creature.you eot ; grant hexproof @it eot ; untap @it
+
+[blb] Shoreline Looter
+hash: ae653c9b
+static: forbid be-blocked @self
+hits: draw 1 @you ; if(count(@card.you.gy)<=6) discard 1 @you
+
+[blb] Short Bow
+hash: 7f3967ed
+static: pt +1/+1 @attached
+static: grant reach,vigilance @attached
+kw: equip(mana)
+
+[blb] Shrike Force
+hash: f70698ed
+kw: flying, double-strike, vigilance
+
+[blb] Sinister Monolith
+hash: fc2693de
+combat: lose 1 @opp ; gain 1 @you
+act(tap,life(2),sac(@self)) sorcery: draw 2 @you
+
+[blb] Skyskipper Duo
+hash: 38675b33
+kw: flying
+etb: todo "When this creature enters, exile up to one other target creature you control. Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[blb] Sonar Strike
+hash: db8f2b73
+spell: choose 1
+mode: damage 4 @creature.attacking ; if(count(@creature.you.type=Bat)>=1) gain 3 @you
+mode: damage 4 @creature.blocking ; if(count(@creature.you.type=Bat)>=1) gain 3 @you
+mode: damage 4 @creature.tapped ; if(count(@creature.you.type=Bat)>=1) gain 3 @you
+
+[blb] Spellgyre
+hash: 103b24bd
+spell: choose 1
+mode: cancel @spell
+mode: surveil 2 ; draw 2 @you
+
+[blb] Splash Lasher
+hash: ff8a0cc7
+static: todo "Offspring {1}{U}"
+etb: tap @creature#upto1 ; put stun 1 @it
+
+[blb] Splash Portal
+hash: 304d40e0
+spell: blink @creature.you ; none "If that creature is a Bird, Frog, Otter, or Rat, draw a card."
+
+[blb] Star Charter
+hash: 6d3d38cd
+kw: flying
+endstep: none "At the beginning of your end step, if you gained or lost life this turn, look at the top four cards of your library. You may reveal a creature card with power 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[blb] Starfall Invocation
+hash: 496b5c8b
+spell: destroy @creature#all
+static: todo "Gift a card. If the gift was promised, return a creature card put into your graveyard this way to the battlefield under your control."
+
+[blb] Starforged Sword
+hash: 300e92bc
+static: todo "Equipped creature gets +3/+3 and loses flying."
+static: todo "Gift a tapped Fish. When this Equipment enters, if the gift was promised, attach this Equipment to target creature you control."
+kw: equip(mana)
+
+[blb] Stargaze
+hash: bcdc80e7
+spell: draw X @you ; lose X @you
+
+[blb] Starlit Soothsayer
+hash: baf9d1ed
+kw: flying
+endstep: none "At the beginning of your end step, if you gained or lost life this turn, surveil 1."
+
+[blb] Starscape Cleric
+hash: 94efeab6
+static: todo "Offspring {2}{B}"
+kw: flying
+static: forbid block @self
+on gain @you: lose 1 @opp
+
+[blb] Starseer Mentor
+hash: 8edd652b
+kw: flying, vigilance
+endstep: todo "At the beginning of your end step, if you gained or lost life this turn, target opponent loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card."
+
+[blb] Steampath Charger
+hash: 9469dc2e
+static: todo "Offspring {2}"
+dies: damage 1 @player
+
+[blb] Stickytongue Sentinel
+hash: 18dcf27c
+kw: reach
+etb: bounce @permanent.you.other#upto1
+
+[blb] Stocking the Pantry
+hash: 497b03ef
+static: todo "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment."
+act(mana): none "{2}, Remove a supply counter from this enchantment: Draw a card."
+
+[blb] Stormcatch Mentor
+hash: 6672bffe
+kw: haste, prowess
+static: cheaper @spell.you.instant-or-sorcery
+
+[blb] Stormchaser's Talent
+hash: 4abc3d08
+etb: token 1 1/1 UR Otter with=prowess
+static: todo "{3}{U}: Level 2 When this Class becomes level 2, return target instant or sorcery card from your graveyard to your hand."
+static: todo "{5}{U}: Level 3 Whenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess."
+
+[blb] Stormsplitter
+hash: ea675855
+kw: haste
+static: todo "Whenever you cast an instant or sorcery spell, create a token that's a copy of this creature. Exile that token at the beginning of the next end step."
+
+[blb] Sugar Coat
+hash: 77a7b81d
+kw: flash, enchant(creature)
+static: todo "Enchanted permanent is a colorless Food artifact with '{2}, {T}, Sacrifice this artifact: You gain 3 life' and loses all other card types and abilities."
+
+[blb] Sunshower Druid
+hash: 6bd051a9
+etb: put +1/+1 1 @creature ; gain 1 @you
+
+[blb] Sunspine Lynx
+hash: b8eee048
+static: todo "Players can't gain life."
+static: todo "Damage can't be prevented."
+etb: todo "When this creature enters, it deals damage to each player equal to the number of nonbasic lands that player controls."
+
+[blb] Take Out the Trash
+hash: e04b6125
+spell: damage 3 @creature+planeswalker ; none "If you control a Raccoon, you may discard a card. If you do, draw a card."
+
+[blb] Tangle Tumbler
+hash: 6f74607b
+kw: vigilance
+act(mana,tap): put +1/+1 1 @creature
+act(tap(@permanent.you.token#2)): todo "Tap two untapped tokens you control: This Vehicle becomes an artifact creature until end of turn."
+
+[blb] Teapot Slinger
+hash: 9dd8e89c
+kw: menace
+static: todo "Whenever you expend 4, this creature deals 2 damage to each opponent."
+
+[blb] Tempest Angler
+hash: 54c48d4b
+on cast @spell.you.!creature: put +1/+1 1 @self
+
+[blb] Tender Wildguide
+hash: 032ae1dc
+static: todo "Offspring {2}"
+act(tap): mana any
+act(tap): put +1/+1 1 @self
+
+[blb] The Infamous Cruelclaw
+hash: 4360b65d
+kw: menace
+hits: todo "Whenever The Infamous Cruelclaw deals combat damage to a player, exile cards from the top of your library until you exile a nonland card. You may cast that card by discarding a card rather than paying its mana cost."
+
+[blb] Thieving Otter
+hash: f6993ac8
+deals: draw 1 @you
+
+[blb] Thistledown Players
+hash: 9c9ba8ce
+attacks: untap @permanent.!land
+
+[blb] Thornplate Intimidator
+hash: 9dea40f8
+static: todo "Offspring {3}"
+etb: todo "When this creature enters, target opponent loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card."
+
+[blb] Thornvault Forager
+hash: efe57080
+act(tap): mana G
+act(tap): todo "{T}, Forage: Add two mana in any combination of colors."
+act(mana,tap): search "Squirrel card"
+
+[blb] Thought Shucker
+hash: 148b76da
+act(mana): todo "Threshold — {1}{U}: Put a +1/+1 counter on this creature and draw a card. Activate only if there are seven or more cards in your graveyard and only once."
+
+[blb] Thought-Stalker Warlock
+hash: 441fc6d2
+kw: menace
+etb: discard 1 @opp
+
+[blb] Three Tree City
+hash: 2ddbc56e
+static: none "As Three Tree City enters, choose a creature type."
+act(tap): mana C
+act(mana,tap): none "{2}, {T}: Choose a color. Add an amount of mana of that color equal to the number of creatures you control of the chosen type."
+
+[blb] Three Tree Rootweaver
+hash: 29d1b013
+act(tap): mana any
+
+[blb] Three Tree Scribe
+hash: d4b01237
+static: todo "Whenever this creature or another creature you control leaves the battlefield without dying, put a +1/+1 counter on target creature you control."
+
+[blb] Thundertrap Trainer
+hash: 56bbf809
+static: todo "Offspring {4}"
+etb: none "When this creature enters, look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[blb] Tidecaller Mentor
+hash: 6a2c5e79
+kw: menace
+etb: if(count(@card.you.gy)>=7) bounce @permanent.!land#upto1
+
+[blb] Treeguard Duo
+hash: 16b281c9
+etb: todo "When this creature enters, until end of turn, target creature you control gains vigilance and gets +X/+X, where X is the number of creatures you control."
+
+[blb] Treetop Sentries
+hash: 7ee47625
+kw: reach
+etb: todo "When this creature enters, you may forage. If you do, draw a card."
+
+[blb] Valley Flamecaller
+hash: e4c518f6
+static: todo "If a Lizard, Mouse, Otter, or Raccoon you control would deal damage to a permanent or player, it deals that much damage plus 1 instead."
+
+[blb] Valley Floodcaller
+hash: d4be2a09
+kw: flash
+static: none "You may cast noncreature spells as though they had flash."
+static: todo "Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them."
+
+[blb] Valley Mightcaller
+hash: bfade698
+kw: trample
+static: todo "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature."
+
+[blb] Valley Questcaller
+hash: 28f668fa
+static: none "Whenever one or more other Rabbits, Bats, Birds, and/or Mice you control enter, scry 1."
+static: todo "Other Rabbits, Bats, Birds, and Mice you control get +1/+1."
+
+[blb] Valley Rally
+hash: 203fbf33
+spell: pt +2/+0 @creature.you#all eot
+static: todo "Gift a Food. If the gift was promised, target creature you control gains first strike until end of turn."
+
+[blb] Valley Rotcaller
+hash: e463ed97
+kw: menace
+attacks: todo "Whenever this creature attacks, each opponent loses X life and you gain X life, where X is the number of other Squirrels, Bats, Lizards, and Rats you control."
+
+[blb] Veteran Guardmouse
+hash: 1c7157fc
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, it gets +1/+0 and gains first strike until end of turn. Scry 1."
+
+[blb] Vinereap Mentor
+hash: 4d5b78e9
+etb+dies: token 1 Food
+
+[blb] Vren, the Relentless
+hash: 7ea1b0f2
+kw: ward(mana)
+static: todo "If a creature an opponent controls would die, exile it instead."
+static: todo "At the beginning of each end step, create X 1/1 black Rat creature tokens with 'This token gets +1/+1 for each other Rat you control,' where X is the number of creatures that were exiled under your opponents' control this turn."
+
+[blb] Wandertale Mentor
+hash: 9fa841a3
+static: todo "Whenever you expend 4, put a +1/+1 counter on this creature."
+act(tap): mana R|G
+
+[blb] War Squeak
+hash: 639aa829
+kw: enchant(creature)
+etb: forbid block @creature.opp eot
+static: pt +1/+1 @attached
+static: grant haste @attached
+
+[blb] Warren Elder
+hash: 1624fc7f
+act(mana): pt +1/+1 @creature.you#all eot
+
+[blb] Warren Warleader
+hash: 67aae6be
+static: todo "Offspring {2}"
+on attacks @creature.you once: choose 1
+mode: token 1 1/1 W Rabbit tapped
+mode: pt +1/+1 @creature.you.attacking#all eot
+
+[blb] Waterspout Warden
+hash: 8ad9790c
+attacks: todo "Whenever this creature attacks, if another creature entered the battlefield under your control this turn, this creature gains flying until end of turn."
+
+[blb] Wax-Wane Witness
+hash: 8ea0d19e
+kw: flying, vigilance
+on gain @you: if(your-turn) pt +1/+0 @self eot
+on lose-life @you: if(your-turn) pt +1/+0 @self eot
+
+[blb] Wear Down
+hash: 64561c6e
+spell: destroy @artifact+enchantment
+static: todo "Gift a card. If the gift was promised, instead destroy two target artifacts and/or enchantments."
+
+[blb] Whiskerquill Scribe
+hash: 21a93220
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, you may discard a card. If you do, draw a card."
+
+[blb] Whiskervale Forerunner
+hash: 78a33234
+static: todo "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, look at the top five cards of your library. You may reveal a creature card with mana value 3 or less from among them. You may put it onto the battlefield if it's your turn. If you don't put it onto the battlefield, put it into your hand. Put the rest on the bottom of your library in a random order."
+
+[blb] Wick's Patrol
+hash: 6255ff58
+etb: mill 3 @you > todo "Target creature an opponent controls gets -X/-X until end of turn, where X is the greatest mana value among cards in your graveyard."
+
+[blb] Wick, the Whorled Mind
+hash: 82b09bad
+static: todo "Whenever Wick or another Rat you control enters, create a 1/1 black Snail creature token if you don't control a Snail. Otherwise, put a +1/+1 counter on a Snail you control."
+act(mana): todo "{U}{B}{R}, Sacrifice a Snail: Wick deals damage equal to the sacrificed creature's power to each opponent. Then draw cards equal to the sacrificed creature's power."
+
+[blb] Wildfire Howl
+hash: ff0fc783
+spell: damage 2 @creature#all
+static: todo "Gift a card. If the gift was promised, instead Wildfire Howl deals 1 damage to any target and 2 damage to each creature."
+
+[blb] Wishing Well
+hash: 28e821c9
+act(tap) sorcery: todo "{T}: Put a coin counter on this artifact. When you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on this artifact from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery."
+
+[blb] Ygra, Eater of All
+hash: 615bab06
+kw: ward(sac(@permanent.type=Food))
+static: todo "Other creatures are Food artifacts in addition to their other types and have '{2}, {T}, Sacrifice this permanent: You gain 3 life.'"
+static: todo "Whenever a Food is put into a graveyard from the battlefield, put two +1/+1 counters on Ygra."
+
+[blb] Zoraline, Cosmos Caller
+hash: 15ca418a
+kw: flying, vigilance
+on attacks @creature.you.type=Bat: gain 1 @you
+static: todo "Whenever Zoraline enters or attacks, you may pay {W}{B} and 2 life. When you do, return target nonland permanent card with mana value 3 or less from your graveyard to the battlefield with a finality counter on it."
