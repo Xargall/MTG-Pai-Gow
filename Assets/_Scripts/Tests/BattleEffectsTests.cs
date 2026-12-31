@@ -660,6 +660,17 @@ namespace MtgPaiGow.Core.Tests
             Assert.AreEqual((3, 3), round.Steps[0].Mine[0]);
         }
 
+        [Test]
+        public void Fight_ATappedCreature_IsReportedAsLocked()
+        {
+            var notes = Notes(("Frost", "spell: tap @creature.opp"));
+
+            var round = Battle.Fight(new[] { Creature(1, 1), Spell("Frost"), Land }, new[] { Creature(1, 5), Land, Land }, true, notes);
+
+            Assert.AreEqual(Lock.Tapped | Lock.NoAttack | Lock.NoBlock, round.Steps[0].AiLocks[0]);
+            Assert.AreEqual(Lock.None, round.Steps[0].MineLocks[0]);
+        }
+
         // every translated entry in one fight must neither throw nor loop
         [Test]
         public void Fight_EveryTranslatedCard_PlaysThrough()

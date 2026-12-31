@@ -11,12 +11,13 @@ namespace MtgPaiGow.Client
 {
     /// <summary>A card on the battle table: only its art, name, keywords and attack/defense, so that it reads at a
     /// glance. A tap reports the card, the board then shows the whole picture.</summary>
-    [RequireComponent(typeof(CanvasGroup))]
     public class BattleTile : MonoBehaviour, IPointerClickHandler
     {
         private Texture2D _art;
         private RawImage _image;
         private TMP_Text _attack, _defense;
+        private Lock _lock;
+        private GameObject _lockLabel;
 
         public Card Card { get; private set; }
         public event Action<Card> Tapped;
@@ -44,10 +45,10 @@ namespace MtgPaiGow.Client
             var window = Child("Window", root, Vector2.zero, Vector2.one);
             window.offsetMin = new Vector2(8, 8);
             window.offsetMax = new Vector2(-8, -8);
-            window.gameObject.AddComponent<RectMask2D>();
             var back = window.gameObject.AddComponent<Image>();
             back.color = UiStyle.BackgroundBottom;
             back.raycastTarget = false;
+            window.gameObject.AddComponent<Mask>(); // not RectMask2D: that one stays upright when the tile tilts
             _image = Child("Art", window, Vector2.zero, Vector2.one).gameObject.AddComponent<RawImage>();
             _image.raycastTarget = false;
             _image.enabled = false; // an empty RawImage would draw a white rectangle
@@ -99,7 +100,6 @@ namespace MtgPaiGow.Client
             if (_art != null) Destroy(_art);
         }
 
-        /// <summary>Fell in the fight: stays visible, but pale.</summary>
         public void SetStats(int attack, int defense)
         {
             if (_attack == null) return;
@@ -107,7 +107,24 @@ namespace MtgPaiGow.Client
             _defense.text = defense.ToString();
         }
 
-        public void Fade(float alpha) => GetComponent<CanvasGroup>().alpha = alpha;
+        /// <summary>A creature that is tapped or may not attack or block lies askew and says why.</summary>
+        public void SetLock(Lock state)
+        {
+            if (state == _lock) return;
+            _lock = state;
+            if (_lockLabel != null) Destroy(_lockLabel);
+            transform.localRotation = Quaternion.Euler(0, 0, state == Lock.None ? 0f : -10f);
+            if (state == Lock.None) return;
+
+            string key = (state & Lock.Tapped) != 0 ? "tapped"
+                : state == (Lock.NoAttack | Lock.NoBlock) ? "both"
+                : state == Lock.NoAttack ? "noAttack" : "noBlock";
+            var label = Child("Lock", transform, new Vector2(0, 0.5f), new Vector2(1, 0.5f));
+            label.sizeDelta = new Vector2(-20, 90);
+            Shade(label);
+            Text(label, Loc.Get("battle.lock." + key), 34, 18);
+            _lockLabel = label.gameObject;
+        }
 
         public void OnPointerClick(PointerEventData e) => Tapped?.Invoke(Card);
 

@@ -46,6 +46,8 @@ namespace MtgPaiGow.Client
         private List<List<Card>> _aiDecks;
         private readonly List<Round> _rounds = new List<Round>();
         private readonly bool[] _fought = new bool[Battle.Decks];
+        private readonly Outcome?[] _results = new Outcome?[Battle.Decks]; // per own deck, once its round is over
+        private readonly GameObject[] _playedMarks = new GameObject[Battle.Decks];
         private BattleStage.Show _shown; // the fought round on the board; null while a deck is being chosen
         private Action<IReadOnlyList<Card>> _award;
         private Func<(System.Threading.Tasks.Task<(List<Card> cards, HashSet<string> fresh)> pack, int missing)> _countWin;
@@ -216,6 +218,7 @@ namespace MtgPaiGow.Client
             _rounds.Clear();
             _shown = null;
             Array.Clear(_fought, 0, _fought.Length);
+            Array.Clear(_results, 0, _results.Length);
             _build.gameObject.SetActive(false);
             _stage.gameObject.SetActive(true);
             _laid = null;
@@ -263,6 +266,7 @@ namespace MtgPaiGow.Client
                 return Battle.Fight(mine, his, starts, _notes, _ => next < picked.Count ? picked[next++] : (int?)null);
             }
             var show = new BattleStage.Show { Mine = mine, Ai = his };
+            int deck = _laidDeck;
             void Judge()
             {
                 var round = show.Round = Fought();
@@ -273,6 +277,7 @@ namespace MtgPaiGow.Client
                     : Loc.Get("battle.life", round.PlayerLife, round.AiLife);
                 show.Next = () => Loc.Get("battle.next");
                 _rounds.Add(round);
+                _results[deck] = round.Outcome;
                 if (number < Battle.Decks) return;
                 var outcome = Battle.Judge(_rounds);
                 var won = Battle.Reward(outcome, _own.Cards, _ai.Cards);
@@ -460,6 +465,24 @@ namespace MtgPaiGow.Client
                     Loc.Get(PlayerStarts ? "battle.attack" : "battle.defend"));
             for (int d = 0; d < Battle.Decks; d++)
                 _panels[d].GetComponent<CanvasGroup>().alpha = _fought[d] ? 0.25f : _laid != null && d == _laidDeck ? 0.5f : 1f;
+            for (int d = 0; d < Battle.Decks; d++) MarkPlayed(d);
+        }
+
+        // "Played: win" over a used deck, at full strength although the panel under it is pale.
+        private void MarkPlayed(int deck)
+        {
+            if (_playedMarks[deck] != null) Destroy(_playedMarks[deck]);
+            if (!_results[deck].HasValue) return;
+            var mark = Child("Played", _panels[deck], new Vector2(0, 0.5f), new Vector2(1, 0.5f));
+            mark.sizeDelta = new Vector2(0, 90);
+            mark.gameObject.AddComponent<CanvasGroup>().ignoreParentGroups = true;
+            var back = mark.gameObject.AddComponent<Image>();
+            back.color = new Color(0f, 0f, 0.05f, 0.9f);
+            back.raycastTarget = false;
+            var text = Text(mark, "Result", UiStyle.Body, new Vector2(0.5f, 0.5f), new Vector2(DeckWidth - 20, 80));
+            text.text = Loc.Get("battle.played" + _results[deck]);
+            text.raycastTarget = false;
+            _playedMarks[deck] = mark.gameObject;
         }
 
         private static void Place(CollectionCell cell, RectTransform parent)

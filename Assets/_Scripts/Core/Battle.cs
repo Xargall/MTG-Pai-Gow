@@ -14,6 +14,10 @@ namespace MtgPaiGow.Core
         public Hit(int lane, bool byPlayer, int toCreature, int toLife) { Lane = lane; ByPlayer = byPlayer; ToCreature = toCreature; ToLife = toLife; }
     }
 
+    /// <summary>What a creature may not do right now.</summary>
+    [Flags]
+    public enum Lock { None = 0, Tapped = 1, NoAttack = 2, NoBlock = 4 }
+
     /// <summary>One combat step of a turn: all hits at once, then who fell and the life of both.</summary>
     public class CombatStep
     {
@@ -23,6 +27,7 @@ namespace MtgPaiGow.Core
         public int PlayerLife, AiLife, PlayerPoison, AiPoison;
         // attack and defense per lane after this step; null = no creature there
         public (int attack, int defense)?[] Mine, Ai;
+        public Lock[] MineLocks, AiLocks; // per lane, after this step
         public (bool mine, int lane, Card card)? Token; // a creature this step put into a lane
         public readonly List<(bool mine, int lane, Card card)> Raised = new List<(bool, int, Card)>(); // back from the graveyard
         public Effect Effect; // set when this step is a card text instead of combat
@@ -136,6 +141,8 @@ namespace MtgPaiGow.Core
                 } while (step.Fallen.Count > fallen);
                 step.Mine = Stats(Mine);
                 step.Ai = Stats(His);
+                step.MineLocks = Locks(Mine);
+                step.AiLocks = Locks(His);
                 step.PlayerPoison = Round.PlayerPoison;
                 step.AiPoison = Round.AiPoison;
                 step.PlayerLife = Round.PlayerLife = Math.Max(0, Round.PlayerLife);
@@ -275,6 +282,9 @@ namespace MtgPaiGow.Core
 
         private static (int, int)?[] Stats(Creature[] side) =>
             side.Select(c => c == null ? ((int, int)?)null : (c.Attack, c.Defense)).ToArray();
+
+        private static Lock[] Locks(Creature[] side) => side.Select(c => c == null ? Lock.None
+            : (c.Has(Tapped) ? Lock.Tapped : 0) | (c.Has(NoAttack) ? Lock.NoAttack : 0) | (c.Has(NoBlock) ? Lock.NoBlock : 0)).ToArray();
 
         /// <summary>More round wins take the match, equal wins are a draw.</summary>
         public static Outcome Judge(IReadOnlyCollection<Round> rounds)

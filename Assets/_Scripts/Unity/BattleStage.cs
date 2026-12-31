@@ -32,6 +32,7 @@ namespace MtgPaiGow.Client
             public RectTransform Header;
             public readonly RectTransform[] Places = new RectTransform[Battle.CardsPerDeck];
             public readonly BattleTile[] Tiles = new BattleTile[Battle.CardsPerDeck];
+            public RectTransform Grave; // the fallen cards of the round, the last one on top
             public readonly Image[] Stones = new Image[Battle.Life];
             public TMP_Text Life, Initial, Poison;
             public Color Color;
@@ -53,6 +54,7 @@ namespace MtgPaiGow.Client
         private RawImage _detailImage, _surface;
         private BattleFx _fx;
         private bool _skip;
+        private bool _dealt; // the cards of the round lie on the table (a lane can be empty again)
         private Show _playing;
         private int _played, _me, _him; // steps of the round already shown, and the life after them
         private readonly List<GameObject> _marks = new List<GameObject>(); // outlines of a pending choice
@@ -119,7 +121,7 @@ namespace MtgPaiGow.Client
             }
             for (int i = 0; i < _aiPiles.Length; i++) // his four mini-decks; a fought one turns pale
             {
-                var pile = At(Child("Pile", _ai.Header, Middle, Middle), 215 + i * 44, 0, 38, 54);
+                var pile = At(Child("Pile", _ai.Header, Middle, Middle), 185 + i * 44, 0, 38, 54);
                 CardBack(pile, 6f);
                 _aiPiles[i] = pile.gameObject.AddComponent<CanvasGroup>();
             }
@@ -127,7 +129,7 @@ namespace MtgPaiGow.Client
             _myName = Label(_mine.Header, "Name", 38, 0, 110, Middle);
             _myName.rectTransform.anchoredPosition = new Vector2(-375, 0);
             _score = Label(_mine.Header, "Score", 38, 0, 320, Middle);
-            _score.rectTransform.anchoredPosition = new Vector2(330, 0);
+            _score.rectTransform.anchoredPosition = new Vector2(270, 0);
 
             Tray = Child("Tray", root, Vector2.zero, Vector2.one);
 
@@ -187,6 +189,9 @@ namespace MtgPaiGow.Client
             side.Poison = Label(side.Header, "Poison", 34, 0, 170, Middle);
             side.Poison.rectTransform.anchoredPosition = new Vector2(130, 0);
             side.Poison.color = new Color(0.55f, 0.9f, 0.35f);
+
+            side.Grave = At(Child("Graveyard", side.Header, Middle, Middle), side == _ai ? 372 : 458, 0, 66, 90); // the speed button sits top right
+            Panel(side.Grave, new Color(0, 0, 0, 0.45f), new Color(0, 0, 0, 0.45f), new Color(1, 1, 1, 0.25f), 8f, 2f);
 
             for (int s = 0; s < side.Places.Length; s++)
             {
@@ -321,7 +326,7 @@ namespace MtgPaiGow.Client
             {
                 LayToken(step);
                 ShowStats(step);
-                foreach (var (mine, lane) in step.Fallen) (mine ? _mine : _ai).Tiles[lane].Fade(0.3f);
+                foreach (var move in Fallen(step)) move(1f);
             }
             SetLife(show.Round.PlayerLife, show.Round.AiLife);
             ShowEnd(show);
@@ -364,6 +369,7 @@ namespace MtgPaiGow.Client
             _line.gameObject.SetActive(true);
             _playing = null;
             _skip = false;
+            _dealt = false;
             _fx.Clear();
             ClearMarks();
             _played = 0;
@@ -375,6 +381,8 @@ namespace MtgPaiGow.Client
                     if (side.Tiles[s] != null) Destroy(side.Tiles[s].gameObject);
                     side.Tiles[s] = null;
                 }
+            foreach (var side in new[] { _mine, _ai })
+                foreach (var tile in side.Grave.GetComponentsInChildren<BattleTile>()) Destroy(tile.gameObject);
             foreach (var cover in _covers) { cover.SetActive(true); cover.transform.localScale = Vector3.one; }
             for (int i = 0; i < _aiPiles.Length; i++) _aiPiles[i].alpha = i < round ? 0.2f : 1f;
             _myName.text = Loc.Get("battle.you");
@@ -400,6 +408,7 @@ namespace MtgPaiGow.Client
         private void LayBoth(Show show)
         {
             for (int s = 0; s < Battle.CardsPerDeck; s++) { Lay(_mine, s, show.Mine); Lay(_ai, s, show.Ai); }
+            _dealt = true;
         }
 
         private void LayToken(CombatStep step)
@@ -412,7 +421,9 @@ namespace MtgPaiGow.Client
         {
             var (mine, lane, card) = at;
             var side = mine ? _mine : _ai;
-            Destroy(side.Tiles[lane].gameObject);
+            if (side.Tiles[lane] != null) Destroy(side.Tiles[lane].gameObject);
+            foreach (var buried in side.Grave.GetComponentsInChildren<BattleTile>())
+                if (buried.Card == card) { Destroy(buried.gameObject); break; } // raised: it leaves the graveyard
             var tile = BattleTile.Create(side.Places[lane], card, new[] { card }, _theme, Notes);
             tile.transform.SetSiblingIndex(1);
             tile.Tapped += ShowDetail;
@@ -422,7 +433,7 @@ namespace MtgPaiGow.Client
         private IEnumerator Run(Show show, Action done)
         {
             _playing = show;
-            if (_mine.Tiles[0] == null) yield return Intro(show);
+            if (!_dealt) yield return Intro(show);
 
             _message.rectTransform.anchoredPosition = new Vector2(0, -760); // whose turn it is, below the table: the cards fly through the middle
             while (_played < show.Round.Steps.Count)
@@ -522,9 +533,46 @@ namespace MtgPaiGow.Client
             _ai.Poison.text = step.AiPoison > 0 ? Loc.Get("battle.poison", step.AiPoison) : "";
             for (int s = 0; s < Battle.CardsPerDeck; s++)
             {
-                if (step.Mine[s] is (int a, int d)) _mine.Tiles[s].SetStats(a, d);
-                if (step.Ai[s] is (int b, int e)) _ai.Tiles[s].SetStats(b, e);
+                if (step.Mine[s] is (int a, int d) && _mine.Tiles[s] != null) { _mine.Tiles[s].SetStats(a, d); _mine.Tiles[s].SetLock(step.MineLocks[s]); }
+                if (step.Ai[s] is (int b, int e) && _ai.Tiles[s] != null) { _ai.Tiles[s].SetStats(b, e); _ai.Tiles[s].SetLock(step.AiLocks[s]); }
             }
+        }
+
+        // Every creature the rules no longer have on the table leaves its lane: a token is gone, a card goes to the
+        // graveyard. Gives the flights to run from 0 to 1.
+        private List<Action<float>> Fallen(CombatStep step)
+        {
+            var moves = new List<Action<float>>();
+            foreach (var (side, stats) in new[] { (_mine, step.Mine), (_ai, step.Ai) })
+                for (int s = 0; s < Battle.CardsPerDeck; s++)
+                {
+                    var tile = side.Tiles[s];
+                    if (tile == null || stats[s] != null || !Battle.Fights(tile.Card)) continue;
+                    side.Tiles[s] = null;
+                    if (tile.Card.TypeLine.StartsWith("Token")) { Destroy(tile.gameObject); continue; }
+                    var rect = (RectTransform)tile.transform;
+                    var size = rect.rect.size;
+                    rect.anchorMin = rect.anchorMax = Middle;
+                    rect.sizeDelta = size;
+                    tile.SetLock(Lock.None);
+                    side.Header.SetAsLastSibling(); // the card flies over the lanes
+                    rect.SetParent(side.Grave, true);
+                    Vector2 from = rect.anchoredPosition;
+                    float small = side.Grave.sizeDelta.y / size.y;
+                    moves.Add(k =>
+                    {
+                        if (rect == null) return;
+                        rect.anchoredPosition = Vector2.Lerp(from, Vector2.zero, k);
+                        rect.localScale = Vector3.one * Mathf.Lerp(1f, small, k);
+                    });
+                }
+            return moves;
+        }
+
+        private IEnumerator Bury(CombatStep step)
+        {
+            var moves = Fallen(step);
+            if (moves.Count > 0) yield return Tween(0.35f, k => moves.ForEach(move => move(k * k)));
         }
 
         private static string FxKey(NoteStep step) => step.Verb == "forbid" ? "forbid." + step.Args[0] : step.Verb;
@@ -575,10 +623,8 @@ namespace MtgPaiGow.Client
             }
             ShowStats(step);
             SetLife(step.PlayerLife, step.AiLife, _me, _him);
-            yield return Tween(0.3f, k =>
-            {
-                foreach (var (mine, lane) in step.Fallen) (mine ? _mine : _ai).Tiles[lane].Fade(1f - 0.7f * k);
-            });
+            yield return Wait(0.3f);
+            yield return Bury(step);
             yield return Wait(0.7f);
         }
 
@@ -650,11 +696,8 @@ namespace MtgPaiGow.Client
             SetLife(step.PlayerLife, step.AiLife, me, him);
 
             yield return Wait(final ? 0.14f : 0.07f); // hit-stop
-            yield return Tween(0.22f * pace, k =>
-            {
-                Move(190f * (1 - k));
-                foreach (var (mine, lane) in step.Fallen) (mine ? _mine : _ai).Tiles[lane].Fade(1f - 0.7f * k);
-            });
+            yield return Tween(0.22f * pace, k => Move(190f * (1 - k)));
+            yield return Bury(step);
             yield return Wait(0.28f * pace);
         }
 
