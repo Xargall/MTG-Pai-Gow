@@ -705,8 +705,8 @@ namespace MtgPaiGow.Core.Tests
         {
             var words = new CardNotes(File.ReadAllText("Assets/Data/card-words.txt"));
             var random = new System.Random(1);
-            var all = new[] { "fra", "fin", "hob", "sos", "war", "tdm", "one", "fdn", "isd", "otj", "kld", "ogw", "jou", "tor", "mm2", "ema", "bbd", "9ed", "clb", "cmm", "cmr", "trk", "msh", "tmt", "ecl", "tla", "spm", "eoe", "dft", "inr", "j25", "dsk", "mb2", "blb", "acr", "mh3", "clu", "mkm", "rvr", "lci", "woe", "ltr", "mom", "dmr" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
-            Assert.AreEqual(11935, all.Count); // every distinct card of the 44 translated sets
+            var all = new[] { "fra", "fin", "hob", "sos", "war", "tdm", "one", "fdn", "isd", "otj", "kld", "ogw", "jou", "tor", "mm2", "ema", "bbd", "9ed", "clb", "cmm", "cmr", "trk", "msh", "tmt", "ecl", "tla", "spm", "eoe", "dft", "inr", "j25", "dsk", "mb2", "blb", "acr", "mh3", "clu", "mkm", "rvr", "lci", "woe", "ltr", "mom", "dmr", "j22", "bro", "dmu", "2x2" }.SelectMany(s => words.Parse(File.ReadAllText($"Assets/Data/card-notes/{s}.txt"))).ToList();
+            Assert.AreEqual(13057, all.Count); // every distinct card of the 48 translated sets
             var notes = all.ToDictionary(p => p.Key, p => p.Value);
             Card Any()
             {

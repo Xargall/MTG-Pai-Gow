@@ -1,0 +1,1254 @@
+[bro] Aeronaut Cavalry
+hash: 1e9812b6
+kw: flying
+etb: put +1/+1 1 @creature.you.other.type=Soldier
+
+[bro] Aeronaut's Wings
+hash: 9c73b003
+static: pt +1/+0 @attached ; grant flying @attached
+kw: equip(mana)
+
+[bro] Air Marshal
+hash: 0a33be83
+act(mana): grant flying @creature.type=Soldier eot
+
+[bro] Airlift Chaplain
+hash: d3cd7cfc
+kw: flying
+etb: mill 3 @you ; put +1/+1 1 @self ; none "You may instead put a Plains card or a creature card with mana value 3 or less from among the milled cards into your hand."
+
+[bro] Alloy Animist
+hash: 55920489
+act(mana): todo "{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature."
+
+[bro] Ambush Paratrooper
+hash: b905ef8f
+kw: flash, flying
+act(mana): pt +1/+1 @creature.you#all eot
+
+[bro] Arbalest Engineers
+hash: 0802e89f
+etb: choose 1
+mode: damage 1 @any
+mode: put +1/+1 1 @creature ; grant trample,haste @it eot
+mode: none "Create a tapped Powerstone token."
+
+[bro] Arcane Proxy
+hash: 2fc6eb73
+static: none "Prototype {1}{U}{U} - 2/1"
+etb: none "When this creature enters, if you cast it, exile target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard. Copy that card. You may cast the copy without paying its mana cost."
+
+[bro] Argivian Avenger
+hash: 7612e228
+act(mana): choose 1
+mode: pt -1/-1 @self eot ; grant flying @self eot
+mode: pt -1/-1 @self eot ; grant vigilance @self eot
+mode: pt -1/-1 @self eot ; grant deathtouch @self eot
+mode: pt -1/-1 @self eot ; grant haste @self eot
+
+[bro] Argoth, Sanctum of Nature
+hash: ef5f4678
+static: if(count(@creature.you.legendary.color=G)=0) enters-tapped
+act(tap): mana G
+act(mana,tap) sorcery: token 1 2/2 G Bear ; mill 3 @you
+static: none "Melds with Titania, Voice of Gaea."
+
+[bro] Argothian Opportunist
+hash: 1ba3ec21
+etb: none "Create a tapped Powerstone token."
+
+[bro] Argothian Sprite
+hash: 87b7dba7
+static: todo "This creature can't be blocked by artifact creatures."
+act(mana): put +1/+1 2 @self
+
+[bro] Arms Race
+hash: cad73028
+act(mana): todo "{3}{R}: You may put an artifact card from your hand onto the battlefield. That artifact gains haste. Sacrifice it at the beginning of the next end step."
+
+[bro] Artificer's Dragon
+hash: 074b79a7
+kw: flying
+act(mana): pt +1/+0 @creature.artifact.you#all eot
+static: none "Unearth {3}{R}{R}"
+
+[bro] Ashnod's Harvester
+hash: 7954665b
+attacks: exile @card.gy
+static: none "Unearth {1}{B}"
+
+[bro] Ashnod's Intervention
+hash: dae4a627
+spell: pt +2/+0 @creature eot ; none "It gains 'When this creature dies or is put into exile from the battlefield, return it to its owner's hand' until end of turn."
+
+[bro] Ashnod, Flesh Mechanist
+hash: c2f3b31c
+kw: deathtouch
+attacks: may sacrifice @creature.you.other > none "Create a tapped Powerstone token."
+act(mana,exile(@card.creature.you.gy)): token 1 3/3 colorless Zombie,Artifact tapped
+
+[bro] Autonomous Assembler
+hash: 4c8d12fa
+static: none "Prototype {1}{W} - 2/2"
+kw: vigilance
+act(mana,tap): todo "Put a +1/+1 counter on target Assembly-Worker you control."
+
+[bro] Awaken the Woods
+hash: 6179c26a
+spell: token X 1/1 G Forest,Dryad
+
+[bro] Battery Bearer
+hash: e8f8f1b7
+static: grant {act(tap): mana C} @creature.you#all
+on cast @spell.you.artifact.mv>=6: draw 1 @you
+
+[bro] Battlefield Butcher
+hash: 5e1df6c4
+act(mana,tap): lose 2 @opp
+static: cheaper @ability.you
+
+[bro] Bitter Reunion
+hash: 5f10a916
+etb: may discard 1 @you > draw 2 @you
+act(mana,sac(@self)): grant haste @creature.you#all eot
+
+[bro] Bladecoil Serpent
+hash: dfbc9b2e
+etb: none "When this creature enters, for each {U}{U} spent to cast it, draw a card."
+etb: none "When this creature enters, for each {B}{B} spent to cast it, each opponent discards a card."
+etb: todo "When this creature enters, for each {R}{R} spent to cast it, it gets +1/+0 and gains trample and haste until end of turn."
+
+[bro] Blanchwood Prowler
+hash: b41b5c05
+etb: mill 3 @you ; put +1/+1 1 @self ; none "You may instead put a land card from among the milled cards into your hand."
+
+[bro] Blitz Automaton
+hash: a4663e51
+static: none "Prototype {2}{R} - 3/2"
+kw: haste
+
+[bro] Boulderbranch Golem
+hash: e1aec273
+static: none "Prototype {3}{G} - 3/3"
+etb: gain power(@self) @you
+
+[bro] Brotherhood's End
+hash: a76352f5
+spell: choose 1
+mode: damage 3 @creature+planeswalker#all
+mode: destroy @artifact.mv<=3#all
+
+[bro] Burrowing Razormaw
+hash: dfb33854
+dies: mill 4 @you
+
+[bro] Calamity's Wake
+hash: ab28085a
+spell: exile @card.gy#all ; none "Players can't cast noncreature spells this turn. Exile Calamity's Wake."
+
+[bro] Carrion Locust
+hash: ce1d6f21
+kw: flying
+etb: todo "When this creature enters, exile target card from an opponent's graveyard. If it was a creature card, that player loses 1 life."
+
+[bro] Citanul Stalwart
+hash: 1588efd2
+act(tap,tap(@artifact+creature.you.other)): mana any
+
+[bro] Cityscape Leveler
+hash: 40839bae
+kw: trample
+etb: if(was-cast) destroy @permanent.!land#upto1 ; none "Its controller creates a tapped Powerstone token."
+attacks: destroy @permanent.!land#upto1 ; none "Its controller creates a tapped Powerstone token."
+static: none "Unearth {8}"
+
+[bro] Clay Champion
+hash: 91a48b47
+static: todo "This creature enters with three +1/+1 counters on it for each {G}{G} spent to cast it."
+etb: todo "When this creature enters, choose up to two other target creatures you control. For each {W}{W} spent to cast this creature, put a +1/+1 counter on each of them."
+
+[bro] Clay Revenant
+hash: a29539fc
+static: enters-tapped
+act(mana): regrow @self
+
+[bro] Coastal Bulwark
+hash: 87a7156a
+kw: defender
+static: if(count(@land.you.type=Island)>=1) pt +2/+0 @self
+act(mana,tap): surveil 1
+
+[bro] Combat Courier
+hash: 34842ab6
+act(mana,sac(@self)): draw 1 @you
+static: none "Unearth {U}"
+
+[bro] Combat Thresher
+hash: 62381fbe
+static: none "Prototype {2}{W} - 1/1"
+kw: double-strike
+etb: draw 1 @you
+
+[bro] Conscripted Infantry
+hash: 14c06f1d
+dies: token 1 1/1 colorless Soldier,Artifact
+
+[bro] Corrupt
+hash: d170795f
+spell: damage count(@land.you.type=Swamp) @any ; gain damage-dealt @you
+
+[bro] Cradle Clearcutter
+hash: 3caef173
+static: none "Prototype {2}{G} - 1/3"
+act(tap): none "{T}: Add an amount of {G} equal to this creature's power."
+
+[bro] Curate
+hash: e43d7913
+spell: surveil 2 ; draw 1 @you
+
+[bro] Deathbloom Ritualist
+hash: 3632d1ba
+act(tap): none "{T}: Add X mana of any one color, where X is the number of creature cards in your graveyard."
+
+[bro] Defabricate
+hash: 4ceb515e
+spell: choose 1
+mode: none "Counter target artifact or enchantment spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard."
+mode: cancel @ability
+
+[bro] Depth Charge Colossus
+hash: 2266c262
+static: none "Prototype {4}{U}{U} - 6/6"
+static: forbid untap @self
+act(mana): untap @self
+
+[bro] Desynchronize
+hash: 708517d6
+spell: tuck @permanent.!land ; scry 2
+
+[bro] Disciples of Gix
+hash: 0dd25390
+etb: search "up to three artifact cards, put them into your graveyard, then shuffle"
+
+[bro] Draconic Destiny
+hash: b5b89e91
+kw: enchant(creature)
+static: pt +1/+1 @attached
+static: grant flying,haste @attached
+static: grant {act(mana): pt +1/+0 @self eot} @attached
+static: add-type Dragon @attached
+on dies @attached: regrow @self
+
+[bro] Drafna, Founder of Lat-Nam
+hash: f68d6497
+act(mana): bounce @artifact.you
+act(mana,tap): copy @spell.you.artifact
+
+[bro] Dreams of Steel and Oil
+hash: eb2c614b
+spell: none "Target opponent reveals their hand. You choose an artifact or creature card from it, then choose an artifact or creature card from their graveyard. Exile the chosen cards."
+
+[bro] Dredging Claw
+hash: 7870c6f7
+static: pt +1/+0 @attached ; grant menace @attached
+static: none "Whenever a creature enters from your graveyard, you may attach this Equipment to it."
+kw: equip(mana)
+
+[bro] Dwarven Forge-Chanter
+hash: dd0247e7
+kw: ward(life(2)), prowess
+
+[bro] Emergency Weld
+hash: 798636bd
+spell: regrow @artifact+creature.you.gy ; token 1 1/1 colorless Soldier,Artifact
+
+[bro] Energy Refractor
+hash: 4f948edb
+etb: draw 1 @you
+act(mana): mana any
+
+[bro] Epic Confrontation
+hash: ed0fdc4d
+spell: pt +1/+2 @creature.you eot ; fight @it @creature.opp
+
+[bro] Evangel of Synthesis
+hash: 07139f89
+etb: draw 1 @you ; discard 1 @you
+static: none "As long as you've drawn two or more cards this turn, this creature gets +1/+0 and has menace."
+
+[bro] Excavation Explosion
+hash: fad53b17
+spell: damage 3 @any ; none "Create a tapped Powerstone token."
+
+[bro] Fade from History
+hash: dcd1d46c
+spell: todo "Each player who controls an artifact or enchantment creates a 2/2 green Bear creature token. Then destroy all artifacts and enchantments."
+
+[bro] Fallaji Archaeologist
+hash: 9acc14b4
+etb: mill 3 @you ; put +1/+1 1 @self ; none "You may instead put a noncreature, nonland card from among the milled cards into your hand."
+
+[bro] Fallaji Chaindancer
+hash: 6b1fd16c
+act(mana): grant double-strike @self eot
+
+[bro] Fallaji Dragon Engine
+hash: 6b6e6fb5
+static: none "Prototype {2}{R} - 1/3"
+kw: flying
+act(mana): pt +1/+0 @self eot
+
+[bro] Fallaji Excavation
+hash: 34867fa6
+spell: none "Create three tapped Powerstone tokens." ; gain 3 @you
+
+[bro] Fallaji Vanguard
+hash: a3f3fc6f
+kw: first-strike
+on enters @creature.you: pt +2/+0 @creature eot
+
+[bro] Fateful Handoff
+hash: c2f90c43
+spell: todo "Draw cards equal to the mana value of target artifact or creature you control. An opponent gains control of that permanent."
+
+[bro] Fauna Shaman
+hash: e496c9b3
+act(mana,tap,discard(1)): search "a creature card, reveal it, put it into your hand, then shuffle"
+
+[bro] Feldon, Ronom Excavator
+hash: 5787cfd9
+kw: haste
+static: forbid block @self
+on damaged @self: none "Exile that many cards from the top of your library. Choose one of them. Until the end of your next turn, you may play that card."
+
+[bro] Flow of Knowledge
+hash: 870d0869
+spell: draw count(@land.you.type=Island) @you ; discard 2 @you
+
+[bro] Fog of War
+hash: 1d6b69fc
+spell: gain count(@creature) @you ; todo "Prevent all combat damage that would be dealt this turn by creatures with power 3 or less."
+
+[bro] Forging the Anchor
+hash: 361e7fca
+spell: search "look at the top five cards of your library; you may reveal any number of artifact cards from among them and put them into your hand; put the rest on the bottom in a random order"
+
+[bro] Fortified Beachhead
+hash: 4d4fddee
+static: if(count(@permanent.you.type=Soldier)=0) enters-tapped
+act(tap): mana W|U
+act(mana,tap): pt +1/+1 @creature.you.type=Soldier#all eot
+
+[bro] Gaea's Courser
+hash: e1c6509c
+attacks: if(count(@card.creature.you.gy)>=3) draw 1 @you
+
+[bro] Gaea's Gift
+hash: 3f8f2966
+spell: put +1/+1 1 @creature.you ; grant reach,trample,hexproof,indestructible @it eot
+
+[bro] Geology Enthusiast
+hash: 26328420
+endstep: none "Create a tapped Powerstone token."
+act(mana): draw 1 @you ; put +1/+1 1 @self
+
+[bro] Gix's Caress
+hash: 8a4610fc
+spell: none "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card." ; none "Create a tapped Powerstone token."
+
+[bro] Gix's Command
+hash: c2117eab
+spell: choose 2
+mode: put +1/+1 2 @creature#upto1 ; grant lifelink @it eot
+mode: destroy @creature.power<=2#all
+mode: regrow @card.creature.you.gy#upto2
+mode: todo "Each opponent sacrifices a creature with the greatest power among creatures they control."
+
+[bro] Gixian Infiltrator
+hash: 35ed8717
+static: todo "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature."
+
+[bro] Gixian Puppeteer
+hash: e982af4c
+static: none "Whenever you draw your second card each turn, each opponent loses 2 life and you gain 2 life."
+dies: raise @card.creature.you.gy.other.mv<=3
+
+[bro] Gixian Skullflayer
+hash: 7579b50b
+upkeep: if(count(@card.creature.you.gy)>=3) put +1/+1 1 @self
+
+[bro] Gnarlroot Pallbearer
+hash: c6ccb73a
+kw: trample
+etb: pt +1/+1 @creature eot each(@card.creature.you.gy)
+
+[bro] Gnawing Vermin
+hash: 907900b6
+etb: mill 2 @player
+dies: pt -1/-1 @creature.opp eot
+
+[bro] Goblin Blast-Runner
+hash: eb5c86e2
+static: todo "This creature gets +2/+0 and has menace as long as you sacrificed a permanent this turn."
+
+[bro] Goring Warplow
+hash: 83580355
+static: none "Prototype {1}{B} - 1/1"
+kw: deathtouch
+
+[bro] Great Desert Prospector
+hash: 3a6dd943
+etb: none "Create a tapped Powerstone token for each other creature you control."
+
+[bro] Gruesome Realization
+hash: 5f6e02fd
+spell: choose 1
+mode: draw 2 @you ; lose 2 @you
+mode: pt -1/-1 @creature.opp#all eot
+
+[bro] Gurgling Anointer
+hash: 3fcbcec0
+kw: flying
+static: none "Whenever you draw your second card each turn, put a +1/+1 counter on this creature."
+dies: none "When this creature dies, return another target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield."
+
+[bro] Gwenna, Eyes of Gaea
+hash: 50b372ec
+act(tap): none "{T}: Add two mana in any combination of colors. Spend this mana only to cast creature spells or activate abilities of creature sources."
+static: todo "Whenever you cast a creature spell with power 5 or greater, put a +1/+1 counter on Gwenna and untap it."
+
+[bro] Hajar, Loyal Bodyguard
+hash: a622c0e7
+act(sac(@self)): pt +1/+0 @creature.you.legendary#all eot ; grant indestructible @it eot
+
+[bro] Hall of Tagsin
+hash: 19d1a99e
+act(tap): mana C
+act(mana,tap): mana any
+act(mana,tap): none "Create a tapped Powerstone token."
+
+[bro] Harbin, Vanguard Aviator
+hash: f27c4d85
+kw: flying
+static: todo "Whenever you attack with five or more Soldiers, creatures you control get +1/+1 and gain flying until end of turn."
+
+[bro] Haywire Mite
+hash: 574bcdee
+dies: gain 2 @you
+act(mana,sac(@self)): exile @artifact+enchantment.!creature
+
+[bro] Heavyweight Demolisher
+hash: 8276ad3b
+kw: menace
+upkeep: todo "At the beginning of your upkeep, tap this creature unless you pay {3}."
+static: none "Unearth {6}{R}{R}"
+
+[bro] Hero of the Dunes
+hash: c1d242d6
+etb: raise @artifact+creature.you.gy.mv<=3
+static: pt +1/+0 @creature.you.mv<=3#all
+
+[bro] Hoarding Recluse
+hash: 57356ff9
+kw: reach, deathtouch
+dies: tuck @card.gy.other#upto1
+
+[bro] Horned Stoneseeker
+hash: 12df45c2
+kw: menace
+etb: none "Create a tapped Powerstone token."
+on leaves @self: none "Sacrifice a Powerstone."
+
+[bro] Hostile Negotiations
+hash: f3e20c82
+spell: none "Exile two face-down piles of three cards from your library; an opponent chooses a pile you put into your hand, the other goes into your graveyard." ; lose 3 @you
+
+[bro] Hulking Metamorph
+hash: fa048ff0
+static: none "Prototype {2}{U}{U} - 3/3"
+static: todo "You may have this creature enter as a copy of an artifact or creature you control, except it's an artifact creature in addition to its other types, and its power and toughness are equal to this creature's power and toughness."
+
+[bro] Hurkyl's Final Meditation
+hash: 615acbfa
+static: cheaper @self
+spell: bounce @permanent.!land#all ; todo "End the turn."
+
+[bro] Hurkyl, Master Wizard
+hash: abc5b838
+endstep: none "At the beginning of your end step, if you've cast a noncreature spell this turn, reveal the top five cards of your library. For each card type among noncreature spells you've cast this turn, you may put a card of that type from among the revealed cards into your hand. Put the rest on the bottom of your library in a random order."
+
+[bro] In the Trenches
+hash: f2fe366b
+static: pt +1/+1 @creature.you#all
+act(mana) sorcery: todo "{5}{W}: Exile target nonland permanent you don't control until this enchantment leaves the battlefield. Activate only as a sorcery and only once."
+
+[bro] Involuntary Cooldown
+hash: a7020954
+spell: tap @artifact+creature#upto2 ; put stun 2 @it
+
+[bro] Iron-Craw Crusher
+hash: fbc363cc
+static: none "Prototype {2}{G}{G} - 2/5"
+attacks: todo "Whenever this creature attacks, target attacking creature gets +X/+0 until end of turn, where X is this creature's power."
+
+[bro] Junkyard Genius
+hash: 4a1091f8
+etb: none "Create a tapped Powerstone token."
+act(mana,sac(@creature+artifact.you.other)): pt +1/+0 @creature.you.other#all eot ; grant menace,haste @it eot
+
+[bro] Kayla's Command
+hash: 88d17feb
+spell: choose 2
+mode: token 1 2/2 colorless Construct,Artifact
+mode: put +1/+1 1 @creature.you ; grant double-strike @it eot
+mode: search "a basic Plains card, reveal it, put it into your hand, then shuffle"
+mode: gain 2 @you ; scry 2
+
+[bro] Kayla's Reconstruction
+hash: 90790473
+spell: todo "Look at the top seven cards of your library. Put up to X artifact and/or creature cards with mana value 3 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+
+[bro] Keeper of the Cadence
+hash: aef3ad99
+act(mana): none "{3}: Put target artifact, instant, or sorcery card from a graveyard on the bottom of its owner's library."
+
+[bro] Kill-Zone Acrobat
+hash: 063753e9
+attacks: may sacrifice @creature+artifact.you.other > grant flying @self eot
+
+[bro] Koilos Roc
+hash: 3ac2daf4
+kw: flash, flying
+etb: none "Create a tapped Powerstone token."
+
+[bro] Lay Down Arms
+hash: 12ae51ab
+spell: todo "Exile target creature with mana value less than or equal to the number of Plains you control. Its controller gains 3 life."
+
+[bro] Legions to Ashes
+hash: 87934274
+spell: exile @permanent.opp.!land ; todo "Exile all tokens that player controls with the same name as that permanent."
+
+[bro] Levitating Statue
+hash: 0b82526c
+kw: flying
+on cast @spell.you.!creature: put +1/+1 1 @self
+act(mana): todo "{2}: This artifact becomes a 1/1 Construct artifact creature until end of turn."
+
+[bro] Liberator, Urza's Battlethopter
+hash: 8bbed67e
+kw: flash, flying
+static: none "You may cast colorless spells and artifact spells as though they had flash."
+static: todo "Whenever you cast a spell, if the amount of mana spent to cast that spell is greater than Liberator's power, put a +1/+1 counter on Liberator."
+
+[bro] Loran of the Third Path
+hash: f11ff845
+kw: vigilance
+etb: destroy @artifact+enchantment#upto1
+act(tap): draw 1 @you ; draw 1 @opp
+
+[bro] Loran's Escape
+hash: 6da57ed8
+spell: grant hexproof,indestructible @artifact+creature eot ; scry 1
+
+[bro] Loran, Disciple of History
+hash: 72f7fe04
+on enters @creature.you.legendary: regrow @artifact.you.gy
+
+[bro] Machine Over Matter
+hash: 34eb72e2
+static: cheaper @self
+spell: bounce @permanent.!land
+
+[bro] Mask of the Jadecrafter
+hash: d9510e3b
+act(mana(X),tap,sac(@self)) sorcery: token 1 X/X colorless Golem,Artifact
+static: none "Unearth {2}{G}"
+
+[bro] Mass Production
+hash: 87427403
+spell: token 4 1/1 colorless Soldier,Artifact
+
+[bro] Mechanized Warfare
+hash: 0fcc0079
+static: todo "If a red or artifact source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead."
+
+[bro] Meticulous Excavation
+hash: 95c992b0
+act(mana): todo "{2}{W}: Return target permanent you control to its owner's hand. If it has unearth, instead exile it, then return that card to its owner's hand. Activate only during your turn."
+
+[bro] Mightstone's Animation
+hash: 857a08c2
+kw: enchant(artifact)
+etb: draw 1 @you
+static: todo "Enchanted artifact is a creature with base power and toughness 4/4 in addition to its other types."
+
+[bro] Military Discipline
+hash: a0cc18c1
+kw: flash, enchant(creature)
+etb: grant first-strike @attached eot
+static: pt +1/+0 @attached
+
+[bro] Mine Worker
+hash: f7ebb089
+act(tap): gain 1 @you ; todo "If you control creatures named Power Plant Worker and Tower Worker, you gain 3 life instead."
+
+[bro] Misery's Shadow
+hash: 4661ab16
+static: todo "If a creature an opponent controls would die, exile it instead."
+act(mana): pt +1/+1 @self eot
+
+[bro] Mishra's Command
+hash: f4ac73b6
+spell: choose 2
+mode: discard X @player ; none "They draw a card for each card discarded this way."
+mode: damage X @creature
+mode: damage X @planeswalker
+mode: pt +X/+0 @creature eot ; grant haste @it eot
+
+[bro] Mishra's Domination
+hash: d38fec38
+kw: enchant(creature)
+static: todo "As long as you control enchanted creature, it gets +2/+2. Otherwise, it can't block."
+
+[bro] Mishra's Foundry
+hash: 8aadd66c
+act(tap): mana C
+act(mana): todo "{2}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land."
+act(mana,tap): todo "Target attacking Assembly-Worker gets +2/+2 until end of turn."
+
+[bro] Mishra's Juggernaut
+hash: 185c5a88
+kw: trample
+static: none "This creature attacks each combat if able."
+static: none "Unearth {5}{R}"
+
+[bro] Mishra's Onslaught
+hash: af3dcd4e
+spell: choose 1
+mode: token 2 1/1 colorless Soldier,Artifact
+mode: pt +2/+0 @creature.you#all eot
+
+[bro] Mishra's Research Desk
+hash: 415dfce5
+act(mana,tap,sac(@self)): none "{1}, {T}, Sacrifice this artifact: Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card."
+static: none "Unearth {1}{R}"
+
+[bro] Mishra, Claimed by Gix
+hash: 47fc091e
+static: todo "Whenever you attack, each opponent loses X life and you gain X life, where X is the number of attacking creatures. If Mishra, Claimed by Gix and a creature named Phyrexian Dragon Engine are attacking, and you both own and control them, exile them, then meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking."
+
+[bro] Mishra, Excavation Prodigy
+hash: 7151db28
+kw: haste
+act(mana,tap,discard(1)): draw 1 @you
+static: none "Whenever you discard one or more artifact cards, add {R}{R}. This ability triggers only once each turn."
+
+[bro] Mishra, Lost to Phyrexia
+hash: 3e620f82
+etb: choose 3
+mode: discard 2 @opp
+mode: damage 3 @any
+mode: destroy @artifact+planeswalker
+mode: grant menace,trample @creature.you#all eot
+mode: pt -1/-1 @creature.opp#all eot
+mode: none "Create two tapped Powerstone tokens."
+attacks: choose 3
+mode: discard 2 @opp
+mode: damage 3 @any
+mode: destroy @artifact+planeswalker
+mode: grant menace,trample @creature.you#all eot
+mode: pt -1/-1 @creature.opp#all eot
+mode: none "Create two tapped Powerstone tokens."
+
+[bro] Mishra, Tamer of Mak Fawa
+hash: e1c93069
+static: none "Permanents you control have 'Ward - Sacrifice a permanent.'"
+static: none "Each artifact card in your graveyard has unearth {1}{B}{R}."
+
+[bro] Moment of Defiance
+hash: 846767c5
+spell: pt +2/+1 @creature eot ; grant lifelink @it eot ; draw 1 @you
+
+[bro] Monastery Swiftspear
+hash: ce2e843f
+kw: haste, prowess
+
+[bro] Myrel, Shield of Argive
+hash: bd5f9174
+static: todo "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments."
+attacks: token count(@creature.you.type=Soldier) 1/1 colorless Soldier,Artifact
+
+[bro] No One Left Behind
+hash: 8acf0c62
+static: cheaper @self
+spell: raise @card.creature.you.gy
+
+[bro] One with the Multiverse
+hash: 795e7ee4
+static: none "You may look at the top card of your library any time."
+static: none "You may play lands and cast spells from the top of your library."
+static: none "Once during each of your turns, you may cast a spell from your hand or the top of your library without paying its mana cost."
+
+[bro] Over the Top
+hash: cc1c0eea
+spell: todo "Each player reveals a number of cards from the top of their library equal to the number of nonland permanents they control, puts all permanent cards they revealed this way onto the battlefield, and puts the rest into their graveyard."
+
+[bro] Overwhelming Remorse
+hash: e646d8b0
+static: cheaper @self
+spell: exile @creature+planeswalker
+
+[bro] Penregon Strongbull
+hash: c8e909a7
+act(mana,sac(@artifact.you)): pt +1/+1 @self eot ; damage 1 @opp
+
+[bro] Perennial Behemoth
+hash: 59a56587
+static: none "You may play lands from your graveyard."
+static: none "Unearth {G}{G}"
+
+[bro] Perimeter Patrol
+hash: e07bbcf8
+on enters @artifact.you: pt +1/+0 @self eot
+
+[bro] Phalanx Vanguard
+hash: 513ca0aa
+kw: vigilance
+on enters @artifact.you: pt +1/+0 @self eot
+
+[bro] Phyrexian Dragon Engine
+hash: 0bdfe69a
+kw: double-strike
+etb: none "When this creature enters from your graveyard, you may discard your hand. If you do, draw three cards."
+static: none "Unearth {3}{R}{R}"
+static: none "Melds with Mishra, Claimed by Gix."
+
+[bro] Phyrexian Fleshgorger
+hash: 56463cc4
+static: none "Prototype {1}{B}{B} - 3/3"
+kw: menace, lifelink
+static: none "Ward - Pay life equal to this creature's power."
+
+[bro] Platoon Dispenser
+hash: dbd44e06
+endstep: if(count(@creature.you.other)>=2) draw 1 @you
+act(mana): token 1 1/1 colorless Soldier,Artifact
+static: none "Unearth {2}{W}{W}"
+
+[bro] Portal to Phyrexia
+hash: 3322110e
+etb: sacrifice @creature.opp#3
+upkeep: raise @card.creature.gy ; add-type Phyrexian @it
+
+[bro] Power Plant Worker
+hash: 7695ccb8
+act(mana) once: pt +2/+2 @self eot ; todo "If you control creatures named Mine Worker and Tower Worker, put two +1/+1 counters on this creature instead."
+
+[bro] Powerstone Engineer
+hash: 84703079
+dies: none "Create a tapped Powerstone token."
+
+[bro] Prison Sentence
+hash: 40f5c349
+kw: enchant(creature)
+etb: scry 2
+static: forbid attack @attached
+static: forbid block @attached
+static: forbid activate @attached
+
+[bro] Pyrrhic Blast
+hash: ad69e304
+cost: sac(@creature.you)
+spell: todo "Pyrrhic Blast deals damage equal to the sacrificed creature's power to any target." ; draw 1 @you
+
+[bro] Queen Kayla bin-Kroog
+hash: 6ece2886
+act(mana,tap) sorcery: todo "{4}, {T}: Discard all the cards in your hand, then draw that many cards. You may choose an artifact or creature card with mana value 1 you discarded this way, then do the same for artifact or creature cards with mana values 2 and 3. Return those cards to the battlefield. Activate only as a sorcery."
+
+[bro] Ravenous Gigamole
+hash: a4878f95
+etb: mill 3 @you ; put +1/+1 1 @self ; none "You may instead put a creature card from among the milled cards into your hand."
+
+[bro] Raze to the Ground
+hash: a49a37b1
+static: forbid be-countered @self
+spell: destroy @artifact ; if(mv(@it)<=1) draw 1 @you
+
+[bro] Razorlash Transmogrant
+hash: db971cc7
+static: forbid block @self
+act(mana): raise @self ; none "It returns with a +1/+1 counter. Costs {4} less if an opponent controls four or more nonbasic lands."
+
+[bro] Recommission
+hash: b798a5e7
+spell: raise @artifact+creature.you.gy.mv<=3 ; none "If a creature enters this way, it enters with an additional +1/+1 counter on it."
+
+[bro] Reconstructed Thopter
+hash: 88c80a0c
+kw: flying
+static: none "Unearth {2}"
+
+[bro] Repair and Recharge
+hash: dec1f3b7
+spell: raise @artifact+enchantment+planeswalker.you.gy ; none "Create a tapped Powerstone token."
+
+[bro] Rescue Retriever
+hash: 1be0a9a3
+kw: flash
+etb: put +1/+1 1 @creature.you.other.type=Soldier#all
+static: prevent damage @creature.you.other.attacking.type=Soldier#all
+
+[bro] Retrieval Agent
+hash: 730c50c1
+act(mana): pt +1/-1 @self eot
+
+[bro] Roc Hunter
+hash: f2b8c218
+kw: reach
+
+[bro] Rootwire Amalgam
+hash: f9a1623e
+static: none "Prototype {1}{G} - 2/3"
+act(mana,sac(@self)) sorcery: todo "{3}{G}{G}, Sacrifice this creature: Create an X/X colorless Golem artifact creature token, where X is three times this creature's power. It gains haste until end of turn. Activate only as a sorcery."
+
+[bro] Rust Goliath
+hash: 15a24b00
+static: none "Prototype {3}{G}{G} - 3/5"
+kw: reach, trample
+
+[bro] Saheeli, Filigree Master
+hash: d28db72e
+loyalty +1: scry 1 ; may tap @artifact.you > draw 1 @you
+loyalty -2: token 2 1/1 colorless Thopter,Artifact with=flying ; grant haste @it eot
+loyalty -4: emblem {static: pt +1/+1 @creature.artifact.you#all} ; emblem {static: cheaper @spell.you.artifact}
+
+[bro] Sardian Cliffstomper
+hash: c03b1562
+static: todo "As long as it's your turn and you control four or more Mountains, this creature gets +X/+0, where X is the number of Mountains you control."
+
+[bro] Sarinth Greatwurm
+hash: 36b0f003
+kw: trample
+on enters @land: none "Create a tapped Powerstone token."
+
+[bro] Sarinth Steelseeker
+hash: 74d85a27
+on enters @artifact.you: none "Whenever an artifact you control enters, look at the top card of your library. If it's a land card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard."
+
+[bro] Scatter Ray
+hash: f09e8c93
+spell: none "Counter target artifact or creature spell unless its controller pays {4}."
+
+[bro] Scrapwork Cohort
+hash: ca48fecf
+etb: token 1 1/1 colorless Soldier,Artifact
+static: none "Unearth {2}{W}"
+
+[bro] Scrapwork Mutt
+hash: acc51a7c
+etb: may discard 1 @you > draw 1 @you
+static: none "Unearth {1}{R}"
+
+[bro] Scrapwork Rager
+hash: e3b9bfcb
+etb: draw 1 @you ; lose 1 @you
+static: none "Unearth {3}{B}"
+
+[bro] Shoot Down
+hash: 3a4894d3
+spell: choose 1
+mode: exile @artifact+enchantment
+mode: exile @creature.has=flying
+
+[bro] Sibling Rivalry
+hash: 1e1742c2
+spell: control @artifact+creature eot ; untap @it ; grant haste @it eot ; none "Create a tapped Powerstone token."
+
+[bro] Siege Veteran
+hash: 9b4116ce
+combat: put +1/+1 1 @creature.you
+on dies @creature.you.other.!token.type=Soldier: token 1 1/1 colorless Soldier,Artifact
+
+[bro] Simian Simulacrum
+hash: 01d0064f
+etb: put +1/+1 2 @creature.you
+static: none "Unearth {2}{G}{G}"
+
+[bro] Skitterbeam Battalion
+hash: ec8c7f8a
+static: none "Prototype {3}{R}{R} - 2/2"
+kw: trample, haste
+etb: if(was-cast) copy @self ; if(was-cast) copy @self
+
+[bro] Skyfisher Spider
+hash: 6354f0ba
+kw: reach
+etb: may sacrifice @creature.you.other > destroy @permanent.!land
+dies: may gain count(@card.creature.you.gy) @you > exile @self
+
+[bro] Skystrike Officer
+hash: 52f1f5fe
+kw: flying
+attacks: token 1 1/1 colorless Soldier,Artifact
+act(tap(@creature.you.type=Soldier#3)): draw 1 @you
+
+[bro] Slagstone Refinery
+hash: c2bbe11f
+static: none "Whenever this artifact or another nontoken artifact you control is put into a graveyard from the battlefield or is put into exile from the battlefield, create a tapped Powerstone token."
+
+[bro] Soul Partition
+hash: 18ed54f5
+spell: todo "Exile target nonland permanent. For as long as that card remains exiled, its owner may play it. A spell cast by an opponent this way costs {2} more to cast."
+
+[bro] Spectrum Sentinel
+hash: 148ddcf3
+static: todo "Protection from multicolored"
+static: todo "Whenever a nonbasic land an opponent controls enters, you gain 1 life."
+
+[bro] Splitting the Powerstone
+hash: 40c7d4b8
+cost: sac(@artifact.you)
+spell: none "Create two tapped Powerstone tokens. If the sacrificed artifact was legendary, draw a card."
+
+[bro] Spotter Thopter
+hash: 3bd6fcc0
+static: none "Prototype {3}{U} - 2/3"
+kw: flying
+etb: none "When this creature enters, scry X, where X is its power."
+
+[bro] Static Net
+hash: 4cc37c22
+etb: exile @permanent.opp.!land while-source
+etb: gain 2 @you ; none "Create a tapped Powerstone token."
+
+[bro] Steel Exemplar
+hash: ca94c936
+kw: trample
+static: todo "This creature enters with two +1/+1 counters on it unless two or more colors of mana were spent to cast it."
+
+[bro] Steel Seraph
+hash: 9854c9ea
+static: none "Prototype {1}{W}{W} - 3/3"
+kw: flying
+combat: choose 1
+mode: grant flying @creature.you eot
+mode: grant vigilance @creature.you eot
+mode: grant lifelink @creature.you eot
+
+[bro] Stern Lesson
+hash: bb3ee54c
+spell: draw 2 @you ; discard 1 @you ; none "Create a tapped Powerstone token."
+
+[bro] Stone Retrieval Unit
+hash: 1ba3ec21
+etb: none "Create a tapped Powerstone token."
+
+[bro] Su-Chi Cave Guard
+hash: cc0b964c
+kw: vigilance, ward(mana)
+dies: mana CCCCCCCC ; none "Until end of turn, you don't lose this mana as steps and phases end."
+
+[bro] Supply Drop
+hash: a7f6127b
+kw: flash
+etb: pt +2/+2 @creature.you eot
+act(mana,tap,sac(@self)): draw 1 @you
+
+[bro] Surge Engine
+hash: bf0a22e1
+kw: defender
+act(mana): todo "{U}: This creature loses defender and gains 'This creature can't be blocked.'"
+act(mana): todo "{2}{U}: This creature becomes blue and has base power and toughness 5/4. Activate only if this creature doesn't have defender."
+act(mana): none "{4}{U}{U}: Draw three cards. Activate only if this creature is blue and only once."
+
+[bro] Survivor of Korlis
+hash: 942b99a7
+kw: first-strike
+act(mana,exile(@self)): scry 2
+
+[bro] Swiftgear Drake
+hash: c0f8dd33
+kw: flying, haste
+etb: tuck @card.gy#upto1
+
+[bro] Symmetry Matrix
+hash: bdf19fff
+static: none "Whenever a creature you control with power equal to its toughness enters, you may pay {1}. If you do, draw a card."
+
+[bro] Take Flight
+hash: e0fe875d
+kw: enchant(creature)
+static: pt +1/+0 @attached
+static: grant flying @attached
+static: grant {attacks: draw 1 @you} @attached
+
+[bro] Tawnos's Tinkering
+hash: 46fbab24
+spell: put +1/+1 2 @artifact+creature+land.you ; untap @it ; todo "If it isn't a creature, it becomes a 0/0 creature in addition to its other types."
+
+[bro] Tawnos, the Toymaker
+hash: c19f86f8
+static: todo "Whenever you cast a Beast or Bird creature spell, you may copy it, except the copy is an artifact in addition to its other types."
+
+[bro] Teething Wurmlet
+hash: 403bdbb0
+static: if(count(@artifact.you)>=3) grant deathtouch @self
+on enters @artifact.you: gain 1 @you ; todo "If this is the first time this ability has resolved this turn, put a +1/+1 counter on this creature."
+
+[bro] Teferi, Temporal Pilgrim
+hash: 9d5c1194
+static: none "Whenever you draw a card, put a loyalty counter on Teferi."
+loyalty +0: draw 1 @you
+loyalty -2: token 1 2/2 U Spirit with=vigilance {static: none "Whenever you draw a card, put a +1/+1 counter on this token."}
+loyalty -12: none "−12: Target opponent chooses a permanent they control and returns it to its owner's hand. Then they shuffle each nonland permanent they control into its owner's library."
+
+[bro] Terisian Mindbreaker
+hash: cedad6eb
+attacks: none "Defending player mills half their library, rounded up."
+static: none "Unearth {1}{U}{U}{U}"
+
+[bro] Terror Ballista
+hash: 863f83cb
+kw: menace
+attacks: may sacrifice @creature.you.other > destroy @creature.opp
+static: none "Unearth {3}{B}{B}"
+
+[bro] The Fall of Kroog
+hash: 0405ea28
+spell: destroy @land.opp ; damage 3 @opp ; damage 1 @creature.opp#all
+
+[bro] The Mightstone and Weakstone
+hash: 9353b20b
+etb: choose 1
+mode: draw 2 @you
+mode: pt -5/-5 @creature eot
+act(tap): mana CC
+static: none "Melds with Urza, Lord Protector."
+
+[bro] The Stasis Coffin
+hash: 9c8628f6
+act(mana,tap,exile(@self)): todo "{2}, {T}, Exile The Stasis Coffin: You gain protection from everything until your next turn."
+
+[bro] The Stone Brain
+hash: b2d46a86
+act(mana,tap,exile(@self)) sorcery: none "{2}, {T}, Exile The Stone Brain: Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way. Activate only as a sorcery."
+
+[bro] The Temporal Anchor
+hash: c5883c32
+upkeep: scry 2
+static: none "Whenever you choose to put one or more cards on the bottom of your library while scrying, exile that many cards from the bottom of your library."
+static: none "During your turn, you may play cards exiled with The Temporal Anchor."
+
+[bro] Third Path Iconoclast
+hash: e335c48a
+on cast @spell.you.!creature: token 1 1/1 colorless Soldier,Artifact
+
+[bro] Third Path Savant
+hash: d63d7ecb
+act(mana): draw 2 @you
+
+[bro] Thran Power Suit
+hash: b55857bd
+static: todo "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}."
+kw: equip(mana)
+
+[bro] Thran Spider
+hash: e584325c
+kw: reach
+etb: none "You and target opponent each create a tapped Powerstone token."
+act(mana): search "look at the top four cards of your library; you may reveal an artifact card from among them and put it into your hand; put the rest on the bottom in a random order"
+
+[bro] Thran Vigil
+hash: b9435588
+static: none "Whenever one or more artifact and/or creature cards leave your graveyard during your turn, put a +1/+1 counter on target creature you control."
+
+[bro] Thraxodemon
+hash: cf2d8931
+act(mana,tap,sac(@creature+artifact.you.other)): draw 1 @you
+
+[bro] Titania's Command
+hash: 86bab0c7
+spell: choose 2
+mode: todo "Exile target player's graveyard. You gain 1 life for each card exiled this way."
+mode: search "up to two land cards, put them onto the battlefield tapped, then shuffle"
+mode: token 2 2/2 G Bear
+mode: put +1/+1 2 @creature.you#all
+
+[bro] Titania, Gaea Incarnate
+hash: 55be4d4e
+kw: reach, vigilance, trample, haste
+static: pt +1/+1 @self each(@land.you)
+etb: raise @land.you.gy#all tapped
+act(mana): todo "{3}{G}: Put four +1/+1 counters on target land you control. It becomes a 0/0 Elemental creature with haste. It's still a land."
+
+[bro] Titania, Voice of Gaea
+hash: 02376c24
+kw: reach
+static: none "Whenever one or more land cards are put into your graveyard from anywhere, you gain 2 life."
+upkeep: none "At the beginning of your upkeep, if there are four or more land cards in your graveyard and you both own and control Titania, Voice of Gaea and a land named Argoth, Sanctum of Nature, exile them, then meld them into Titania, Gaea Incarnate."
+
+[bro] Tocasia's Dig Site
+hash: 3fe66e4f
+act(tap): mana C
+act(mana,tap): surveil 1
+
+[bro] Tocasia's Onulet
+hash: 602a5c93
+on leaves @self: gain 2 @you
+static: none "Unearth {3}{W}"
+
+[bro] Tocasia's Welcome
+hash: 2c9d4e05
+on enters @creature.you.mv<=3 once: draw 1 @you
+
+[bro] Tocasia, Dig Site Mentor
+hash: 14e17f24
+static: grant vigilance @creature.you#all
+static: grant {act(tap): surveil 1} @creature.you#all
+act(mana,exile(@self)) sorcery: none "{2}{G}{G}{W}{W}{U}{U}, Exile this card from your graveyard: Return any number of target artifact cards with total mana value 10 or less from your graveyard to the battlefield. Activate only as a sorcery."
+
+[bro] Tomakul Honor Guard
+hash: a24eab5c
+kw: ward(mana)
+
+[bro] Tomakul Scrapsmith
+hash: 7a81bd98
+etb: mill 3 @you ; put +1/+1 1 @self ; none "You may instead put an artifact card from among the milled cards into your hand."
+
+[bro] Tower Worker
+hash: 8edd207c
+kw: reach
+act(tap): mana C ; none "If you control creatures named Mine Worker and Power Plant Worker, add {C}{C}{C} instead."
+
+[bro] Transmogrant Altar
+hash: 7cc44318
+act(mana,tap,sac(@creature.you)): mana CCC
+act(mana,tap,sac(@creature.you)) sorcery: token 1 3/3 colorless Zombie,Artifact
+
+[bro] Transmogrant's Crown
+hash: dfb264ac
+static: pt +2/+0 @attached
+on dies @attached: draw 1 @you
+kw: equip(mana)
+
+[bro] Trench Stalker
+hash: a83ca51f
+static: none "As long as you've drawn two or more cards this turn, this creature has deathtouch and lifelink."
+
+[bro] Tyrant of Kher Ridges
+hash: 60a111b0
+kw: flying
+etb: damage 4 @any
+act(mana): pt +1/+0 @self eot
+
+[bro] Union of the Third Path
+hash: c184b7ff
+spell: draw 1 @you ; gain count(@card.hand.you) @you
+
+[bro] Unleash Shell
+hash: ccb7f1f5
+spell: damage 5 @creature+planeswalker ; damage 2 @controller
+
+[bro] Urza's Command
+hash: 5c017734
+spell: choose 2
+mode: pt -2/-0 @creature.opp#all eot
+mode: none "Create a tapped Powerstone token."
+mode: token 1 0/0 colorless Construct,Artifact {static: pt +1/+1 @self each(@artifact.you)} tapped
+mode: scry 1 ; draw 1 @you
+
+[bro] Urza's Rebuff
+hash: fc5e13a7
+spell: choose 1
+mode: cancel @spell
+mode: tap @creature#upto2
+
+[bro] Urza's Sylex
+hash: 031c08e7
+act(mana,tap,exile(@self)) sorcery: todo "{2}{W}{W}, {T}, Exile Urza's Sylex: Each player chooses six lands they control. Destroy all other permanents. Activate only as a sorcery."
+on leaves @self: none "When Urza's Sylex is put into exile from the battlefield, you may pay {2}. If you do, search your library for a planeswalker card, reveal it, put it into your hand, then shuffle."
+
+[bro] Urza, Lord Protector
+hash: 062bf155
+static: cheaper @spell.you
+act(mana) sorcery: todo "{7}: If you both own and control Urza, Lord Protector and an artifact named The Mightstone and Weakstone, exile them, then meld them into Urza, Planeswalker. Activate only as a sorcery."
+
+[bro] Urza, Planeswalker
+hash: f1b9a6a4
+static: none "You may activate the loyalty abilities of Urza twice each turn rather than only once."
+loyalty +2: gain 2 @you ; none "Artifact, instant, and sorcery spells you cast this turn cost {2} less to cast."
+loyalty +1: draw 2 @you ; discard 1 @you
+loyalty +0: token 2 1/1 colorless Soldier,Artifact
+loyalty -3: exile @permanent.!land
+loyalty -10: grant indestructible @artifact+planeswalker.you#all eot ; destroy @permanent.!land#all
+
+[bro] Urza, Powerstone Prodigy
+hash: 242e91e8
+kw: vigilance
+act(mana,tap): draw 1 @you ; discard 1 @you
+static: none "Whenever you discard one or more artifact cards, create a tapped Powerstone token. This ability triggers only once each turn."
+
+[bro] Urza, Prince of Kroog
+hash: 36588869
+static: pt +2/+2 @creature.artifact.you#all
+act(mana): todo "{6}: Create a token that's a copy of target artifact you control, except it's a 1/1 Soldier creature in addition to its other types."
+
+[bro] Veteran's Powerblade
+hash: 03d4c447
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[bro] Visions of Phyrexia
+hash: 7d1c1bf5
+upkeep: none "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn."
+endstep: none "At the beginning of your end step, if you didn't play a card from exile this turn, create a tapped Powerstone token."
+
+[bro] Warlord's Elite
+hash: 41e87afe
+cost: tap(@artifact+creature+land.you#2)
+
+[bro] Wasteful Harvest
+hash: 0a5ed00d
+spell: mill 5 @you ; none "You may put a permanent card from among the milled cards into your hand."
+
+[bro] Weakstone's Subjugation
+hash: 96a45dec
+kw: enchant(artifact+creature)
+etb: todo "When this Aura enters, you may pay {3}. If you do, tap enchanted permanent."
+static: forbid untap @attached
+
+[bro] Whirling Strike
+hash: 776d09dd
+spell: pt +2/+0 @creature eot ; grant first-strike,trample @it eot
+
+[bro] Wing Commando
+hash: 3f1b3721
+kw: flying, prowess
+
+[bro] Woodcaller Automaton
+hash: 764e664a
+static: none "Prototype {2}{G}{G} - 3/3"
+etb: todo "When this creature enters, if you cast it, untap target land you control. It becomes a Treefolk creature with haste and base power and toughness equal to this creature's power and toughness. It's still a land."
+
+[bro] Yotian Dissident
+hash: db775f8b
+on enters @artifact.you: put +1/+1 1 @creature.you
+
+[bro] Yotian Frontliner
+hash: fda8508d
+attacks: pt +1/+1 @creature.you.other eot
+static: none "Unearth {W}"
+
+[bro] Yotian Medic
+hash: 8f3f9b53
+kw: lifelink
+
+[bro] Yotian Tactician
+hash: 856d7bdf
+static: pt +1/+1 @creature.you.other.type=Soldier#all
+
+[bro] Zephyr Sentinel
+hash: 603cf01e
+kw: flash, flying
+etb: bounce @creature.you.other#upto1 ; todo "If it was a Soldier, put a +1/+1 counter on this creature."

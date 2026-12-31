@@ -1,0 +1,1160 @@
+[dmu] Academy Loremaster
+hash: 51105b6d
+static: none "At the beginning of each player's draw step, that player may draw an additional card. If they do, spells they cast this turn cost {2} more to cast."
+
+[dmu] Academy Wall
+hash: abed9481
+kw: defender
+on cast @spell.you.instant-or-sorcery once: may draw 1 @you > discard 1 @you
+
+[dmu] Aggressive Sabotage
+hash: 57d8a1d1
+kw: kicker(mana)
+spell: discard 2 @player ; if(kicked) damage 3 @it
+
+[dmu] Ajani, Sleeper Agent
+hash: 9ca13ae1
+static: none "Compleated"
+loyalty +1: none "Reveal the top card of your library. If it's a creature or planeswalker card, put it into your hand. Otherwise, you may put it on the bottom of your library."
+loyalty -3: none "Distribute three +1/+1 counters among up to three target creatures. They gain vigilance until end of turn."
+loyalty -6: emblem {on cast @spell.you.creature: put poison 2 @opp}
+
+[dmu] Anointed Peacekeeper
+hash: fe987881
+kw: vigilance
+static: none "As this creature enters, look at an opponent's hand, then choose any card name."
+static: none "Spells your opponents cast with the chosen name cost {2} more to cast."
+static: none "Activated abilities of sources with the chosen name cost {2} more to activate unless they're mana abilities."
+
+[dmu] Archangel of Wrath
+hash: 88d0ba64
+kw: kicker(mana), flying, lifelink
+etb: if(kicked) damage 2 @any
+etb: todo "When this creature enters, if it was kicked twice, it deals 2 damage to any target."
+
+[dmu] Argivian Cavalier
+hash: fc730203
+static: todo "Enlist"
+etb: token 1 1/1 W Soldier
+
+[dmu] Aron, Benalia's Ruin
+hash: 5837c49c
+kw: menace
+act(mana,tap,sac(@creature.you.other)): put +1/+1 1 @creature.you#all
+
+[dmu] Artillery Blast
+hash: 87e88d9f
+spell: todo "Artillery Blast deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control."
+
+[dmu] Astor, Bearer of Blades
+hash: 817f839d
+etb: search "Equipment or Vehicle card"
+static: cheaper @permanent.you.equipment#all
+static: todo "Vehicles you control have crew 1."
+
+[dmu] Automatic Librarian
+hash: 5480721b
+etb: scry 2
+
+[dmu] Baird, Argivian Recruiter
+hash: c7011cb9
+endstep: todo "At the beginning of your end step, if you control a creature with power greater than its base power, create a 1/1 white Soldier creature token."
+
+[dmu] Balduvian Atrocity
+hash: 535a1f26
+kw: kicker(mana), menace
+etb: none "When this creature enters, if it was kicked, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains haste. Sacrifice it at the beginning of the next end step."
+
+[dmu] Balduvian Berserker
+hash: 5c4b0b7d
+static: todo "Enlist"
+dies: damage power(@self) @any
+
+[dmu] Barkweave Crusher
+hash: e147e0fc
+static: todo "Enlist"
+
+[dmu] Battle-Rage Blessing
+hash: e693729b
+spell: grant deathtouch,indestructible @creature eot
+
+[dmu] Battlefly Swarm
+hash: e54f0049
+kw: flying
+act(mana): grant deathtouch @self eot
+
+[dmu] Battlewing Mystic
+hash: 53ce7d06
+kw: kicker(mana), flying
+etb: if(kicked) discard count(@card.hand.you) @you ; if(kicked) draw 2 @you
+
+[dmu] Benalish Faithbonder
+hash: 8cee5dea
+kw: vigilance
+static: todo "Enlist"
+
+[dmu] Benalish Sleeper
+hash: 60462299
+kw: kicker(mana)
+etb: todo "When this creature enters, if it was kicked, each player sacrifices a creature of their choice."
+
+[dmu] Blight Pile
+hash: 0baa5cdd
+kw: defender
+act(mana,tap): lose count(@creature.you.has=defender) @opp
+
+[dmu] Bog Badger
+hash: 658cd48e
+kw: kicker(mana)
+etb: if(kicked) grant menace @creature.you#all eot
+
+[dmu] Bortuk Bonerattle
+hash: 61ee8792
+etb: none "When Bortuk Bonerattle enters, if you cast it, choose target creature card in your graveyard. Return that card to the battlefield if its mana value is less than or equal to the number of basic land types among lands you control. Otherwise, put it into your hand."
+
+[dmu] Braids's Frightful Return
+hash: 4323b92d
+kw: saga(3)
+static: none "Read ahead"
+chapter 1: may sacrifice @creature.you > discard 1 @opp
+chapter 2: regrow @card.creature.you.gy
+chapter 3: todo "Target opponent may sacrifice a nonland, nontoken permanent of their choice. If they don't, they lose 2 life and you draw a card."
+
+[dmu] Braids, Arisen Nightmare
+hash: 8940bd7d
+endstep: todo "At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card."
+
+[dmu] Briar Hydra
+hash: 78d9121a
+kw: trample
+hits: todo "Whenever this creature deals combat damage to a player, put X +1/+1 counters on target creature you control, where X is the number of basic land types among lands you control."
+
+[dmu] Chaotic Transformation
+hash: fb3bdd27
+spell: todo "Exile up to one target artifact, up to one target creature, up to one target enchantment, up to one target planeswalker, and/or up to one target land. For each permanent exiled this way, its controller reveals cards from the top of their library until they reveal a card that shares a card type with it, puts that card onto the battlefield, then shuffles."
+
+[dmu] Charismatic Vanguard
+hash: 97820832
+act(mana): pt +1/+1 @creature.you#all eot
+
+[dmu] Choking Miasma
+hash: e243c27b
+kw: kicker(mana)
+spell: if(kicked) put +1/+1 1 @creature.you ; pt -2/-2 @creature#all eot
+
+[dmu] Citizen's Arrest
+hash: 552f4cbe
+etb: exile @creature+planeswalker.opp while-source
+
+[dmu] Cleaving Skyrider
+hash: 6343f991
+kw: flash, kicker(mana), flying
+etb: if(kicked) damage count(@creature.attacking) @any
+
+[dmu] Clockwork Drawbridge
+hash: cef48aa4
+kw: defender
+act(mana,tap): tap @creature
+
+[dmu] Coalition Skyknight
+hash: 6bc99ce7
+kw: flying
+static: todo "Enlist"
+
+[dmu] Coalition Warbrute
+hash: 4ae39179
+static: todo "Enlist"
+kw: trample
+
+[dmu] Colossal Growth
+hash: 6ccd3374
+kw: kicker(mana)
+spell: pt +3/+3 @creature eot ; if(kicked) instead pt +4/+4 @creature eot ; if(kicked) grant trample,haste @it eot
+
+[dmu] Combat Research
+hash: d1a45de8
+kw: enchant(creature)
+static: grant {hits: draw 1 @you} @attached
+static: todo "As long as enchanted creature is legendary, it gets +1/+1 and has ward {1}."
+
+[dmu] Contaminated Aquifer
+hash: a1084bb1
+static: enters-tapped
+act(tap): mana U|B
+
+[dmu] Coral Colony
+hash: 05c743ff
+kw: defender
+act(mana,tap): mill count(@creature.you.has=defender) @player
+
+[dmu] Cosmic Epiphany
+hash: 10ee2ed5
+spell: none "Draw cards equal to the number of instant and sorcery cards in your graveyard."
+
+[dmu] Cult Conscript
+hash: 4995b1a0
+static: enters-tapped
+static: none "{1}{B}: Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature died under your control this turn."
+
+[dmu] Cut Down
+hash: f65ef31c
+spell: todo "Destroy target creature with total power and toughness 5 or less."
+
+[dmu] Danitha, Benalia's Hope
+hash: 0f1f98e4
+kw: first-strike, vigilance, lifelink
+etb: none "When Danitha enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha."
+
+[dmu] Deathbloom Gardener
+hash: 724dd656
+kw: deathtouch
+act(tap): mana any
+
+[dmu] Defiler of Dreams
+hash: d27b52d2
+kw: flying
+static: none "As an additional cost to cast blue permanent spells, you may pay 2 life. Those spells cost {U} less to cast if you paid life this way. This effect reduces only the amount of blue mana you pay."
+static: none "Whenever you cast a blue permanent spell, draw a card."
+
+[dmu] Defiler of Faith
+hash: 79bd7e4c
+kw: vigilance
+static: none "As an additional cost to cast white permanent spells, you may pay 2 life. Those spells cost {W} less to cast if you paid life this way. This effect reduces only the amount of white mana you pay."
+static: todo "Whenever you cast a white permanent spell, create a 1/1 white Soldier creature token."
+
+[dmu] Defiler of Flesh
+hash: 103538be
+kw: menace
+static: none "As an additional cost to cast black permanent spells, you may pay 2 life. Those spells cost {B} less to cast if you paid life this way. This effect reduces only the amount of black mana you pay."
+static: todo "Whenever you cast a black permanent spell, target creature you control gets +1/+1 and gains menace until end of turn."
+
+[dmu] Defiler of Instinct
+hash: 24b3d85a
+kw: first-strike
+static: none "As an additional cost to cast red permanent spells, you may pay 2 life. Those spells cost {R} less to cast if you paid life this way. This effect reduces only the amount of red mana you pay."
+static: todo "Whenever you cast a red permanent spell, this creature deals 1 damage to any target."
+
+[dmu] Defiler of Vigor
+hash: a9469cc4
+kw: trample
+static: none "As an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G} less to cast if you paid life this way. This effect reduces only the amount of green mana you pay."
+static: todo "Whenever you cast a green permanent spell, put a +1/+1 counter on each creature you control."
+
+[dmu] Djinn of the Fountain
+hash: df77e96f
+kw: flying
+on cast @spell.you.instant-or-sorcery: choose 1
+mode: pt +1/+1 @self eot
+mode: todo "Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step."
+mode: scry 1
+
+[dmu] Drag to the Bottom
+hash: 41056b1b
+spell: todo "Each creature gets -X/-X until end of turn, where X is 1 plus the number of basic land types among lands you control."
+
+[dmu] Elas il-Kor, Sadistic Pilgrim
+hash: 3d33ad00
+kw: deathtouch
+on enters @creature.you.other: gain 1 @you
+on dies @creature.you.other: lose 1 @opp
+
+[dmu] Electrostatic Infantry
+hash: 7845fd09
+kw: trample
+on cast @spell.you.instant-or-sorcery: put +1/+1 1 @self
+
+[dmu] Elfhame Wurm
+hash: cae5955a
+kw: vigilance, trample
+
+[dmu] Elvish Hydromancer
+hash: 43e72cb5
+kw: kicker(mana)
+etb: if(kicked) copy @creature.you
+
+[dmu] Ertai Resurrected
+hash: 8489459d
+kw: flash
+etb: choose 1
+mode: cancel @spell+ability > draw 1 @controller
+mode: destroy @creature+planeswalker.other ; draw 1 @controller
+
+[dmu] Ertai's Scorn
+hash: d135b032
+static: cheaper @self
+spell: cancel @spell
+
+[dmu] Evolved Sleeper
+hash: 9048b8ef
+act(mana): todo "{B}: This creature becomes a Human Cleric with base power and toughness 2/2."
+act(mana): todo "{1}{B}: If this creature is a Cleric, put a deathtouch counter on it and it becomes a Phyrexian Human Cleric with base power and toughness 3/3."
+act(mana): todo "{1}{B}{B}: If this creature is a Phyrexian, put a +1/+1 counter on it, then you draw a card and you lose 1 life."
+
+[dmu] Fires of Victory
+hash: d0f8857e
+kw: kicker(mana)
+spell: if(kicked) draw 1 @you ; damage count(@card.hand.you) @creature+planeswalker
+
+[dmu] Floriferous Vinewall
+hash: 5351cec7
+kw: defender
+etb: search "land card"
+
+[dmu] Flowstone Infusion
+hash: 7df34158
+spell: pt +2/-2 @creature eot
+
+[dmu] Flowstone Kavu
+hash: dd73b20c
+kw: menace
+act(mana): pt +1/-1 @self eot
+
+[dmu] Founding the Third Path
+hash: 21db1fcd
+kw: saga(3)
+static: none "Read ahead"
+chapter 1: none "You may cast an instant or sorcery spell with mana value 1 or 2 from your hand without paying its mana cost."
+chapter 2: mill 4 @player
+chapter 3: none "Exile target instant or sorcery card from your graveyard. Copy it. You may cast the copy."
+
+[dmu] Frostfist Strider
+hash: 8c90f380
+kw: ward(mana)
+etb: tap @creature.opp ; put stun 1 @it
+
+[dmu] Furious Bellow
+hash: 105621ff
+spell: pt +3/+0 @creature eot ; grant first-strike @it eot ; scry 1
+
+[dmu] Gaea's Might
+hash: 8ae9334b
+spell: todo "Target creature gets +1/+1 until end of turn for each basic land type among lands you control."
+
+[dmu] Geothermal Bog
+hash: cbde87da
+static: enters-tapped
+act(tap): mana B|R
+
+[dmu] Ghitu Amplifier
+hash: 4e01405a
+kw: kicker(mana)
+etb: if(kicked) bounce @creature.opp
+on cast @spell.you.instant-or-sorcery: pt +2/+0 @self eot
+
+[dmu] Gibbering Barricade
+hash: dd4f3834
+kw: defender
+act(mana,sac(@creature.you)): gain 1 @you ; draw 1 @you
+
+[dmu] Goblin Picker
+hash: 6beacd09
+act(mana,tap,discard(1)): draw 1 @you
+
+[dmu] Golden Argosy
+hash: 771a40e8
+attacks: todo "Whenever Golden Argosy attacks, exile each creature that crewed it this turn. Return them to the battlefield tapped under their owner's control at the beginning of the next end step."
+kw: crew(1)
+
+[dmu] Griffin Protector
+hash: b8a74a9b
+kw: flying
+on enters @creature.you.other: pt +1/+1 @self eot
+
+[dmu] Guardian of New Benalia
+hash: 325ff4fa
+static: todo "Enlist"
+static: none "Whenever this creature enlists a creature, scry 2."
+act(discard(1)): grant indestructible @self eot ; tap @self
+
+[dmu] Hammerhand
+hash: e553e069
+kw: enchant(creature)
+etb: forbid block @creature eot
+static: pt +1/+1 @attached
+static: grant haste @attached
+
+[dmu] Haughty Djinn
+hash: 02ac6e10
+kw: flying
+static: todo "Haughty Djinn's power is equal to the number of instant and sorcery cards in your graveyard."
+static: cheaper @spell.you
+
+[dmu] Haunted Mire
+hash: 10a1dc0d
+static: enters-tapped
+act(tap): mana B|G
+
+[dmu] Herd Migration
+hash: 0c1bec90
+spell: todo "Create a 3/3 green Beast creature token for each basic land type among lands you control."
+act(mana,discard(1)): search "basic land card" ; gain 3 @you
+
+[dmu] Hero's Heirloom
+hash: f20c7cb7
+static: pt +2/+1 @attached
+static: todo "As long as equipped creature is legendary, it has trample and haste."
+kw: equip(mana)
+
+[dmu] Heroic Charge
+hash: 995f97ac
+kw: kicker(mana)
+spell: pt +2/+1 @creature.you#all eot ; if(kicked) grant trample @it eot
+
+[dmu] Hexbane Tortoise
+hash: 74eee855
+kw: ward(mana)
+static: todo "Enlist"
+
+[dmu] Hurler Cyclops
+hash: 177f044b
+act(mana,sac(@creature.you.other)): damage 1 @any
+
+[dmu] Hurloon Battle Hymn
+hash: 12423298
+kw: kicker(mana)
+spell: damage 4 @creature+planeswalker ; if(kicked) gain 4 @you
+
+[dmu] Idyllic Beachfront
+hash: bcf8c2d6
+static: enters-tapped
+act(tap): mana W|U
+
+[dmu] Impede Momentum
+hash: 526e2c04
+spell: tap @creature ; put stun 3 @it ; scry 1
+
+[dmu] In Thrall to the Pit
+hash: b3c87c69
+kw: kicker(mana)
+spell: todo "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If this spell was kicked, sacrifice that creature at the beginning of the next end step."
+
+[dmu] Inscribed Tablet
+hash: edd96f9a
+act(mana,tap,sac(@self)): search "land card among the top five" ; none "If you didn't put a card into your hand this way, draw a card."
+
+[dmu] Ivy, Gleeful Spellthief
+hash: 328cddd7
+kw: flying
+static: todo "Whenever a player casts a spell that targets only a single creature other than Ivy, you may copy that spell. The copy targets Ivy."
+
+[dmu] Jaya, Fiery Negotiator
+hash: 74689746
+loyalty +1: token 1 1/1 R Monk with=prowess
+loyalty -1: none "Exile the top two cards of your library. Choose one of them. You may play that card this turn."
+loyalty -2: none "Choose target creature an opponent controls. Whenever you attack this turn, Jaya deals damage equal to the number of attacking creatures to that creature."
+loyalty -8: none "You get an emblem with 'Whenever you cast a red instant or sorcery spell, copy it twice. You may choose new targets for the copies.'"
+
+[dmu] Jhoira, Ageless Innovator
+hash: 8530927e
+act(tap): todo "{T}: Put two ingenuity counters on Jhoira, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on Jhoira."
+
+[dmu] Jodah's Codex
+hash: 2f14fae6
+act(mana,tap): draw 1 @you
+static: cheaper @self
+
+[dmu] Jodah, the Unifier
+hash: 2c72057a
+static: pt +1/+1 @creature.you.legendary#all each(@creature.you.legendary)
+static: todo "Whenever you cast a legendary spell from your hand, exile cards from the top of your library until you exile a legendary nonland card with lesser mana value. You may cast that card without paying its mana cost. Put the rest on the bottom of your library in a random order."
+
+[dmu] Join Forces
+hash: 65daf93d
+spell: untap @creature#upto2 ; pt +2/+2 @it eot
+
+[dmu] Joint Exploration
+hash: a0067f41
+kw: kicker(mana)
+spell: scry 2 ; draw 1 @you ; none "If this spell was kicked, you may put a land card from your hand onto the battlefield."
+
+[dmu] Juniper Order Rootweaver
+hash: 326ac795
+kw: kicker(mana)
+etb: if(kicked) put +1/+1 1 @creature.you
+
+[dmu] Karn's Sylex
+hash: a1679f25
+static: enters-tapped
+static: none "Players can't pay life to cast spells or to activate abilities that aren't mana abilities."
+act(mana(X),tap,exile(@self)) sorcery: todo "{X}, {T}, Exile Karn's Sylex: Destroy each nonland permanent with mana value X or less. Activate only as a sorcery."
+
+[dmu] Karn, Living Legacy
+hash: c7a97bbd
+loyalty +1: none "Create a tapped Powerstone token."
+loyalty -1: none "Pay any amount of mana. Look at that many cards from the top of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order."
+loyalty -7: none "You get an emblem with 'Tap an untapped artifact you control: This emblem deals 1 damage to any target.'"
+
+[dmu] Keldon Flamesage
+hash: a6031b38
+static: todo "Enlist"
+attacks: todo "Whenever this creature attacks, look at the top X cards of your library, where X is this creature's power. You may exile an instant or sorcery card with mana value X or less from among them. Put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost."
+
+[dmu] Keldon Strike Team
+hash: 79a295b4
+kw: kicker(mana)
+etb: if(kicked) token 2 1/1 W Soldier
+static: none "As long as this creature entered this turn, creatures you control have haste."
+
+[dmu] King Darien XLVIII
+hash: a9ab4778
+static: pt +1/+1 @creature.you.other#all
+act(mana): put +1/+1 1 @self ; token 1 1/1 W Soldier
+act(sac(@self)): grant hexproof,indestructible @creature.you.token#all eot
+
+[dmu] Knight of Dawn's Light
+hash: c274ec82
+kw: first-strike
+static: todo "If you would gain life, you gain that much life plus 1 instead."
+act(mana): pt +1/+1 @self eot
+
+[dmu] Knight of Dusk's Shadow
+hash: 95cd8ee0
+kw: menace
+static: todo "Your opponents can't gain life."
+act(mana): pt +1/+1 @self eot
+
+[dmu] Lagomos, Hand of Hatred
+hash: 42f957e2
+combat: todo "At the beginning of combat on your turn, create a 2/1 red Elemental creature token with trample and haste. Sacrifice it at the beginning of the next end step."
+act(tap): none "{T}: Search your library for a card, put it into your hand, then shuffle. Activate only if five or more creatures died this turn."
+
+[dmu] Leyline Binding
+hash: 3928bf62
+kw: flash
+static: cheaper @self
+etb: exile @permanent.opp.!land while-source
+
+[dmu] Linebreaker Baloth
+hash: 087b4087
+static: todo "Enlist"
+static: forbid blocked-by-weak @self
+
+[dmu] Llanowar Greenwidow
+hash: ce5775c4
+kw: reach, trample
+static: none "{7}{G}: Return this card from your graveyard to the battlefield tapped. It gains 'If this permanent would leave the battlefield, exile it instead of putting it anywhere else.' This ability costs {1} less to activate for each basic land type among lands you control."
+
+[dmu] Llanowar Loamspeaker
+hash: b67e48d1
+act(tap): mana any
+act(tap) sorcery: todo "{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery."
+
+[dmu] Llanowar Stalker
+hash: f935bf9d
+on enters @creature.you.other: pt +1/+0 @self eot
+
+[dmu] Meria's Outrider
+hash: e9eba252
+kw: reach
+etb: todo "When this creature enters, it deals damage to each opponent equal to the number of basic land types among lands you control."
+
+[dmu] Meria, Scholar of Antiquity
+hash: 1bbf967f
+act(tap(@artifact.you.!token)): mana G
+act(tap(@artifact.you.!token#2)): none "Tap two untapped nontoken artifacts you control: Exile the top card of your library. You may play it this turn."
+
+[dmu] Mesa Cavalier
+hash: b1c830ec
+kw: flying
+etb: gain 2 @you
+
+[dmu] Meteorite
+hash: baed975d
+etb: damage 2 @any
+act(tap): mana any
+
+[dmu] Molten Monstrosity
+hash: 5ea63447
+static: cheaper @self
+kw: trample
+
+[dmu] Molten Tributary
+hash: cda5d421
+static: enters-tapped
+act(tap): mana U|R
+
+[dmu] Monstrous War-Leech
+hash: 4bf20b8f
+kw: kicker(mana)
+etb: if(kicked) mill 4 @you
+static: todo "Monstrous War-Leech's power and toughness are each equal to the greatest mana value among cards in your graveyard."
+
+[dmu] Mossbeard Ancient
+hash: b233f48f
+kw: trample
+etb: gain 5 @you
+
+[dmu] Nael, Avizoa Aeronaut
+hash: bac64bfd
+kw: flying
+hits: none "Whenever Nael deals combat damage to a player, look at the top X cards of your library, where X is the number of basic land types among lands you control. Put up to one of them on top of your library and the rest on the bottom in a random order. Then if there are five basic land types among lands you control, draw a card."
+
+[dmu] Najal, the Storm Runner
+hash: a4f75700
+static: none "You may cast sorcery spells as though they had flash."
+attacks: todo "Whenever Najal attacks, you may pay {2}. If you do, when you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy."
+
+[dmu] Nemata, Primeval Warden
+hash: ebf7051c
+kw: reach
+static: todo "If a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token."
+act(mana,sac(@creature.you.type=Saproling)): pt +2/+2 @self eot
+act(mana,sac(@creature.you.type=Saproling#2)): draw 1 @you
+
+[dmu] Nishoba Brawler
+hash: 21608362
+kw: trample
+static: todo "Nishoba Brawler's power is equal to the number of basic land types among lands you control."
+
+[dmu] Phoenix Chick
+hash: 8175c2ff
+kw: flying, haste
+static: forbid block @self
+static: none "Whenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it."
+
+[dmu] Phyrexian Espionage
+hash: fd7789bb
+kw: kicker(mana)
+spell: draw 2 @you ; if(kicked) discard 1 @opp
+
+[dmu] Phyrexian Missionary
+hash: e64c41e6
+kw: kicker(mana), lifelink
+etb: if(kicked) regrow @card.creature.you.gy
+
+[dmu] Phyrexian Vivisector
+hash: 280c7dd5
+on dies @creature.you: scry 1
+
+[dmu] Phyrexian Warhorse
+hash: eaf303e1
+kw: kicker(mana)
+etb: if(kicked) token 1 1/1 W Soldier
+act(mana,sac(@creature.you.other)): pt +2/+1 @self eot
+
+[dmu] Pixie Illusionist
+hash: b25009bc
+kw: kicker(mana), flying
+etb: if(kicked) put +1/+1 2 @self
+act(tap): none "{T}: Target land you control becomes the basic land type of your choice until end of turn."
+
+[dmu] Plaza of Heroes
+hash: a9f96052
+act(tap): mana C
+act(tap): none "{T}: Add one mana of any color. Spend this mana only to cast a legendary spell."
+act(tap): none "{T}: Add one mana of any color among legendary permanents you control."
+act(mana,tap,exile(@self)): grant hexproof,indestructible @creature.legendary eot
+
+[dmu] Protect the Negotiators
+hash: 429d0473
+kw: kicker(mana)
+spell: if(kicked) token 1 1/1 W Soldier ; cancel @spell unless(mana)
+
+[dmu] Queen Allenal of Ruadach
+hash: b83a6062
+static: pt +1/+1 @self each(@creature.you)
+static: todo "If one or more creature tokens would be created under your control, those tokens plus a 1/1 white Soldier creature token are created instead."
+
+[dmu] Radha's Firebrand
+hash: 926f4e0a
+attacks: todo "Whenever this creature attacks, target creature defending player controls with power less than this creature's power can't block this turn."
+act(mana) once: todo "{5}{R}: This creature gets +2/+2 until end of turn. This ability costs {1} less to activate for each basic land type among lands you control. Activate only once each turn."
+
+[dmu] Radha, Coalition Warlord
+hash: 4cdf5035
+static: todo "Whenever Radha becomes tapped, another target creature you control gets +X/+X until end of turn, where X is the number of basic land types among lands you control."
+
+[dmu] Radiant Grove
+hash: 3a1e13f8
+static: enters-tapped
+act(tap): mana G|W
+
+[dmu] Raff, Weatherlight Stalwart
+hash: ab9e0e80
+on cast @spell.you.instant-or-sorcery: none "Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card."
+act(mana): pt +1/+1 @creature.you#all eot ; grant vigilance @creature.you#all eot
+
+[dmu] Ragefire Hellkite
+hash: a5347335
+kw: flying
+attacks: may sacrifice @creature.you.other > grant double-strike @self eot
+
+[dmu] Ratadrabik of Urborg
+hash: 27f51c95
+kw: vigilance, ward(mana)
+static: grant vigilance @creature.you.other.type=Zombie#all
+on dies @creature.you.other.legendary: todo "Whenever another legendary creature you control dies, create a token that's a copy of that creature, except it's not legendary and it's a 2/2 black Zombie in addition to its other colors and types."
+
+[dmu] Relic of Legends
+hash: 9b4ba1b6
+act(tap): mana any
+act(tap(@creature.you.legendary)): mana any
+
+[dmu] Rith, Liberated Primeval
+hash: 35efba84
+kw: flying, ward(mana)
+static: grant ward(mana) @creature.you.other.type=Dragon#all
+endstep: todo "At the beginning of your end step, if a creature or planeswalker an opponent controlled was dealt excess damage this turn, create a 4/4 red Dragon creature token with flying."
+
+[dmu] Rivaz of the Claw
+hash: 0ec8abb4
+kw: menace
+act(tap): none "{T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells."
+static: none "Once during each of your turns, you may cast a Dragon creature spell from your graveyard."
+static: none "Whenever you cast a Dragon creature spell from your graveyard, it gains 'When this creature dies, exile it.'"
+
+[dmu] Rona's Vortex
+hash: c82076e5
+kw: kicker(mana)
+spell: bounce @creature+planeswalker.opp ; if(kicked) instead tuck @creature+planeswalker.opp
+
+[dmu] Rona, Sheoldred's Faithful
+hash: 3ba73dd9
+on cast @spell.you.instant-or-sorcery: lose 1 @opp
+static: none "You may cast this card from your graveyard by discarding two cards in addition to paying its other costs."
+
+[dmu] Rulik Mons, Warren Chief
+hash: dcb0f94f
+kw: menace
+attacks: todo "Whenever Rulik Mons attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. If you didn't put a card onto the battlefield this way, create a 1/1 red Goblin creature token."
+
+[dmu] Rundvelt Hordemaster
+hash: d915b368
+static: pt +1/+1 @creature.you.other.type=Goblin#all
+static: none "Whenever this creature or another Goblin you control dies, exile the top card of your library. If it's a Goblin creature card, you may cast that card until the end of your next turn."
+
+[dmu] Runic Shot
+hash: f1a90a29
+kw: kicker(mana)
+spell: destroy @creature.tapped ; if(kicked) scry 2
+
+[dmu] Sacred Peaks
+hash: 9ba13f8d
+static: enters-tapped
+act(tap): mana R|W
+
+[dmu] Salvaged Manaworker
+hash: 30df645a
+act(mana) once: mana any
+
+[dmu] Samite Herbalist
+hash: 55354899
+static: todo "Whenever this creature becomes tapped, you gain 1 life and scry 1."
+
+[dmu] Scout the Wilderness
+hash: aec86011
+kw: kicker(mana)
+spell: search "basic land card" ; if(kicked) token 2 1/1 W Soldier
+
+[dmu] Sengir Connoisseur
+hash: 9b9e56b1
+kw: flying
+on dies @creature.other once: put +1/+1 1 @self
+
+[dmu] Serra Paragon
+hash: 08d35a18
+kw: flying
+static: none "Once during each of your turns, you may play a land from your graveyard or cast a permanent spell with mana value 3 or less from your graveyard. If you do, it gains 'When this permanent is put into a graveyard from the battlefield, exile it and you gain 2 life.'"
+
+[dmu] Shadow Prophecy
+hash: a8b0cd41
+spell: search "top X cards, keep up to two" ; lose 2 @you
+
+[dmu] Shadow-Rite Priest
+hash: d8c471e1
+static: pt +1/+1 @creature.you.other.type=Cleric#all
+act(mana,tap,sac(@creature.you.other.type=Cleric)): search "black creature card"
+
+[dmu] Shalai's Acolyte
+hash: ed7a7ac2
+kw: kicker(mana), flying
+etb: if(kicked) put +1/+1 2 @self
+
+[dmu] Shanna, Purifying Blade
+hash: 73d3847e
+kw: lifelink
+endstep: none "At the beginning of your end step, you may pay {X}. If you do, draw X cards. X can't be greater than the amount of life you gained this turn."
+
+[dmu] Sheoldred's Restoration
+hash: 72135e69
+kw: kicker(mana)
+spell: none "Return target creature card from your graveyard to the battlefield. If this spell was kicked, you gain life equal to that card's mana value. Otherwise, you lose that much life."
+
+[dmu] Sheoldred, the Apocalypse
+hash: 7aaec505
+kw: deathtouch
+static: none "Whenever you draw a card, you gain 2 life."
+static: none "Whenever an opponent draws a card, they lose 2 life."
+
+[dmu] Shield-Wall Sentinel
+hash: 82b8b34a
+kw: defender
+etb: may search "creature card with defender"
+
+[dmu] Shivan Devastator
+hash: 8da258f9
+kw: flying, haste
+etb: put +1/+1 X @self
+
+[dmu] Silver Scrutiny
+hash: 78168224
+static: none "You may cast this spell as though it had flash if X is 3 or less."
+spell: draw X @you
+
+[dmu] Silverback Elder
+hash: 127d0462
+on cast @spell.you.creature: choose 1
+mode: destroy @artifact+enchantment
+mode: search "land card among the top five"
+mode: gain 4 @you
+
+[dmu] Slimefoot's Survey
+hash: 08cad2fe
+spell: search "up to two land cards with a basic land type" ; search "top X cards, one on top"
+
+[dmu] Smash to Dust
+hash: d732ee1f
+spell: choose 1
+mode: destroy @artifact
+mode: destroy @creature.has=defender
+mode: damage 1 @creature.opp#all
+
+[dmu] Soaring Drake
+hash: d41b671e
+kw: flying
+
+[dmu] Sol'Kanar the Tainted
+hash: c79adf52
+endstep: todo "At the beginning of your end step, choose one that hasn't been chosen: draw a card; each opponent loses 2 life and you gain 2 life; Sol'Kanar deals 3 damage to up to one other target creature or planeswalker; exile Sol'Kanar, then return it to the battlefield under an opponent's control."
+
+[dmu] Soul of Windgrace
+hash: f3b4e9d6
+etb: none "Whenever Soul of Windgrace enters or attacks, you may put a land card from a graveyard onto the battlefield tapped under your control."
+attacks: none "Whenever Soul of Windgrace enters or attacks, you may put a land card from a graveyard onto the battlefield tapped under your control."
+act(mana,discard(1)): gain 3 @you
+act(mana,discard(1)): draw 1 @you
+act(mana,discard(1)): grant indestructible @self eot ; tap @self
+
+[dmu] Sphinx of Clear Skies
+hash: 3c4fddbf
+kw: flying, ward(mana)
+hits: none "Whenever this creature deals combat damage to a player, reveal the top X cards of your library, where X is the number of basic land types among lands you control. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard."
+
+[dmu] Splatter Goblin
+hash: 63ff849e
+dies: pt -1/-1 @creature.opp eot
+
+[dmu] Sprouting Goblin
+hash: 3d73cfba
+kw: kicker(mana)
+etb: if(kicked) search "land card with a basic land type"
+act(mana,tap,sac(@land.you)): draw 1 @you
+
+[dmu] Squee, Dubious Monarch
+hash: 8edc5b38
+kw: haste
+attacks: token 1 1/1 R Goblin tapped
+static: none "You may cast this card from your graveyard by paying {3}{R} and exiling four other cards from your graveyard rather than paying its mana cost."
+
+[dmu] Stall for Time
+hash: 987981e7
+kw: kicker(mana)
+spell: tap @creature#upto2 ; if(kicked) put stun 1 @it ; draw 1 @you
+
+[dmu] Stenn, Paranoid Partisan
+hash: 98d6e59c
+static: none "As Stenn enters, choose a card type other than creature or land."
+static: none "Spells you cast of the chosen type cost {1} less to cast."
+act(mana): todo "{1}{W}{U}: Exile Stenn. Return it to the battlefield under its owner's control at the beginning of the next end step."
+
+[dmu] Strength of the Coalition
+hash: a40da1d5
+kw: kicker(mana)
+spell: pt +2/+2 @creature.you eot ; if(kicked) put +1/+1 1 @creature.you#all
+
+[dmu] Stronghold Arena
+hash: 8d3e163d
+kw: kicker(mana)
+etb: todo "When this enchantment enters, you gain 3 life for each time it was kicked."
+static: todo "Whenever one or more creatures you control deal combat damage to a player, you may reveal the top card of your library and put it into your hand. If you do, you lose life equal to its mana value."
+
+[dmu] Sunbathing Rootwalla
+hash: ba915bd8
+act(mana) once: todo "{3}{G}: Until end of turn, this creature gets +1/+1 for each basic land type among lands you control. Activate only once each turn."
+
+[dmu] Sunlit Marsh
+hash: 9c8210ab
+static: enters-tapped
+act(tap): mana W|B
+
+[dmu] Talas Lookout
+hash: 9bd8d7c8
+kw: flying
+dies: search "top two cards, keep one"
+
+[dmu] Tangled Islet
+hash: 002bf086
+static: enters-tapped
+act(tap): mana G|U
+
+[dmu] Tattered Apparition
+hash: 68b9af65
+kw: flying
+act(mana): pt +1/+1 @self eot
+
+[dmu] Tatyova, Steward of Tides
+hash: e64df53c
+static: grant flying @creature.you.land#all
+on enters @land.you: todo "Whenever a land you control enters, if you control seven or more lands, up to one target land you control becomes a 3/3 Elemental creature with haste. It's still a land."
+
+[dmu] Tear Asunder
+hash: 551617b4
+kw: kicker(mana)
+spell: exile @artifact+enchantment ; if(kicked) instead exile @permanent.!land
+
+[dmu] Temporal Firestorm
+hash: bce40998
+kw: kicker(mana)
+spell: todo "Choose up to X creatures and/or planeswalkers you control, where X is the number of times this spell was kicked. Those permanents phase out." ; damage 5 @creature+planeswalker#all
+
+[dmu] Temporary Lockdown
+hash: 9e786c3d
+etb: exile @permanent.!land.mv<=2#all while-source
+
+[dmu] Territorial Maro
+hash: f6fae826
+static: todo "Territorial Maro's power and toughness are each equal to twice the number of basic land types among lands you control."
+
+[dmu] The Cruelty of Gix
+hash: 52e911ff
+kw: saga(3)
+static: none "Read ahead"
+chapter 1: none "Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card."
+chapter 2: search "a card" ; lose 3 @you
+chapter 3: raise @card.creature.gy
+
+[dmu] The Elder Dragon War
+hash: 7ee6fd46
+kw: saga(3)
+static: none "Read ahead"
+chapter 1: damage 2 @creature#all ; damage 2 @opp
+chapter 2: none "Discard any number of cards, then draw that many cards."
+chapter 3: token 1 4/4 R Dragon with=flying
+
+[dmu] The Phasing of Zhalfir
+hash: 77f61e57
+kw: saga(3)
+static: none "Read ahead"
+chapter 1,2: todo "Another target nonland permanent phases out. It can't phase in for as long as you control this Saga."
+chapter 3: todo "Destroy all creatures. For each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token."
+
+[dmu] The Raven Man
+hash: ac06446e
+endstep each: todo "At the beginning of each end step, if a player discarded a card this turn, create a 1/1 black Bird creature token with flying and 'This token can't block.'"
+act(mana,tap) sorcery: discard 1 @opp
+
+[dmu] The Weatherseed Treaty
+hash: 741e65bf
+kw: saga(3)
+static: none "Read ahead"
+chapter 1: search "basic land card"
+chapter 2: token 1 1/1 G Saproling
+chapter 3: todo "Target creature you control gets +X/+X and gains trample until end of turn, where X is the number of basic land types among lands you control."
+
+[dmu] The World Spell
+hash: 751d68ae
+kw: saga(3)
+static: none "Read ahead"
+chapter 1,2: search "non-Saga permanent card among the top seven"
+chapter 3: none "Put up to two non-Saga permanent cards from your hand onto the battlefield."
+
+[dmu] Thran Portal
+hash: 8ed1c71a
+static: if(count(@land.you.other)>=3) enters-tapped
+static: none "As this land enters, choose a basic land type."
+static: none "This land is the chosen type in addition to its other types."
+static: none "Mana abilities of this land cost an additional 1 life to activate."
+
+[dmu] Threats Undetected
+hash: 53b6baee
+spell: search "up to four creature cards with different powers" ; none "An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand."
+
+[dmu] Timeless Lotus
+hash: 00b14fcb
+static: enters-tapped
+act(tap): mana WUBRG
+
+[dmu] Timely Interference
+hash: ae14d181
+kw: kicker(mana)
+spell: pt -1/-0 @creature eot ; todo "If this spell was kicked, that creature blocks this turn if able." ; draw 1 @you
+
+[dmu] Tolarian Geyser
+hash: 50afa07b
+kw: kicker(mana)
+spell: bounce @creature ; draw 1 @you ; if(kicked) gain 3 @you
+
+[dmu] Tori D'Avenant, Fury Rider
+hash: 8e24633f
+kw: vigilance, trample
+attacks: pt +1/+1 @creature.you.attacking.other#all eot ; grant trample @creature.you.attacking.other.color=R#all eot ; untap @creature.you.attacking.other.color=W#all
+
+[dmu] Toxic Abomination
+hash: b7e8a6b5
+etb: lose 2 @you
+
+[dmu] Tribute to Urborg
+hash: dd69d17c
+kw: kicker(mana)
+spell: pt -2/-2 @creature eot ; todo "If this spell was kicked, that creature gets an additional -1/-1 until end of turn for each instant and sorcery card in your graveyard."
+
+[dmu] Tura Kennerüd, Skyknight
+hash: bea88c33
+kw: flying
+on cast @spell.you.instant-or-sorcery: token 1 1/1 W Soldier
+
+[dmu] Tyrannical Pitlord
+hash: ff424b87
+kw: flying, trample
+static: todo "As this creature enters, choose another creature you control."
+static: todo "The chosen creature gets +3/+3 and has flying."
+on leaves @self: todo "When this creature leaves the battlefield, sacrifice the chosen creature."
+
+[dmu] Urborg Lhurgoyf
+hash: 7a37d762
+kw: kicker(mana)
+etb: todo "As this creature enters, mill three cards for each time it was kicked."
+static: todo "Urborg Lhurgoyf's power is equal to the number of creature cards in your graveyard and its toughness is equal to that number plus 1."
+
+[dmu] Urborg Repossession
+hash: f6ad0dce
+kw: kicker(mana)
+spell: regrow @card.creature.you.gy ; gain 2 @you ; if(kicked) regrow @permanent.you.gy
+
+[dmu] Urza Assembles the Titans
+hash: e9f99b62
+kw: saga(3)
+static: none "Read ahead"
+chapter 1: scry 4 ; search "planeswalker card on top"
+chapter 2: none "You may put a planeswalker card with mana value 6 or less from your hand onto the battlefield."
+chapter 3: none "You may activate the loyalty abilities of planeswalkers you control twice this turn rather than only once."
+
+[dmu] Uurg, Spawn of Turg
+hash: 9bfbf5f2
+static: todo "Uurg's power is equal to the number of land cards in your graveyard."
+upkeep: surveil 1
+act(mana,sac(@land.you)): gain 2 @you
+
+[dmu] Valiant Veteran
+hash: abda66b2
+static: pt +1/+1 @creature.you.other.type=Soldier#all
+static: none "{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control."
+
+[dmu] Vanquisher's Axe
+hash: ff34df6c
+static: pt +2/+0 @attached
+kw: equip(mana)
+
+[dmu] Vesuvan Duplimancy
+hash: 594c47e3
+static: todo "Whenever you cast a spell that targets only a single artifact or creature you control, create a token that's a copy of that artifact or creature, except it's not legendary."
+
+[dmu] Viashino Branchrider
+hash: fabde764
+kw: kicker(mana), haste
+etb: if(kicked) put +1/+1 2 @self
+act(mana): pt +2/+0 @self eot
+
+[dmu] Vineshaper Prodigy
+hash: 3c5e7ee4
+kw: kicker(mana)
+etb: if(kicked) search "top three cards, keep one"
+
+[dmu] Voda Sea Scavenger
+hash: 7a783fe9
+etb: search "top X cards, one on top"
+
+[dmu] Vodalian Hexcatcher
+hash: 5d3472a5
+kw: flash
+static: pt +1/+1 @creature.you.other.type=Merfolk#all
+act(sac(@creature.you.type=Merfolk)): cancel @spell.!creature unless(mana)
+
+[dmu] Vodalian Mindsinger
+hash: c926dd74
+kw: kicker(mana)
+etb: todo "This creature enters with two +1/+1 counters on it for each time it was kicked."
+etb: todo "When this creature enters, gain control of target creature with power less than this creature's power for as long as you control this creature."
+
+[dmu] Vohar, Vodalian Desecrator
+hash: 3ea2245c
+act(tap): todo "{T}: Draw a card, then discard a card. If you discarded an instant or sorcery card this way, each opponent loses 1 life and you gain 1 life."
+act(mana,sac(@self)) sorcery: none "{2}, Sacrifice Vohar: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery."
+
+[dmu] Volshe Tideturner
+hash: 34b0245b
+act(tap): none "{T}: Add {U}. Spend this mana only to cast an instant or sorcery spell or a kicked spell."
+
+[dmu] Walking Bulwark
+hash: 33880ee8
+kw: defender
+act(mana) sorcery: todo "{2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery."
+
+[dmu] Warhost's Frenzy
+hash: b580659b
+kw: kicker(mana)
+spell: pt +2/+0 @creature.you#all eot ; none "If this spell was kicked, whenever a creature you control dies this turn, draw a card."
+
+[dmu] Weatherlight Compleated
+hash: ba636442
+kw: flying
+static: todo "As long as Weatherlight Compleated has four or more phyresis counters on it, it's a Phyrexian creature in addition to its other types."
+on dies @creature.you: todo "Whenever a creature you control dies, put a phyresis counter on Weatherlight Compleated. Then draw a card if it has seven or more phyresis counters on it. If it doesn't, scry 1."
+
+[dmu] Wingmantle Chaplain
+hash: 2f128f4a
+kw: defender
+etb: token count(@creature.you.has=defender) 1/1 W Bird with=flying
+on enters @creature.you.other.has=defender: token 1 1/1 W Bird with=flying
+
+[dmu] Wooded Ridgeline
+hash: 3b32ea7d
+static: enters-tapped
+act(tap): mana R|G
+
+[dmu] Writhing Necromass
+hash: b4c11176
+static: cheaper @self
+kw: deathtouch
+
+[dmu] Yavimaya Iconoclast
+hash: 3bdf5abc
+kw: kicker(mana), trample
+etb: if(kicked) pt +1/+1 @self eot ; if(kicked) grant haste @self eot
+
+[dmu] Yavimaya Sojourner
+hash: 627ee17e
+static: cheaper @self
+
+[dmu] Yavimaya Steelcrusher
+hash: b831a91e
+static: todo "Enlist"
+act(mana,sac(@self)): destroy @artifact
+
+[dmu] Yotia Declares War
+hash: 6b9c463c
+kw: saga(3)
+static: none "Read ahead"
+chapter 1: token 1 0/2 colorless Thopter "Ornithopter" with=flying
+chapter 2: todo "Tap any number of untapped artifacts you control. When you do, this Saga deals that much damage to target creature or planeswalker."
+chapter 3: todo "Up to one target artifact you control becomes an artifact creature with base power and toughness 4/4 until end of turn."
+
+[dmu] Zar Ojanen, Scion of Efrava
+hash: 00844e00
+static: todo "Whenever Zar Ojanen becomes tapped, put a +1/+1 counter on each creature you control with toughness less than the number of basic land types among lands you control."
+
+[dmu] Zur, Eternal Schemer
+hash: 2a02af2f
+kw: flying
+static: todo "Enchantment creatures you control have deathtouch, lifelink, and hexproof."
+act(mana): todo "{1}{W}: Target non-Aura enchantment you control becomes a creature in addition to its other types and has base power and base toughness each equal to its mana value."
